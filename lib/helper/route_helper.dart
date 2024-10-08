@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
 import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
 import 'package:grocery_app/features/brands/screens/brands_product_screen.dart';
 import 'package:grocery_app/features/brands/screens/brands_screen.dart';
@@ -143,6 +144,7 @@ class RouteHelper {
   static const String favourite = '/favourite';
   static const String brands = '/brands';
   static const String brandsItemScreen = '/brands-item-screen';
+  static const String listOfApartmentsScreen = '/list_of_apartments_screen';
 
   static const String subscriptionSuccess = '/subscription-success';
   // static const String businessPlan = '/business-plan';
@@ -215,6 +217,7 @@ class RouteHelper {
   }
 
   static String getAddressRoute() => address;
+  static String getListOfApartmentsRoute() => listOfApartmentsScreen;
   static String getOrderSuccessRoute(String orderID, String? contactNumber,
       {bool? createAccount, String guestId = ''}) {
     return '$orderSuccess?id=$orderID&contact_number=$contactNumber&create_account=$createAccount&guest_id=$guestId';
@@ -442,6 +445,7 @@ class RouteHelper {
                     canRoute: Get.parameters['route'] == 'true',
                   );
         }),
+
     GetPage(name: interest, page: () => const InterestScreen()),
     GetPage(
         name: main,

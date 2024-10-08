@@ -1,5 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:grocery_app/common/controllers/theme_controller.dart';
+import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
 import 'package:grocery_app/features/location/controllers/location_controller.dart';
 import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
 import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
@@ -354,33 +355,55 @@ class _PickMapScreenState extends State<PickMapScreen> {
               if (response.isSuccess) {
                 Get.find<ProfileController>().setForceFullyUserEmpty();
                 Get.back();
-                locationController.saveAddressAndNavigate(
-                  address,
-                  widget.fromSignUp,
-                  widget.route,
-                  widget.canRoute,
-                  ResponsiveHelper.isDesktop(context),
-                );
+                locationController.navigateToListOfApartment(
+                    context,
+                    address,
+                    widget.fromSignUp,
+                    widget.route!,
+                    widget.canRoute,
+                    ResponsiveHelper.isDesktop(context));
+
+                // locationController.saveAddressAndNavigate(
+                //   address,
+                //   widget.fromSignUp,
+                //   widget.route,
+                //   widget.canRoute,
+                //   ResponsiveHelper.isDesktop(context),
+                // );
               }
             });
           } else {
             Get.back();
-            locationController.saveAddressAndNavigate(
-              address,
-              widget.fromSignUp,
-              widget.route,
-              widget.canRoute,
-              ResponsiveHelper.isDesktop(context),
-            );
+            locationController.navigateToListOfApartment(
+                context,
+                address,
+                widget.fromSignUp,
+                widget.route!,
+                widget.canRoute,
+                ResponsiveHelper.isDesktop(context));
+            // locationController.saveAddressAndNavigate(
+            //   address,
+            //   widget.fromSignUp,
+            //   widget.route,
+            //   widget.canRoute,
+            //   ResponsiveHelper.isDesktop(context),
+            // );
           }
         } else {
-          locationController.saveAddressAndNavigate(
-            address,
-            widget.fromSignUp,
-            widget.route,
-            widget.canRoute,
-            ResponsiveHelper.isDesktop(context),
-          );
+          locationController.navigateToListOfApartment(
+              context,
+              address,
+              widget.fromSignUp,
+              widget.route!,
+              widget.canRoute,
+              ResponsiveHelper.isDesktop(context));
+          // locationController.saveAddressAndNavigate(
+          //   address,
+          //   widget.fromSignUp,
+          //   widget.route,
+          //   widget.canRoute,
+          //   ResponsiveHelper.isDesktop(context),
+          // );
         }
       }
     } else {

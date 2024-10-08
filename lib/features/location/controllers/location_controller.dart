@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
 import 'package:location/location.dart';
 import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
 import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
@@ -301,6 +302,21 @@ class LocationController extends GetxController implements GetxService {
     } else {
       _updateAddAddressData = true;
     }
+  }
+
+  void navigateToListOfApartment(BuildContext context, AddressModel address,
+      bool fromSignUp, String route, bool canRoute, bool isDesktop) {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => ListOfApartments(
+                  address: address,
+                  fromSignUp: fromSignUp,
+                  route: route,
+                  canRoute: canRoute,
+                  isDesktop: isDesktop,
+                  locationServiceInterface: locationServiceInterface,
+                )));
   }
 
   void saveAddressAndNavigate(AddressModel? address, bool fromSignUp,

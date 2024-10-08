@@ -186,6 +186,9 @@ class AppConstants {
   static const String removeAllCartUri = '/api/v1/customer/cart/remove';
   static const String removeItemCartUri = '/api/v1/customer/cart/remove-item';
 
+  /// Apartment
+  static const String listOfApartments = '/api/v1/get-societies-by-location';
+
   /// Shared Key
   static const String theme = 'groceryapp_theme';
   static const String token = 'groceryapp_token';
