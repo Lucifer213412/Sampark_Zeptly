@@ -15,7 +15,7 @@ class AppConstants {
   static const String webHostedUrl = 'YOUR_WEB_HOSTED_URL';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
+  static const String baseUrl = 'https://zapitly.com/grocery';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -188,6 +188,10 @@ class AppConstants {
 
   /// Apartment
   static const String listOfApartments = '/api/v1/get-societies-by-location';
+
+  static const String storeOrderListUri = '/api/v1/customer/store-order-list';
+  static const String storeOrderListByAttachmentUri =
+      '/api/v1/customer/store-order-list-by-attachment';
 
   /// Shared Key
   static const String theme = 'groceryapp_theme';
