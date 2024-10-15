@@ -1113,9 +1113,12 @@ class OrderInfoWidget extends StatelessWidget {
                                                       .itemCampaignId ==
                                                   null)))
                               ? InkWell(
-                                  onTap: () => Get.toNamed(
-                                      RouteHelper.getRefundRequestRoute(
-                                          order.id.toString())),
+                                  onTap: () {
+                                    openRefundDialogue(order, context);
+                                    // Get.toNamed(
+                                    //     RouteHelper.getRefundRequestRoute(
+                                    //         order.id.toString()));
+                                  },
                                   child: Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
@@ -1402,6 +1405,72 @@ void openDialog(BuildContext context, String imageUrl) => showDialog(
                   icon: const Icon(Icons.cancel, color: Colors.red),
                 )),
           ]),
+        );
+      },
+    );
+
+void openRefundDialogue(OrderModel order, BuildContext context) => showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
+          child: Container(
+            height: 150,
+            // width: 200,
+            child:
+                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              InkWell(
+                onTap: () {
+                  Get.toNamed(RouteHelper.getRefundRequestRoute(
+                      order.id.toString(), 'false'));
+                },
+                child: Container(
+                  width: 200,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        color: Theme.of(context).primaryColor, width: 1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingSizeExtraSmall,
+                      vertical: Dimensions.paddingSizeSmall),
+                  child: Center(
+                    child: Text("Refund for All Items",
+                        style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeSmall,
+                            color: Theme.of(context).primaryColor)),
+                  ),
+                ),
+              ),
+              SizedBox(
+                height: 20,
+              ),
+              InkWell(
+                onTap: () {
+                  Get.toNamed(RouteHelper.getRefundRequestRoute(
+                      order.id.toString(), 'true'));
+                },
+                child: Container(
+                  width: 200,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                        color: Theme.of(context).primaryColor, width: 1),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                      horizontal: Dimensions.paddingSizeExtraSmall,
+                      vertical: Dimensions.paddingSizeSmall),
+                  child: Center(
+                    child: Text("Refund for Partial Items",
+                        style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeSmall,
+                            color: Theme.of(context).primaryColor)),
+                  ),
+                ),
+              )
+            ]),
+          ),
         );
       },
     );

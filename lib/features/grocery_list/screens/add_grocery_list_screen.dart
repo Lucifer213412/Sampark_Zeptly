@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:grocery_app/features/grocery_list/controllers/add_grocery_list_controller.dart';
 import 'dart:io';
 
+import 'package:grocery_app/util/styles.dart';
+
 class GroceryOrderScreen extends StatefulWidget {
   final String storeId;
 
@@ -62,14 +64,24 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
                     padding: EdgeInsets.all(16),
                     child: Text(
                       'You can add your grocery items in two convenient ways. You can enter manually and scan item or you can scan a copy of your shopping list.',
-                      style: TextStyle(color: Colors.grey[600]),
+                      style: robotoRegular.copyWith(
+                          color: Colors.grey[400], fontStyle: FontStyle.italic),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(left: 16, bottom: 16),
+                    child: Text(
+                      'Read More Help',
+                      style: robotoRegular.copyWith(
+                          color: Colors.blue[400], fontStyle: FontStyle.italic),
                     ),
                   ),
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
                       'Enter items manually',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      style:
+                          TextStyle(fontWeight: FontWeight.w500, fontSize: 20),
                     ),
                   ),
                   Obx(() => ListView.builder(
@@ -93,13 +105,13 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
                     children: [
                       Padding(
                         padding:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                         child: ElevatedButton.icon(
                           icon: Icon(Icons.add_circle, color: Colors.white),
                           label: Text('Add Item',
                               style: TextStyle(color: Colors.white)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
+                            backgroundColor: Color.fromARGB(255, 104, 218, 108),
                             shape: RoundedRectangleBorder(
                                 // borderRadius: BorderRadius.circular(8),
                                 ),
@@ -169,8 +181,8 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Container(
-            height: 50,
-            width: 180,
+            height: 40,
+            width: 200,
             child: TextFormField(
               controller: controller.itemNameControllers[index],
               decoration: InputDecoration(
@@ -179,9 +191,9 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
               ),
             ),
           ),
-          SizedBox(width: 8),
+          SizedBox(width: 2),
           Container(
-            height: 50,
+            height: 40,
             width: 70,
             child: TextFormField(
               controller: controller.itemQuantityControllers[index],
@@ -189,12 +201,22 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
                 hintText: '',
                 border: OutlineInputBorder(),
               ),
-              keyboardType: TextInputType.number,
             ),
           ),
-          IconButton(
-            icon: Icon(Icons.delete, color: Colors.red),
-            onPressed: () => controller.removeItem(index),
+          Container(
+            decoration:
+                ShapeDecoration(color: Colors.grey[200], shape: CircleBorder()),
+            child: Padding(
+              padding: const EdgeInsets.all(0.0),
+              child: IconButton(
+                icon: Icon(Icons.delete_outline_outlined,
+                    color: Color(0xFF53B175)),
+                onPressed: () {
+                  if (controller.items.length != 1 || index != 0)
+                    controller.removeItem(index);
+                },
+              ),
+            ),
           ),
         ],
       ),
@@ -202,23 +224,57 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
   }
 
   Widget _buildScanCopyWidget() {
-    return GestureDetector(
-      onTap: controller.scanList,
-      child: Container(
-        width: 100,
-        height: 100,
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.grey),
-          borderRadius: BorderRadius.circular(10),
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        GestureDetector(
+          onTap: controller.scanGallery,
+          child: Card(
+            elevation: 5,
+            child: Container(
+              width: 140,
+              height: 140,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey[200]!),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.camera_alt, size: 40, color: Colors.grey),
+                  Text('Scan From Gallery',
+                      style: TextStyle(color: Colors.grey)),
+                ],
+              ),
+            ),
+          ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.camera_alt, size: 40, color: Colors.grey),
-            Text('Scan Copy', style: TextStyle(color: Colors.grey)),
-          ],
+        SizedBox(
+          width: 30,
         ),
-      ),
+        GestureDetector(
+          onTap: controller.scanList,
+          child: Card(
+            elevation: 5,
+            child: Container(
+              width: 140,
+              height: 140,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey[200]!),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.camera_alt, size: 40, color: Colors.grey),
+                  Text('Scan From Camera',
+                      style: TextStyle(color: Colors.grey)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 

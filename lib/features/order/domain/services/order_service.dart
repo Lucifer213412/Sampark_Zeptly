@@ -186,4 +186,14 @@ class OrderService implements OrderServiceInterface {
       }
     }
   }
+
+  @override
+  Future<List<Map<String, String>>> uploadRefundImage(XFile image) async {
+    return await orderRepositoryInterface.uploadRefundImage(image);
+  }
+
+  @override
+  Future<void> submitPartialRefundRequest(Map<String, dynamic> body) async {
+    await orderRepositoryInterface.submitPartialRefundRequest(body);
+  }
 }

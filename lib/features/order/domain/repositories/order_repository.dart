@@ -1,4 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:get/get_connect/connect.dart';
+import 'package:grocery_app/helper/module_helper.dart';
+import 'package:image_compression_flutter/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:grocery_app/api/api_client.dart';
 import 'package:grocery_app/features/order/domain/models/order_cancellation_body.dart';
@@ -9,6 +13,7 @@ import 'package:grocery_app/features/order/domain/repositories/order_repository_
 import 'package:grocery_app/helper/auth_helper.dart';
 import 'package:grocery_app/util/app_constants.dart';
 import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class OrderRepository implements OrderRepositoryInterface {
   final ApiClient apiClient;
@@ -160,5 +165,76 @@ class OrderRepository implements OrderRepositoryInterface {
   @override
   Future update(Map<String, dynamic> body, int? id) {
     throw UnimplementedError();
+  }
+
+  @override
+  Future<List<Map<String, String>>> uploadRefundImage(XFile image) async {
+    // Compress the image to ensure it's under 500 KB
+    Uint8List? compressedImageBytes =
+        await compressImageToLimit(image, 500 * 1024);
+
+    if (compressedImageBytes == null) {
+      throw Exception('Image could not be compressed to under 500 KB');
+    }
+
+    // Create a new XFile with the compressed image
+    XFile compressedImage =
+        XFile.fromData(compressedImageBytes, name: image.name);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map<String, String>? header = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      AppConstants.localizationKey: AppConstants.languages[0].languageCode!,
+      AppConstants.moduleId: '${ModuleHelper.getCacheModule()?.id}',
+      'Authorization': 'Bearer ${prefs.getString(AppConstants.token)}'
+    };
+
+    // Upload the compressed image using your API client
+    Response response = await apiClient.postMultipartData(
+        AppConstants.refundImageUploadUri,
+        {},
+        [MultipartBody('image[]', compressedImage)],
+        headers: header);
+
+    if (response.statusCode == 200) {
+      return List<Map<String, String>>.from(response.body);
+    } else {
+      throw Exception('Failed to upload image');
+    }
+  }
+
+// Helper function to compress image iteratively
+  Future<Uint8List?> compressImageToLimit(
+      XFile image, int maxSizeInBytes) async {
+    int quality = 90; // Start with high quality
+    Uint8List? result;
+
+    do {
+      result = await FlutterImageCompress.compressWithFile(
+        image.path,
+        quality: quality,
+      );
+
+      if (result == null) break; // In case of an error
+
+      quality -= 10; // Decrease quality step by step
+    } while (result.lengthInBytes > maxSizeInBytes && quality > 10);
+
+    return result!.lengthInBytes <= maxSizeInBytes ? result : null;
+  }
+
+  @override
+  Future<void> submitPartialRefundRequest(Map<String, dynamic> body) async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map<String, String>? header = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      AppConstants.localizationKey: AppConstants.languages[0].languageCode!,
+      AppConstants.moduleId: '${ModuleHelper.getCacheModule()?.id}',
+      'Authorization': 'Bearer ${prefs.getString(AppConstants.token)}'
+    };
+    Response response = await apiClient
+        .postData(AppConstants.refundItemUri, body, headers: header);
+    if (response.statusCode != 200) {
+      throw Exception('Failed to submit refund request');
+    }
   }
 }
