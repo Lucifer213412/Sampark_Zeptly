@@ -15,7 +15,7 @@ class AppConstants {
   static const String webHostedUrl = 'YOUR_WEB_HOSTED_URL';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
+  static const String baseUrl = 'https://zapitly.com/grocery';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
