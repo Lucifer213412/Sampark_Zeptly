@@ -35,4 +35,6 @@ abstract class OrderServiceInterface {
       int? storeId,
       required bool createAccount,
       required String guestId});
+  Future<List<Map<String, String>>> uploadRefundImage(XFile image);
+  Future<void> submitPartialRefundRequest(Map<String, dynamic> body);
 }

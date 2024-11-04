@@ -334,7 +334,8 @@ class RouteHelper {
   static String getConversationRoute() => conversation;
   static String getRestaurantRegistrationRoute() => restaurantRegistration;
   static String getDeliverymanRegistrationRoute() => deliveryManRegistration;
-  static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
+  static String getRefundRequestRoute(String orderID, String isPartialRefund) =>
+      '$refund?id=$orderID&isPartialRefund=$isPartialRefund';
 
   static String getOfflinePaymentScreen({
     required PlaceOrderBodyModel placeOrderBody,
@@ -807,7 +808,10 @@ class RouteHelper {
         page: () => const DeliveryManRegistrationScreen()),
     GetPage(
         name: refund,
-        page: () => RefundRequestScreen(orderId: Get.parameters['id'])),
+        page: () => RefundRequestScreen(
+              orderId: Get.parameters['id'],
+              isPartialRefund: Get.parameters['isPartialRefund'],
+            )),
     GetPage(
       name: offlinePaymentScreen,
       page: () {

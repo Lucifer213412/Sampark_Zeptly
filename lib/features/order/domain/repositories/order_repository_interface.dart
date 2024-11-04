@@ -18,4 +18,6 @@ abstract class OrderRepositoryInterface extends RepositoryInterface {
       {String? contactNumber});
   Future<bool> cancelOrder(String orderID, String? reason, {String? guestId});
   Future<Response> switchToCOD(String? orderID, {String? guestId});
+  Future<List<Map<String, String>>> uploadRefundImage(XFile image);
+  Future<void> submitPartialRefundRequest(Map<String, dynamic> body);
 }

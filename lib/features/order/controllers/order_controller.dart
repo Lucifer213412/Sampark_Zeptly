@@ -53,6 +53,9 @@ class OrderController extends GetxController implements GetxService {
 
   List<CancellationData>? _orderCancelReasons;
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
+  List<OrderDetailsModel>? orderDetailList = [];
+  List selectedRefundsDetailList = [];
+  List<Map<String, dynamic>> selectedRefundList = [];
 
   bool _isExpanded = false;
   bool get isExpanded => _isExpanded;
@@ -84,6 +87,12 @@ class OrderController extends GetxController implements GetxService {
     if (canUpdate) {
       update();
     }
+  }
+
+  void updateAField(int index, String field, dynamic value) {
+    selectedRefundList[index][field] = value;
+
+    update();
   }
 
   void pickRefundImage(bool isRemove) async {
@@ -182,6 +191,30 @@ class OrderController extends GetxController implements GetxService {
     }
     update();
     return _orderDetails;
+  }
+
+  Future<List<OrderDetailsModel>?> fetchOrderDetails(String orderID) async {
+    _orderDetails = null;
+    _isLoading = true;
+    _showCancelled = false;
+
+    if (_trackModel == null ||
+        (_trackModel!.orderType != 'parcel' &&
+            !_trackModel!.prescriptionOrder!)) {
+      List<OrderDetailsModel>? detailsList =
+          await orderServiceInterface.getOrderDetails(orderID,
+              AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId());
+      _isLoading = false;
+      if (detailsList != null) {
+        _orderDetails = [];
+        _orderDetails!.addAll(detailsList);
+      }
+    } else {
+      _isLoading = false;
+      _orderDetails = [];
+    }
+    orderDetailList?.addAll(_orderDetails ?? []);
+    update();
   }
 
   Future<ResponseModel?> trackOrder(
@@ -288,5 +321,36 @@ class OrderController extends GetxController implements GetxService {
       createAccount: createAccount,
       guestId: guestId,
     );
+  }
+
+  Future<Map<String, dynamic>> uploadRefundImage(XFile image) async {
+    try {
+      final response = await orderServiceInterface.uploadRefundImage(image);
+      if (response.isNotEmpty) {
+        return response[0];
+      }
+    } catch (e) {
+      print('Error uploading image: $e');
+    }
+    return {};
+  }
+
+  Future<void> submitPartialRefundRequest(String orderId) async {
+    if (selectedRefundsDetailList.isEmpty) {
+      Get.snackbar('Error', 'Please select at least one item for refund');
+      return;
+    }
+
+    List<Map<String, dynamic>> items = selectedRefundList;
+
+    Map<String, dynamic> body = {"order_id": orderId, "items": items};
+
+    try {
+      await orderServiceInterface.submitPartialRefundRequest(body);
+      Get.snackbar('Success', 'Refund request submitted successfully');
+      Get.back();
+    } catch (e) {
+      Get.snackbar('Error', 'Failed to submit refund request');
+    }
   }
 }

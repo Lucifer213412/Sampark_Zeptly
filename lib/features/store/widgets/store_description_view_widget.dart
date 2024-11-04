@@ -1,3 +1,4 @@
+import 'package:grocery_app/features/grocery_list/screens/add_grocery_list_screen.dart';
 import 'package:grocery_app/features/store/controllers/store_controller.dart';
 import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
 import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
@@ -394,6 +395,27 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                               color: textColor)),
                     ])
                   : const SizedBox(),
+              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+              InkWell(
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => GroceryOrderScreen(
+                                storeId:
+                                    store != null ? store!.id.toString() : "",
+                              )));
+                },
+                child: Column(children: [
+                  Icon(Icons.list_alt_outlined,
+                      color: Theme.of(context).primaryColor, size: 20),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  Text('List',
+                      style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeSmall,
+                          color: textColor)),
+                ]),
+              ),
               const Expanded(child: SizedBox()),
             ]),
     ]);

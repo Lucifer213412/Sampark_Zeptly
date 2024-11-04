@@ -96,6 +96,9 @@ class AppConstants {
   static const String termsAndConditionUri = '/terms-and-conditions';
   static const String cancellationUri = '/cancelation';
   static const String refundUri = '/refund';
+  static const String refundImageUploadUri =
+      '/api/v1/customer/order/upload-image';
+  static const String refundItemUri = '/api/v1/customer/order/refund-item';
   static const String shippingPolicyUri = '/shipping-policy';
   static const String subscriptionUri = '/api/v1/newsletter/subscribe';
   static const String customerRemoveUri = '/api/v1/customer/remove-account';
@@ -188,6 +191,10 @@ class AppConstants {
 
   /// Apartment
   static const String listOfApartments = '/api/v1/get-societies-by-location';
+
+  static const String storeOrderListUri = '/api/v1/customer/store-order-list';
+  static const String storeOrderListByAttachmentUri =
+      '/api/v1/customer/store-order-list-by-attachment';
 
   /// Shared Key
   static const String theme = 'groceryapp_theme';
