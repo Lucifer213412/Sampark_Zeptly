@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/home/widgets/components/review_item_card_widget.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/components/review_item_card_widget.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
 
 class BestReviewItemView extends StatefulWidget {
   const BestReviewItemView({super.key});
@@ -85,20 +85,24 @@ class BestReviewItemShimmer extends StatelessWidget {
               horizontal: Dimensions.paddingSizeDefault),
           child:
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Container(
-              height: 20,
-              width: 100,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                color: Colors.grey[300],
+            Shimmer(
+              child: Container(
+                height: 20,
+                width: 100,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  color: Theme.of(context).shadowColor,
+                ),
               ),
             ),
-            Container(
-              height: 20,
-              width: 100,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                color: Colors.grey[300],
+            Shimmer(
+              child: Container(
+                height: 20,
+                width: 100,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  color: Theme.of(context).shadowColor,
+                ),
               ),
             ),
           ]),
@@ -126,7 +130,7 @@ class BestReviewItemShimmer extends StatelessWidget {
                     decoration: BoxDecoration(
                       borderRadius:
                           BorderRadius.circular(Dimensions.radiusSmall),
-                      color: Colors.grey[300],
+                      color: Theme.of(context).shadowColor,
                     ),
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,7 +144,7 @@ class BestReviewItemShimmer extends StatelessWidget {
                                   borderRadius: const BorderRadius.all(
                                       Radius.circular(Dimensions.radiusSmall)),
                                   child: Container(
-                                    color: Colors.grey[300],
+                                    color: Theme.of(context).shadowColor,
                                     width: 210,
                                     height: 285,
                                   ),
@@ -154,7 +158,7 @@ class BestReviewItemShimmer extends StatelessWidget {
                                     color: Theme.of(context).cardColor),
                               ),
                               Positioned(
-                                bottom: 0,
+                                bottom: 5,
                                 left: 0,
                                 right: 0,
                                 child: Padding(
@@ -170,13 +174,15 @@ class BestReviewItemShimmer extends StatelessWidget {
                                         padding: const EdgeInsets.all(
                                             Dimensions.paddingSizeSmall),
                                         decoration: BoxDecoration(
-                                            borderRadius: const BorderRadius
-                                                .only(
-                                                topLeft: Radius.circular(
-                                                    Dimensions.radiusDefault),
-                                                topRight: Radius.circular(
-                                                    Dimensions.radiusDefault)),
-                                            color: Theme.of(context).cardColor),
+                                          borderRadius: const BorderRadius.only(
+                                              topLeft: Radius.circular(
+                                                  Dimensions.radiusDefault),
+                                              topRight: Radius.circular(
+                                                  Dimensions.radiusDefault)),
+                                          color: Theme.of(context)
+                                              .cardColor
+                                              .withOpacity(0.7),
+                                        ),
                                         child: Column(
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.center,
@@ -186,15 +192,20 @@ class BestReviewItemShimmer extends StatelessWidget {
                                               Container(
                                                 width: 100,
                                                 height: 10,
-                                                color: Colors.grey[300],
+                                                color: Theme.of(context)
+                                                    .shadowColor,
                                               ),
-                                              const SizedBox(
-                                                  height: Dimensions
-                                                      .paddingSizeSmall),
                                               Container(
                                                 width: 100,
                                                 height: 10,
-                                                color: Colors.grey[300],
+                                                color: Theme.of(context)
+                                                    .shadowColor,
+                                              ),
+                                              Container(
+                                                width: 100,
+                                                height: 10,
+                                                color: Theme.of(context)
+                                                    .shadowColor,
                                               ),
                                             ]),
                                       ),

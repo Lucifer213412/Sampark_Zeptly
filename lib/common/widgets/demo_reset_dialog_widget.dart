@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class DemoResetDialogWidget extends StatefulWidget {
   const DemoResetDialogWidget({super.key});
@@ -47,18 +47,15 @@ class _DemoResetDialogWidgetState extends State<DemoResetDialogWidget> {
           CustomButton(
               isLoading: _isLoading,
               buttonText: 'okay'.tr,
-              onPressed: () {
+              onPressed: () async {
                 setState(() {
                   _isLoading = true;
                 });
-                Get.find<SplashController>().getConfigData().then((isSuccess) {
-                  if (isSuccess) {
-                    setState(() {
-                      _isLoading = false;
-                    });
-                    Get.offAllNamed(
-                        RouteHelper.getInitialRoute(fromSplash: true));
-                  }
+                await Get.find<SplashController>()
+                    .getConfigData(fromDemoReset: true);
+
+                setState(() {
+                  _isLoading = false;
                 });
               }),
         ]),

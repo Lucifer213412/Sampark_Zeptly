@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/auth/domain/models/delivery_man_body.dart';
-import 'package:grocery_app/features/auth/domain/models/delivery_man_vehicles_model.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/auth_repository_interface.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
-import 'package:grocery_app/features/auth/domain/services/deliveryman_registration_service_interface.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/delivery_man_body.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/delivery_man_vehicles_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/auth_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/services/deliveryman_registration_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class DeliverymanRegistrationService
     implements DeliverymanRegistrationServiceInterface {

@@ -1,21 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class CustomToolTip extends StatefulWidget {
-  final String message;
+  final String? message;
   final Widget? child;
   final AxisDirection preferredDirection;
   final double? size;
   final Color? iconColor;
+  final Widget? content;
   const CustomToolTip(
       {super.key,
-      required this.message,
+      this.message,
       this.child,
       this.preferredDirection = AxisDirection.right,
       this.size,
-      this.iconColor = Colors.grey});
+      this.iconColor = Colors.grey,
+      this.content});
 
   @override
   State<CustomToolTip> createState() => _CustomToolTipState();
@@ -34,9 +36,10 @@ class _CustomToolTipState extends State<CustomToolTip> {
       tailBaseWidth: 20,
       content: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Text(widget.message,
-            style: robotoRegular.copyWith(
-                color: Get.isDarkMode ? Colors.black87 : Colors.white)),
+        child: widget.content ??
+            Text(widget.message ?? '',
+                style: robotoRegular.copyWith(
+                    color: Get.isDarkMode ? Colors.black87 : Colors.white)),
       ),
       child: InkWell(
         splashColor: Colors.transparent,

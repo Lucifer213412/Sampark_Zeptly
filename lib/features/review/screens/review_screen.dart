@@ -1,14 +1,14 @@
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
-import 'package:grocery_app/features/review/controllers/review_controller.dart';
-import 'package:grocery_app/features/review/widgets/rating_widget.dart';
-import 'package:grocery_app/features/review/widgets/review_list_widget.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/features/review/controllers/review_controller.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/rating_widget.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/review_list_widget.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

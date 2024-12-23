@@ -3,40 +3,40 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:grocery_app/features/checkout/widgets/guest_create_account.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/not_logged_in_screen.dart';
-import 'package:grocery_app/features/checkout/widgets/condition_check_box.dart';
-import 'package:grocery_app/features/payment/widgets/offline_payment_button.dart';
-import 'package:grocery_app/features/checkout/widgets/payment_button.dart';
-import 'package:grocery_app/features/checkout/widgets/tips_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/card_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/delivery_instruction_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/details_widget.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/guest_create_account.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/not_logged_in_screen.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/condition_check_box.dart';
+import 'package:zapitly_store_at_door/features/payment/widgets/offline_payment_button.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_button.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/tips_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/card_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/delivery_instruction_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/details_widget.dart';
 
 class ParcelRequestScreen extends StatefulWidget {
   final ParcelCategoryModel parcelCategory;
@@ -63,6 +63,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   bool _isLoggedIn = AuthHelper.isLoggedIn();
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
+  bool _isOfflinePaymentActive = false;
   bool canCheckSmall = false;
   final JustTheController tooltipController = JustTheController();
 
@@ -81,13 +82,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         .getDistance(widget.pickedUpAddress, widget.destinationAddress);
     Get.find<ParcelController>().setPayerIndex(0, false);
     Get.find<ParcelController>().startLoader(false, canUpdate: false);
-    for (ZoneData zData
-        in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
+    for (ZoneData zData in widget.pickedUpAddress.zoneData!) {
       if (zData.id == AddressHelper.getUserAddressFromSharedPref()!.zoneId) {
         _isCashOnDeliveryActive = zData.cashOnDelivery! &&
             Get.find<SplashController>().configModel!.cashOnDelivery!;
         _isDigitalPaymentActive = zData.digitalPayment! &&
             Get.find<SplashController>().configModel!.digitalPayment!;
+        _isOfflinePaymentActive = zData.offlinePayment! &&
+            Get.find<SplashController>().configModel!.offlinePaymentStatus!;
+        break;
       }
     }
     if (Get.find<ProfileController>().userInfoModel == null && _isLoggedIn) {
@@ -131,9 +134,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         .additionalChargeStatus!
                     ? Get.find<SplashController>().configModel!.additionCharge!
                     : 0;
-                bool isOfflinePaymentActive = Get.find<SplashController>()
-                    .configModel!
-                    .offlinePaymentStatus! /* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: AddressHelper.getUserAddressFromSharedPref())*/;
+                // bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: AddressHelper.getUserAddressFromSharedPref())*/;
 
                 if (parcelController.distance != -1 &&
                     parcelController.extraCharge != null) {
@@ -979,7 +980,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                           offlineMethodList: parcelController
                                               .offlineMethodList!,
                                           isOfflinePaymentActive:
-                                              isOfflinePaymentActive,
+                                              _isOfflinePaymentActive,
                                           onTap: () {
                                             parcelController.setPaymentIndex(
                                                 3, true);

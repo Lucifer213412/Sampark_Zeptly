@@ -1,10 +1,10 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/timeslote_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/timeslote_model.dart';
 
 abstract class CheckoutServiceInterface {
   Future<List<OfflineMethodModel>?> getOfflineMethodList();

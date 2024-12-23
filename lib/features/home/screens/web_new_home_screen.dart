@@ -1,46 +1,47 @@
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/features/home/widgets/all_store_filter_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_brands_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_highlight_widget.dart';
-import 'package:grocery_app/features/item/controllers/campaign_controller.dart';
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/features/flash_sale/controllers/flash_sale_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/home/widgets/web/middle_section_multiple_banner_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/module_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_best_review_item_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_best_store_nearby_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_category_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_common_condition_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_coupon_banner_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_featured_categories_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_flash_sale_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_item_that_you_love_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_just_for_you_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_most_popular_item_banner_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_most_popular_item_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_new_banner_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_new_on_mart_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_new_on_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_populer_store_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_promotional_banner_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_recomanded_store_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_special_offer_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/web_visit_again_view_widget.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
-import 'package:grocery_app/common/widgets/paginated_list_view.dart';
-import 'package:grocery_app/features/dashboard/widgets/address_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/all_store_filter_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_brands_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_highlight_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_top_offers_near_me.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/middle_section_multiple_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/module_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_best_review_item_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_best_store_nearby_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_category_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_common_condition_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_coupon_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_featured_categories_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_flash_sale_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_item_that_you_love_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_just_for_you_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_most_popular_item_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_most_popular_item_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_on_mart_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_on_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_populer_store_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_promotional_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_recomanded_store_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_special_offer_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_visit_again_view_widget.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
+import 'package:zapitly_store_at_door/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/widgets/bad_weather_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/bad_weather_widget.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -144,9 +145,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                 });
                               }),
                             ]),
-
                         const BadWeatherWidget(),
-
                         GetBuilder<CategoryController>(
                             builder: (categoryController) {
                           return categoryController.categoryList == null
@@ -157,11 +156,9 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                   : WebCategoryViewWidget(
                                       categoryController: categoryController);
                         }),
-
                         _isLogin
                             ? WebVisitAgainView(fromFood: isFood)
                             : const SizedBox(),
-
                         isPharmacy
                             ? const WebBasicMedicineNearbyViewWidget()
                             : isShop
@@ -169,15 +166,12 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                     isShop: true, isFood: false)
                                 : const WebSpecialOfferView(
                                     isFood: false, isShop: false),
-
                         const WebHighlightWidget(),
-
                         (isPharmacy || isShop)
                             ? const MiddleSectionMultipleBannerViewWidget()
                             : isFood
                                 ? const WebBestReviewItemViewWidget()
                                 : const WebBestStoreNearbyViewWidget(),
-
                         isPharmacy
                             ? const WebBestStoreNearbyViewWidget()
                             : isFood
@@ -186,13 +180,11 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                     ? const WebPopularStoresView()
                                     : const WebMostPopularItemViewWidget(
                                         isFood: false, isShop: false),
-
                         isShop
                             ? const WebBrandsViewWidget()
                             : (isPharmacy || isFood)
                                 ? const SizedBox()
                                 : const SizedBox(),
-
                         isPharmacy
                             ? const WebJustForYouViewWidget()
                             : isFood
@@ -215,7 +207,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                                     campaignController:
                                                         campaignController);
                                       }),
-
                         isPharmacy
                             ? const WebNewOnViewWidget()
                             : isFood
@@ -224,15 +215,17 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                 : isShop
                                     ? const WebBestReviewItemViewWidget()
                                     : const WebBestReviewItemViewWidget(),
-
                         isPharmacy
                             ? const WebCommonConditionViewWidget()
                             : isFood
                                 ? const WebJustForYouViewWidget()
                                 : isShop
                                     ? const WebJustForYouViewWidget()
-                                    : /*const WebStoreWiseBannerView(),*/ const SizedBox(),
-
+                                    : const SizedBox(),
+                        WebTopOffersNearMe(
+                            isFood: isFood,
+                            isPharmacy: isPharmacy,
+                            isShop: isShop),
                         isPharmacy
                             ? const SizedBox()
                             : isFood
@@ -240,13 +233,11 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                 : isShop
                                     ? const WebFeaturedCategoriesViewWidget()
                                     : const WebJustForYouViewWidget(),
-
                         (isPharmacy || isFood)
                             ? const SizedBox()
                             : isShop
-                                ? /*const WebStoreWiseBannerView()*/ const SizedBox()
+                                ? const SizedBox()
                                 : const WebItemThatYouLoveViewWidget(),
-
                         (isPharmacy || isFood)
                             ? const SizedBox()
                             : isShop
@@ -254,56 +245,14 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                                 : isLoggedIn
                                     ? const WebCouponBannerViewWidget()
                                     : const SizedBox(),
-
                         (isPharmacy || isFood)
                             ? const SizedBox()
                             : isShop
                                 ? const WebNewOnViewWidget()
                                 : const WebNewOnMartViewWidget(),
-
                         isFood
                             ? const SizedBox()
                             : const WebPromotionalBannerView(),
-
-                        // Padding(
-                        //   padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
-                        //   child: GetBuilder<StoreController>(builder: (storeController) {
-                        //     return Row(children: [
-                        //       Expanded(child: Text(
-                        //         '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                        //         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                        //       )),
-                        //
-                        //       storeController.storeModel != null ? Row(children: [
-                        //         InkWell(
-                        //           onTap: () => storeController.setFilterType('all'),
-                        //           child: StoreSortingButton(
-                        //             storeType: 'all',
-                        //             storeTypeText: 'all'.tr,
-                        //           ),
-                        //         ),
-                        //         const SizedBox(width: Dimensions.paddingSizeSmall),
-                        //
-                        //         InkWell(
-                        //           onTap: () => storeController.setFilterType('delivery'),
-                        //           child: StoreSortingButton(
-                        //             storeType: 'delivery',
-                        //             storeTypeText: 'delivery'.tr,
-                        //           ),
-                        //         ),
-                        //         const SizedBox(width: Dimensions.paddingSizeSmall),
-                        //
-                        //         InkWell(
-                        //           onTap: () => storeController.setFilterType('take_away'),
-                        //           child: StoreSortingButton(
-                        //             storeType: 'take_away',
-                        //             storeTypeText: 'take_away'.tr,
-                        //           ),
-                        //         ),
-                        //       ]) : const SizedBox(),
-                        //     ]);
-                        //   }),
-                        // ),
                       ])),
             ),
           ),
@@ -311,9 +260,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
             pinned: true,
             delegate: SliverDelegate(
               height: 85,
-              // callback: (val) {
-              //   searchBgShow = val;
-              // },
               child: const AllStoreFilterWidget(),
             ),
           ),

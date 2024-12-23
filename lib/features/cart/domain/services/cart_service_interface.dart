@@ -1,8 +1,8 @@
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/cart/domain/models/online_cart_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/online_cart_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
 
 abstract class CartServiceInterface {
   int availableSelectedIndex(int selectedIndex, int index);

@@ -1,21 +1,44 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/flash_sale/domain/models/flash_sale_model.dart';
-import 'package:grocery_app/features/flash_sale/domain/models/product_flash_sale.dart';
-import 'package:grocery_app/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/api/local_client.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/models/flash_sale_model.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/models/product_flash_sale.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/local/cache_response.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class FlashSaleRepository implements FlashSaleRepositoryInterface {
   final ApiClient apiClient;
   FlashSaleRepository({required this.apiClient});
 
   @override
-  Future<FlashSaleModel?> getFlashSale() async {
+  Future<FlashSaleModel?> getFlashSale({required DataSourceEnum source}) async {
     FlashSaleModel? flashSaleModel;
-    Response response = await apiClient.getData(AppConstants.flashSaleUri);
-    if (response.statusCode == 200) {
-      flashSaleModel = FlashSaleModel.fromJson(response.body);
+    String cacheId =
+        '${AppConstants.flashSaleUri}-${Get.find<SplashController>().module!.id!}';
+
+    switch (source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.flashSaleUri);
+        if (response.statusCode == 200) {
+          flashSaleModel = FlashSaleModel.fromJson(response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body),
+              apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData =
+            await LocalClient.organize(source, cacheId, null, null);
+        if (cacheResponseData != null) {
+          flashSaleModel =
+              FlashSaleModel.fromJson(jsonDecode(cacheResponseData));
+        }
     }
+
     return flashSaleModel;
   }
 

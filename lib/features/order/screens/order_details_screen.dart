@@ -1,31 +1,31 @@
 import 'dart:async';
 import 'package:photo_view/photo_view.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_details_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/features/checkout/widgets/offline_success_dialog.dart';
-import 'package:grocery_app/features/order/widgets/cancellation_dialogue_widget.dart';
-import 'package:grocery_app/features/order/widgets/order_calcuation_widget.dart';
-import 'package:grocery_app/features/order/widgets/order_info_widget.dart';
-import 'package:grocery_app/features/review/screens/rate_review_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_details_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/offline_success_dialog.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/cancellation_dialogue_widget.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/order_calcuation_widget.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/order_info_widget.dart';
+import 'package:zapitly_store_at_door/features/review/screens/rate_review_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -63,7 +63,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
         Future.delayed(
             const Duration(seconds: 2),
             () => showAnimatedDialog(
-                context, OfflineSuccessDialog(orderId: widget.orderId)));
+                Get.context!, OfflineSuccessDialog(orderId: widget.orderId)));
       }
     });
     Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(),
@@ -100,7 +100,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: Navigator.canPop(context),
-      onPopInvoked: (value) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if (widget.fromNotification || widget.fromOfflinePayment) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
         } else {
@@ -193,6 +193,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               } else {
                 showChatPermission = false;
               }
+            } else {
+              showChatPermission = AuthHelper.isLoggedIn();
             }
 
             ongoing = (order.orderStatus != 'delivered' &&
@@ -292,6 +294,10 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                                     extraPackagingCharge,
                                                 referrerBonusAmount:
                                                     referrerBonusAmount,
+                                                timerCancel: () =>
+                                                    _timer?.cancel(),
+                                                startApiCall: () =>
+                                                    _startApiCall(),
                                               ),
                                             ),
                                           ])
@@ -332,6 +338,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                             extraPackagingCharge,
                                         referrerBonusAmount:
                                             referrerBonusAmount,
+                                        timerCancel: () => _timer?.cancel(),
+                                        startApiCall: () => _startApiCall(),
                                       ),
                               ],
                             ))),

@@ -1,18 +1,18 @@
-import 'package:grocery_app/features/coupon/controllers/coupon_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
-import 'package:grocery_app/common/widgets/not_logged_in_screen.dart';
+import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/not_logged_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
-import 'package:grocery_app/features/coupon/widgets/coupon_card_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/features/coupon/widgets/coupon_card_widget.dart';
 
 class CouponScreen extends StatefulWidget {
   const CouponScreen({super.key});
@@ -41,6 +41,7 @@ class _CouponScreenState extends State<CouponScreen> {
     bool isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
+      // backgroundColor: Colors.red,
       appBar: CustomAppBar(title: 'coupon'.tr),
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,

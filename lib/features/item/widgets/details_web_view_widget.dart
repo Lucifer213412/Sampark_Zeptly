@@ -1,25 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/cart_snackbar.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/features/checkout/screens/checkout_screen.dart';
-import 'package:grocery_app/features/item/screens/item_details_screen.dart';
-import 'package:grocery_app/features/item/widgets/item_title_view_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
+import 'package:zapitly_store_at_door/features/item/screens/item_details_screen.dart';
+import 'package:zapitly_store_at_door/features/item/widgets/item_title_view_widget.dart';
 
 class DetailsWebViewWidget extends StatelessWidget {
   final CartModel? cartModel;
@@ -155,7 +155,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                               children: [
                                                 const SizedBox(
                                                     height: Dimensions
-                                                        .paddingSizeLarge),
+                                                        .paddingSizeSmall),
                                                 Text('description'.tr,
                                                     style: robotoMedium),
                                                 const SizedBox(
@@ -199,6 +199,82 @@ class DetailsWebViewWidget extends StatelessWidget {
                                               ],
                                             )
                                           : const SizedBox(),
+                                      (itemController.item!.nutritionsName !=
+                                                  null &&
+                                              itemController.item!
+                                                  .nutritionsName!.isNotEmpty)
+                                          ? Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text('nutrition_details'.tr,
+                                                    style: robotoMedium),
+                                                const SizedBox(
+                                                    height: Dimensions
+                                                        .paddingSizeExtraSmall),
+                                                Wrap(
+                                                    children: List.generate(
+                                                        itemController
+                                                            .item!
+                                                            .nutritionsName!
+                                                            .length, (index) {
+                                                  return Text(
+                                                    '${itemController.item!.nutritionsName![index]}${itemController.item!.nutritionsName!.length - 1 == index ? '.' : ', '}',
+                                                    style:
+                                                        robotoRegular.copyWith(
+                                                            color: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .bodyLarge!
+                                                                .color
+                                                                ?.withOpacity(
+                                                                    0.5)),
+                                                  );
+                                                })),
+                                                const SizedBox(
+                                                    height: Dimensions
+                                                        .paddingSizeLarge),
+                                              ],
+                                            )
+                                          : const SizedBox(),
+                                      (itemController.item!.allergiesName !=
+                                                  null &&
+                                              itemController.item!
+                                                  .allergiesName!.isNotEmpty)
+                                          ? Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text('allergic_ingredients'.tr,
+                                                    style: robotoMedium),
+                                                const SizedBox(
+                                                    height: Dimensions
+                                                        .paddingSizeExtraSmall),
+                                                Wrap(
+                                                    children: List.generate(
+                                                        itemController
+                                                            .item!
+                                                            .allergiesName!
+                                                            .length, (index) {
+                                                  return Text(
+                                                    '${itemController.item!.allergiesName![index]}${itemController.item!.allergiesName!.length - 1 == index ? '.' : ', '}',
+                                                    style:
+                                                        robotoRegular.copyWith(
+                                                            color: Theme.of(
+                                                                    context)
+                                                                .textTheme
+                                                                .bodyLarge!
+                                                                .color
+                                                                ?.withOpacity(
+                                                                    0.5)),
+                                                  );
+                                                })),
+                                                const SizedBox(
+                                                    height: Dimensions
+                                                        .paddingSizeLarge),
+                                              ],
+                                            )
+                                          : const SizedBox(),
                                       itemController
                                               .item!.isPrescriptionRequired!
                                           ? Container(
@@ -228,7 +304,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                               ),
                                             )
                                           : const SizedBox(),
-                                      const SizedBox(height: 35),
+                                      const SizedBox(height: 30),
                                       ListView.builder(
                                         shrinkWrap: true,
                                         itemCount: itemController

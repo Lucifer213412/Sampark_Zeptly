@@ -1,19 +1,24 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/store/domain/models/cart_suggested_item_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/store/domain/models/recommended_product_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_banner_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/cart_suggested_item_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/recommended_product_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_banner_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
 
 abstract class StoreServiceInterface {
   Future<StoreModel?> getStoreList(
-      int offset, String filterBy, String storeType);
-  Future<List<Store>?> getPopularStoreList(String type);
-  Future<List<Store>?> getLatestStoreList(String type);
-  Future<Response> getFeaturedStoreList();
-  Future<Response> getVisitAgainStoreList();
+      int offset, String filterBy, String storeType,
+      {required DataSourceEnum source});
+  Future<List<Store>?> getPopularStoreList(String type,
+      {required DataSourceEnum source});
+  Future<List<Store>?> getLatestStoreList(String type,
+      {required DataSourceEnum source});
+  Future<List<Store>?> getTopOfferStoreList({required DataSourceEnum source});
+  Future<List<Store>?> getFeaturedStoreList({required DataSourceEnum source});
+  Future<List<Store>?> getVisitAgainStoreList({required DataSourceEnum source});
   Future<Store?> getStoreDetails(
       String storeID,
       bool fromCart,
@@ -34,7 +39,8 @@ abstract class StoreServiceInterface {
       int? cacheModuleId,
       int? moduleId);
   Future<List<StoreBannerModel>?> getStoreBannerList(int? storeId);
-  Future<List<Store>?> getRecommendedStoreList();
+  Future<List<Store>?> getRecommendedStoreList(
+      {required DataSourceEnum source});
   List<Modules> moduleList();
   String filterRestaurantLinkUrl(String slug, Store store);
 }

@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/favourite/domain/repositories/favourite_repository_interface.dart';
-import 'package:grocery_app/features/favourite/domain/services/favourite_service_interface.dart';
-import 'package:grocery_app/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/favourite/domain/repositories/favourite_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/favourite/domain/services/favourite_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
 
 class FavouriteService implements FavouriteServiceInterface {
   final FavouriteRepositoryInterface favouriteRepositoryInterface;

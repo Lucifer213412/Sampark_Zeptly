@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/business/domain/models/business_plan_body.dart';
-import 'package:grocery_app/features/business/domain/services/business_service_interface.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/business_plan_body.dart';
+import 'package:zapitly_store_at_door/features/business/domain/services/business_service_interface.dart';
 
 class BusinessController extends GetxController implements GetxService {
   final BusinessServiceInterface businessServiceInterface;

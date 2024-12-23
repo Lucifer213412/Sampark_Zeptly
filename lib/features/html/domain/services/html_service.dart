@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/html/domain/repositories/html_repository_interface.dart';
-import 'package:grocery_app/features/html/domain/services/html_service_interface.dart';
-import 'package:grocery_app/util/html_type.dart';
+import 'package:zapitly_store_at_door/features/html/domain/repositories/html_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/html/domain/services/html_service_interface.dart';
+import 'package:zapitly_store_at_door/util/html_type.dart';
 
 class HtmlService implements HtmlServiceInterface {
   final HtmlRepositoryInterface htmlRepositoryInterface;

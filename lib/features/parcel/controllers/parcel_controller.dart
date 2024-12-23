@@ -2,24 +2,25 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/place_details_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/video_content_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/why_choose_model.dart';
-import 'package:grocery_app/features/parcel/domain/services/parcel_service_interface.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/place_details_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/video_content_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/why_choose_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/services/parcel_service_interface.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 import '../domain/models/parcel_instruction_model.dart';
 import 'package:universal_html/html.dart' as html;
@@ -252,15 +253,32 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getWhyChooseDetails() async {
-    _whyChooseDetails = await parcelServiceInterface.getWhyChooseDetails();
-    update();
+  Future<void> getWhyChooseDetails(
+      {DataSourceEnum source = DataSourceEnum.local}) async {
+    if (source == DataSourceEnum.local) {
+      _whyChooseDetails =
+          await parcelServiceInterface.getWhyChooseDetails(source: source);
+      update();
+      getWhyChooseDetails(source: DataSourceEnum.client);
+    } else {
+      _whyChooseDetails =
+          await parcelServiceInterface.getWhyChooseDetails(source: source);
+      update();
+    }
   }
 
-  Future<void> getVideoContentDetails() async {
-    _videoContentDetails =
-        await parcelServiceInterface.getVideoContentDetails();
-    update();
+  Future<void> getVideoContentDetails(
+      {DataSourceEnum source = DataSourceEnum.local}) async {
+    if (source == DataSourceEnum.local) {
+      _videoContentDetails =
+          await parcelServiceInterface.getVideoContentDetails(source: source);
+      update();
+      getVideoContentDetails(source: DataSourceEnum.client);
+    } else {
+      _videoContentDetails =
+          await parcelServiceInterface.getVideoContentDetails(source: source);
+      update();
+    }
   }
 
   void setIsPickedUp(bool? isPickedUp, bool notify) {

@@ -1,17 +1,17 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/cart/domain/models/online_cart_model.dart';
-import 'package:grocery_app/features/cart/domain/services/cart_service_interface.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/module_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/online_cart_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/services/cart_service_interface.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
 
 class CartController extends GetxController implements GetxService {
   final CartServiceInterface cartServiceInterface;
@@ -236,7 +236,7 @@ class CartController extends GetxController implements GetxService {
     }
   }
 
-  void clearCartList({bool canRemoveOnline = true}) {
+  Future<void> clearCartList({bool canRemoveOnline = true}) async {
     _cartList = [];
     if ((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) &&
         (ModuleHelper.getModule() != null ||

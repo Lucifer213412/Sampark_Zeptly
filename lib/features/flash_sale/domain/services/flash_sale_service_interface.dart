@@ -1,7 +1,8 @@
-import 'package:grocery_app/features/flash_sale/domain/models/flash_sale_model.dart';
-import 'package:grocery_app/features/flash_sale/domain/models/product_flash_sale.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/models/flash_sale_model.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/models/product_flash_sale.dart';
 
 abstract class FlashSaleServiceInterface {
-  Future<FlashSaleModel?> getFlashSale();
+  Future<FlashSaleModel?> getFlashSale(DataSourceEnum source);
   Future<ProductFlashSale?> getFlashSaleWithId(int id, int offset);
 }

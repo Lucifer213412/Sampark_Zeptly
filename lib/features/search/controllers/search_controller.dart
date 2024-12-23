@@ -1,9 +1,9 @@
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/search/domain/models/popular_categories_model.dart';
-import 'package:grocery_app/features/search/domain/models/search_suggestion_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/popular_categories_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/search_suggestion_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/search/domain/services/search_service_interface.dart';
+import 'package:zapitly_store_at_door/features/search/domain/services/search_service_interface.dart';
 
 class SearchController extends GetxController implements GetxService {
   final SearchServiceInterface searchServiceInterface;

@@ -1,6 +1,6 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class OrderRepositoryInterface extends RepositoryInterface {
   @override
@@ -12,12 +12,11 @@ abstract class OrderRepositoryInterface extends RepositoryInterface {
       bool isHistoryOrder = false,
       bool isCancelReasons = false,
       bool isRefundReasons = false,
-      bool fromDashboard});
+      bool fromDashboard,
+      bool isSupportReasons = false});
   Future<Response> submitRefundRequest(Map<String, String> body, XFile? data);
   Future<Response> trackOrder(String? orderID, String? guestId,
       {String? contactNumber});
   Future<bool> cancelOrder(String orderID, String? reason, {String? guestId});
   Future<Response> switchToCOD(String? orderID, {String? guestId});
-  Future<List<Map<String, String>>> uploadRefundImage(XFile image);
-  Future<void> submitPartialRefundRequest(Map<String, dynamic> body);
 }

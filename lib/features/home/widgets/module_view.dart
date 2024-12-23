@@ -1,23 +1,25 @@
+import 'dart:developer';
+
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/address_widget.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_loader.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_loader.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/widgets/banner_view.dart';
-import 'package:grocery_app/features/home/widgets/popular_store_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/banner_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/popular_store_view.dart';
 
 class ModuleView extends StatelessWidget {
   final SplashController splashController;
@@ -27,7 +29,8 @@ class ModuleView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       GetBuilder<BannerController>(builder: (bannerController) {
-        return const BannerView(isFeatured: true);
+        return Container();
+        // return const BannerView(isFeatured: true);
       }),
       splashController.moduleList != null
           ? splashController.moduleList!.isNotEmpty
@@ -73,6 +76,7 @@ class ModuleView extends StatelessWidget {
                                       '${splashController.moduleList![index].iconFullUrl}',
                                   height: 50,
                                   width: 50,
+                                  fit: BoxFit.fill,
                                 ),
                               ),
                               const SizedBox(
@@ -128,7 +132,7 @@ class ModuleView extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.symmetric(
                             horizontal: Dimensions.paddingSizeSmall),
-                        child: TitleWidget(title: 'deliver_to'.tr),
+                        child: TitleWidget(title: 'Last Delivery'),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       SizedBox(
@@ -150,6 +154,7 @@ class ModuleView extends StatelessWidget {
                                 address: addressList[index],
                                 fromAddress: false,
                                 onTap: () {
+                                  log("ahiri 108-----------");
                                   if (AddressHelper
                                               .getUserAddressFromSharedPref()!
                                           .id !=
@@ -179,7 +184,7 @@ class ModuleView extends StatelessWidget {
                     locationController.addressList == null);
       }),
       const PopularStoreView(isPopular: false, isFeatured: true),
-      const SizedBox(height: 120),
+      // const SizedBox(height: 120),
     ]);
   }
 }

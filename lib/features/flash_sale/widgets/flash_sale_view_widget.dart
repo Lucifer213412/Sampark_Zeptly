@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/flash_sale/controllers/flash_sale_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/home/widgets/components/flash_sale_card_widget.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/features/flash_sale/widgets/timer_widget.dart';
-import 'package:grocery_app/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/components/flash_sale_card_widget.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/widgets/timer_widget.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
 
 class FlashSaleViewWidget extends StatefulWidget {
   const FlashSaleViewWidget({super.key});

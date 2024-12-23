@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/auth/domain/models/store_body_model.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/store_registration_repository_interface.dart';
-import 'package:grocery_app/features/auth/domain/services/store_registration_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/store_body_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/store_registration_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/services/store_registration_service_interface.dart';
 
 class StoreRegistrationService implements StoreRegistrationServiceInterface {
   final StoreRegistrationRepositoryInterface storeRegistrationRepoInterface;

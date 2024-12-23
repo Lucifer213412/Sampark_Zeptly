@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class LanguageRepositoryInterface extends RepositoryInterface {
   AddressModel? getAddressFormSharedPref();

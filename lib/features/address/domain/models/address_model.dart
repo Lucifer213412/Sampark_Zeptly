@@ -1,11 +1,10 @@
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
 
 class AddressModel {
   int? id;
   String? addressType;
   String? contactPersonNumber;
   String? address;
-  String? societyName;
   String? additionalAddress;
   String? latitude;
   String? longitude;
@@ -25,7 +24,6 @@ class AddressModel {
     this.addressType,
     this.contactPersonNumber,
     this.address,
-    this.societyName,
     this.additionalAddress,
     this.latitude,
     this.longitude,
@@ -46,7 +44,6 @@ class AddressModel {
     addressType = json['address_type'];
     contactPersonNumber = json['contact_person_number'].toString();
     address = json['address'];
-    societyName = json['societyName'];
     additionalAddress = json['additional_address'];
     latitude = json['latitude'].toString();
     longitude = json['longitude'].toString();
@@ -77,7 +74,6 @@ class AddressModel {
     data['address_type'] = addressType;
     data['contact_person_number'] = contactPersonNumber;
     data['address'] = address;
-    data['societyName'] = societyName;
     data['additional_address'] = additionalAddress;
     data['latitude'] = latitude;
     data['longitude'] = longitude;
@@ -96,48 +92,5 @@ class AddressModel {
       data['contact_person_email'] = email;
     }
     return data;
-  }
-
-  // CopyWith method to create a new AddressModel with modified values
-  AddressModel copyWith({
-    int? id,
-    String? addressType,
-    String? contactPersonNumber,
-    String? address,
-    String? societyName,
-    String? additionalAddress,
-    String? latitude,
-    String? longitude,
-    int? zoneId,
-    List<int>? zoneIds,
-    String? method,
-    String? contactPersonName,
-    String? streetNumber,
-    String? house,
-    String? floor,
-    List<ZoneData>? zoneData,
-    List<int>? areaIds,
-    String? email,
-  }) {
-    return AddressModel(
-      id: id ?? this.id,
-      addressType: addressType ?? this.addressType,
-      contactPersonNumber: contactPersonNumber ?? this.contactPersonNumber,
-      address: address ?? this.address,
-      societyName: societyName ?? this.societyName,
-      additionalAddress: additionalAddress ?? this.additionalAddress,
-      latitude: latitude ?? this.latitude,
-      longitude: longitude ?? this.longitude,
-      zoneId: zoneId ?? this.zoneId,
-      zoneIds: zoneIds ?? this.zoneIds,
-      method: method ?? this.method,
-      contactPersonName: contactPersonName ?? this.contactPersonName,
-      streetNumber: streetNumber ?? this.streetNumber,
-      house: house ?? this.house,
-      floor: floor ?? this.floor,
-      zoneData: zoneData ?? this.zoneData,
-      areaIds: areaIds ?? this.areaIds,
-      email: email ?? this.email,
-    );
   }
 }

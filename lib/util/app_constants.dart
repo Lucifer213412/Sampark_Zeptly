@@ -1,35 +1,47 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/choose_us_model.dart';
-import 'package:grocery_app/features/language/domain/models/language_model.dart';
-import 'package:grocery_app/util/images.dart';
+import 'package:zapitly_store_at_door/common/models/choose_us_model.dart';
+import 'package:zapitly_store_at_door/features/language/domain/models/language_model.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'GroceryApp';
-  static const double appVersion = 2.9;
+  static const String appName = 'Zapitly:Store at Door';
+  static const double appVersion = 2.12;
 
-  ///Flutter Version: 3.22.3
+  ///Flutter Version: 3.24.5
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
   static const int balanceInputLen = 10;
-  static const String webHostedUrl = 'YOUR_WEB_HOSTED_URL';
+  static const String webHostedUrl =
+      'https://Zapitly:Store at Door-web.6amtech.com';
   static const bool useReactWebsite = false;
 
-  static const String baseUrl = 'https://zapitly.com/grocery';
+  static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
+  // static const String baseUrl = 'https://Zapitly:Store at Door-admin.6amtech.com';
+
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
+  static const String storeOrderListUri = '/api/v1/customer/store-order-list';
+  static const String storeOrderListByAttachmentUri =
+      '/api/v1/customer/store-order-list-by-attachment';
   static const String popularItemUri = '/api/v1/items/popular';
   static const String reviewedItemUri = '/api/v1/items/most-reviewed';
+  static const String otplogin = 'api/v1/auth/send-otp-login';
   static const String searchItemUri = '/api/v1/items/details/';
   static const String subCategoryUri = '/api/v1/categories/childes/';
   static const String categoryItemUri = '/api/v1/categories/items/';
   static const String categoryStoreUri = '/api/v1/categories/stores/';
+  // static const String societystore = '/api/v1/get-stores-by-society';
+  static const String societystore = '/api/v1/get-stores-by-places';
+
   static const String configUri = '/api/v1/config';
   static const String trackUri = '/api/v1/customer/order/track?order_id=';
   static const String messageUri = '/api/v1/customer/message/get';
   static const String forgetPasswordUri = '/api/v1/auth/forgot-password';
   static const String verifyTokenUri = '/api/v1/auth/verify-token';
+  static const String listOfApartments = '/api/v1/get-places-by-location';
+
   static const String resetPasswordUri = '/api/v1/auth/reset-password';
   static const String verifyPhoneUri = '/api/v1/auth/verify-phone';
   static const String checkEmailUri = '/api/v1/auth/check-email';
@@ -73,6 +85,7 @@ class AppConstants {
   static const String storeUri = '/api/v1/stores/get-stores';
   static const String popularStoreUri = '/api/v1/stores/popular';
   static const String latestStoreUri = '/api/v1/stores/latest';
+  static const String topOfferStoreUri = '/api/v1/stores/top-offer-near-me';
   static const String storeDetailsUri = '/api/v1/stores/details/';
   static const String basicCampaignUri = '/api/v1/campaigns/basic';
   static const String itemCampaignUri = '/api/v1/campaigns/item';
@@ -91,15 +104,12 @@ class AppConstants {
   static const String updateZoneUri = '/api/v1/customer/update-zone';
   static const String moduleUri = '/api/v1/module';
   static const String parcelCategoryUri = '/api/v1/parcel-category';
-  static const String aboutUsUri = '/about-us';
-  static const String privacyPolicyUri = '/privacy-policy';
-  static const String termsAndConditionUri = '/terms-and-conditions';
-  static const String cancellationUri = '/cancelation';
-  static const String refundUri = '/refund';
-  static const String refundImageUploadUri =
-      '/api/v1/customer/order/upload-image';
-  static const String refundItemUri = '/api/v1/customer/order/refund-item';
-  static const String shippingPolicyUri = '/shipping-policy';
+  static const String aboutUsUri = '/api/v1/about-us';
+  static const String privacyPolicyUri = '/api/v1/privacy-policy';
+  static const String termsAndConditionUri = '/api/v1/terms-and-conditions';
+  static const String cancellationUri = '/api/v1/cancelation';
+  static const String refundUri = '/api/v1/refund-policy';
+  static const String shippingPolicyUri = '/api/v1/shipping-policy';
   static const String subscriptionUri = '/api/v1/newsletter/subscribe';
   static const String customerRemoveUri = '/api/v1/customer/remove-account';
   static const String walletTransactionUri =
@@ -112,6 +122,7 @@ class AppConstants {
   static const String storeRegisterUri = '/api/v1/auth/vendor/register';
   static const String dmRegisterUri = '/api/v1/auth/delivery-man/store';
   static const String refundReasonUri = '/api/v1/customer/order/refund-reasons';
+  static const String supportReasonUri = '/api/v1/customer/automated-message';
   static const String refundRequestUri =
       '/api/v1/customer/order/refund-request';
   static const String directionUri = '/api/v1/config/direction-api';
@@ -168,6 +179,9 @@ class AppConstants {
       '/api/v1/items/item-or-store-search';
   static const String searchPopularCategoriesUri = '/api/v1/categories/popular';
   static const String firebaseAuthVerify = '/api/v1/auth/firebase-verify-token';
+  static const String personalInformationUri = '/api/v1/auth/update-info';
+  static const String firebaseResetPassword =
+      '/api/v1/auth/firebase-reset-password';
 
   ///Subscription
   static const String businessPlanUri = '/api/v1/vendor/business_plan';
@@ -189,39 +203,40 @@ class AppConstants {
   static const String removeAllCartUri = '/api/v1/customer/cart/remove';
   static const String removeItemCartUri = '/api/v1/customer/cart/remove-item';
 
-  /// Apartment
-  static const String listOfApartments = '/api/v1/get-societies-by-location';
-
-  static const String storeOrderListUri = '/api/v1/customer/store-order-list';
-  static const String storeOrderListByAttachmentUri =
-      '/api/v1/customer/store-order-list-by-attachment';
-
   /// Shared Key
-  static const String theme = 'groceryapp_theme';
-  static const String token = 'groceryapp_token';
-  static const String countryCode = 'groceryapp_country_code';
-  static const String languageCode = 'groceryapp_language_code';
+  static const String theme = 'Zapitly:Store at Door_theme';
+  static const String token = 'Zapitly:Store at Door_token';
+  static const String countryCode = 'Zapitly:Store at Door_country_code';
+  static const String languageCode = 'Zapitly:Store at Door_language_code';
   static const String cacheCountryCode = 'cache_country_code';
   static const String cacheLanguageCode = 'cache_language_code';
-  static const String cartList = 'groceryapp_cart_list';
-  static const String userPassword = 'groceryapp_user_password';
-  static const String userAddress = 'groceryapp_user_address';
-  static const String userNumber = 'groceryapp_user_number';
-  static const String userCountryCode = 'groceryapp_user_country_code';
-  static const String notification = 'groceryapp_notification';
-  static const String searchHistory = 'groceryapp_search_history';
-  static const String intro = 'groceryapp_intro';
-  static const String notificationCount = 'groceryapp_notification_count';
-  static const String dmTipIndex = 'groceryapp_dm_tip_index';
-  static const String earnPoint = 'groceryapp_earn_point';
-  static const String acceptCookies = 'groceryapp_accept_cookies';
-  static const String suggestedLocation = 'groceryapp_suggested_location';
-  static const String walletAccessToken = 'groceryapp_wallet_access_token';
-  static const String guestId = 'groceryapp_guest_id';
-  static const String guestNumber = 'groceryapp_guest_number';
-  static const String referBottomSheet = 'groceryapp_reffer_bottomsheet_show';
-  static const String dmRegisterSuccess = 'groceryapp_dm_registration_success';
-  static const String isRestaurantRegister = 'groceryapp_store_registration';
+  static const String cartList = 'Zapitly:Store at Door_cart_list';
+  static const String userPassword = 'Zapitly:Store at Door_user_password';
+  static const String userAddress = 'Zapitly:Store at Door_user_address';
+  static const String userNumber = 'Zapitly:Store at Door_user_number';
+  static const String userCountryCode =
+      'Zapitly:Store at Door_user_country_code';
+  static const String notification = 'Zapitly:Store at Door_notification';
+  static const String notificationIdList = 'notification_id_list';
+  static const String searchHistory = 'Zapitly:Store at Door_search_history';
+  static const String intro = 'Zapitly:Store at Door_intro';
+  static const String notificationCount =
+      'Zapitly:Store at Door_notification_count';
+  static const String dmTipIndex = 'Zapitly:Store at Door_dm_tip_index';
+  static const String earnPoint = 'Zapitly:Store at Door_earn_point';
+  static const String acceptCookies = 'Zapitly:Store at Door_accept_cookies';
+  static const String suggestedLocation =
+      'Zapitly:Store at Door_suggested_location';
+  static const String walletAccessToken =
+      'Zapitly:Store at Door_wallet_access_token';
+  static const String guestId = 'Zapitly:Store at Door_guest_id';
+  static const String guestNumber = 'Zapitly:Store at Door_guest_number';
+  static const String referBottomSheet =
+      'Zapitly:Store at Door_reffer_bottomsheet_show';
+  static const String dmRegisterSuccess =
+      'Zapitly:Store at Door_dm_registration_success';
+  static const String isRestaurantRegister =
+      'Zapitly:Store at Door_store_registration';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

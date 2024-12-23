@@ -2,24 +2,24 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/home/widgets/web/module_widget.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/features/home/widgets/bad_weather_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/parcel_app_bar_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/deliver_item_card_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/get_service_video_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/sevice_info_list_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/module_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/bad_weather_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/parcel_app_bar_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/deliver_item_card_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/get_service_video_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/sevice_info_list_widget.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
   const ParcelCategoryScreen({super.key});
@@ -89,7 +89,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                                             height: ResponsiveHelper.isDesktop(
                                                     context)
                                                 ? 395
-                                                : 150,
+                                                : 120,
                                             enlargeCenterPage: true,
                                             disableCenter: true,
                                             viewportFraction: 1,

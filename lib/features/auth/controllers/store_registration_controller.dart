@@ -1,18 +1,18 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/business/controllers/business_controller.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/location/domain/services/location_service_interface.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/auth/domain/models/store_body_model.dart';
-import 'package:grocery_app/features/auth/domain/services/store_registration_service_interface.dart';
-import 'package:grocery_app/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/features/business/controllers/business_controller.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/location/domain/services/location_service_interface.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/store_body_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/services/store_registration_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
 
 class StoreRegistrationController extends GetxController
     implements GetxService {

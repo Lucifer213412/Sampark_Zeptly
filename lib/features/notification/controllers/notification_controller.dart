@@ -1,7 +1,7 @@
-import 'package:grocery_app/features/notification/domain/models/notification_model.dart';
-import 'package:grocery_app/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_model.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/notification/domain/service/notification_service_interface.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/service/notification_service_interface.dart';
 
 class NotificationController extends GetxController implements GetxService {
   final NotificationServiceInterface notificationServiceInterface;
@@ -44,5 +44,17 @@ class NotificationController extends GetxController implements GetxService {
 
   void clearNotification() {
     _notificationList = null;
+  }
+
+  List<int>? getSeenNotificationIdList() {
+    return notificationServiceInterface.getNotificationIdList();
+  }
+
+  void addSeenNotificationId(int id) {
+    List<int> idList = [];
+    idList.addAll(notificationServiceInterface.getNotificationIdList());
+    idList.add(id);
+    notificationServiceInterface.addSeenNotificationIdList(idList);
+    update();
   }
 }

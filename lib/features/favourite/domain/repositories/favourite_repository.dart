@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/favourite/domain/repositories/favourite_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/favourite/domain/repositories/favourite_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class FavouriteRepository
     implements FavouriteRepositoryInterface<ResponseModel> {

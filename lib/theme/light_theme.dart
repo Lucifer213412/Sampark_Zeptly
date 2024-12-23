@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
       fontFamily: AppConstants.fontFamily,
       primaryColor: color,
-      primaryColorLight: Color.fromARGB(255, 227, 247, 241),
       secondaryHeaderColor: const Color(0xFF1ED7AA),
       disabledColor: const Color(0xFFBABFC4),
       brightness: Brightness.light,

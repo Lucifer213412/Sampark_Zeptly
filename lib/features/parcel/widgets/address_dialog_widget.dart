@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/address_widget.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 
 class AddressDialogWidget extends StatelessWidget {
   final Function(AddressModel address) onTap;

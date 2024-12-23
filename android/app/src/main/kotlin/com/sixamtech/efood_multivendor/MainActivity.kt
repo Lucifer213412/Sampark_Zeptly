@@ -1,4 +1,4 @@
-package com.sixamtech.grocery_app_user
+package com.zapitly.user_app
 
 import io.flutter.embedding.android.FlutterActivity
 

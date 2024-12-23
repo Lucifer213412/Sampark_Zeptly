@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/search/domain/models/popular_categories_model.dart';
-import 'package:grocery_app/features/search/domain/models/search_suggestion_model.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/popular_categories_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/search_suggestion_model.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class SearchRepositoryInterface extends RepositoryInterface {
   Future<bool> saveSearchHistory(List<String> searchHistories);

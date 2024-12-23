@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/widgets/components/review_item_card_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/sorting_text_button.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/components/review_item_card_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/sorting_text_button.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class BestReviewedProductView extends StatelessWidget {
   const BestReviewedProductView({super.key});

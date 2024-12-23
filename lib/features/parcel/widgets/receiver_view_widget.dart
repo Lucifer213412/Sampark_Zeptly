@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/location/widgets/serach_location_widget.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/my_text_field.dart';
-import 'package:grocery_app/common/widgets/text_field_shadow.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/serach_location_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/my_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/text_field_shadow.dart';
 
 class ReceiverViewWidget extends StatefulWidget {
   const ReceiverViewWidget({super.key});

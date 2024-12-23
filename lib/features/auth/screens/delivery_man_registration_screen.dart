@@ -4,26 +4,26 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/auth/controllers/store_registration_controller.dart';
-import 'package:grocery_app/features/auth/domain/models/delivery_man_body.dart';
-import 'package:grocery_app/features/auth/controllers/deliveryman_registration_controller.dart';
-import 'package:grocery_app/features/auth/widgets/condition_check_box_widget.dart';
-import 'package:grocery_app/features/auth/widgets/pass_view_widget.dart';
-import 'package:grocery_app/helper/custom_validator.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/validate_check.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_dropdown.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/store_registration_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/delivery_man_body.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/deliveryman_registration_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/condition_check_box_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/pass_view_widget.dart';
+import 'package:zapitly_store_at_door/helper/custom_validator.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/validate_check.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
 
 class DeliveryManRegistrationScreen extends StatefulWidget {
   const DeliveryManRegistrationScreen({super.key});
@@ -83,7 +83,7 @@ class _DeliveryManRegistrationScreenState
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) {
+      onPopInvokedWithResult: (didPop, result) {
         if (Get.find<DeliverymanRegistrationController>().dmStatus != 0.4 &&
             !didPop) {
           Get.find<DeliverymanRegistrationController>().dmStatusChange(0.4);

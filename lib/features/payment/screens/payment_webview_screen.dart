@@ -3,15 +3,15 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/features/checkout/widgets/payment_failed_dialog.dart';
-import 'package:grocery_app/features/wallet/widgets/fund_payment_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_failed_dialog.dart';
+import 'package:zapitly_store_at_door/features/wallet/widgets/fund_payment_dialog_widget.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PaymentWebViewScreen extends StatefulWidget {
@@ -47,6 +47,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   double? _maximumCodOrderAmount;
   PullToRefreshController? pullToRefreshController;
   InAppWebViewController? webViewController;
+  final GlobalKey webViewKey = GlobalKey();
 
   @override
   void initState() {
@@ -104,7 +105,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (value) async {
+      onPopInvokedWithResult: (didPop, result) async {
         _exitApp();
       },
       child: Scaffold(
@@ -114,16 +115,16 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
         body: Stack(
           children: [
             InAppWebView(
-              initialUrlRequest: URLRequest(url: Uri.parse(selectedUrl)),
+              key: webViewKey,
+              initialUrlRequest: URLRequest(url: WebUri(selectedUrl)),
               initialUserScripts: UnmodifiableListView<UserScript>([]),
               pullToRefreshController: pullToRefreshController,
-              initialOptions: InAppWebViewGroupOptions(
-                crossPlatform: InAppWebViewOptions(
-                  useShouldOverrideUrlLoading: true,
-                  mediaPlaybackRequiresUserGesture: false,
-                ),
-                android: AndroidInAppWebViewOptions(useHybridComposition: true),
-                ios: IOSInAppWebViewOptions(allowsInlineMediaPlayback: true),
+              initialSettings: InAppWebViewSettings(
+                isInspectable: kDebugMode,
+                mediaPlaybackRequiresUserGesture: false,
+                allowsInlineMediaPlayback: true,
+                iframeAllow: "camera; microphone",
+                iframeAllowFullscreen: true,
               ),
               onWebViewCreated: (controller) async {
                 webViewController = controller;

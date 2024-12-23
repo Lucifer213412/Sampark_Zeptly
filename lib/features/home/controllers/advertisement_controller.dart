@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/domain/models/advertisement_model.dart';
-import 'package:grocery_app/features/home/domain/services/advertisement_service_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/advertisement_model.dart';
+import 'package:zapitly_store_at_door/features/home/domain/services/advertisement_service_interface.dart';
 
 class AdvertisementController extends GetxController implements GetxService {
   final AdvertisementServiceInterface advertisementServiceInterface;
@@ -16,13 +17,25 @@ class AdvertisementController extends GetxController implements GetxService {
 
   bool autoPlay = true;
 
-  Future<void> getAdvertisementList() async {
-    List<AdvertisementModel>? responseAdvertisement =
-        await advertisementServiceInterface.getAdvertisementList();
-    if (responseAdvertisement != null) {
-      _advertisementList = responseAdvertisement;
+  Future<void> getAdvertisementList(
+      {DataSourceEnum dataSource = DataSourceEnum.local}) async {
+    List<AdvertisementModel>? responseAdvertisement;
+    if (dataSource == DataSourceEnum.local) {
+      responseAdvertisement =
+          await advertisementServiceInterface.getAdvertisementList(dataSource);
+      if (responseAdvertisement != null) {
+        _advertisementList = responseAdvertisement;
+      }
+      update();
+      getAdvertisementList(dataSource: DataSourceEnum.client);
+    } else {
+      responseAdvertisement =
+          await advertisementServiceInterface.getAdvertisementList(dataSource);
+      if (responseAdvertisement != null) {
+        _advertisementList = responseAdvertisement;
+      }
+      update();
     }
-    update();
   }
 
   void setCurrentIndex(int index, bool notify) {

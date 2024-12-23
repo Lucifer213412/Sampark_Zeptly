@@ -1,5 +1,5 @@
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 
 abstract class AddressServiceInterface {
   Future<List<AddressModel>?> getAllAddress();

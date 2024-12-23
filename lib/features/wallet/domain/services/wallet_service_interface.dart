@@ -1,5 +1,5 @@
-import 'package:grocery_app/common/models/transaction_model.dart';
-import 'package:grocery_app/features/wallet/domain/models/fund_bonus_model.dart';
+import 'package:zapitly_store_at_door/common/models/transaction_model.dart';
+import 'package:zapitly_store_at_door/features/wallet/domain/models/fund_bonus_model.dart';
 
 abstract class WalletServiceInterface {
   Future<TransactionModel?> getWalletTransactionList(

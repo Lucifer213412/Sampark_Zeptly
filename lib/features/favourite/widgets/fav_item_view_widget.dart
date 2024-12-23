@@ -1,8 +1,8 @@
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

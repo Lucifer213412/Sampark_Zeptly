@@ -3,21 +3,22 @@ import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_favourite_widget.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_favourite_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/home/controllers/advertisement_controller.dart';
-import 'package:grocery_app/features/home/domain/models/advertisement_model.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/advertisement_controller.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/advertisement_model.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:video_player/video_player.dart';
 
 class HighlightWidget extends StatefulWidget {
@@ -28,7 +29,8 @@ class HighlightWidget extends StatefulWidget {
 }
 
 class _HighlightWidgetState extends State<HighlightWidget> {
-  final CarouselController _carouselController = CarouselController();
+  final CarouselSliderController _carouselController =
+      CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -151,149 +153,157 @@ class HighlightStoreWidget extends StatelessWidget {
         border: Border.all(
             color: Theme.of(context).disabledColor.withOpacity(0.07), width: 2),
       ),
-      child: InkWell(
-        onTap: () {
-          Get.toNamed(
-            RouteHelper.getStoreRoute(id: advertisement.storeId, page: 'store'),
-            arguments: StoreScreen(
-                store: Store(id: advertisement.storeId), fromModule: false),
-          );
-        },
-        child: Column(children: [
-          Expanded(
-            flex: 5,
-            child: ClipRRect(
-              borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(Dimensions.radiusDefault)),
-              child: Stack(
-                children: [
-                  CustomImage(
-                    image: advertisement.coverImageFullUrl ?? '',
-                    fit: BoxFit.cover,
-                    height: 160,
-                    width: double.infinity,
-                  ),
-                  (advertisement.isRatingActive == 1 ||
-                          advertisement.isReviewActive == 1)
-                      ? Positioned(
-                          right: 10,
-                          bottom: 10,
-                          child: Container(
-                            padding: const EdgeInsets.all(5),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).primaryColor,
-                              borderRadius: BorderRadius.circular(50),
-                              border: Border.all(
-                                  color: Theme.of(context).cardColor, width: 2),
-                              boxShadow: const [
-                                BoxShadow(
-                                    color: Colors.black12,
-                                    blurRadius: 5,
-                                    spreadRadius: 0)
-                              ],
+      child: TextHover(builder: (hovered) {
+        return InkWell(
+          onTap: () {
+            Get.toNamed(
+              RouteHelper.getStoreRoute(
+                  id: advertisement.storeId, page: 'store'),
+              arguments: StoreScreen(
+                  store: Store(id: advertisement.storeId), fromModule: false),
+            );
+          },
+          child: Column(children: [
+            Expanded(
+              flex: 5,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(Dimensions.radiusDefault)),
+                child: Stack(
+                  children: [
+                    CustomImage(
+                      isHovered: hovered,
+                      image: advertisement.coverImageFullUrl ?? '',
+                      fit: BoxFit.cover,
+                      height: 160,
+                      width: double.infinity,
+                    ),
+                    (advertisement.isRatingActive == 1 ||
+                            advertisement.isReviewActive == 1)
+                        ? Positioned(
+                            right: 10,
+                            bottom: 10,
+                            child: Container(
+                              padding: const EdgeInsets.all(5),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor,
+                                borderRadius: BorderRadius.circular(50),
+                                border: Border.all(
+                                    color: Theme.of(context).cardColor,
+                                    width: 2),
+                                boxShadow: const [
+                                  BoxShadow(
+                                      color: Colors.black12,
+                                      blurRadius: 5,
+                                      spreadRadius: 0)
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  advertisement.isRatingActive == 1
+                                      ? Icon(Icons.star,
+                                          color: Theme.of(context).cardColor,
+                                          size: 15)
+                                      : const SizedBox(),
+                                  SizedBox(
+                                      width: advertisement.isRatingActive == 1
+                                          ? 5
+                                          : 0),
+                                  advertisement.isRatingActive == 1
+                                      ? Text(
+                                          '${advertisement.averageRating?.toStringAsFixed(1)}',
+                                          style: robotoBold.copyWith(
+                                              color:
+                                                  Theme.of(context).cardColor))
+                                      : const SizedBox(),
+                                  SizedBox(
+                                      width: advertisement.isRatingActive == 1
+                                          ? 5
+                                          : 0),
+                                  advertisement.isReviewActive == 1
+                                      ? Text(
+                                          '(${advertisement.reviewsCommentsCount})',
+                                          style: robotoRegular.copyWith(
+                                              color:
+                                                  Theme.of(context).cardColor))
+                                      : const SizedBox(),
+                                ],
+                              ),
                             ),
-                            child: Row(
-                              children: [
-                                advertisement.isRatingActive == 1
-                                    ? Icon(Icons.star,
-                                        color: Theme.of(context).cardColor,
-                                        size: 15)
-                                    : const SizedBox(),
-                                SizedBox(
-                                    width: advertisement.isRatingActive == 1
-                                        ? 5
-                                        : 0),
-                                advertisement.isRatingActive == 1
-                                    ? Text(
-                                        '${advertisement.averageRating?.toStringAsFixed(1)}',
-                                        style: robotoBold.copyWith(
-                                            color: Theme.of(context).cardColor))
-                                    : const SizedBox(),
-                                SizedBox(
-                                    width: advertisement.isRatingActive == 1
-                                        ? 5
-                                        : 0),
-                                advertisement.isReviewActive == 1
-                                    ? Text(
-                                        '(${advertisement.reviewsCommentsCount})',
-                                        style: robotoRegular.copyWith(
-                                            color: Theme.of(context).cardColor))
-                                    : const SizedBox(),
-                              ],
-                            ),
-                          ),
-                        )
-                      : const SizedBox(),
-                ],
+                          )
+                        : const SizedBox(),
+                  ],
+                ),
               ),
             ),
-          ),
-          Expanded(
-            flex: 3,
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                        color: Theme.of(context).primaryColor.withOpacity(0.1),
-                        width: 2),
-                  ),
-                  child: ClipOval(
-                    child: CustomImage(
-                      image: advertisement.profileImageFullUrl ?? '',
-                      height: 60,
-                      width: 60,
-                      fit: BoxFit.cover,
+            Expanded(
+              flex: 3,
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Row(children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color:
+                              Theme.of(context).primaryColor.withOpacity(0.1),
+                          width: 2),
+                    ),
+                    child: ClipOval(
+                      child: CustomImage(
+                        image: advertisement.profileImageFullUrl ?? '',
+                        height: 60,
+                        width: 60,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-                Flexible(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Flexible(
-                                child: Text(advertisement.title ?? '',
-                                    style: robotoMedium.copyWith(
-                                        fontSize: Dimensions.fontSizeLarge,
-                                        fontWeight: FontWeight.w600),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis),
-                              ),
-                              GetBuilder<FavouriteController>(
-                                  builder: (favouriteController) {
-                                bool isWished = favouriteController
-                                    .wishStoreIdList
-                                    .contains(advertisement.storeId);
-                                return CustomFavouriteWidget(
-                                  isWished: isWished,
-                                  isStore: true,
-                                  storeId: advertisement.storeId,
-                                );
-                              }),
-                            ]),
-                        const SizedBox(height: 3),
-                        Text(
-                          advertisement.description ?? '',
-                          style: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).hintColor),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ]),
-                ),
-              ]),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                  Flexible(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Flexible(
+                                  child: Text(advertisement.title ?? '',
+                                      style: robotoMedium.copyWith(
+                                          fontSize: Dimensions.fontSizeLarge,
+                                          fontWeight: FontWeight.w600),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis),
+                                ),
+                                GetBuilder<FavouriteController>(
+                                    builder: (favouriteController) {
+                                  bool isWished = favouriteController
+                                      .wishStoreIdList
+                                      .contains(advertisement.storeId);
+                                  return CustomFavouriteWidget(
+                                    isWished: isWished,
+                                    isStore: true,
+                                    storeId: advertisement.storeId,
+                                  );
+                                }),
+                              ]),
+                          const SizedBox(height: 3),
+                          Text(
+                            advertisement.description ?? '',
+                            style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).hintColor),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ]),
+                  ),
+                ]),
+              ),
             ),
-          ),
-        ]),
-      ),
+          ]),
+        );
+      }),
     );
   }
 }
@@ -348,7 +358,8 @@ class _HighlightVideoWidgetState extends State<HighlightVideoWidget> {
     _chewieController = ChewieController(
       videoPlayerController: videoPlayerController,
       autoPlay: true,
-      aspectRatio: videoPlayerController.value.aspectRatio,
+      aspectRatio: videoPlayerController.value.aspectRatio *
+          (ResponsiveHelper.isDesktop(context) ? 1 : 1.3),
     );
     _chewieController?.setVolume(0);
   }
@@ -385,7 +396,9 @@ class _HighlightVideoWidgetState extends State<HighlightVideoWidget> {
                               .videoPlayerController.value.isInitialized
                       ? Stack(
                           children: [
-                            Chewie(controller: _chewieController!),
+                            Container(
+                                color: Colors.black,
+                                child: Chewie(controller: _chewieController!)),
                           ],
                         )
                       : const Center(child: CircularProgressIndicator()),

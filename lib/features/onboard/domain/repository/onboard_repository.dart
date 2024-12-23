@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/onboard/domain/repository/onboard_repository_interface.dart';
-import 'package:grocery_app/features/onboard/domain/models/onboarding_model.dart';
-import 'package:grocery_app/util/images.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/repository/onboard_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/models/onboarding_model.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
 
 class OnboardRepository implements OnboardRepositoryInterface {
   @override

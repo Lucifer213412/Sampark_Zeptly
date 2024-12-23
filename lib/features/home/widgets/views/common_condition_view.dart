@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/medicine_item_card.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/medicine_item_card.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class CommonConditionView extends StatelessWidget {
   const CommonConditionView({super.key});

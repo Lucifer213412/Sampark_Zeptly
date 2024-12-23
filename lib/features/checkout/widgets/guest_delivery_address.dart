@@ -2,13 +2,13 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
 
 class GuestDeliveryAddress extends StatelessWidget {
   final CheckoutController checkoutController;
@@ -66,7 +66,7 @@ class GuestDeliveryAddress extends StatelessWidget {
 
                     if (address != null) {
                       checkoutController.setGuestAddress(address);
-                      if (previousGuestAddress != address.address) {
+                      if (previousGuestAddress != address.deliveryAddress) {
                         checkoutController.getDistanceInKM(
                           LatLng(double.parse(address.latitude),
                               double.parse(address.longitude)),

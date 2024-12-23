@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/profile/widgets/notification_status_change_bottom_sheet.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/profile/widgets/profile_button_widget.dart';
-import 'package:grocery_app/features/profile/widgets/profile_card_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/notification_status_change_bottom_sheet.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/verification/screens/new_pass_screen.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/profile_button_widget.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/profile_card_widget.dart';
 
 class WebProfileWidget extends StatelessWidget {
   const WebProfileWidget({super.key});
@@ -62,7 +63,7 @@ class WebProfileWidget extends StatelessWidget {
                         alignment: Alignment.bottomCenter,
                         child: Text(
                           isLoggedIn
-                              ? '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}'
+                              ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
                               : 'guest_user'.tr,
                           style: robotoBold.copyWith(
                               fontSize: Dimensions.fontSizeExtraLarge),
@@ -249,16 +250,21 @@ class WebProfileWidget extends StatelessWidget {
                       );
                     })
                   : const SizedBox(),
-              isLoggedIn
-                  ? profileController.userInfoModel!.socialId == null
-                      ? ProfileButtonWidget(
-                          icon: Icons.lock,
-                          title: 'change_password'.tr,
-                          onTap: () {
-                            Get.toNamed(RouteHelper.getResetPasswordRoute(
-                                '', '', 'password-change'));
-                          })
-                      : const SizedBox()
+              isLoggedIn &&
+                      Get.find<SplashController>()
+                          .configModel!
+                          .centralizeLoginSetup!
+                          .manualLoginStatus!
+                  ? ProfileButtonWidget(
+                      icon: Icons.lock,
+                      title: 'change_password'.tr,
+                      onTap: () {
+                        Get.dialog(const NewPassScreen(
+                            fromPasswordChange: true,
+                            fromDialog: true,
+                            resetToken: '',
+                            number: ''));
+                      })
                   : const SizedBox(),
               isLoggedIn
                   ? ProfileButtonWidget(

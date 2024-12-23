@@ -1,25 +1,24 @@
 import 'package:geolocator/geolocator.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/location/widgets/serach_location_widget.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/serach_location_widget.dart';
 
 class PickMapScreen extends StatefulWidget {
   final bool fromSignUp;
@@ -355,55 +354,33 @@ class _PickMapScreenState extends State<PickMapScreen> {
               if (response.isSuccess) {
                 Get.find<ProfileController>().setForceFullyUserEmpty();
                 Get.back();
-                locationController.navigateToListOfApartment(
-                    context,
-                    address,
-                    widget.fromSignUp,
-                    widget.route!,
-                    widget.canRoute,
-                    ResponsiveHelper.isDesktop(context));
-
-                // locationController.saveAddressAndNavigate(
-                //   address,
-                //   widget.fromSignUp,
-                //   widget.route,
-                //   widget.canRoute,
-                //   ResponsiveHelper.isDesktop(context),
-                // );
+                locationController.saveAddressAndNavigate(
+                  address,
+                  widget.fromSignUp,
+                  widget.route,
+                  widget.canRoute,
+                  ResponsiveHelper.isDesktop(Get.context),
+                );
               }
             });
           } else {
             Get.back();
-            locationController.navigateToListOfApartment(
-                context,
-                address,
-                widget.fromSignUp,
-                widget.route!,
-                widget.canRoute,
-                ResponsiveHelper.isDesktop(context));
-            // locationController.saveAddressAndNavigate(
-            //   address,
-            //   widget.fromSignUp,
-            //   widget.route,
-            //   widget.canRoute,
-            //   ResponsiveHelper.isDesktop(context),
-            // );
-          }
-        } else {
-          locationController.navigateToListOfApartment(
-              context,
+            locationController.saveAddressAndNavigate(
               address,
               widget.fromSignUp,
-              widget.route!,
+              widget.route,
               widget.canRoute,
-              ResponsiveHelper.isDesktop(context));
-          // locationController.saveAddressAndNavigate(
-          //   address,
-          //   widget.fromSignUp,
-          //   widget.route,
-          //   widget.canRoute,
-          //   ResponsiveHelper.isDesktop(context),
-          // );
+              ResponsiveHelper.isDesktop(context),
+            );
+          }
+        } else {
+          locationController.saveAddressAndNavigate(
+            address,
+            widget.fromSignUp,
+            widget.route,
+            widget.canRoute,
+            ResponsiveHelper.isDesktop(context),
+          );
         }
       }
     } else {

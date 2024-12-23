@@ -1,28 +1,28 @@
 import 'package:flutter/cupertino.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/search/controllers/search_controller.dart'
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/search/controllers/search_controller.dart'
     as search;
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
-import 'package:grocery_app/features/search/widgets/filter_widget.dart';
-import 'package:grocery_app/features/search/widgets/search_field_widget.dart';
-import 'package:grocery_app/features/search/widgets/search_result_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/features/search/widgets/filter_widget.dart';
+import 'package:zapitly_store_at_door/features/search/widgets/search_field_widget.dart';
+import 'package:zapitly_store_at_door/features/search/widgets/search_result_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/store/widgets/bottom_cart_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/bottom_cart_widget.dart';
 
 class SearchScreen extends StatefulWidget {
   final String? queryText;
@@ -75,7 +75,7 @@ class SearchScreenState extends State<SearchScreen>
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if (Get.find<search.SearchController>().isSearchMode) {
           return;
         } else {
@@ -95,7 +95,7 @@ class SearchScreenState extends State<SearchScreen>
                     vertical: Dimensions.paddingSizeSmall),
             child: GetBuilder<search.SearchController>(
                 builder: (searchController) {
-              if (!ResponsiveHelper.isDesktop(context)) {
+              if (!GetPlatform.isWeb) {
                 _searchController.text = searchController.searchText!;
               }
               return Column(children: [
@@ -303,6 +303,9 @@ class SearchScreenState extends State<SearchScreen>
                                         _showSuggestion = false;
                                         searchController.setSearchMode(true);
                                         searchController.setStore(false);
+                                        if (GetPlatform.isWeb) {
+                                          _searchController.text = '';
+                                        }
                                       },
                                       onChanged: (text) {
                                         searchController.setSearchText(text);

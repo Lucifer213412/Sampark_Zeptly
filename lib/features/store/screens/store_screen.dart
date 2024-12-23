@@ -1,51 +1,54 @@
+import 'dart:developer';
+
 import 'package:flutter/rendering.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/category/domain/models/category_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
-import 'package:grocery_app/common/widgets/item_widget.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/paginated_list_view.dart';
-import 'package:grocery_app/common/widgets/veg_filter_widget.dart';
-import 'package:grocery_app/common/widgets/web_item_view.dart';
-import 'package:grocery_app/common/widgets/web_item_widget.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
-import 'package:grocery_app/features/checkout/screens/checkout_screen.dart';
-import 'package:grocery_app/features/search/widgets/custom_check_box_widget.dart';
-import 'package:grocery_app/features/store/widgets/customizable_space_bar_widget.dart';
-import 'package:grocery_app/features/store/widgets/store_banner_widget.dart';
-import 'package:grocery_app/features/store/widgets/store_description_view_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/veg_filter_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_item_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
+import 'package:zapitly_store_at_door/features/search/widgets/custom_check_box_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/customizable_space_bar_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/store_banner_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/store_description_view_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/store/widgets/store_details_screen_shimmer_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/store_details_screen_shimmer_widget.dart';
+import 'package:http/http.dart' as http;
 
 import '../widgets/bottom_cart_widget.dart';
 
 class StoreScreen extends StatefulWidget {
-  final Store? store;
+  var store;
   final bool fromModule;
   final String slug;
-  const StoreScreen(
+  StoreScreen(
       {super.key,
       required this.store,
       required this.fromModule,
@@ -58,11 +61,16 @@ class StoreScreen extends StatefulWidget {
 class _StoreScreenState extends State<StoreScreen> {
   final ScrollController scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
+  // void storedata() async {
+  //   try {
+  //     var response=await http.post(Uri.parse('uri'))
+  //   } catch (e) {}
+  // }
 
   @override
   void initState() {
     super.initState();
-
+    log("Store ${widget.store} module ${widget.fromModule} slugg ->>>>> ${widget.slug}");
     initDataCall();
   }
 
@@ -120,6 +128,7 @@ class _StoreScreenState extends State<StoreScreen> {
         endDrawer: const MenuDrawer(),
         endDrawerEnableOpenDragGesture: false,
         backgroundColor: Theme.of(context).colorScheme.surface,
+        // backgroundColor: Colors.red,
         body: GetBuilder<StoreController>(builder: (storeController) {
           return GetBuilder<CategoryController>(builder: (categoryController) {
             Store? store;
@@ -158,13 +167,61 @@ class _StoreScreenState extends State<StoreScreen> {
                                                     BorderRadius.circular(
                                                         Dimensions
                                                             .radiusDefault),
-                                                child: CustomImage(
-                                                  fit: BoxFit.cover,
-                                                  height: 240,
-                                                  width: 590,
-                                                  image: store
-                                                          ?.coverPhotoFullUrl ??
-                                                      '',
+                                                child: Stack(
+                                                  children: [
+                                                    CustomImage(
+                                                      fit: BoxFit.cover,
+                                                      height: 240,
+                                                      width: 590,
+                                                      image: store
+                                                              ?.coverPhotoFullUrl ??
+                                                          '',
+                                                    ),
+                                                    store?.discount != null
+                                                        ? Positioned(
+                                                            bottom: 0,
+                                                            left: 0,
+                                                            right: 0,
+                                                            child: Container(
+                                                              width: double
+                                                                  .infinity,
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                color: Theme.of(
+                                                                        context)
+                                                                    .primaryColor,
+                                                              ),
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(
+                                                                      Dimensions
+                                                                          .paddingSizeExtraSmall),
+                                                              child: Text(
+                                                                '${store?.discount!.discountType == 'percent' ? '${store?.discount!.discount}% ${'off'.tr}' : '${PriceConverter.convertPrice(store?.discount!.discount)} ${'off'.tr}'} '
+                                                                '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store?.discount!.minPurchase)},'
+                                                                ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store!.discount!.startTime!)} '
+                                                                '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                                                                style:
+                                                                    robotoMedium
+                                                                        .copyWith(
+                                                                  fontSize:
+                                                                      Dimensions
+                                                                          .fontSizeSmall,
+                                                                  color: Colors
+                                                                      .black,
+                                                                ),
+                                                                textAlign:
+                                                                    TextAlign
+                                                                        .center,
+                                                                maxLines: 2,
+                                                                overflow:
+                                                                    TextOverflow
+                                                                        .ellipsis,
+                                                              ),
+                                                            ),
+                                                          )
+                                                        : const SizedBox(),
+                                                  ],
                                                 ),
                                               ),
                                             ),
@@ -594,17 +651,29 @@ class _StoreScreenState extends State<StoreScreen> {
                                   child: SizedBox(
                                     width: Dimensions.webMaxWidth,
                                     height: ResponsiveHelper.isDesktop(context)
-                                        ? 300
+                                        ? 325
                                         : 125,
                                     child: Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
                                         const SizedBox(
+                                            height:
+                                                Dimensions.paddingSizeSmall),
+                                        Text('recommended_for_you'.tr,
+                                            style: robotoMedium.copyWith(
+                                                fontSize:
+                                                    Dimensions.fontSizeLarge,
+                                                fontWeight: FontWeight.w700)),
+                                        const SizedBox(
                                             height: Dimensions
                                                 .paddingSizeExtraSmall),
-                                        Text('recommended'.tr,
-                                            style: robotoMedium),
+                                        Text('here_is_what_you_might_like'.tr,
+                                            style: robotoRegular.copyWith(
+                                                fontSize:
+                                                    Dimensions.fontSizeSmall,
+                                                color: Theme.of(context)
+                                                    .disabledColor)),
                                         const SizedBox(
                                             height: Dimensions
                                                 .paddingSizeExtraSmall),
@@ -978,52 +1047,50 @@ class _StoreScreenState extends State<StoreScreen> {
                                                               const NeverScrollableScrollPhysics(),
                                                           itemBuilder:
                                                               (context, index) {
-                                                            return InkWell(
-                                                              // onTap: () => storeController.setCategoryIndex(index),
-                                                              child: Padding(
-                                                                padding: const EdgeInsets
-                                                                    .only(
-                                                                    right: Dimensions
-                                                                        .paddingSizeSmall),
-                                                                child:
-                                                                    CustomCheckBoxWidget(
-                                                                  title: Get.find<
-                                                                          ItemController>()
-                                                                      .itemTypeList[
-                                                                          index]
-                                                                      .tr,
-                                                                  value: storeController
-                                                                          .type ==
+                                                            return Padding(
+                                                              padding: const EdgeInsets
+                                                                  .only(
+                                                                  right: Dimensions
+                                                                      .paddingSizeSmall),
+                                                              child:
+                                                                  CustomCheckBoxWidget(
+                                                                title: Get.find<
+                                                                        ItemController>()
+                                                                    .itemTypeList[
+                                                                        index]
+                                                                    .tr,
+                                                                value: storeController
+                                                                        .type ==
+                                                                    Get.find<ItemController>()
+                                                                            .itemTypeList[
+                                                                        index],
+                                                                onClick: () {
+                                                                  if (storeController
+                                                                      .isSearching) {
+                                                                    storeController
+                                                                        .getStoreSearchItemList(
+                                                                      storeController
+                                                                          .searchText,
+                                                                      widget
+                                                                          .store!
+                                                                          .id
+                                                                          .toString(),
+                                                                      1,
                                                                       Get.find<ItemController>()
                                                                               .itemTypeList[
                                                                           index],
-                                                                  onClick: () {
-                                                                    if (storeController
-                                                                        .isSearching) {
-                                                                      storeController
-                                                                          .getStoreSearchItemList(
+                                                                    );
+                                                                  } else {
+                                                                    storeController.getStoreItemList(
                                                                         storeController
-                                                                            .searchText,
-                                                                        widget
                                                                             .store!
-                                                                            .id
-                                                                            .toString(),
+                                                                            .id,
                                                                         1,
                                                                         Get.find<ItemController>()
                                                                             .itemTypeList[index],
-                                                                      );
-                                                                    } else {
-                                                                      storeController.getStoreItemList(
-                                                                          storeController
-                                                                              .store!
-                                                                              .id,
-                                                                          1,
-                                                                          Get.find<ItemController>()
-                                                                              .itemTypeList[index],
-                                                                          true);
-                                                                    }
-                                                                  },
-                                                                ),
+                                                                        true);
+                                                                  }
+                                                                },
                                                               ),
                                                             );
                                                           },
@@ -1176,7 +1243,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text('recommended_items'.tr,
+                                          Text('recommended_for_you'.tr,
                                               style: robotoMedium),
                                           const SizedBox(
                                               height: Dimensions

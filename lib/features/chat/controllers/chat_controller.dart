@@ -1,17 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/chat/domain/models/conversation_model.dart';
-import 'package:grocery_app/features/chat/enums/user_type_enum.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/features/chat/domain/models/chat_model.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/chat/domain/services/chat_service_interface.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/conversation_model.dart';
+import 'package:zapitly_store_at_door/features/chat/enums/user_type_enum.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/chat_model.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/services/chat_service_interface.dart';
 
 class ChatController extends GetxController implements GetxService {
   final ChatServiceInterface chatServiceInterface;
@@ -294,13 +294,13 @@ class ChatController extends GetxController implements GetxService {
       List<XFile> imageFiles =
           await ImagePicker().pickMultiImage(imageQuality: 40);
       for (XFile xFile in imageFiles) {
-        if (_chatImage.length >= 3) {
+        if (_chatImage.length >= 5) {
           showCustomSnackBar('can_not_add_more_than_3_image'.tr);
           break;
         } else {
-          XFile file = await chatServiceInterface.compressImage(xFile);
-          _chatImage.add(file);
-          _chatRawImage.add(await file.readAsBytes());
+          // XFile file = await chatServiceInterface.compressImage(xFile);
+          _chatImage.add(xFile);
+          _chatRawImage.add(await xFile.readAsBytes());
         }
       }
       _isSendButtonActive = true;
@@ -321,7 +321,8 @@ class ChatController extends GetxController implements GetxService {
       {required String message,
       required NotificationBodyModel? notificationBody,
       required int? conversationID,
-      required int? index}) async {
+      required int? index,
+      String? orderId}) async {
     Response? response;
     _isLoading = true;
     update();
@@ -331,13 +332,14 @@ class ChatController extends GetxController implements GetxService {
 
     if (notificationBody == null || notificationBody.adminId != null) {
       response = await chatServiceInterface.sendMessage(
-          message, myImages, 0, UserType.admin.name, null);
+          message, orderId ?? '', myImages, 0, UserType.admin.name, null);
     } else if (notificationBody.restaurantId != null) {
-      response = await chatServiceInterface.sendMessage(message, myImages,
+      response = await chatServiceInterface.sendMessage(message, '', myImages,
           notificationBody.restaurantId, UserType.vendor.name, conversationID);
     } else if (notificationBody.deliverymanId != null) {
       response = await chatServiceInterface.sendMessage(
           message,
+          '',
           myImages,
           notificationBody.deliverymanId,
           UserType.delivery_man.name,

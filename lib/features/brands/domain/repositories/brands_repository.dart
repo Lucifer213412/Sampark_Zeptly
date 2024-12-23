@@ -1,23 +1,48 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/brands/domain/models/brands_model.dart';
-import 'package:grocery_app/features/brands/domain/repositories/brands_repository_interface.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/api/local_client.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/brands/domain/models/brands_model.dart';
+import 'package:zapitly_store_at_door/features/brands/domain/repositories/brands_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class BrandsRepository implements BrandsRepositoryInterface {
   final ApiClient apiClient;
   BrandsRepository({required this.apiClient});
 
   @override
-  Future<List<BrandModel>?> getList({int? offset}) async {
+  Future<List<BrandModel>?> getBrandList(
+      {required DataSourceEnum source}) async {
     List<BrandModel>? brandList;
-    Response response = await apiClient.getData(AppConstants.brandListUri);
-    if (response.statusCode == 200) {
-      brandList = [];
-      response.body
-          .forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));
+    String cacheId =
+        '${AppConstants.brandListUri}-${Get.find<SplashController>().module!.id!}';
+
+    switch (source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.brandListUri);
+        if (response.statusCode == 200) {
+          brandList = [];
+          response.body
+              .forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));
+          LocalClient.organize(source, cacheId, jsonEncode(response.body),
+              apiClient.getHeader());
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData =
+            await LocalClient.organize(source, cacheId, null, null);
+        print('=======brand cache: $cacheResponseData');
+        if (cacheResponseData != null) {
+          brandList = [];
+          jsonDecode(cacheResponseData)
+              .forEach((brand) => brandList!.add(BrandModel.fromJson(brand)));
+        }
     }
+
     return brandList;
   }
 
@@ -50,6 +75,12 @@ class BrandsRepository implements BrandsRepositoryInterface {
 
   @override
   Future update(Map<String, dynamic> body, int? id) {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future getList({int? offset}) {
+    // TODO: implement getList
     throw UnimplementedError();
   }
 }

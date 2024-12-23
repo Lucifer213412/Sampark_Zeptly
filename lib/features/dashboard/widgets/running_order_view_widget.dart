@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/features/order/screens/order_details_screen.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/features/order/screens/order_details_screen.dart';
 
 class RunningOrderViewWidget extends StatelessWidget {
   final List<OrderModel> reversOrder;

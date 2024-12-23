@@ -1,5 +1,5 @@
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class ChatRepositoryInterface extends RepositoryInterface {
   @override
@@ -11,6 +11,11 @@ abstract class ChatRepositoryInterface extends RepositoryInterface {
       String? name});
   Future<dynamic> getMessages(
       int offset, int? userID, String userType, int? conversationID);
-  Future<dynamic> sendMessage(String message, List<MultipartBody> images,
-      int? userID, String userType, int? conversationID);
+  Future<dynamic> sendMessage(
+      String message,
+      String orderId,
+      List<MultipartBody> images,
+      int? userID,
+      String userType,
+      int? conversationID);
 }

@@ -1,4 +1,4 @@
-import 'package:grocery_app/features/chat/domain/models/chat_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/chat_model.dart';
 
 class ConversationsModel {
   int? totalSize;

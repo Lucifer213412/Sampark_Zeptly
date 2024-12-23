@@ -1,29 +1,29 @@
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_tool_tip_widget.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/discount_tag.dart';
-import 'package:grocery_app/common/widgets/quantity_button.dart';
-import 'package:grocery_app/common/widgets/rating_bar.dart';
-import 'package:grocery_app/features/checkout/screens/checkout_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_tool_tip_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
+import 'package:zapitly_store_at_door/common/widgets/quantity_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -565,6 +565,110 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                                         .bodyLarge!
                                                         .color
                                                         ?.withOpacity(0.5))),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeLarge),
+                                          ],
+                                        )
+                                      : const SizedBox(),
+
+                                  (widget.item!.nutritionsName != null &&
+                                          widget
+                                              .item!.nutritionsName!.isNotEmpty)
+                                      ? Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text('nutrition_details'.tr,
+                                                style: robotoBold.copyWith(
+                                                    fontSize: Dimensions
+                                                        .fontSizeLarge)),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            Wrap(
+                                                children: List.generate(
+                                                    widget.item!.nutritionsName!
+                                                        .length, (index) {
+                                              return Text(
+                                                '${widget.item!.nutritionsName![index]}${widget.item!.nutritionsName!.length - 1 == index ? '.' : ', '}',
+                                                style: robotoRegular.copyWith(
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyLarge!
+                                                        .color
+                                                        ?.withOpacity(0.5)),
+                                              );
+                                            })),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeLarge),
+                                          ],
+                                        )
+                                      : const SizedBox(),
+
+                                  (widget.item!.allergiesName != null &&
+                                          widget
+                                              .item!.allergiesName!.isNotEmpty)
+                                      ? Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text('allergic_ingredients'.tr,
+                                                style: robotoBold.copyWith(
+                                                    fontSize: Dimensions
+                                                        .fontSizeLarge)),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            Wrap(
+                                                children: List.generate(
+                                                    widget.item!.allergiesName!
+                                                        .length, (index) {
+                                              return Text(
+                                                '${widget.item!.allergiesName![index]}${widget.item!.allergiesName!.length - 1 == index ? '.' : ', '}',
+                                                style: robotoRegular.copyWith(
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyLarge!
+                                                        .color
+                                                        ?.withOpacity(0.5)),
+                                              );
+                                            })),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeLarge),
+                                          ],
+                                        )
+                                      : const SizedBox(),
+
+                                  (widget.item!.genericName != null &&
+                                          widget.item!.genericName!.isNotEmpty)
+                                      ? Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text('generic_name'.tr,
+                                                style: robotoBold.copyWith(
+                                                    fontSize: Dimensions
+                                                        .fontSizeLarge)),
+                                            const SizedBox(
+                                                height: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            Wrap(
+                                                children: List.generate(
+                                                    widget.item!.genericName!
+                                                        .length, (index) {
+                                              return Text(
+                                                '${widget.item!.genericName![index]}${widget.item!.genericName!.length - 1 == index ? '.' : ', '}',
+                                                style: robotoRegular.copyWith(
+                                                    color: Theme.of(context)
+                                                        .textTheme
+                                                        .bodyLarge!
+                                                        .color
+                                                        ?.withOpacity(0.5)),
+                                              );
+                                            })),
                                             const SizedBox(
                                                 height: Dimensions
                                                     .paddingSizeLarge),

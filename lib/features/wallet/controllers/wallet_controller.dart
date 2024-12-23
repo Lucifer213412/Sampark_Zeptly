@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/transaction_model.dart';
-import 'package:grocery_app/features/wallet/domain/models/wallet_filter_body_model.dart';
-import 'package:grocery_app/features/wallet/domain/models/fund_bonus_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/transaction_model.dart';
+import 'package:zapitly_store_at_door/features/wallet/domain/models/wallet_filter_body_model.dart';
+import 'package:zapitly_store_at_door/features/wallet/domain/models/fund_bonus_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:universal_html/html.dart' as html;
-import 'package:grocery_app/features/wallet/domain/services/wallet_service_interface.dart';
+import 'package:zapitly_store_at_door/features/wallet/domain/services/wallet_service_interface.dart';
 
 class WalletController extends GetxController implements GetxService {
   final WalletServiceInterface walletServiceInterface;

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart' hide Banner;
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/corner_banner/banner.dart';
-import 'package:grocery_app/common/widgets/corner_banner/positioned_banner.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/corner_banner/banner.dart';
+import 'package:zapitly_store_at_door/common/widgets/corner_banner/positioned_banner.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 /// A [CornerBanner] that displays "Built with" and the Flutter logo, to
 /// let the world know that your product is built with Flutter.

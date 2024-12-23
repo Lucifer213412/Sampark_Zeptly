@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/marker_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/marker_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
 
 import 'dart:collection';
 import 'dart:ui';
@@ -157,7 +157,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
     try {
       BitmapDescriptor restaurantImageData =
           await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: isRestaurant ? 100 : 150,
+        width: isRestaurant ? 50 : 40,
         imagePath: parcel
             ? Images.userMarker
             : isRestaurant
@@ -166,12 +166,12 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
       );
       BitmapDescriptor deliveryBoyImageData =
           await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: 100,
+        width: 30,
         imagePath: Images.deliveryManMarker,
       );
       BitmapDescriptor destinationImageData =
           await MarkerHelper.convertAssetToBitmapDescriptor(
-        width: takeAway ? 50 : 100,
+        width: takeAway ? 30 : 30,
         imagePath: takeAway ? Images.myLocationMarker : Images.userMarker,
       );
 

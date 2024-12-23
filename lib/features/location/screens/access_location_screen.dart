@@ -1,29 +1,29 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter/services.dart';
-import 'package:grocery_app/common/widgets/address_widget.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_loader.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_loader.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/location/screens/web_landing_page.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/location/screens/web_landing_page.dart';
 
 class AccessLocationScreen extends StatefulWidget {
   final bool fromSignUp;
@@ -54,7 +54,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if (_canExit) {
           if (GetPlatform.isAndroid) {
             SystemNavigator.pop();
@@ -288,57 +288,57 @@ class BottomButton extends StatelessWidget {
                 icon: Icons.my_location,
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              TextButton(
-                style: TextButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    side: BorderSide(
-                        width: 1, color: Theme.of(context).primaryColor),
-                    borderRadius:
-                        BorderRadius.circular(Dimensions.radiusDefault),
-                  ),
-                  minimumSize: const Size(Dimensions.webMaxWidth, 50),
-                  padding: EdgeInsets.zero,
-                ),
-                onPressed: () {
-                  if (ResponsiveHelper.isDesktop(Get.context)) {
-                    showGeneralDialog(
-                        context: Get.context!,
-                        pageBuilder: (_, __, ___) {
-                          return SizedBox(
-                              height: 300,
-                              width: 300,
-                              child: PickMapScreen(
-                                  fromSignUp: fromSignUp,
-                                  canRoute: route != null,
-                                  fromAddAddress: false,
-                                  route: route ?? RouteHelper.accessLocation));
-                        });
-                  } else {
-                    Get.toNamed(RouteHelper.getPickMapRoute(
-                      route ??
-                          (fromSignUp
-                              ? RouteHelper.signUp
-                              : RouteHelper.accessLocation),
-                      route != null,
-                    ));
-                  }
-                },
-                child:
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Padding(
-                    padding: const EdgeInsets.only(
-                        right: Dimensions.paddingSizeExtraSmall),
-                    child:
-                        Icon(Icons.map, color: Theme.of(context).primaryColor),
-                  ),
-                  Text('set_from_map'.tr,
-                      textAlign: TextAlign.center,
-                      style: robotoBold.copyWith(
-                        color: Theme.of(context).primaryColor,
-                        fontSize: Dimensions.fontSizeLarge,
-                      )),
-                ]),
-              ),
+              // TextButton(
+              //   style: TextButton.styleFrom(
+              //     shape: RoundedRectangleBorder(
+              //       side: BorderSide(
+              //           width: 1, color: Theme.of(context).primaryColor),
+              //       borderRadius:
+              //           BorderRadius.circular(Dimensions.radiusDefault),
+              //     ),
+              //     minimumSize: const Size(Dimensions.webMaxWidth, 50),
+              //     padding: EdgeInsets.zero,
+              //   ),
+              //   onPressed: () {
+              //     if (ResponsiveHelper.isDesktop(Get.context)) {
+              //       showGeneralDialog(
+              //           context: Get.context!,
+              //           pageBuilder: (_, __, ___) {
+              //             return SizedBox(
+              //                 height: 300,
+              //                 width: 300,
+              //                 child: PickMapScreen(
+              //                     fromSignUp: fromSignUp,
+              //                     canRoute: route != null,
+              //                     fromAddAddress: false,
+              //                     route: route ?? RouteHelper.accessLocation));
+              //           });
+              //     } else {
+              //       Get.toNamed(RouteHelper.getPickMapRoute(
+              //         route ??
+              //             (fromSignUp
+              //                 ? RouteHelper.signUp
+              //                 : RouteHelper.accessLocation),
+              //         route != null,
+              //       ));
+              //     }
+              //   },
+              //   child:
+              //       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              //     Padding(
+              //       padding: const EdgeInsets.only(
+              //           right: Dimensions.paddingSizeExtraSmall),
+              //       child:
+              //           Icon(Icons.map, color: Theme.of(context).primaryColor),
+              //     ),
+              //     Text('set_from_map'.tr,
+              //         textAlign: TextAlign.center,
+              //         style: robotoBold.copyWith(
+              //           color: Theme.of(context).primaryColor,
+              //           fontSize: Dimensions.fontSizeLarge,
+              //         )),
+              //   ]),
+              // ),
             ])));
   }
 }

@@ -1,38 +1,39 @@
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/cart/widgets/extra_packaging_widget.dart';
-import 'package:grocery_app/features/cart/widgets/not_available_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/coupon/controllers/coupon_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_widget.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
-import 'package:grocery_app/common/widgets/web_constrained_box.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
-import 'package:grocery_app/features/cart/widgets/cart_item_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/extra_packaging_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/not_available_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_constrained_box.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/cart_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/cart/widgets/web_cart_items_widget.dart';
-import 'package:grocery_app/features/cart/widgets/web_suggested_item_view_widget.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/web_cart_items_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/web_suggested_item_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 
 class CartScreen extends StatefulWidget {
   final bool fromNav;
@@ -89,10 +90,10 @@ class _CartScreenState extends State<CartScreen> {
 
   void _initialBottomSheetShowHide() {
     Future.delayed(const Duration(milliseconds: 600), () {
-      key.currentState!.expand();
+      key.currentState?.expand();
       Future.delayed(const Duration(seconds: 3), () {
         setState(() {
-          key.currentState!.contract();
+          key.currentState?.contract();
         });
       });
     });
@@ -391,11 +392,22 @@ class _CartScreenState extends State<CartScreen> {
                                               textStyle: robotoRegular),
                                         ]),
                                     SizedBox(
-                                        height:
-                                            cartController.variationPrice > 0
-                                                ? Dimensions.paddingSizeSmall
-                                                : 0),
-                                    cartController.variationPrice > 0
+                                        height: cartController.variationPrice >
+                                                    0 &&
+                                                ModuleHelper.getModuleConfig(
+                                                        cartController
+                                                            .cartList
+                                                            .first
+                                                            .item!
+                                                            .moduleType)
+                                                    .newVariation!
+                                            ? Dimensions.paddingSizeSmall
+                                            : 0),
+                                    cartController.variationPrice > 0 &&
+                                            ModuleHelper.getModuleConfig(
+                                                    cartController.cartList
+                                                        .first.item!.moduleType)
+                                                .newVariation!
                                         ? Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.spaceBetween,
@@ -403,10 +415,11 @@ class _CartScreenState extends State<CartScreen> {
                                               Text('variations'.tr,
                                                   style: robotoRegular),
                                               Text(
-                                                  '(+) ${PriceConverter.convertPrice(cartController.variationPrice)}',
-                                                  style: robotoRegular,
-                                                  textDirection:
-                                                      TextDirection.ltr),
+                                                '(+) ${PriceConverter.convertPrice(cartController.variationPrice)}',
+                                                style: robotoRegular,
+                                                textDirection:
+                                                    TextDirection.ltr,
+                                              ),
                                             ],
                                           )
                                         : const SizedBox(),

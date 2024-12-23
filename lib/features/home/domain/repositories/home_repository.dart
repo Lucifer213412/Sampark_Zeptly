@@ -1,8 +1,8 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/home/domain/models/cashback_model.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/cashback_model.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'home_repository_interface.dart';
 
 class HomeRepository implements HomeRepositoryInterface {

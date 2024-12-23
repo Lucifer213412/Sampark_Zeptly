@@ -1,8 +1,8 @@
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_body_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_model.dart';
-import 'package:grocery_app/features/review/domain/repositories/review_repository_interface.dart';
-import 'package:grocery_app/features/review/domain/services/review_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_body_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/repositories/review_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/review/domain/services/review_service_interface.dart';
 
 class ReviewService implements ReviewServiceInterface {
   final ReviewRepositoryInterface reviewRepositoryInterface;

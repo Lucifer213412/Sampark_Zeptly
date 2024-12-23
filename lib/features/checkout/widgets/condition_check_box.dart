@@ -1,7 +1,7 @@
 import 'package:flutter/gestures.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

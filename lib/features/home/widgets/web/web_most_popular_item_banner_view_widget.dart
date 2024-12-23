@@ -1,9 +1,10 @@
-import 'package:grocery_app/features/item/controllers/campaign_controller.dart';
-import 'package:grocery_app/features/item/domain/models/basic_campaign_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_campaign_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -42,37 +43,44 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
                                 campaignController.basicCampaignList!.length;
 
                             return Row(children: [
-                              Expanded(
-                                  child: InkWell(
-                                onTap: () => _onTap(index1, context),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                      Dimensions.radiusSmall),
-                                  child: CustomImage(
-                                    image:
-                                        '${campaignController.basicCampaignList![index1].imageFullUrl}',
-                                    fit: BoxFit.cover,
-                                    height: 220,
+                              Expanded(child: TextHover(builder: (hovered) {
+                                return InkWell(
+                                  onTap: () => _onTap(index1, context),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                        Dimensions.radiusSmall),
+                                    child: CustomImage(
+                                      isHovered: hovered,
+                                      image:
+                                          '${campaignController.basicCampaignList![index1].imageFullUrl}',
+                                      fit: BoxFit.cover,
+                                      height: 220,
+                                    ),
                                   ),
-                                ),
-                              )),
+                                );
+                              })),
                               const SizedBox(
                                   width: Dimensions.paddingSizeLarge),
                               Expanded(
                                   child: hasSecond
-                                      ? InkWell(
-                                          onTap: () => _onTap(index2, context),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                                Dimensions.radiusSmall),
-                                            child: CustomImage(
-                                              fit: BoxFit.cover,
-                                              height: 220,
-                                              image:
-                                                  '${campaignController.basicCampaignList![index2].imageFullUrl}',
+                                      ? TextHover(builder: (hovered) {
+                                          return InkWell(
+                                            onTap: () =>
+                                                _onTap(index2, context),
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      Dimensions.radiusSmall),
+                                              child: CustomImage(
+                                                isHovered: hovered,
+                                                fit: BoxFit.cover,
+                                                height: 220,
+                                                image:
+                                                    '${campaignController.basicCampaignList![index2].imageFullUrl}',
+                                              ),
                                             ),
-                                          ),
-                                        )
+                                          );
+                                        })
                                       : const SizedBox()),
                             ]);
                           },

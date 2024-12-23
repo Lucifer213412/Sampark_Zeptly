@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
-import 'package:grocery_app/common/widgets/paginated_list_view.dart';
-import 'package:grocery_app/common/widgets/veg_filter_widget.dart';
-import 'package:grocery_app/features/store/widgets/bottom_cart_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/veg_filter_widget.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/bottom_cart_widget.dart';
 
 class StoreItemSearchScreen extends StatefulWidget {
   final String? storeID;

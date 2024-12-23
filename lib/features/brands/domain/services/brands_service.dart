@@ -1,15 +1,16 @@
-import 'package:grocery_app/features/brands/domain/models/brands_model.dart';
-import 'package:grocery_app/features/brands/domain/repositories/brands_repository_interface.dart';
-import 'package:grocery_app/features/brands/domain/services/brands_service_interface.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/brands/domain/models/brands_model.dart';
+import 'package:zapitly_store_at_door/features/brands/domain/repositories/brands_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/brands/domain/services/brands_service_interface.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 
 class BrandsService implements BrandsServiceInterface {
   final BrandsRepositoryInterface brandsRepositoryInterface;
   BrandsService({required this.brandsRepositoryInterface});
 
   @override
-  Future<List<BrandModel>?> getBrandList() async {
-    return await brandsRepositoryInterface.getList();
+  Future<List<BrandModel>?> getBrandList(DataSourceEnum source) async {
+    return await brandsRepositoryInterface.getBrandList(source: source);
   }
 
   @override

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
-import 'package:grocery_app/features/brands/controllers/brands_controller.dart';
-import 'package:grocery_app/features/brands/widgets/brands_view_shimmer_widget.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/features/brands/controllers/brands_controller.dart';
+import 'package:zapitly_store_at_door/features/brands/widgets/brands_view_shimmer_widget.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 
 class BrandsViewWidget extends StatelessWidget {
   const BrandsViewWidget({super.key});

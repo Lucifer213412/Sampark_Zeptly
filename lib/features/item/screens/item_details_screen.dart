@@ -1,28 +1,32 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/cart_snackbar.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/features/checkout/screens/checkout_screen.dart';
-import 'package:grocery_app/features/item/widgets/details_app_bar_widget.dart';
-import 'package:grocery_app/features/item/widgets/details_web_view_widget.dart';
-import 'package:grocery_app/features/item/widgets/item_image_view_widget.dart';
-import 'package:grocery_app/features/item/widgets/item_title_view_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/home/screens/subscritpion_daily.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
+import 'package:zapitly_store_at_door/features/item/widgets/details_app_bar_widget.dart';
+import 'package:zapitly_store_at_door/features/item/widgets/details_web_view_widget.dart';
+import 'package:zapitly_store_at_door/features/item/widgets/item_image_view_widget.dart';
+import 'package:zapitly_store_at_door/features/item/widgets/item_title_view_widget.dart';
 
 class ItemDetailsScreen extends StatefulWidget {
   final Item? item;
@@ -426,30 +430,25 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                                 size: 20),
                                                           ),
                                                         ),
-                                                        !cartController
-                                                                .isLoading
-                                                            ? Text(
-                                                                itemController
-                                                                            .cartIndex !=
-                                                                        -1
-                                                                    ? cartController
-                                                                        .cartList[itemController
-                                                                            .cartIndex]
-                                                                        .quantity
-                                                                        .toString()
-                                                                    : itemController
-                                                                        .quantity
-                                                                        .toString(),
-                                                                style: robotoMedium
-                                                                    .copyWith(
-                                                                        fontSize:
-                                                                            Dimensions.fontSizeExtraLarge),
-                                                              )
-                                                            : const SizedBox(
-                                                                height: 20,
-                                                                width: 20,
-                                                                child:
-                                                                    CircularProgressIndicator()),
+                                                        Text(
+                                                          itemController
+                                                                      .cartIndex !=
+                                                                  -1
+                                                              ? cartController
+                                                                  .cartList[
+                                                                      itemController
+                                                                          .cartIndex]
+                                                                  .quantity
+                                                                  .toString()
+                                                              : itemController
+                                                                  .quantity
+                                                                  .toString(),
+                                                          style: robotoMedium
+                                                              .copyWith(
+                                                                  fontSize:
+                                                                      Dimensions
+                                                                          .fontSizeExtraLarge),
+                                                        ),
                                                         InkWell(
                                                           onTap: cartController
                                                                   .isLoading
@@ -487,6 +486,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                     ),
                                                   ]);
                                                 }),
+
                                                 const SizedBox(
                                                     height: Dimensions
                                                         .paddingSizeLarge),
@@ -519,9 +519,47 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                             .fontSizeLarge),
                                                   ),
                                                 ]),
+
                                                 const SizedBox(
                                                     height: Dimensions
                                                         .paddingSizeExtraLarge),
+
+                                                itemController.item!
+                                                        .isPrescriptionRequired!
+                                                    ? Container(
+                                                        padding: const EdgeInsets
+                                                            .symmetric(
+                                                            horizontal: Dimensions
+                                                                .paddingSizeSmall,
+                                                            vertical: Dimensions
+                                                                .paddingSizeExtraSmall),
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                            bottom: Dimensions
+                                                                .paddingSizeSmall),
+                                                        decoration:
+                                                            BoxDecoration(
+                                                          color: Theme.of(
+                                                                  context)
+                                                              .colorScheme
+                                                              .error
+                                                              .withOpacity(0.1),
+                                                          borderRadius: BorderRadius
+                                                              .circular(Dimensions
+                                                                  .radiusSmall),
+                                                        ),
+                                                        child: Text(
+                                                          '* ${'prescription_required'.tr}',
+                                                          style: robotoRegular.copyWith(
+                                                              fontSize: Dimensions
+                                                                  .fontSizeSmall,
+                                                              color: Theme.of(
+                                                                      context)
+                                                                  .colorScheme
+                                                                  .error),
+                                                        ),
+                                                      )
+                                                    : const SizedBox(),
 
                                                 (itemController.item!
                                                                 .description !=
@@ -554,168 +592,282 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                       )
                                                     : const SizedBox(),
 
-                                                itemController.item!
-                                                        .isPrescriptionRequired!
-                                                    ? Container(
-                                                        padding: const EdgeInsets
-                                                            .symmetric(
-                                                            horizontal: Dimensions
-                                                                .paddingSizeSmall,
-                                                            vertical: Dimensions
-                                                                .paddingSizeExtraSmall),
-                                                        decoration:
-                                                            BoxDecoration(
-                                                          color: Theme.of(
-                                                                  context)
-                                                              .colorScheme
-                                                              .error
-                                                              .withOpacity(0.1),
-                                                          borderRadius: BorderRadius
-                                                              .circular(Dimensions
-                                                                  .radiusSmall),
-                                                        ),
-                                                        child: Text(
-                                                          '* ${'prescription_required'.tr}',
-                                                          style: robotoRegular.copyWith(
-                                                              fontSize: Dimensions
-                                                                  .fontSizeSmall,
-                                                              color: Theme.of(
-                                                                      context)
-                                                                  .colorScheme
-                                                                  .error),
-                                                        ),
+                                                (widget.item!.nutritionsName !=
+                                                            null &&
+                                                        widget
+                                                            .item!
+                                                            .nutritionsName!
+                                                            .isNotEmpty)
+                                                    ? Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                              'nutrition_details'
+                                                                  .tr,
+                                                              style:
+                                                                  robotoMedium),
+                                                          const SizedBox(
+                                                              height: Dimensions
+                                                                  .paddingSizeExtraSmall),
+                                                          Wrap(
+                                                              children: List.generate(
+                                                                  widget
+                                                                      .item!
+                                                                      .nutritionsName!
+                                                                      .length,
+                                                                  (index) {
+                                                            return Text(
+                                                              '${widget.item!.nutritionsName![index]}${widget.item!.nutritionsName!.length - 1 == index ? '.' : ', '}',
+                                                              style: robotoRegular.copyWith(
+                                                                  color: Theme.of(
+                                                                          context)
+                                                                      .textTheme
+                                                                      .bodyLarge!
+                                                                      .color
+                                                                      ?.withOpacity(
+                                                                          0.5)),
+                                                            );
+                                                          })),
+                                                          const SizedBox(
+                                                              height: Dimensions
+                                                                  .paddingSizeLarge),
+                                                        ],
+                                                      )
+                                                    : const SizedBox(),
+
+                                                (widget.item!.allergiesName !=
+                                                            null &&
+                                                        widget
+                                                            .item!
+                                                            .allergiesName!
+                                                            .isNotEmpty)
+                                                    ? Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .start,
+                                                        children: [
+                                                          Text(
+                                                              'allergic_ingredients'
+                                                                  .tr,
+                                                              style:
+                                                                  robotoMedium),
+                                                          const SizedBox(
+                                                              height: Dimensions
+                                                                  .paddingSizeExtraSmall),
+                                                          Wrap(
+                                                              children: List.generate(
+                                                                  widget
+                                                                      .item!
+                                                                      .allergiesName!
+                                                                      .length,
+                                                                  (index) {
+                                                            return Text(
+                                                              '${widget.item!.allergiesName![index]}${widget.item!.allergiesName!.length - 1 == index ? '.' : ', '}',
+                                                              style: robotoRegular.copyWith(
+                                                                  color: Theme.of(
+                                                                          context)
+                                                                      .textTheme
+                                                                      .bodyLarge!
+                                                                      .color
+                                                                      ?.withOpacity(
+                                                                          0.5)),
+                                                            );
+                                                          })),
+                                                          const SizedBox(
+                                                              height: Dimensions
+                                                                  .paddingSizeLarge),
+                                                        ],
                                                       )
                                                     : const SizedBox(),
                                               ],
                                             ))))),
                             GetBuilder<CartController>(
                                 builder: (cartController) {
-                              return Container(
-                                width: 1170,
-                                padding: const EdgeInsets.all(
-                                    Dimensions.paddingSizeSmall),
-                                child: CustomButton(
-                                  isLoading: cartController.isLoading,
-                                  buttonText: (Get.find<SplashController>()
-                                              .configModel!
-                                              .moduleConfig!
-                                              .module!
-                                              .stock! &&
-                                          stock! <= 0)
-                                      ? 'out_of_stock'.tr
-                                      : itemController
-                                                  .item!.availableDateStarts !=
-                                              null
-                                          ? 'order_now'.tr
-                                          : itemController.cartIndex != -1
-                                              ? 'update_in_cart'.tr
-                                              : 'add_to_cart'.tr,
-                                  onPressed: (!Get.find<SplashController>()
-                                              .configModel!
-                                              .moduleConfig!
-                                              .module!
-                                              .stock! ||
-                                          stock! > 0)
-                                      ? () async {
-                                          if (!Get.find<SplashController>()
-                                                  .configModel!
-                                                  .moduleConfig!
-                                                  .module!
-                                                  .stock! ||
-                                              stock! > 0) {
-                                            if (itemController.item!
-                                                    .availableDateStarts !=
-                                                null) {
-                                              Get.toNamed(
-                                                  RouteHelper.getCheckoutRoute(
-                                                      'campaign'),
-                                                  arguments: CheckoutScreen(
-                                                    storeId: null,
-                                                    fromCart: false,
-                                                    cartList: [cartModel],
-                                                  ));
-                                            } else {
-                                              if (cartController.existAnotherStoreItem(
-                                                  cartModel!.item!.storeId,
-                                                  Get.find<SplashController>()
-                                                              .module ==
-                                                          null
-                                                      ? Get.find<
-                                                              SplashController>()
-                                                          .cacheModule!
-                                                          .id
-                                                      : Get.find<
-                                                              SplashController>()
-                                                          .module!
-                                                          .id)) {
-                                                Get.dialog(
-                                                    ConfirmationDialog(
-                                                      icon: Images.warning,
-                                                      title:
-                                                          'are_you_sure_to_reset'
-                                                              .tr,
-                                                      description: Get.find<
-                                                                  SplashController>()
-                                                              .configModel!
-                                                              .moduleConfig!
-                                                              .module!
-                                                              .showRestaurantText!
-                                                          ? 'if_you_continue'.tr
-                                                          : 'if_you_continue_without_another_store'
-                                                              .tr,
-                                                      onYesPressed: () {
-                                                        Get.back();
-                                                        cartController
-                                                            .clearCartOnline()
-                                                            .then(
-                                                                (success) async {
+                              return Column(
+                                children: [
+                                  AuthHelper.isLoggedIn()
+                                      ? Padding(
+                                          padding: const EdgeInsets.fromLTRB(
+                                              16, 0, 16, 0),
+                                          child: SizedBox(
+                                            width: double.infinity,
+                                            child: CustomButton(
+                                              buttonText: "Subscription",
+                                              onPressed: () async {
+                                                log("item name ${itemController.item?.name ?? ""}");
+                                                Navigator.push(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                      builder: (context) =>
+                                                          Subscriptiondailyui(
+                                                            image: itemController
+                                                                .item
+                                                                ?.imageFullUrl,
+                                                            name: itemController
+                                                                .item?.name,
+                                                            price: PriceConverter.convertPrice(itemController
+                                                                        .cartIndex !=
+                                                                    -1
+                                                                ? _getItemDetailsDiscountPrice(
+                                                                    cart: Get.find<CartController>()
+                                                                            .cartList[
+                                                                        itemController
+                                                                            .cartIndex])
+                                                                : priceWithAddons),
+                                                          )),
+                                                );
+                                              },
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox(),
+                                  Padding(
+                                    padding:
+                                        const EdgeInsets.fromLTRB(8.0, 0, 8, 0),
+                                    child: Container(
+                                      width: double.infinity,
+                                      padding: const EdgeInsets.all(
+                                          Dimensions.paddingSizeSmall),
+                                      child: CustomButton(
+                                        isLoading: cartController.isLoading,
+                                        buttonText: (Get.find<
+                                                        SplashController>()
+                                                    .configModel!
+                                                    .moduleConfig!
+                                                    .module!
+                                                    .stock! &&
+                                                stock! <= 0)
+                                            ? 'out_of_stock'.tr
+                                            : itemController.item!
+                                                        .availableDateStarts !=
+                                                    null
+                                                ? 'order_now'.tr
+                                                : itemController.cartIndex != -1
+                                                    ? 'update_in_cart'.tr
+                                                    : 'add_to_cart'.tr,
+                                        onPressed: (!Get.find<
+                                                        SplashController>()
+                                                    .configModel!
+                                                    .moduleConfig!
+                                                    .module!
+                                                    .stock! ||
+                                                stock! > 0)
+                                            ? () async {
+                                                if (!Get.find<
+                                                            SplashController>()
+                                                        .configModel!
+                                                        .moduleConfig!
+                                                        .module!
+                                                        .stock! ||
+                                                    stock! > 0) {
+                                                  if (itemController.item!
+                                                          .availableDateStarts !=
+                                                      null) {
+                                                    Get.toNamed(
+                                                        RouteHelper
+                                                            .getCheckoutRoute(
+                                                                'campaign'),
+                                                        arguments:
+                                                            CheckoutScreen(
+                                                          storeId: null,
+                                                          fromCart: false,
+                                                          cartList: [cartModel],
+                                                        ));
+                                                  } else {
+                                                    if (cartController.existAnotherStoreItem(
+                                                        cartModel!
+                                                            .item!.storeId,
+                                                        Get.find<SplashController>()
+                                                                    .module ==
+                                                                null
+                                                            ? Get.find<
+                                                                    SplashController>()
+                                                                .cacheModule!
+                                                                .id
+                                                            : Get.find<
+                                                                    SplashController>()
+                                                                .module!
+                                                                .id)) {
+                                                      Get.dialog(
+                                                          ConfirmationDialog(
+                                                            icon:
+                                                                Images.warning,
+                                                            title:
+                                                                'are_you_sure_to_reset'
+                                                                    .tr,
+                                                            description: Get.find<
+                                                                        SplashController>()
+                                                                    .configModel!
+                                                                    .moduleConfig!
+                                                                    .module!
+                                                                    .showRestaurantText!
+                                                                ? 'if_you_continue'
+                                                                    .tr
+                                                                : 'if_you_continue_without_another_store'
+                                                                    .tr,
+                                                            onYesPressed: () {
+                                                              Get.back();
+                                                              cartController
+                                                                  .clearCartOnline()
+                                                                  .then(
+                                                                      (success) async {
+                                                                if (success) {
+                                                                  await cartController
+                                                                      .addToCartOnline(
+                                                                          cart!);
+                                                                  itemController
+                                                                      .setExistInCart(
+                                                                          widget
+                                                                              .item,
+                                                                          null);
+                                                                  showCartSnackBar();
+                                                                }
+                                                              });
+                                                            },
+                                                          ),
+                                                          barrierDismissible:
+                                                              false);
+                                                    } else {
+                                                      if (itemController
+                                                              .cartIndex ==
+                                                          -1) {
+                                                        await cartController
+                                                            .addToCartOnline(
+                                                                cart!)
+                                                            .then((success) {
                                                           if (success) {
-                                                            await cartController
-                                                                .addToCartOnline(
-                                                                    cart!);
                                                             itemController
                                                                 .setExistInCart(
                                                                     widget.item,
                                                                     null);
                                                             showCartSnackBar();
+                                                            _key.currentState!
+                                                                .shake();
                                                           }
                                                         });
-                                                      },
-                                                    ),
-                                                    barrierDismissible: false);
-                                              } else {
-                                                if (itemController.cartIndex ==
-                                                    -1) {
-                                                  await cartController
-                                                      .addToCartOnline(cart!)
-                                                      .then((success) {
-                                                    if (success) {
-                                                      itemController
-                                                          .setExistInCart(
-                                                              widget.item,
-                                                              null);
-                                                      showCartSnackBar();
-                                                      _key.currentState!
-                                                          .shake();
+                                                      } else {
+                                                        await cartController
+                                                            .updateCartOnline(
+                                                                cart!)
+                                                            .then((success) {
+                                                          if (success) {
+                                                            showCartSnackBar();
+                                                            _key.currentState!
+                                                                .shake();
+                                                          }
+                                                        });
+                                                      }
                                                     }
-                                                  });
-                                                } else {
-                                                  await cartController
-                                                      .updateCartOnline(cart!)
-                                                      .then((success) {
-                                                    if (success) {
-                                                      showCartSnackBar();
-                                                      _key.currentState!
-                                                          .shake();
-                                                    }
-                                                  });
+                                                  }
                                                 }
                                               }
-                                            }
-                                          }
-                                        }
-                                      : null,
-                                ),
+                                            : null,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               );
                             }),
                           ])

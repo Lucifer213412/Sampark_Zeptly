@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/flash_sale/controllers/flash_sale_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/paginated_list_view.dart';
-import 'package:grocery_app/features/flash_sale/widgets/flash_product_card_widget.dart';
-import 'package:grocery_app/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/widgets/flash_product_card_widget.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
 
 class FlashSaleDetailsScreen extends StatefulWidget {
   final int id;

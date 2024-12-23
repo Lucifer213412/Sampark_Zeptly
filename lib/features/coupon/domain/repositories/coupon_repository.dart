@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/coupon/domain/models/coupon_model.dart';
-import 'package:grocery_app/features/coupon/domain/repositories/coupon_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/models/coupon_model.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/repositories/coupon_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class CouponRepository implements CouponRepositoryInterface {
   final ApiClient apiClient;

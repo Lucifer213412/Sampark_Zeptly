@@ -1,4 +1,4 @@
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -223,5 +223,10 @@ class DateConverter {
   static String convertRestaurantOpenTime(String time) {
     return DateFormat('hh:mm a')
         .format(DateFormat('HH:mm:ss').parse(time).toLocal());
+  }
+
+  static String dateTimeStringToFormattedTime(String dateTime) {
+    return DateFormat(_timeFormatter())
+        .format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }
 }

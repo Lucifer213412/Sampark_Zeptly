@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 
 class PaginatedOrderModel {
   int? totalSize;

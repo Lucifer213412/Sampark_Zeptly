@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/domain/models/cashback_model.dart';
-import 'package:grocery_app/features/home/domain/services/home_service_interface.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/cashback_model.dart';
+import 'package:zapitly_store_at_door/features/home/domain/services/home_service_interface.dart';
 
 class HomeController extends GetxController implements GetxService {
   final HomeServiceInterface homeServiceInterface;

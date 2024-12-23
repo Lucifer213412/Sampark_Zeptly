@@ -1,10 +1,10 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/auth/domain/models/store_body_model.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/store_registration_repository_interface.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/store_body_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/store_registration_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class StoreRegistrationRepository
     implements StoreRegistrationRepositoryInterface {

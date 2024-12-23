@@ -1,19 +1,20 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/connect.dart';
 import 'package:get/get_utils/src/platform/platform.dart';
-import 'package:grocery_app/api/api_client.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/auth/domain/models/signup_body_model.dart';
-import 'package:grocery_app/features/auth/domain/models/social_log_in_body.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/auth_repository_interface.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/module_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/signup_body_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/social_log_in_body.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/auth_repository_interface.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class AuthRepository implements AuthRepositoryInterface {
   final ApiClient apiClient;
@@ -25,19 +26,25 @@ class AuthRepository implements AuthRepositoryInterface {
     return sharedPreferences.getBool(AppConstants.notification) ?? true;
   }
 
-  @override
+/*  @override
   Future<ResponseModel> registration(SignUpBodyModel signUpBody) async {
-    Response response = await apiClient.postData(
-        AppConstants.registerUri, signUpBody.toJson(),
-        handleError: false);
+    Response response = await apiClient.postData(AppConstants.registerUri, signUpBody.toJson(), handleError: false);
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["token"]);
     } else {
       return ResponseModel(false, response.statusText);
     }
-  }
+  }*/
 
   @override
+  Future<Response> registration(SignUpBodyModel signUpBody) async {
+    log("the body ${signUpBody}");
+    return await apiClient.postData(
+        AppConstants.registerUri, signUpBody.toJson(),
+        handleError: false);
+  }
+
+/*  @override
   Future<Response> login({String? phone, String? password}) async {
     String guestId = getSharedPrefGuestId();
     String? deviceToken = await saveDeviceToken();
@@ -46,8 +53,52 @@ class AuthRepository implements AuthRepositoryInterface {
       "password": password!,
       "cm_firebase_token": deviceToken!,
     };
+    if(guestId.isNotEmpty) {
+      data.addAll({"guest_id": guestId});
+    }
+    return await apiClient.postData(AppConstants.loginUri, data, handleError: false);
+  }*/
+
+  @override
+  Future<Response> login(
+      {required String emailOrPhone,
+      required String password,
+      required String loginType,
+      required String fieldType,
+      bool alreadyInApp = false}) async {
+    String guestId = getSharedPrefGuestId();
+    Map<String, String> data = {
+      "phone": emailOrPhone,
+      "password": password,
+      "login_type": loginType,
+      "field_type": fieldType,
+    };
     if (guestId.isNotEmpty) {
       data.addAll({"guest_id": guestId});
+    }
+    return await apiClient.postData(AppConstants.loginUri, data,
+        handleError: false);
+  }
+
+  @override
+  Future<Response> otpLogin(
+      {required String phone,
+      required String otp,
+      required String loginType,
+      required String verified}) async {
+    String guestId = getSharedPrefGuestId();
+    Map<String, String> data = {
+      "phone": phone,
+      "login_type": loginType,
+    };
+    if (guestId.isNotEmpty) {
+      data.addAll({"guest_id": guestId});
+    }
+    if (otp.isNotEmpty) {
+      data.addAll({"otp": otp});
+    }
+    if (verified.isNotEmpty) {
+      data.addAll({"verified": verified});
     }
     return await apiClient.postData(AppConstants.loginUri, data,
         handleError: false);
@@ -69,24 +120,68 @@ class AuthRepository implements AuthRepositoryInterface {
   }
 
   @override
+  Future<Response> updatePersonalInfo(
+      {required String name,
+      required String? phone,
+      required String loginType,
+      required String? email,
+      required String? referCode}) async {
+    Map<String, String> data = {
+      "login_type": loginType,
+      "name": name,
+      "ref_code": referCode ?? '',
+    };
+    if (phone != null && phone.isNotEmpty) {
+      data.addAll({"phone": phone});
+    }
+    if (email != null && email.isNotEmpty) {
+      data.addAll({"email": email});
+    }
+    log("the data ${data}");
+    return await apiClient.postData(AppConstants.personalInformationUri, data,
+        handleError: false);
+  }
+
+/*  @override
+  Future<Response> loginWithSocialMedia(SocialLogInBody socialLogInBody, int timeout) async {
+    return await apiClient.postData(AppConstants.socialLoginUri, socialLogInBody.toJson(), timeout: timeout);
+  }*/
+
+  @override
   Future<Response> loginWithSocialMedia(
-      SocialLogInBody socialLogInBody, int timeout) async {
-    return await apiClient.postData(
-        AppConstants.socialLoginUri, socialLogInBody.toJson(),
-        timeout: timeout);
+      SocialLogInBody socialLogInModel) async {
+    String guestId = getSharedPrefGuestId();
+    Map<String, dynamic> data = socialLogInModel.toJson();
+    if (guestId.isNotEmpty) {
+      data.addAll({"guest_id": guestId});
+    }
+    return await apiClient.postData(AppConstants.loginUri, data);
   }
 
-  @override
-  Future<Response> registerWithSocialMedia(
-      SocialLogInBody socialLogInBody) async {
-    return await apiClient.postData(
-        AppConstants.socialRegisterUri, socialLogInBody.toJson());
-  }
-
-  @override
+/*  @override
   Future<bool> saveUserToken(String token) async {
     apiClient.token = token;
-    if (sharedPreferences.getString(AppConstants.userAddress) != null) {
+    if(sharedPreferences.getString(AppConstants.userAddress) != null){
+      AddressModel? addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+      apiClient.updateHeader(
+        token, addressModel.zoneIds, addressModel.areaIds, sharedPreferences.getString(AppConstants.languageCode),
+         ModuleHelper.getModule()?.id, addressModel.latitude, addressModel.longitude,
+      );
+    }else{
+      apiClient.updateHeader(
+          token, null, null, sharedPreferences.getString(AppConstants.languageCode),
+          ModuleHelper.getModule()?.id,
+          null, null
+      );
+    }
+    return await sharedPreferences.setString(AppConstants.token, token);
+  }*/
+
+  @override
+  Future<bool> saveUserToken(String token, {bool alreadyInApp = false}) async {
+    apiClient.token = token;
+    if (alreadyInApp &&
+        sharedPreferences.getString(AppConstants.userAddress) != null) {
       AddressModel? addressModel = AddressModel.fromJson(
           jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
       apiClient.updateHeader(
@@ -199,14 +294,16 @@ class AuthRepository implements AuthRepositoryInterface {
   }
 
   @override
-  Future<bool> clearSharedData() async {
+  Future<bool> clearSharedData({bool removeToken = true}) async {
     if (!GetPlatform.isWeb) {
       FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
       FirebaseMessaging.instance.unsubscribeFromTopic(
           'zone_${AddressHelper.getUserAddressFromSharedPref()!.zoneId}_customer');
-      apiClient.postData(
-          AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'},
-          handleError: false);
+      if (removeToken) {
+        apiClient.postData(
+            AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'},
+            handleError: false);
+      }
     }
     sharedPreferences.remove(AppConstants.token);
     sharedPreferences.remove(AppConstants.guestId);

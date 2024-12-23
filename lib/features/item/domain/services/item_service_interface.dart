@@ -1,16 +1,19 @@
-import 'package:grocery_app/features/item/domain/models/basic_medicine_model.dart';
-import 'package:grocery_app/features/item/domain/models/common_condition_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_medicine_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/common_condition_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
 
 abstract class ItemServiceInterface {
-  Future<List<Item>?> getPopularItemList(String type);
-  Future<ItemModel?> getReviewedItemList(String type);
-  Future<ItemModel?> getFeaturedCategoriesItemList();
-  Future<List<Item>?> getRecommendedItemList(String type);
-  Future<List<Item>?> getDiscountedItemList(String type);
+  Future<List<Item>?> getPopularItemList(String type, DataSourceEnum? source);
+  Future<ItemModel?> getReviewedItemList(String type, DataSourceEnum? source);
+  Future<ItemModel?> getFeaturedCategoriesItemList(DataSourceEnum? source);
+  Future<List<Item>?> getRecommendedItemList(
+      String type, DataSourceEnum? source);
+  Future<List<Item>?> getDiscountedItemList(
+      String type, DataSourceEnum? source);
   Future<Item?> getItemDetails(int? itemID);
-  Future<BasicMedicineModel?> getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source);
   Future<List<CommonConditionModel>?> getCommonConditions();
   Future<List<Item>?> getConditionsWiseItems(int id);
   List<bool> initializeCartAddonActiveList(
@@ -29,8 +32,8 @@ abstract class ItemServiceInterface {
   Future<String> prepareVariationType(
       List<ChoiceOptions>? choiceOptions, List<int>? variationIndex);
   int setAddOnQuantity(bool isIncrement, int addOnQty);
-  int setQuantity(bool isIncrement, bool moduleStock, int? stock, int qty,
-      int? quantityLimit,
+  Future<int> setQuantity(bool isIncrement, bool moduleStock, int? stock,
+      int qty, int? quantityLimit,
       {bool getxSnackBar = false});
   List<List<bool?>> setNewCartVariationIndex(
       int index,

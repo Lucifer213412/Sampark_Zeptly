@@ -1,11 +1,19 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/banner/domain/models/banner_model.dart';
-import 'package:grocery_app/features/banner/domain/models/others_banner_model.dart';
-import 'package:grocery_app/features/banner/domain/models/promotional_banner_model.dart';
-import 'package:grocery_app/features/banner/domain/repositories/banner_repository_interface.dart';
-import 'package:grocery_app/helper/header_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/api/local_client.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/others_banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/promotional_banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/repositories/banner_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/db_helper.dart';
+import 'package:zapitly_store_at_door/helper/header_helper.dart';
+import 'package:zapitly_store_at_door/local/cache_response.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:drift/drift.dart' as drift;
 
 class BannerRepository implements BannerRepositoryInterface {
   final ApiClient apiClient;
@@ -18,9 +26,10 @@ class BannerRepository implements BannerRepositoryInterface {
       bool isTaxiBanner = false,
       bool isFeaturedBanner = false,
       bool isParcelOtherBanner = false,
-      bool isPromotionalBanner = false}) async {
+      bool isPromotionalBanner = false,
+      DataSourceEnum? source}) async {
     if (isBanner) {
-      return await _getBannerList();
+      return await _getBannerList(source: source!);
     } else if (isTaxiBanner) {
       return await _getTaxiBannerList();
     } else if (isFeaturedBanner) {
@@ -32,12 +41,28 @@ class BannerRepository implements BannerRepositoryInterface {
     }
   }
 
-  Future<BannerModel?> _getBannerList() async {
+  Future<BannerModel?> _getBannerList({required DataSourceEnum source}) async {
     BannerModel? bannerModel;
-    Response response = await apiClient.getData(AppConstants.bannerUri);
-    if (response.statusCode == 200) {
-      bannerModel = BannerModel.fromJson(response.body);
+    String cacheId =
+        '${AppConstants.bannerUri}-${Get.find<SplashController>().module!.id!}';
+
+    print('======source is: $source');
+    switch (source) {
+      case DataSourceEnum.client:
+        Response response = await apiClient.getData(AppConstants.bannerUri);
+        if (response.statusCode == 200) {
+          bannerModel = BannerModel.fromJson(response.body);
+          LocalClient.organize(source, cacheId, jsonEncode(response.body),
+              apiClient.getHeader());
+        }
+      case DataSourceEnum.local:
+        String? cacheResponseData =
+            await LocalClient.organize(source, cacheId, null, null);
+        if (cacheResponseData != null) {
+          bannerModel = BannerModel.fromJson(jsonDecode(cacheResponseData));
+        }
     }
+
     return bannerModel;
   }
 
@@ -75,7 +100,7 @@ class BannerRepository implements BannerRepositoryInterface {
     PromotionalBanner? promotionalBanner;
     Response response =
         await apiClient.getData(AppConstants.promotionalBannerUri);
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 && response.body is Map) {
       promotionalBanner = PromotionalBanner.fromJson(response.body);
     }
     return promotionalBanner;

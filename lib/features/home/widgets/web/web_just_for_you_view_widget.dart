@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/item/controllers/campaign_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/hover/on_hover.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebJustForYouViewWidget extends StatefulWidget {
   const WebJustForYouViewWidget({super.key});
@@ -98,38 +99,41 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
                                           ? Dimensions.paddingSizeDefault
                                           : 0,
                                 ),
-                                child: OnHover(
-                                  isItem: true,
-                                  child: InkWell(
-                                    hoverColor: Colors.transparent,
-                                    onTap: () => Get.find<ItemController>()
-                                        .navigateToItemPage(
-                                            campaignController
-                                                .itemCampaignList![index],
-                                            context,
-                                            isCampaign: true),
-                                    child: Container(
-                                      height: 185,
-                                      width: 185,
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).cardColor,
-                                        borderRadius: BorderRadius.circular(
-                                            Dimensions.radiusDefault),
-                                      ),
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(
-                                            Dimensions.radiusDefault),
-                                        child: CustomImage(
-                                          image:
-                                              '${campaignController.itemCampaignList![index].imageFullUrl}',
-                                          fit: BoxFit.cover,
-                                          height: 185,
-                                          width: 185,
+                                child: TextHover(builder: (hovered) {
+                                  return OnHover(
+                                    isItem: true,
+                                    child: InkWell(
+                                      hoverColor: Colors.transparent,
+                                      onTap: () => Get.find<ItemController>()
+                                          .navigateToItemPage(
+                                              campaignController
+                                                  .itemCampaignList![index],
+                                              context,
+                                              isCampaign: true),
+                                      child: Container(
+                                        height: 185,
+                                        width: 185,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).cardColor,
+                                          borderRadius: BorderRadius.circular(
+                                              Dimensions.radiusDefault),
+                                        ),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                              Dimensions.radiusDefault),
+                                          child: CustomImage(
+                                            isHovered: hovered,
+                                            image:
+                                                '${campaignController.itemCampaignList![index].imageFullUrl}',
+                                            fit: BoxFit.cover,
+                                            height: 185,
+                                            width: 185,
+                                          ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ),
+                                  );
+                                }),
                               );
                             },
                           ),

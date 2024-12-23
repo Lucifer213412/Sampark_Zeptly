@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/widgets/filter_view.dart';
-import 'package:grocery_app/features/home/widgets/store_filter_button_widget.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/filter_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/store_filter_button_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class AllStoreFilterWidget extends StatelessWidget {
   const AllStoreFilterWidget({
@@ -75,8 +75,8 @@ class AllStoreFilterWidget extends StatelessWidget {
                           Flexible(
                             child: Text(
                               '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants_near_you'.tr : 'stores_near_you'.tr}',
-                              // '${storeController.storeModel != null ? storeController.storeModel!.totalSize : 0} ${'restaurants_near_you'.tr}',
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: robotoRegular.copyWith(
                                   color: Theme.of(context).disabledColor,
                                   fontSize: Dimensions.fontSizeSmall),
@@ -95,42 +95,46 @@ class AllStoreFilterWidget extends StatelessWidget {
   Widget filter(BuildContext context, StoreController storeController) {
     return SizedBox(
       height: ResponsiveHelper.isDesktop(context) ? 40 : 30,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        shrinkWrap: true,
-        children: [
-          ResponsiveHelper.isDesktop(context)
-              ? const SizedBox()
-              : FilterView(storeController: storeController),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-          StoreFilterButtonWidget(
-            buttonText: 'all'.tr,
-            onTap: () => storeController.setStoreType('all'),
-            isSelected: storeController.storeType == 'all',
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-          StoreFilterButtonWidget(
-            buttonText: 'newly_joined'.tr,
-            onTap: () => storeController.setStoreType('newly_joined'),
-            isSelected: storeController.storeType == 'newly_joined',
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-          StoreFilterButtonWidget(
-            buttonText: 'popular'.tr,
-            onTap: () => storeController.setStoreType('popular'),
-            isSelected: storeController.storeType == 'popular',
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-          StoreFilterButtonWidget(
-            buttonText: 'top_rated'.tr,
-            onTap: () => storeController.setStoreType('top_rated'),
-            isSelected: storeController.storeType == 'top_rated',
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-          ResponsiveHelper.isDesktop(context)
-              ? FilterView(storeController: storeController)
-              : const SizedBox(),
-        ],
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: ListView(
+          scrollDirection: Axis.horizontal,
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          children: [
+            ResponsiveHelper.isDesktop(context)
+                ? const SizedBox()
+                : FilterView(storeController: storeController),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+            StoreFilterButtonWidget(
+              buttonText: 'all'.tr,
+              onTap: () => storeController.setStoreType('all'),
+              isSelected: storeController.storeType == 'all',
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+            StoreFilterButtonWidget(
+              buttonText: 'newly_joined'.tr,
+              onTap: () => storeController.setStoreType('newly_joined'),
+              isSelected: storeController.storeType == 'newly_joined',
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+            StoreFilterButtonWidget(
+              buttonText: 'popular'.tr,
+              onTap: () => storeController.setStoreType('popular'),
+              isSelected: storeController.storeType == 'popular',
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+            StoreFilterButtonWidget(
+              buttonText: 'top_rated'.tr,
+              onTap: () => storeController.setStoreType('top_rated'),
+              isSelected: storeController.storeType == 'top_rated',
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+            ResponsiveHelper.isDesktop(context)
+                ? FilterView(storeController: storeController)
+                : const SizedBox(),
+          ],
+        ),
       ),
     );
   }

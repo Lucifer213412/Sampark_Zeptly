@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/profile/domain/models/userinfo_model.dart';
-import 'package:grocery_app/features/profile/domain/repositories/profile_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/profile/domain/models/update_profile_response_model.dart';
+import 'package:zapitly_store_at_door/features/profile/domain/models/update_user_model.dart';
+import 'package:zapitly_store_at_door/features/profile/domain/models/userinfo_model.dart';
+import 'package:zapitly_store_at_door/features/profile/domain/repositories/profile_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class ProfileRepository implements ProfileRepositoryInterface {
   final ApiClient apiClient;
@@ -20,9 +22,8 @@ class ProfileRepository implements ProfileRepositoryInterface {
     return userInfoModel;
   }
 
-  @override
-  Future<ResponseModel> updateProfile(
-      UserInfoModel userInfoModel, XFile? data, String token) async {
+/*  @override
+  Future<ResponseModel> updateProfile(UserInfoModel userInfoModel, XFile? data, String token) async {
     ResponseModel responseModel;
     Map<String, String> body = {
       'f_name': userInfoModel.fName!,
@@ -30,18 +31,45 @@ class ProfileRepository implements ProfileRepositoryInterface {
       'email': userInfoModel.email!,
     };
 
-    Response response = await apiClient.postMultipartData(
-        AppConstants.updateProfileUri, body, [MultipartBody('image', data)],
-        handleError: false);
+    Response response = await apiClient.postMultipartData(AppConstants.updateProfileUri, body, [MultipartBody('image', data)], handleError: false);
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.bodyString);
     } else {
       responseModel = ResponseModel(false, response.statusText);
     }
     return responseModel;
-  }
+  }*/
 
   @override
+  Future<ResponseModel> updateProfile(
+      UpdateUserModel userInfoModel, XFile? data, String token) async {
+    ResponseModel responseModel;
+    Response response = await apiClient.postMultipartData(
+        AppConstants.updateProfileUri,
+        userInfoModel.toJson(),
+        [MultipartBody('image', data)],
+        handleError: false);
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(
+        true,
+        response.body['message'],
+        updateProfileResponseModel: response.body['verification_on'] != null
+            ? UpdateProfileResponseModel.fromJson(response.body)
+            : null,
+      );
+    } else {
+      responseModel = ResponseModel(
+        false,
+        response.statusText,
+        updateProfileResponseModel: response.body['verification_on'] != null
+            ? UpdateProfileResponseModel.fromJson(response.body)
+            : null,
+      );
+    }
+    return responseModel;
+  }
+
+/*  @override
   Future<ResponseModel> changePassword(UserInfoModel userInfoModel) async {
     ResponseModel responseModel;
     Map<String, dynamic> body = {
@@ -50,28 +78,54 @@ class ProfileRepository implements ProfileRepositoryInterface {
       'email': userInfoModel.email,
       'password': userInfoModel.password,
     };
-    Response response = await apiClient
-        .postData(AppConstants.updateProfileUri, body, handleError: false);
+    Response response = await apiClient.postData(AppConstants.updateProfileUri, body, handleError: false);
     if (response.statusCode == 200) {
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
       responseModel = ResponseModel(false, response.statusText);
     }
     return responseModel;
-  }
+  }*/
 
   @override
-  Future<ResponseModel> delete(int? id) async {
+  Future<ResponseModel> changePassword(UserInfoModel userInfoModel) async {
     ResponseModel responseModel;
+    Map<String, dynamic> data = {
+      // 'f_name': '${userInfoModel.fName}',
+      // 'l_name': '${userInfoModel.lName}',
+      'name': '${userInfoModel.fName}',
+      'email': userInfoModel.email,
+      'password': userInfoModel.password,
+      'phone': userInfoModel.phone,
+      'button_type': 'change_password'
+    };
     Response response = await apiClient
-        .deleteData(AppConstants.customerRemoveUri, handleError: false);
+        .postData(AppConstants.updateProfileUri, data, handleError: false);
     if (response.statusCode == 200) {
-      responseModel =
-          ResponseModel(true, 'your_account_remove_successfully'.tr);
+      String? message = response.body["message"];
+      responseModel = ResponseModel(true, message);
     } else {
       responseModel = ResponseModel(false, response.statusText);
     }
     return responseModel;
+  }
+
+/*  @override
+  Future<ResponseModel> delete(int? id) async {
+    ResponseModel responseModel;
+    Response response = await apiClient.deleteData(AppConstants.customerRemoveUri, handleError: false);
+    if (response.statusCode == 200) {
+      responseModel = ResponseModel(true, 'your_account_remove_successfully'.tr);
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    return responseModel;
+  }*/
+
+  @override
+  Future<Response> delete(int? id) async {
+    return await apiClient
+        .postData(AppConstants.customerRemoveUri, {"_method": "delete"});
   }
 
   @override

@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/payment/widgets/offline_payment_button.dart';
-import 'package:grocery_app/features/checkout/widgets/payment_button_new.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/payment/widgets/offline_payment_button.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_button_new.dart';
 
 class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isCashOnDeliveryActive;
@@ -47,6 +47,9 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   void initState() {
     super.initState();
 
+    print(
+        '=====digital payments : ${Get.find<SplashController>().configModel!.activePaymentMethodList!}');
+
     if (!AuthHelper.isGuestLoggedIn()) {
       double walletBalance =
           Get.find<ProfileController>().userInfoModel!.walletBalance!;
@@ -74,6 +77,9 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         }
       }
     }
+
+    print(
+        '=====check: ${widget.storeId == null} && ${widget.isDigitalPaymentActive} && ${notHideDigital}');
   }
 
   @override

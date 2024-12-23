@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class FilterView extends StatelessWidget {
   final StoreController storeController;
@@ -12,6 +12,7 @@ class FilterView extends StatelessWidget {
   Widget build(BuildContext context) {
     return storeController.storeModel != null
         ? PopupMenuButton(
+            padding: EdgeInsets.zero,
             itemBuilder: (context) {
               return [
                 PopupMenuItem(
@@ -46,14 +47,13 @@ class FilterView extends StatelessWidget {
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
             child: Padding(
-              padding: const EdgeInsets.symmetric(
-                  horizontal: Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.symmetric(horizontal: 0),
               child: Container(
                 height: 40,
                 width: 40,
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   border: Border.all(color: Theme.of(context).primaryColor),
                 ),
                 child: Icon(Icons.filter_list,
@@ -63,14 +63,13 @@ class FilterView extends StatelessWidget {
             onSelected: (dynamic value) => storeController.setFilterType(value),
           )
         : Padding(
-            padding: const EdgeInsets.symmetric(
-                horizontal: Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.symmetric(horizontal: 0),
             child: Container(
               height: 40,
               width: 40,
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 border: Border.all(color: Theme.of(context).disabledColor),
               ),
               child: Icon(Icons.filter_list,

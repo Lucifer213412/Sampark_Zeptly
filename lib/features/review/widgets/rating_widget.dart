@@ -1,10 +1,10 @@
-import 'package:grocery_app/common/widgets/rating_bar.dart';
-import 'package:grocery_app/features/review/widgets/rating_progress_widget.dart';
-import 'package:grocery_app/features/review/widgets/total_rating_review_view_widget.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/rating_progress_widget.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/total_rating_review_view_widget.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:flutter/material.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class RatingWidget extends StatelessWidget {
   final double? averageRating;

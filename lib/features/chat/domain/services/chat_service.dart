@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:image_compression_flutter/image_compression_flutter.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/chat/domain/models/conversation_model.dart';
-import 'package:grocery_app/features/chat/domain/repositories/chat_repository_interface.dart';
-import 'package:grocery_app/features/chat/domain/services/chat_service_interface.dart';
-import 'package:grocery_app/features/chat/enums/user_type_enum.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/conversation_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/repositories/chat_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/services/chat_service_interface.dart';
+import 'package:zapitly_store_at_door/features/chat/enums/user_type_enum.dart';
 
 class ChatService implements ChatServiceInterface {
   final ChatRepositoryInterface chatRepositoryInterface;
@@ -31,10 +31,15 @@ class ChatService implements ChatServiceInterface {
   }
 
   @override
-  Future<Response> sendMessage(String message, List<MultipartBody> images,
-      int? userID, String userType, int? conversationID) async {
+  Future<Response> sendMessage(
+      String message,
+      String orderId,
+      List<MultipartBody> images,
+      int? userID,
+      String userType,
+      int? conversationID) async {
     return await chatRepositoryInterface.sendMessage(
-        message, images, userID, userType, conversationID);
+        message, orderId, images, userID, userType, conversationID);
   }
 
   @override
@@ -80,25 +85,17 @@ class ChatService implements ChatServiceInterface {
     return index0;
   }
 
-  @override
-  Future<XFile> compressImage(XFile file) async {
-    final ImageFile input =
-        ImageFile(filePath: file.path, rawBytes: await file.readAsBytes());
-    final Configuration config = Configuration(
-      outputType: ImageOutputType.webpThenPng,
-      useJpgPngNativeCompressor: false,
-      quality: (input.sizeInBytes / 1048576) < 2
-          ? 50
-          : (input.sizeInBytes / 1048576) < 5
-              ? 30
-              : (input.sizeInBytes / 1048576) < 10
-                  ? 2
-                  : 1,
-    );
-    final ImageFile output = await compressor
-        .compress(ImageFileConfiguration(input: input, config: config));
-    return XFile.fromData(output.rawBytes);
-  }
+  // @override
+  // Future<XFile> compressImage(XFile file) async {
+  //   final ImageFile input = ImageFile(filePath: file.path, rawBytes: await file.readAsBytes());
+  //   final Configuration config = Configuration(
+  //     outputType: ImageOutputType.webpThenPng,
+  //     useJpgPngNativeCompressor: false,
+  //     quality: (input.sizeInBytes/1048576) < 2 ? 50 : (input.sizeInBytes/1048576) < 5 ? 30 : (input.sizeInBytes/1048576) < 10 ? 2 : 1,
+  //   );
+  //   final ImageFile output = await compressor.compress(ImageFileConfiguration(input: input, config: config));
+  //   return XFile.fromData(output.rawBytes);
+  // }
 
   @override
   List<MultipartBody> processMultipartBody(List<XFile> chatImage) {

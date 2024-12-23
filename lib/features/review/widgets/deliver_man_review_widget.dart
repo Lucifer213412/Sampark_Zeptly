@@ -1,13 +1,13 @@
-import 'package:grocery_app/features/review/domain/models/review_body_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/review/controllers/review_controller.dart';
-import 'package:grocery_app/features/review/widgets/delivery_man_widget.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/my_text_field.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_body_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/review/controllers/review_controller.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/delivery_man_widget.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/my_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

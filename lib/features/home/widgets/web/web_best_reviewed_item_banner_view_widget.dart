@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 
 class WebStoreWiseBannerViewWidget extends StatelessWidget {
   const WebStoreWiseBannerViewWidget({super.key});

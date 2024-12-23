@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/home/domain/models/cashback_model.dart';
-import 'package:grocery_app/features/home/domain/repositories/home_repository_interface.dart';
-import 'package:grocery_app/features/home/domain/services/home_service_interface.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/cashback_model.dart';
+import 'package:zapitly_store_at_door/features/home/domain/repositories/home_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/home/domain/services/home_service_interface.dart';
 
 class HomeService implements HomeServiceInterface {
   final HomeRepositoryInterface homeRepositoryInterface;

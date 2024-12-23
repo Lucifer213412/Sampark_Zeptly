@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 
 class WebRecommendedStoreView extends StatelessWidget {
   const WebRecommendedStoreView({super.key});
@@ -79,27 +80,30 @@ class WebRecommendedStoreView extends StatelessWidget {
                                       fromModule: false),
                                 );
                               },
-                              child: Container(
-                                padding: const EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context)
-                                      .primaryColor
-                                      .withOpacity(0.15),
-                                  borderRadius: BorderRadius.circular(
-                                      Dimensions.radiusDefault),
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                      Dimensions.radiusDefault),
-                                  child: CustomImage(
-                                    image:
-                                        '${storeController.recommendedStoreList![index].logoFullUrl}',
-                                    fit: BoxFit.cover,
-                                    height: 60,
-                                    width: double.infinity,
+                              child: TextHover(builder: (hovered) {
+                                return Container(
+                                  padding: const EdgeInsets.all(2),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context)
+                                        .primaryColor
+                                        .withOpacity(0.15),
+                                    borderRadius: BorderRadius.circular(
+                                        Dimensions.radiusDefault),
                                   ),
-                                ),
-                              ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                        Dimensions.radiusDefault),
+                                    child: CustomImage(
+                                      isHovered: hovered,
+                                      image:
+                                          '${storeController.recommendedStoreList![index].logoFullUrl}',
+                                      fit: BoxFit.cover,
+                                      height: 60,
+                                      width: double.infinity,
+                                    ),
+                                  ),
+                                );
+                              }),
                             );
                           },
                         )
@@ -115,14 +119,13 @@ class WebRecommendedStoreView extends StatelessWidget {
                 ),
               ]),
             )
-          : WebRecommendedStoreShimmerView(isFood: isFood);
+          : const WebRecommendedStoreShimmerView();
     });
   }
 }
 
 class WebRecommendedStoreShimmerView extends StatelessWidget {
-  final bool isFood;
-  const WebRecommendedStoreShimmerView({super.key, required this.isFood});
+  const WebRecommendedStoreShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -131,16 +134,23 @@ class WebRecommendedStoreShimmerView extends StatelessWidget {
       enabled: true,
       child: Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         width: Get.width,
         height: 302,
         decoration: BoxDecoration(
-          color: Colors.grey[300],
+          color: Theme.of(context).shadowColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
-        /*child: Column(children: [
-          Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        child: Column(children: [
+          Container(
+            height: 20,
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+          ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
-
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
@@ -163,15 +173,16 @@ class WebRecommendedStoreShimmerView extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Theme.of(context).shadowColor,
+                      borderRadius:
+                          BorderRadius.circular(Dimensions.radiusDefault),
                     ),
                   ),
                 );
               },
             ),
           ),
-        ]),*/
+        ]),
       ),
     );
   }

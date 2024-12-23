@@ -1,19 +1,19 @@
-import 'package:grocery_app/features/grocery_list/screens/add_grocery_list_screen.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/add_grocery_screen.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -395,27 +395,31 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                               color: textColor)),
                     ])
                   : const SizedBox(),
-              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-              InkWell(
-                onTap: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (context) => GroceryOrderScreen(
-                                storeId:
-                                    store != null ? store!.id.toString() : "",
-                              )));
-                },
-                child: Column(children: [
-                  Icon(Icons.list_alt_outlined,
-                      color: Theme.of(context).primaryColor, size: 20),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text('List',
-                      style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeSmall,
-                          color: textColor)),
-                ]),
-              ),
+              const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+              // const sizedBox
+              AuthHelper.isLoggedIn()
+                  ? InkWell(
+                      onTap: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => GroceryOrderScreen(
+                                      storeId: store != null
+                                          ? store!.id.toString()
+                                          : "",
+                                    )));
+                      },
+                      child: Column(children: [
+                        Icon(Icons.list_alt_outlined,
+                            color: Theme.of(context).primaryColor, size: 20),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                        Text('List',
+                            style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: textColor)),
+                      ]),
+                    )
+                  : SizedBox(),
               const Expanded(child: SizedBox()),
             ]),
     ]);

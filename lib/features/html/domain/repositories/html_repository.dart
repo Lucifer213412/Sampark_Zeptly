@@ -1,9 +1,9 @@
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/util/html_type.dart';
-import 'package:grocery_app/features/html/domain/repositories/html_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/html_type.dart';
+import 'package:zapitly_store_at_door/features/html/domain/repositories/html_repository_interface.dart';
 
 class HtmlRepository implements HtmlRepositoryInterface {
   final ApiClient apiClient;

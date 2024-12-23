@@ -1,25 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/language/widgets/language_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/menu/widgets/portion_widget.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/language/widgets/language_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/menu/widgets/portion_widget.dart';
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -68,48 +69,76 @@ class _MenuScreenState extends State<MenuScreen> {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          isLoggedIn
-                              ? '${profileController.userInfoModel?.fName} ${profileController.userInfoModel?.lName ?? ''}'
-                              : 'guest_user'.tr,
-                          style: robotoBold.copyWith(
-                              fontSize: Dimensions.fontSizeExtraLarge,
-                              color: Theme.of(context).cardColor),
-                        ),
-                        const SizedBox(
-                            height: Dimensions.paddingSizeExtraSmall),
-                        isLoggedIn
-                            ? Text(
-                                profileController.userInfoModel != null
-                                    ? DateConverter.containTAndZToUTCFormat(
-                                        profileController
-                                            .userInfoModel!.createdAt!)
-                                    : '',
-                                style: robotoMedium.copyWith(
-                                    fontSize: Dimensions.fontSizeSmall,
-                                    color: Theme.of(context).cardColor),
-                              )
-                            : InkWell(
-                                onTap: () async {
-                                  if (!ResponsiveHelper.isDesktop(context)) {
-                                    await Get.toNamed(
-                                        RouteHelper.getSignInRoute(
-                                            Get.currentRoute));
-                                    if (AuthHelper.isLoggedIn()) {
-                                      profileController.getUserInfo();
-                                    }
-                                  } else {
-                                    Get.dialog(const SignInScreen(
-                                        exitFromApp: true, backFromThis: true));
-                                  }
-                                },
-                                child: Text(
-                                  'login_to_view_all_feature'.tr,
-                                  style: robotoMedium.copyWith(
-                                      fontSize: Dimensions.fontSizeSmall,
-                                      color: Theme.of(context).cardColor),
+                        isLoggedIn && profileController.userInfoModel == null
+                            ? Shimmer(
+                                child: Container(
+                                  height: 15,
+                                  width: 150,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
                                 ),
+                              )
+                            : Text(
+                                isLoggedIn
+                                    ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
+                                    : 'guest_user'.tr,
+                                style: robotoBold.copyWith(
+                                    fontSize: Dimensions.fontSizeExtraLarge,
+                                    color: Theme.of(context).cardColor),
                               ),
+                        SizedBox(
+                            height: isLoggedIn &&
+                                    profileController.userInfoModel == null
+                                ? Dimensions.paddingSizeSmall
+                                : Dimensions.paddingSizeExtraSmall),
+                        isLoggedIn && profileController.userInfoModel == null
+                            ? Shimmer(
+                                child: Container(
+                                  height: 15,
+                                  width: 100,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor,
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                ),
+                              )
+                            : isLoggedIn
+                                ? Text(
+                                    profileController.userInfoModel != null
+                                        ? DateConverter.containTAndZToUTCFormat(
+                                            profileController
+                                                .userInfoModel!.createdAt!)
+                                        : '',
+                                    style: robotoMedium.copyWith(
+                                        fontSize: Dimensions.fontSizeSmall,
+                                        color: Theme.of(context).cardColor),
+                                  )
+                                : InkWell(
+                                    onTap: () async {
+                                      if (!ResponsiveHelper.isDesktop(
+                                          context)) {
+                                        await Get.toNamed(
+                                            RouteHelper.getSignInRoute(
+                                                Get.currentRoute));
+                                        if (AuthHelper.isLoggedIn()) {
+                                          profileController.getUserInfo();
+                                        }
+                                      } else {
+                                        Get.dialog(const Center(
+                                            child: AuthDialogWidget(
+                                                exitFromApp: true,
+                                                backFromThis: true)));
+                                      }
+                                    },
+                                    child: Text(
+                                      'login_to_view_all_feature'.tr,
+                                      style: robotoMedium.copyWith(
+                                          fontSize: Dimensions.fontSizeSmall,
+                                          color: Theme.of(context).cardColor),
+                                    ),
+                                  ),
                       ]),
                 ),
               ]),

@@ -2,29 +2,30 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/features/coupon/controllers/coupon_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/store/domain/models/cart_suggested_item_model.dart';
-import 'package:grocery_app/features/category/domain/models/category_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/recommended_product_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_banner_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/cart_suggested_item_model.dart';
+import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/recommended_product_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_banner_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/store/domain/services/store_service_interface.dart';
-import 'package:grocery_app/helper/module_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/store/domain/services/store_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class StoreController extends GetxController implements GetxService {
   final StoreServiceInterface storeServiceInterface;
@@ -38,6 +39,9 @@ class StoreController extends GetxController implements GetxService {
 
   List<Store>? _latestStoreList;
   List<Store>? get latestStoreList => _latestStoreList;
+
+  List<Store>? _topOfferStoreList;
+  List<Store>? get topOfferStoreList => _topOfferStoreList;
 
   List<Store>? _featuredStoreList;
   List<Store>? get featuredStoreList => _featuredStoreList;
@@ -196,13 +200,28 @@ class StoreController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getStoreList(int offset, bool reload) async {
+  Future<void> getStoreList(int offset, bool reload,
+      {DataSourceEnum source = DataSourceEnum.local}) async {
     if (reload) {
       _storeModel = null;
       update();
     }
-    StoreModel? storeModel = await storeServiceInterface.getStoreList(
-        offset, _filterType, _storeType);
+    StoreModel? storeModel;
+    if (source == DataSourceEnum.local && offset == 1) {
+      storeModel = await storeServiceInterface.getStoreList(
+          offset, _filterType, _storeType,
+          source: DataSourceEnum.local);
+      _prepareStoreModel(storeModel, offset);
+      getStoreList(offset, false, source: DataSourceEnum.client);
+    } else {
+      storeModel = await storeServiceInterface.getStoreList(
+          offset, _filterType, _storeType,
+          source: DataSourceEnum.client);
+      _prepareStoreModel(storeModel, offset);
+    }
+  }
+
+  _prepareStoreModel(StoreModel? storeModel, int offset) {
     if (storeModel != null) {
       if (offset == 1) {
         _storeModel = storeModel;
@@ -230,8 +249,9 @@ class StoreController extends GetxController implements GetxService {
     _storeType = 'all';
   }
 
-  Future<void> getPopularStoreList(
-      bool reload, String type, bool notify) async {
+  Future<void> getPopularStoreList(bool reload, String type, bool notify,
+      {DataSourceEnum dataSource = DataSourceEnum.local,
+      bool fromRecall = false}) async {
     _type = type;
     if (reload) {
       _popularStoreList = null;
@@ -239,18 +259,33 @@ class StoreController extends GetxController implements GetxService {
     if (notify) {
       update();
     }
-    if (_popularStoreList == null || reload) {
-      List<Store>? popularStoreList =
-          await storeServiceInterface.getPopularStoreList(type);
-      if (popularStoreList != null) {
-        _popularStoreList = [];
-        _popularStoreList!.addAll(popularStoreList);
+    if (_popularStoreList == null || reload || fromRecall) {
+      List<Store>? popularStoreList;
+      if (dataSource == DataSourceEnum.local) {
+        popularStoreList = await storeServiceInterface.getPopularStoreList(type,
+            source: DataSourceEnum.local);
+        if (popularStoreList != null) {
+          _popularStoreList = [];
+          _popularStoreList!.addAll(popularStoreList);
+        }
+        update();
+        getPopularStoreList(false, type, notify,
+            dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        popularStoreList = await storeServiceInterface.getPopularStoreList(type,
+            source: DataSourceEnum.client);
+        if (popularStoreList != null) {
+          _popularStoreList = [];
+          _popularStoreList!.addAll(popularStoreList);
+        }
+        update();
       }
-      update();
     }
   }
 
-  Future<void> getLatestStoreList(bool reload, String type, bool notify) async {
+  Future<void> getLatestStoreList(bool reload, String type, bool notify,
+      {DataSourceEnum dataSource = DataSourceEnum.local,
+      bool fromRecall = false}) async {
     _type = type;
     if (reload) {
       _latestStoreList = null;
@@ -258,54 +293,131 @@ class StoreController extends GetxController implements GetxService {
     if (notify) {
       update();
     }
-    if (_latestStoreList == null || reload) {
-      List<Store>? latestStoreList =
-          await storeServiceInterface.getLatestStoreList(type);
-      if (latestStoreList != null) {
-        _latestStoreList = [];
-        _latestStoreList!.addAll(latestStoreList);
+    if (_latestStoreList == null || reload || fromRecall) {
+      List<Store>? latestStoreList;
+      if (dataSource == DataSourceEnum.local) {
+        latestStoreList = await storeServiceInterface.getLatestStoreList(type,
+            source: DataSourceEnum.local);
+        if (latestStoreList != null) {
+          _latestStoreList = [];
+          _latestStoreList!.addAll(latestStoreList);
+        }
+        update();
+        getLatestStoreList(false, type, notify,
+            fromRecall: true, dataSource: DataSourceEnum.client);
+      } else {
+        latestStoreList = await storeServiceInterface.getLatestStoreList(type,
+            source: DataSourceEnum.client);
+        if (latestStoreList != null) {
+          _latestStoreList = [];
+          _latestStoreList!.addAll(latestStoreList);
+        }
+        update();
       }
-      update();
     }
   }
 
-  Future<void> getFeaturedStoreList() async {
-    Response response = await storeServiceInterface.getFeaturedStoreList();
-    if (response.statusCode == 200) {
+  Future<void> getTopOfferStoreList(bool reload, bool notify,
+      {DataSourceEnum dataSource = DataSourceEnum.local,
+      bool fromRecall = false}) async {
+    if (reload) {
+      _topOfferStoreList = null;
+    }
+    if (notify) {
+      update();
+    }
+    if (_topOfferStoreList == null || reload || fromRecall) {
+      List<Store>? latestStoreList;
+      if (dataSource == DataSourceEnum.local) {
+        latestStoreList = await storeServiceInterface.getTopOfferStoreList(
+            source: DataSourceEnum.local);
+        if (latestStoreList != null) {
+          _topOfferStoreList = [];
+          _topOfferStoreList!.addAll(latestStoreList);
+        }
+        update();
+        getTopOfferStoreList(false, notify,
+            dataSource: DataSourceEnum.client, fromRecall: true);
+      } else {
+        latestStoreList = await storeServiceInterface.getTopOfferStoreList(
+            source: DataSourceEnum.client);
+        if (latestStoreList != null) {
+          _topOfferStoreList = [];
+          _topOfferStoreList!.addAll(latestStoreList);
+        }
+        update();
+      }
+    }
+  }
+
+  Future<void> getFeaturedStoreList(
+      {DataSourceEnum dataSource = DataSourceEnum.local}) async {
+    List<Store>? stores;
+    if (dataSource == DataSourceEnum.local) {
+      stores =
+          await storeServiceInterface.getFeaturedStoreList(source: dataSource);
+      _prepareFeaturedStore(stores);
+      getFeaturedStoreList(dataSource: DataSourceEnum.client);
+    } else {
+      stores =
+          await storeServiceInterface.getFeaturedStoreList(source: dataSource);
+      _prepareFeaturedStore(stores);
+    }
+  }
+
+  _prepareFeaturedStore(List<Store>? stores) {
+    if (stores != null) {
       _featuredStoreList = [];
       List<Modules> moduleList = [];
       moduleList.addAll(storeServiceInterface.moduleList());
-      response.body['stores'].forEach((store) {
+      for (Store store in stores) {
         for (var module in moduleList) {
-          if (module.id == Store.fromJson(store).moduleId) {
-            if (module.pivot!.zoneId == Store.fromJson(store).zoneId) {
-              _featuredStoreList!.add(Store.fromJson(store));
+          if (module.id == store.moduleId) {
+            if (module.pivot!.zoneId == store.zoneId) {
+              _featuredStoreList!.add(store);
             }
           }
         }
-      });
+      }
     }
     update();
   }
 
-  Future<void> getVisitAgainStoreList({bool fromModule = false}) async {
-    if (fromModule) {
+  Future<void> getVisitAgainStoreList(
+      {bool fromModule = false,
+      DataSourceEnum dataSource = DataSourceEnum.local,
+      bool fromRecall = false}) async {
+    if (fromModule && !fromRecall) {
       _visitAgainStoreList = null;
     }
-    Response response = await storeServiceInterface.getVisitAgainStoreList();
-    if (response.statusCode == 200) {
+    List<Store>? stores;
+    if (dataSource == DataSourceEnum.local) {
+      stores = await storeServiceInterface.getVisitAgainStoreList(
+          source: DataSourceEnum.local);
+      _prepareVisitAgainStore(stores);
+      getVisitAgainStoreList(
+          dataSource: DataSourceEnum.client, fromRecall: true);
+    } else {
+      stores = await storeServiceInterface.getVisitAgainStoreList(
+          source: DataSourceEnum.client);
+      _prepareVisitAgainStore(stores);
+    }
+  }
+
+  _prepareVisitAgainStore(List<Store>? stores) {
+    if (stores != null) {
       _visitAgainStoreList = [];
       List<Modules> moduleList = [];
       moduleList.addAll(storeServiceInterface.moduleList());
-      response.body.forEach((store) {
+      for (var store in stores) {
         for (var module in moduleList) {
-          if (module.id == Store.fromJson(store).moduleId) {
-            if (module.pivot!.zoneId == Store.fromJson(store).zoneId) {
-              _visitAgainStoreList!.add(Store.fromJson(store));
+          if (module.id == store.moduleId) {
+            if (module.pivot!.zoneId == store.zoneId) {
+              _visitAgainStoreList!.add(store);
             }
           }
         }
-      });
+      }
     }
     update();
   }
@@ -386,10 +498,28 @@ class StoreController extends GetxController implements GetxService {
     return _store;
   }
 
-  Future<void> getRecommendedStoreList() async {
-    _recommendedStoreList = null;
-    List<Store>? recommendedStoreList =
-        await storeServiceInterface.getRecommendedStoreList();
+  Future<void> getRecommendedStoreList(
+      {DataSourceEnum dataSource = DataSourceEnum.local,
+      bool fromRecall = false}) async {
+    if (!fromRecall) {
+      _recommendedStoreList = null;
+    }
+    List<Store>? recommendedStoreList;
+    print('=====recommanded call $dataSource');
+    if (dataSource == DataSourceEnum.local) {
+      recommendedStoreList = await storeServiceInterface
+          .getRecommendedStoreList(source: DataSourceEnum.local);
+      _prepareRecommendedStores(recommendedStoreList);
+      getRecommendedStoreList(
+          dataSource: DataSourceEnum.client, fromRecall: true);
+    } else {
+      recommendedStoreList = await storeServiceInterface
+          .getRecommendedStoreList(source: DataSourceEnum.client);
+      _prepareRecommendedStores(recommendedStoreList);
+    }
+  }
+
+  _prepareRecommendedStores(List<Store>? recommendedStoreList) {
     if (recommendedStoreList != null) {
       _recommendedStoreList = [];
       _recommendedStoreList!.addAll(recommendedStoreList);

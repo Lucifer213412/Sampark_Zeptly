@@ -1,11 +1,11 @@
 import 'package:get/get_connect/connect.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/checkout/domain/repositories/checkout_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/repositories/checkout_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class CheckoutRepository implements CheckoutRepositoryInterface {
   final ApiClient apiClient;

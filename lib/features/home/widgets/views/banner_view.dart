@@ -1,17 +1,17 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/item/domain/models/basic_campaign_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_campaign_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -37,7 +37,7 @@ class BannerView extends StatelessWidget {
               width: MediaQuery.of(context).size.width,
               height: GetPlatform.isDesktop
                   ? 500
-                  : MediaQuery.of(context).size.width * 0.45,
+                  : MediaQuery.of(context).size.width * 0.5,
               padding:
                   const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
               child: bannerList != null
@@ -50,7 +50,7 @@ class BannerView extends StatelessWidget {
                               autoPlay: true,
                               enlargeCenterPage: true,
                               disableCenter: true,
-                              viewportFraction: 0.95,
+                              viewportFraction: 0.6,
                               autoPlayInterval: const Duration(seconds: 7),
                               onPageChanged: (index, reason) {
                                 bannerController.setCurrentIndex(index, true);
@@ -126,7 +126,7 @@ class BannerView extends StatelessWidget {
                                         builder: (splashController) {
                                       return CustomImage(
                                         image: '${bannerList[index]}',
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.fill,
                                       );
                                     }),
                                   ),

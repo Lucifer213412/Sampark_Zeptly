@@ -1,8 +1,8 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/location/domain/models/prediction_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
 
 abstract class LocationServiceInterface {
   Future<Position> getPosition(LatLng? defaultLatLng, LatLng configLatLng);

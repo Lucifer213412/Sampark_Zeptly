@@ -2,42 +2,51 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/notification_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/theme/dark_theme.dart';
-import 'package:grocery_app/theme/light_theme.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/messages.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/notification_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/theme/dark_theme.dart';
+import 'package:zapitly_store_at_door/theme/light_theme.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/messages.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/home/widgets/cookies_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/cookies_view.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
+
+// import 'package:js/js.dart';
+//
+// @JS('removePreloader') // Link to the JavaScript function
+// external void removePreloader();
+//
+// void callPreloaderRemoveScript() {
+//   removePreloader();
+// }
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
   if (ResponsiveHelper.isMobilePhone()) {
     HttpOverrides.global = MyHttpOverrides();
   }
   setPathUrlStrategy();
-  WidgetsFlutterBinding.ensureInitialized();
 
-  /* ///Pass all uncaught "fatal" errors from the framework to Crashlytics
+  /*///Pass all uncaught "fatal" errors from the framework to Crashlytics
   FlutterError.onError = (errorDetails) {
     FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
   };
@@ -52,20 +61,21 @@ Future<void> main() async {
   if (GetPlatform.isWeb) {
     await Firebase.initializeApp(
         options: const FirebaseOptions(
-      apiKey: "AIzaSyDFN-73p8zKVZbA0i5DtO215XzAb-xuGSE",
-      authDomain: "ammart-8885e.firebaseapp.com",
-      projectId: "ammart-8885e",
-      storageBucket: "ammart-8885e.appspot.com",
-      messagingSenderId: "1000163153346",
-      appId: "1:1000163153346:web:4f702a4b5adbd5c906b25b",
-    ));
+            apiKey: "AIzaSyBlgBzZSOfkwBoxTLcakdjE_7Yc_6lVnR8",
+            authDomain: "zapitly.firebaseapp.com",
+            databaseURL: "https://zapitly-default-rtdb.firebaseio.com",
+            projectId: "zapitly",
+            storageBucket: "zapitly.firebasestorage.app",
+            messagingSenderId: "952969874275",
+            appId: "1:952969874275:web:6866c0b5b0499d0e06e156",
+            measurementId: "G-FE2FT61GLR"));
   } else if (GetPlatform.isAndroid) {
     await Firebase.initializeApp(
       options: const FirebaseOptions(
-        apiKey: "AIzaSyCic6Mw3RRPFcimXhwGidwhCN0tXY7HFFc",
-        appId: "1:1000163153346:android:9d8caf29b912e11606b25b",
-        messagingSenderId: "1000163153346",
-        projectId: "ammart-8885e",
+        apiKey: "AIzaSyDX-qYUdVQ_Jz6zh83Df6Hmo-au76Z2-zE",
+        appId: "1:952969874275:android:c271fab105b1f28206e156",
+        messagingSenderId: "58998209450",
+        projectId: "zapitly",
       ),
     );
   } else {
@@ -95,6 +105,7 @@ Future<void> main() async {
       version: "v15.0",
     );
   }
+
   runApp(MyApp(languages: languages, body: body));
 }
 
@@ -133,19 +144,12 @@ class _MyAppState extends State<MyApp> {
           Get.find<SplashController>().cacheModule != null) {
         Get.find<CartController>().getCartDataOnline();
       }
+
+      Get.find<SplashController>().getConfigData(
+          loadLandingData: (GetPlatform.isWeb &&
+              AddressHelper.getUserAddressFromSharedPref() == null),
+          fromMainFunction: true);
     }
-    Get.find<SplashController>()
-        .getConfigData(loadLandingData: GetPlatform.isWeb)
-        .then((bool isSuccess) async {
-      if (isSuccess) {
-        if (Get.find<AuthController>().isLoggedIn()) {
-          Get.find<AuthController>().updateToken();
-          if (Get.find<SplashController>().module != null) {
-            await Get.find<FavouriteController>().getFavouriteList();
-          }
-        }
-      }
-    });
   }
 
   @override

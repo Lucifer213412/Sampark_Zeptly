@@ -1,8 +1,8 @@
 import 'package:get/get_connect.dart';
-import 'package:grocery_app/common/models/transaction_model.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/transaction_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class LoyaltyRepository implements LoyaltyRepositoryInterface {
   final ApiClient apiClient;

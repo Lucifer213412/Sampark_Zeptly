@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/features/language/domain/models/language_model.dart';
+import 'package:zapitly_store_at_door/features/language/domain/models/language_model.dart';
 
 abstract class LanguageServiceInterface {
   bool setLTR(Locale locale);

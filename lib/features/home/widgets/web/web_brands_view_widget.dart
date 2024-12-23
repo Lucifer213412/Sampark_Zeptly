@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
-import 'package:grocery_app/features/brands/controllers/brands_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/features/brands/controllers/brands_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 
 class WebBrandsViewWidget extends StatelessWidget {
   const WebBrandsViewWidget({super.key});
@@ -53,24 +54,28 @@ class WebBrandsViewWidget extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(
                                     Dimensions.radiusDefault),
                               ),
-                              child: InkWell(
-                                onTap: () => Get.toNamed(
-                                    RouteHelper.getBrandsItemScreen(
-                                        brandsController.brandList![index].id!,
-                                        brandsController
-                                            .brandList![index].name!)),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                      Dimensions.radiusDefault),
-                                  child: CustomImage(
-                                    image:
-                                        '${brandsController.brandList![index].imageFullUrl}',
-                                    height: 100,
-                                    width: 100,
-                                    fit: BoxFit.cover,
+                              child: TextHover(builder: (hovered) {
+                                return InkWell(
+                                  onTap: () => Get.toNamed(
+                                      RouteHelper.getBrandsItemScreen(
+                                          brandsController
+                                              .brandList![index].id!,
+                                          brandsController
+                                              .brandList![index].name!)),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                        Dimensions.radiusDefault),
+                                    child: CustomImage(
+                                      isHovered: hovered,
+                                      image:
+                                          '${brandsController.brandList![index].imageFullUrl}',
+                                      height: 100,
+                                      width: 100,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
-                                ),
-                              ),
+                                );
+                              }),
                             ),
                           );
                         },

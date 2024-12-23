@@ -17,22 +17,22 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <meta name="google-signin-client_id" content="1000163153346-48ckm2uf7h70hmgn74kg1gq02sval158.apps.googleusercontent.com">
+  <meta name="google-signin-client_id" content="491987943015-agln6biv84krpnngdphj87jkko7r9lb8.apps.googleusercontent.com">
 
   <script type="text/javascript" src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js"></script>
 
-  <title>GroceryApp</title>
+  <title>Zapitly: Store at Door</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" type="text/css" href="style.css">
   <script type="application/javascript" src="/assets/packages/flutter_inappwebview_web/assets/web/web_support.js" defer></script>
-  <!--<link rel="canonical" href="https://groceryapp-web.6amtech.com/" />-->
+  <!--<link rel="canonical" href="https://6ammart-web.6amtech.com/" />-->
 
   <script>
     // The value below is injected by flutter build, do not touch.
     var serviceWorkerVersion = {{flutter_service_worker_version}};
   </script>
   <!-- This script adds the flutter initialization JS code -->
-  <script src="flutter.js?version=2.9.1" defer></script>
+  <script src="flutter.js?version=2.12.0" defer></script>
 </head>
 
 <body>
@@ -82,7 +82,7 @@
     // Check if localStorage is supported in the browser
       if (typeof(Storage) !== "undefined") {
         // Get the item from localStorage
-        var itemValue = localStorage.getItem("flutter.groceryapp_theme");
+        var itemValue = localStorage.getItem("flutter.6ammart_theme");
         // Check if the item exists
         if (itemValue !== null) {
           // Check the value of the item
@@ -139,6 +139,10 @@
   });
   </script>
 
+<!--  <script>-->
+<!--    {{flutter_bootstrap_js}}-->
+<!--  </script>-->
+
   <script>
     window.addEventListener('load', function(ev) {
        {{flutter_js}}
@@ -149,7 +153,8 @@
            serviceWorkerVersion: {{flutter_service_worker_version}},
          },
          onEntrypointLoaded: function(engineInitializer) {
-           engineInitializer.initializeEngine().then(function(appRunner) {
+         let config = { renderer: 'html' };
+           engineInitializer.initializeEngine(config).then(function(appRunner) {
              if(document.getElementById('splash'))
                document.getElementById('splash').remove();
              appRunner.runApp();
@@ -157,6 +162,16 @@
          }
        });
      });
+  </script>
+
+  <script>
+    // Delay the removal of the preloader by 500 milliseconds
+    function removePreloader() {
+      const preloader = document.querySelector('.preloader');
+      if (preloader) {
+        preloader.remove();
+      }
+    }
   </script>
 
   <script>

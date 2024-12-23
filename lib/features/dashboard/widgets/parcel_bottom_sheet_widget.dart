@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/features/parcel/widgets/deliver_item_card_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/deliver_item_card_widget.dart';
 
 class ParcelBottomSheetWidget extends StatelessWidget {
   final List<ParcelCategoryModel>? parcelCategoryList;
@@ -85,13 +86,14 @@ class ParcelBottomSheetWidget extends StatelessWidget {
                                         const NeverScrollableScrollPhysics(),
                                     padding: EdgeInsets.zero,
                                     itemBuilder: (context, index) {
-                                      return InkWell(
+                                      return CustomInkWell(
                                         onTap: () {
                                           Get.back();
                                           Get.toNamed(RouteHelper
                                               .getParcelLocationRoute(
                                                   parcelCategoryList![index]));
                                         },
+                                        radius: Dimensions.radiusDefault,
                                         child: DeliverItemCardWidget(
                                           isDeliverItem: true,
                                           image:

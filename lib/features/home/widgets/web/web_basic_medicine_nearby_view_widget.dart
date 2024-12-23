@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/basic_medicine_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/arrow_icon_button.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/medicine_item_card.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_medicine_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/medicine_item_card.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebBasicMedicineNearbyViewWidget extends StatefulWidget {
   const WebBasicMedicineNearbyViewWidget({super.key});
@@ -144,7 +144,7 @@ class _WebBasicMedicineNearbyViewWidgetState
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                   child: SizedBox(
-                    height: 250,
+                    height: 280,
                     width: Get.width,
                     child: itemController.basicMedicineModel != null
                         ? ListView.builder(

@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/review/domain/models/review_body_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_model.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_body_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_model.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class ReviewRepositoryInterface extends RepositoryInterface {
   @override

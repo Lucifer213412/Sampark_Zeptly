@@ -3,30 +3,29 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
 import 'package:location/location.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/location/domain/models/prediction_model.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/services/location_service_interface.dart';
-import 'package:grocery_app/features/location/widgets/module_dialog_widget.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/common/widgets/custom_loader.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/services/location_service_interface.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/module_dialog_widget.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_loader.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class LocationController extends GetxController implements GetxService {
   final LocationServiceInterface locationServiceInterface;
@@ -302,21 +301,6 @@ class LocationController extends GetxController implements GetxService {
     } else {
       _updateAddAddressData = true;
     }
-  }
-
-  void navigateToListOfApartment(BuildContext context, AddressModel address,
-      bool fromSignUp, String route, bool canRoute, bool isDesktop) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (_) => ListOfApartments(
-                  address: address,
-                  fromSignUp: fromSignUp,
-                  route: route,
-                  canRoute: canRoute,
-                  isDesktop: isDesktop,
-                  locationServiceInterface: locationServiceInterface,
-                )));
   }
 
   void saveAddressAndNavigate(AddressModel? address, bool fromSignUp,

@@ -1,11 +1,11 @@
-import 'package:grocery_app/features/search/controllers/search_controller.dart'
+import 'package:zapitly_store_at_door/features/search/controllers/search_controller.dart'
     as search;
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/features/search/widgets/custom_check_box_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/features/search/widgets/custom_check_box_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

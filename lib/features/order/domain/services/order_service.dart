@@ -1,15 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_cancellation_body.dart';
-import 'package:grocery_app/features/order/domain/models/order_details_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/order/domain/repositories/order_repository_interface.dart';
-import 'package:grocery_app/features/order/domain/services/order_service_interface.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_cancellation_body.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_details_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/repositories/order_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/order/domain/services/order_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class OrderService implements OrderServiceInterface {
   final OrderRepositoryInterface orderRepositoryInterface;
@@ -26,6 +26,11 @@ class OrderService implements OrderServiceInterface {
   Future<PaginatedOrderModel?> getHistoryOrderList(int offset) async {
     return await orderRepositoryInterface.getList(
         isHistoryOrder: true, offset: offset);
+  }
+
+  @override
+  Future<List<String?>?> getSupportReasonsList() async {
+    return await orderRepositoryInterface.getList(isSupportReasons: true);
   }
 
   @override
@@ -185,15 +190,5 @@ class OrderService implements OrderServiceInterface {
         }
       }
     }
-  }
-
-  @override
-  Future<List<Map<String, String>>> uploadRefundImage(XFile image) async {
-    return await orderRepositoryInterface.uploadRefundImage(image);
-  }
-
-  @override
-  Future<void> submitPartialRefundRequest(Map<String, dynamic> body) async {
-    await orderRepositoryInterface.submitPartialRefundRequest(body);
   }
 }

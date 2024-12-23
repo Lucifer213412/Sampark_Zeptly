@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_body_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_details_model.dart';
-import 'package:grocery_app/features/review/domain/services/review_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_body_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_details_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/services/review_service_interface.dart';
 
 class ReviewController extends GetxController implements GetxService {
   final ReviewServiceInterface reviewServiceInterface;

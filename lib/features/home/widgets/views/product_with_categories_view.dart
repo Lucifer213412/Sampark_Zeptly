@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/basic_medicine_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
-import 'package:grocery_app/features/home/widgets/web/widgets/medicine_item_card.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_medicine_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/medicine_item_card.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class ProductWithCategoriesView extends StatefulWidget {
   final bool fromShop;
@@ -145,7 +145,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                                   : 260
                               : widget.fromShop
                                   ? 292
-                                  : 247,
+                                  : 250,
                           width: Get.width,
                           child: (widget.fromShop
                                   ? itemController.reviewedCategoriesList !=

@@ -1,22 +1,22 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/features/payment/controllers/payment_controller.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/features/payment/controllers/payment_controller.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 
 class OfflinePaymentScreen extends StatefulWidget {
   final PlaceOrderBodyModel placeOrderBody;
@@ -203,6 +203,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                                               .customerPlaceholder!,
                                           required:
                                               methodInformation[i].isRequired!,
+                                          onChanged: (value) {
+                                            setState(() {});
+                                          },
                                         ),
                                       );
                                     },
@@ -236,10 +239,17 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
     );
   }
 
-  Widget completeButton(
-    PaymentController paymentController,
-    List<MethodInformations>? methodInformation,
-  ) {
+  Widget completeButton(PaymentController paymentController,
+      List<MethodInformations>? methodInformation) {
+    bool allFieldsFilled = true;
+    for (int i = 0; i < methodInformation!.length; i++) {
+      if (methodInformation[i].isRequired! &&
+          paymentController.informationControllerList[i].text.isEmpty) {
+        allFieldsFilled = false;
+        break;
+      }
+    }
+
     return Padding(
       padding: const EdgeInsets.symmetric(
           horizontal: Dimensions.paddingSizeLarge,
@@ -248,83 +258,88 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
         buttonText: 'complete'.tr,
         isLoading: paymentController.isLoading,
         width: ResponsiveHelper.isDesktop(context) ? 300 : 500,
-        onPressed: () async {
-          bool complete = false;
-          String text = '';
-          for (int i = 0; i < methodInformation!.length; i++) {
-            if (methodInformation[i].isRequired!) {
-              if (paymentController.informationControllerList[i].text.isEmpty) {
-                complete = false;
-                text = methodInformation[i].customerPlaceholder!;
-                break;
-              } else {
-                complete = true;
-              }
-            } else {
-              complete = true;
-            }
-          }
-
-          if (complete) {
-            String methodId = paymentController
-                .offlineMethodList![paymentController.selectedOfflineBankIndex]
-                .id
-                .toString();
-
-            String? orderId = '';
-            if (widget.forParcel) {
-              orderId = await Get.find<ParcelController>().placeOrder(
-                  widget.placeOrderBody,
-                  widget.zoneId,
-                  widget.total,
-                  widget.maxCodOrderAmount,
-                  widget.fromCart,
-                  widget.isCashOnDeliveryActive,
-                  isOfflinePay: true,
-                  forParcel: widget.forParcel);
-            } else {
-              orderId = await Get.find<CheckoutController>().placeOrder(
-                  widget.placeOrderBody,
-                  widget.zoneId,
-                  widget.total,
-                  widget.maxCodOrderAmount,
-                  widget.fromCart,
-                  widget.isCashOnDeliveryActive,
-                  Get.find<CheckoutController>().pickedPrescriptions,
-                  isOfflinePay: true);
-            }
-
-            if (orderId.isNotEmpty) {
-              Map<String, String> data = {
-                "_method": "put",
-                "order_id": orderId,
-                "method_id": methodId,
-                "customer_note": _customerNoteController.text,
-              };
-
-              for (int i = 0; i < methodInformation.length; i++) {
-                data.addAll({
-                  methodInformation[i].customerInput!:
-                      paymentController.informationControllerList[i].text,
-                });
-              }
-
-              paymentController
-                  .saveOfflineInfo(jsonEncode(data))
-                  .then((success) {
-                if (success) {
-                  Get.offAllNamed(RouteHelper.getOrderDetailsRoute(
-                      int.parse(orderId!),
-                      fromOffline: true,
-                      contactNumber:
-                          widget.placeOrderBody.contactPersonNumber));
+        onPressed: !allFieldsFilled
+            ? null
+            : () async {
+                paymentController.changeLoadingStatus(true);
+                bool complete = false;
+                String text = '';
+                for (int i = 0; i < methodInformation.length; i++) {
+                  if (methodInformation[i].isRequired!) {
+                    if (paymentController
+                        .informationControllerList[i].text.isEmpty) {
+                      complete = false;
+                      text = methodInformation[i].customerPlaceholder!;
+                      break;
+                    } else {
+                      complete = true;
+                    }
+                  } else {
+                    complete = true;
+                  }
                 }
-              });
-            }
-          } else {
-            showCustomSnackBar(text);
-          }
-        },
+
+                if (complete) {
+                  String methodId = paymentController
+                      .offlineMethodList![
+                          paymentController.selectedOfflineBankIndex]
+                      .id
+                      .toString();
+
+                  String? orderId = '';
+                  if (widget.forParcel) {
+                    orderId = await Get.find<ParcelController>().placeOrder(
+                        widget.placeOrderBody,
+                        widget.zoneId,
+                        widget.total,
+                        widget.maxCodOrderAmount,
+                        widget.fromCart,
+                        widget.isCashOnDeliveryActive,
+                        isOfflinePay: true,
+                        forParcel: widget.forParcel);
+                  } else {
+                    orderId = await Get.find<CheckoutController>().placeOrder(
+                        widget.placeOrderBody,
+                        widget.zoneId,
+                        widget.total,
+                        widget.maxCodOrderAmount,
+                        widget.fromCart,
+                        widget.isCashOnDeliveryActive,
+                        Get.find<CheckoutController>().pickedPrescriptions,
+                        isOfflinePay: true);
+                  }
+
+                  if (orderId.isNotEmpty) {
+                    Map<String, String> data = {
+                      "_method": "put",
+                      "order_id": orderId,
+                      "method_id": methodId,
+                      "customer_note": _customerNoteController.text,
+                    };
+
+                    for (int i = 0; i < methodInformation.length; i++) {
+                      data.addAll({
+                        methodInformation[i].customerInput!:
+                            paymentController.informationControllerList[i].text,
+                      });
+                    }
+
+                    paymentController
+                        .saveOfflineInfo(jsonEncode(data))
+                        .then((success) {
+                      if (success) {
+                        Get.offAllNamed(RouteHelper.getOrderDetailsRoute(
+                            int.parse(orderId!),
+                            fromOffline: true,
+                            contactNumber:
+                                widget.placeOrderBody.contactPersonNumber));
+                      }
+                    });
+                  }
+                } else {
+                  showCustomSnackBar(text);
+                }
+              },
       ),
     );
   }

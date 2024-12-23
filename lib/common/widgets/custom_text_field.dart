@@ -1,13 +1,13 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:grocery_app/common/widgets/code_picker_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/code_picker_widget.dart';
 
 class CustomTextField extends StatefulWidget {
   final String titleText;
@@ -42,6 +42,10 @@ class CustomTextField extends StatefulWidget {
   final String? Function(String?)? validator;
   final double? labelTextSize;
   final Widget? suffixChild;
+  final String? suffixImage;
+  final Function()? suffixOnPressed;
+  final bool divider;
+  final bool fromUpdateProfile;
 
   const CustomTextField({
     super.key,
@@ -77,6 +81,10 @@ class CustomTextField extends StatefulWidget {
     this.validator,
     this.labelTextSize,
     this.suffixChild,
+    this.suffixOnPressed,
+    this.suffixImage,
+    this.divider = false,
+    this.fromUpdateProfile = false,
   });
 
   @override
@@ -85,6 +93,14 @@ class CustomTextField extends StatefulWidget {
 
 class CustomTextFieldState extends State<CustomTextField> {
   bool _obscureText = true;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.focusNode?.addListener(() {
+      setState(() {});
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -102,114 +118,135 @@ class CustomTextFieldState extends State<CustomTextField> {
                     ? Dimensions.paddingSizeDefault
                     : Dimensions.paddingSizeExtraSmall
                 : 0),
-        TextFormField(
-          maxLines: widget.maxLines,
-          controller: widget.controller,
-          focusNode: widget.focusNode,
-          textAlign: widget.textAlign,
-          validator: widget.validator,
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
-          textInputAction: widget.inputAction,
-          keyboardType:
-              widget.isAmount ? TextInputType.number : widget.inputType,
-          cursorColor: Theme.of(context).primaryColor,
-          textCapitalization: widget.capitalization,
-          enabled: widget.isEnabled,
-          autofocus: false,
-          obscureText: widget.isPassword ? _obscureText : false,
-          inputFormatters: widget.inputType == TextInputType.phone
-              ? <TextInputFormatter>[
-                  FilteringTextInputFormatter.allow(RegExp('[0-9]'))
-                ]
-              : widget.isAmount
-                  ? [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*'))]
-                  : widget.isNumber
-                      ? [FilteringTextInputFormatter.allow(RegExp(r'\d'))]
-                      : null,
-          decoration: InputDecoration(
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(
-                  style:
-                      widget.showBorder ? BorderStyle.solid : BorderStyle.none,
-                  width: 0.3,
-                  color: Theme.of(context).disabledColor),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(
-                  style:
-                      widget.showBorder ? BorderStyle.solid : BorderStyle.none,
-                  width: 1,
-                  color: Theme.of(context).primaryColor),
-            ),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(
-                  style:
-                      widget.showBorder ? BorderStyle.solid : BorderStyle.none,
-                  width: 0.3,
-                  color: Theme.of(context).primaryColor),
-            ),
-            errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(
-                  style:
-                      widget.showBorder ? BorderStyle.solid : BorderStyle.none,
-                  color: Theme.of(context).colorScheme.error),
-            ),
-            focusedErrorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              borderSide: BorderSide(
-                  style:
-                      widget.showBorder ? BorderStyle.solid : BorderStyle.none,
-                  color: Theme.of(context).colorScheme.error),
-            ),
-            isDense: true,
-            hintText:
-                widget.hintText.isEmpty || !ResponsiveHelper.isDesktop(context)
-                    ? widget.titleText
-                    : widget.hintText,
-            fillColor: Theme.of(context).cardColor,
-            hintStyle: robotoRegular.copyWith(
-                fontSize: Dimensions.fontSizeLarge,
-                color: Theme.of(context).hintColor),
-            filled: true,
-            labelStyle: widget.showLabelText
-                ? robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeDefault,
-                    color: Theme.of(context).hintColor)
-                : null,
-            errorStyle:
-                robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-            label: widget.showLabelText
-                ? Text.rich(TextSpan(children: [
-                    TextSpan(
+        InkWell(
+          splashColor: Colors.transparent,
+          hoverColor: Colors.transparent,
+          focusColor: Colors.transparent,
+          onTap: () {
+            FocusScope.of(context).requestFocus(widget.focusNode);
+          },
+          child: TextFormField(
+            maxLines: widget.maxLines,
+            controller: widget.controller,
+            focusNode: widget.focusNode,
+            textAlign: widget.textAlign,
+            validator: widget.validator,
+            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
+            textInputAction: widget.inputAction,
+            keyboardType:
+                widget.isAmount ? TextInputType.number : widget.inputType,
+            cursorColor: Theme.of(context).primaryColor,
+            textCapitalization: widget.capitalization,
+            enabled: widget.isEnabled,
+            autofocus: false,
+            obscureText: widget.isPassword ? _obscureText : false,
+            inputFormatters: widget.inputType == TextInputType.phone
+                ? <TextInputFormatter>[
+                    FilteringTextInputFormatter.allow(RegExp('[0-9]'))
+                  ]
+                : widget.isAmount
+                    ? [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*'))]
+                    : widget.isNumber
+                        ? [FilteringTextInputFormatter.allow(RegExp(r'\d'))]
+                        : null,
+            decoration: InputDecoration(
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderSide: BorderSide(
+                    style: widget.showBorder
+                        ? BorderStyle.solid
+                        : BorderStyle.none,
+                    width: ResponsiveHelper.isDesktop(context) ? 0.7 : 0.3,
+                    color: Theme.of(context).disabledColor),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderSide: BorderSide(
+                    style: widget.showBorder
+                        ? BorderStyle.solid
+                        : BorderStyle.none,
+                    width: 1,
+                    color: Theme.of(context).primaryColor),
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderSide: BorderSide(
+                    style: widget.showBorder
+                        ? BorderStyle.solid
+                        : BorderStyle.none,
+                    width: 0.3,
+                    color: Theme.of(context).primaryColor),
+              ),
+              errorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderSide: BorderSide(
+                    style: widget.showBorder
+                        ? BorderStyle.solid
+                        : BorderStyle.none,
+                    color: Theme.of(context).colorScheme.error),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                borderSide: BorderSide(
+                    style: widget.showBorder
+                        ? BorderStyle.solid
+                        : BorderStyle.none,
+                    color: Theme.of(context).colorScheme.error),
+              ),
+              isDense: true,
+              hintText: widget.hintText.isEmpty ||
+                      !ResponsiveHelper.isDesktop(context)
+                  ? widget.titleText
+                  : widget.hintText,
+              fillColor: Theme.of(context).cardColor,
+              hintStyle: robotoRegular.copyWith(
+                  fontSize: Dimensions.fontSizeLarge,
+                  color: Theme.of(context).hintColor),
+              filled: true,
+              labelStyle: widget.showLabelText
+                  ? robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeDefault,
+                      color: Theme.of(context).hintColor)
+                  : null,
+              errorStyle:
+                  robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+              label: widget.showLabelText
+                  ? Text.rich(TextSpan(children: [
+                      TextSpan(
                         text: widget.labelText ?? '',
                         style: robotoRegular.copyWith(
-                            fontSize: widget.labelTextSize ??
-                                Dimensions.fontSizeLarge,
-                            color:
-                                Theme.of(context).hintColor.withOpacity(.75))),
-
-                    if (widget.required && widget.labelText != null)
-                      TextSpan(
-                          text: ' *',
-                          style: robotoRegular.copyWith(
-                              color: Theme.of(context).colorScheme.error,
-                              fontSize: Dimensions.fontSizeLarge)),
-
-                    // if(widget.isEnabled == false)
-                    //   TextSpan(text: widget.fromUpdateProfile ? ' (${'phone_number_can_not_be_edited'.tr})' : ' (${'non_changeable'.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).colorScheme.error)),
-                  ]))
-                : null,
-            prefixIcon: widget.isPhone
-                ? SizedBox(
-                    width: 95,
-                    child: Row(children: [
-                      Container(
+                          fontSize:
+                              widget.labelTextSize ?? Dimensions.fontSizeLarge,
+                          color: ((widget.focusNode?.hasFocus == true ||
+                                      widget.controller!.text.isNotEmpty) &&
+                                  widget.isEnabled)
+                              ? Theme.of(context).textTheme.bodyLarge?.color
+                              : Theme.of(context).hintColor.withOpacity(.75),
+                        ),
+                      ),
+                      if (widget.required && widget.labelText != null)
+                        TextSpan(
+                            text: ' *',
+                            style: robotoRegular.copyWith(
+                                color: Theme.of(context).colorScheme.error,
+                                fontSize: Dimensions.fontSizeLarge)),
+                      // if (widget.isEnabled == false)
+                      //   TextSpan(
+                      //       text: widget.fromUpdateProfile
+                      //           ? ' (${'non_changeable'.tr})'
+                      //           : ' (${'non_changeable'.tr})',
+                      //       style: robotoRegular.copyWith(
+                      //           fontSize: Dimensions.fontSizeLarge,
+                      //           color: Theme.of(context).colorScheme.error)),
+                    ]))
+                  : null,
+              prefixIcon: (widget.isPhone || widget.countryDialCode != null)
+                  ? SizedBox(
+                      width: 95,
+                      child: Row(children: [
+                        Container(
                           width: 85,
-                          height: ResponsiveHelper.isDesktop(context) ? 40 : 50,
+                          height: 40,
                           decoration: const BoxDecoration(
                             borderRadius: BorderRadius.only(
                               topLeft: Radius.circular(Dimensions.radiusSmall),
@@ -221,16 +258,16 @@ class CustomTextFieldState extends State<CustomTextField> {
                           padding: const EdgeInsets.only(left: 5),
                           child: Center(
                             child: CodePickerWidget(
-                              boxDecoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor),
                               flagWidth: 25,
                               padding: EdgeInsets.zero,
                               onChanged: widget.onCountryChanged,
                               initialSelection: widget.countryDialCode,
-                              favorite: [widget.countryDialCode!],
+                              favorite: [widget.countryDialCode ?? ''],
                               enabled: Get.find<SplashController>()
                                   .configModel
                                   ?.countryPickerStatus,
+                              dialogBackgroundColor:
+                                  Theme.of(context).cardColor,
                               textStyle: robotoRegular.copyWith(
                                 fontSize: Dimensions.fontSizeDefault,
                                 color: Theme.of(context)
@@ -239,43 +276,76 @@ class CustomTextFieldState extends State<CustomTextField> {
                                     .color,
                               ),
                             ),
-                          )),
-                      Container(
-                        height: 20,
-                        width: 2,
-                        color: Theme.of(context).disabledColor,
-                      )
-                    ]),
-                  )
-                : widget.prefixImage != null && widget.prefixIcon == null
-                    ? Padding(
-                        padding:
-                            EdgeInsets.symmetric(horizontal: widget.prefixSize),
-                        child: CustomAssetImageWidget(widget.prefixImage!,
-                            height: 25, width: 25, fit: BoxFit.scaleDown),
-                      )
-                    : widget.prefixImage == null && widget.prefixIcon != null
-                        ? Icon(widget.prefixIcon,
-                            size: widget.iconSize,
-                            color: Theme.of(context).disabledColor)
-                        : null,
-            suffixIcon: widget.isPassword
-                ? IconButton(
-                    icon: Icon(
-                        _obscureText ? Icons.visibility_off : Icons.visibility,
-                        color: Theme.of(context).hintColor.withOpacity(0.3)),
-                    onPressed: _toggle,
-                  )
-                : /*(widget.suffixIcon != null) ? Icon(widget.suffixIcon, color: Theme.of(context).primaryColor) : null,*/ widget
-                    .suffixChild,
+                          ),
+                        ),
+                        Container(
+                          height: 20,
+                          width: 2,
+                          color: Theme.of(context).disabledColor,
+                        )
+                      ]),
+                    )
+                  : widget.prefixImage != null && widget.prefixIcon == null
+                      ? Padding(
+                          padding: EdgeInsets.all(
+                              ResponsiveHelper.isDesktop(context)
+                                  ? Dimensions.paddingSizeSmall
+                                  : Dimensions.paddingSizeDefault),
+                          child: CustomAssetImageWidget(widget.prefixImage!,
+                              height: 10,
+                              width: 10,
+                              fit: BoxFit.cover,
+                              color: widget.focusNode?.hasFocus == true
+                                  ? Theme.of(context).primaryColor
+                                  : Theme.of(context)
+                                      .hintColor
+                                      .withOpacity(0.7)),
+                        )
+                      : widget.prefixImage == null && widget.prefixIcon != null
+                          ? Icon(widget.prefixIcon,
+                              size: widget.iconSize,
+                              color: widget.focusNode?.hasFocus == true
+                                  ? Theme.of(context).primaryColor
+                                  : Theme.of(context)
+                                      .hintColor
+                                      .withOpacity(0.7))
+                          : null,
+              suffixIcon: widget.isPassword
+                  ? IconButton(
+                      icon: Icon(
+                          _obscureText
+                              ? Icons.visibility_off
+                              : Icons.visibility,
+                          color: Theme.of(context).hintColor.withOpacity(0.3)),
+                      onPressed: _toggle,
+                    )
+                  : widget.suffixImage != null
+                      ? InkWell(
+                          onTap: widget.suffixOnPressed,
+                          child: Padding(
+                            padding: EdgeInsets.all(
+                                ResponsiveHelper.isDesktop(context)
+                                    ? Dimensions.paddingSizeSmall
+                                    : Dimensions.paddingSizeDefault),
+                            child: Image.asset(widget.suffixImage!,
+                                height: 10, width: 10, fit: BoxFit.cover),
+                          ))
+                      : widget.suffixChild,
+            ),
+            onFieldSubmitted: (text) => widget.nextFocus != null
+                ? FocusScope.of(context).requestFocus(widget.nextFocus)
+                : widget.onSubmit != null
+                    ? widget.onSubmit!(text)
+                    : null,
+            onChanged: widget.onChanged as void Function(String)?,
           ),
-          onFieldSubmitted: (text) => widget.nextFocus != null
-              ? FocusScope.of(context).requestFocus(widget.nextFocus)
-              : widget.onSubmit != null
-                  ? widget.onSubmit!(text)
-                  : null,
-          onChanged: widget.onChanged as void Function(String)?,
         ),
+        widget.divider
+            ? const Padding(
+                padding: EdgeInsets.symmetric(
+                    horizontal: Dimensions.paddingSizeLarge),
+                child: Divider())
+            : const SizedBox(),
       ],
     );
   }

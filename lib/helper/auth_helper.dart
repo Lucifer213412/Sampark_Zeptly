@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 
 class AuthHelper {
   static bool isGuestLoggedIn() {

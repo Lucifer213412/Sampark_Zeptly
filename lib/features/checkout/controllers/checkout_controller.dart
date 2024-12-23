@@ -5,31 +5,30 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/coupon/controllers/coupon_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/checkout/domain/models/distance_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/timeslote_model.dart';
-import 'package:grocery_app/features/checkout/domain/services/checkout_service_interface.dart';
-import 'package:grocery_app/features/checkout/widgets/order_successfull_dialog.dart';
-import 'package:grocery_app/features/checkout/widgets/partial_pay_dialog_widget.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/network_info.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/distance_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/timeslote_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/services/checkout_service_interface.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/order_successfull_dialog.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/partial_pay_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:universal_html/html.dart' as html;
 
 class CheckoutController extends GetxController implements GetxService {
@@ -399,16 +398,6 @@ class CheckoutController extends GetxController implements GetxService {
     if (canUpdate) {
       update();
     }
-  }
-
-  void pickImage() async {
-    _orderAttachment = await ImagePicker()
-        .pickImage(source: ImageSource.gallery, imageQuality: 50);
-    if (_orderAttachment != null) {
-      _orderAttachment = await NetworkInfo.compressImage(_orderAttachment!);
-      _rawAttachment = await _orderAttachment!.readAsBytes();
-    }
-    update();
   }
 
   void setInstruction(int index) {

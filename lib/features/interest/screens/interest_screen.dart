@@ -1,13 +1,13 @@
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -157,7 +157,8 @@ class _InterestScreenState extends State<InterestScreen> {
                                       .saveInterest(interests)
                                       .then((isSuccess) {
                                     if (isSuccess) {
-                                      if (ResponsiveHelper.isDesktop(context)) {
+                                      if (ResponsiveHelper.isDesktop(
+                                          Get.context)) {
                                         Get.offAllNamed(
                                             RouteHelper.getInitialRoute());
                                       } else {

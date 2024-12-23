@@ -1,14 +1,15 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
-import 'package:grocery_app/features/brands/controllers/brands_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/features/brands/controllers/brands_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 
 class BrandsItemScreen extends StatefulWidget {
   final int brandId;
@@ -21,10 +22,29 @@ class BrandsItemScreen extends StatefulWidget {
 }
 
 class _BrandsItemScreenState extends State<BrandsItemScreen> {
+  final ScrollController scrollController = ScrollController();
+
   @override
   void initState() {
-    Get.find<BrandsController>().getBrandItemList(widget.brandId, 1, false);
     super.initState();
+
+    Get.find<BrandsController>().getBrandItemList(widget.brandId, 1, false);
+    scrollController.addListener(() {
+      if (scrollController.position.pixels ==
+              scrollController.position.maxScrollExtent &&
+          Get.find<BrandsController>().brandItems != null &&
+          !Get.find<BrandsController>().isLoading) {
+        int pageSize = (Get.find<BrandsController>().pageSize! / 10).ceil();
+        if (Get.find<BrandsController>().offset < pageSize) {
+          if (kDebugMode) {
+            print('end of the page');
+          }
+          Get.find<BrandsController>().showBottomLoader();
+          Get.find<BrandsController>().getBrandItemList(
+              widget.brandId, Get.find<BrandsController>().offset + 1, true);
+        }
+      }
+    });
   }
 
   @override
@@ -37,19 +57,19 @@ class _BrandsItemScreenState extends State<BrandsItemScreen> {
       endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<BrandsController>(builder: (brandsController) {
         return SingleChildScrollView(
+          controller: scrollController,
           child: FooterView(
             child: Column(children: [
               WebScreenTitleWidget(title: widget.brandName),
               SizedBox(
                 width: Dimensions.webMaxWidth,
-                child: brandsController.brandItemModel != null
-                    ? brandsController.brandItemModel!.items!.isNotEmpty
+                child: brandsController.brandItems != null
+                    ? brandsController.brandItems!.isNotEmpty
                         ? ItemsView(
                             isStore: false,
-                            items: brandsController.brandItemModel!.items,
+                            items: brandsController.brandItems,
                             stores: null,
-                            noDataText: 'no_brand_item_found'.tr,
-                          )
+                            noDataText: 'no_brand_item_found'.tr)
                         : Center(
                             child: Padding(
                                 padding: EdgeInsets.only(
@@ -59,6 +79,16 @@ class _BrandsItemScreenState extends State<BrandsItemScreen> {
                                 child: Text('no_brand_item_found'.tr)))
                     : const BrandItemScreenShimmer(),
               ),
+              brandsController.isLoading
+                  ? Center(
+                      child: Padding(
+                      padding:
+                          const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      child: CircularProgressIndicator(
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                              Theme.of(context).primaryColor)),
+                    ))
+                  : const SizedBox(),
             ]),
           ),
         );

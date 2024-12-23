@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 
 class WebPromotionalBannerView extends StatelessWidget {
   const WebPromotionalBannerView({super.key});

@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/util/html_type.dart';
+import 'package:zapitly_store_at_door/util/html_type.dart';
 
 abstract class HtmlServiceInterface {
   Future<Response> getHtmlText(HtmlType htmlType);

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/flash_sale/controllers/flash_sale_controller.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/home/widgets/components/flash_sale_card_widget.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_recomanded_store_view_widget.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/components/flash_sale_card_widget.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
 
 class WebFlashSaleViewWidget extends StatefulWidget {
   const WebFlashSaleViewWidget({super.key});
@@ -164,12 +164,12 @@ class _WebFlashSaleViewWidgetState extends State<WebFlashSaleViewWidget> {
                   ]),
                 )
               : const SizedBox()
-          : const WebFlashSaleShimmerView();
+          : const WebRecommendedStoreShimmerView();
     });
   }
 }
 
-class WebFlashSaleShimmerView extends StatelessWidget {
+/*class WebFlashSaleShimmerView extends StatelessWidget {
   const WebFlashSaleShimmerView({super.key});
 
   @override
@@ -179,8 +179,7 @@ class WebFlashSaleShimmerView extends StatelessWidget {
       enabled: true,
       child: Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-        width: Get.width,
-        height: 302,
+        width: Get.width, height: 302,
         decoration: BoxDecoration(
           color: Colors.grey[300],
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -188,4 +187,4 @@ class WebFlashSaleShimmerView extends StatelessWidget {
       ),
     );
   }
-}
+}*/

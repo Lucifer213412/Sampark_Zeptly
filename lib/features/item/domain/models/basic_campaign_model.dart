@@ -1,4 +1,4 @@
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 
 class BasicCampaignModel {
   int? id;

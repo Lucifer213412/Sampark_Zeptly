@@ -1,5 +1,6 @@
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class StoreRepositoryInterface extends RepositoryInterface {
   @override
@@ -15,7 +16,9 @@ abstract class StoreRepositoryInterface extends RepositoryInterface {
       bool isStoreRecommendedItemList = false,
       int? storeId,
       bool isStoreBannerList = false,
-      bool isRecommendedStoreList = false});
+      bool isRecommendedStoreList = false,
+      bool isTopOfferStoreList = false,
+      DataSourceEnum? source});
   Future<dynamic> getStoreDetails(
       String storeID,
       bool fromCart,

@@ -1,10 +1,10 @@
 import 'package:get/get_connect/connect.dart';
 import 'package:get/get_utils/get_utils.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/address/domain/repositories/address_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/repositories/address_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class AddressRepository implements AddressRepositoryInterface<AddressModel> {
   final ApiClient apiClient;

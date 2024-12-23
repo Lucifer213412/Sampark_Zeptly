@@ -1,7 +1,10 @@
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/auth/domain/reposotories/auth_repository_interface.dart';
-import 'package:grocery_app/features/verification/domein/reposotories/verification_repository_interface.dart';
-import 'package:grocery_app/features/verification/domein/services/verification_service_interface.dart';
+import 'package:get/get.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/auth_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/reposotories/auth_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/models/verification_data_model.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/reposotories/verification_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/services/verification_service_interface.dart';
 
 class VerificationService implements VerificationServiceInterface {
   final VerificationRepositoryInterface verificationRepoInterface;
@@ -23,15 +26,33 @@ class VerificationService implements VerificationServiceInterface {
         resetToken, number, password, confirmPassword);
   }
 
-  @override
-  Future<ResponseModel> verifyPhone(
-      String? phone, String otp, String? token) async {
-    ResponseModel responseModel =
-        await verificationRepoInterface.verifyPhone(phone, otp);
-    if (responseModel.isSuccess) {
+/*  @override
+  Future<ResponseModel> verifyPhone(String? phone, String otp, String? token) async {
+    ResponseModel responseModel = await verificationRepoInterface.verifyPhone(phone, otp);
+    if(responseModel.isSuccess) {
       authRepoInterface.saveUserToken(token!);
       await authRepoInterface.updateToken();
       authRepoInterface.clearSharedPrefGuestId();
+    }
+    return responseModel;
+  }*/
+
+  @override
+  Future<ResponseModel> verifyPhone(VerificationDataModel data) async {
+    Response response = await verificationRepoInterface.verifyPhone(data);
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      AuthResponseModel authResponse =
+          AuthResponseModel.fromJson(response.body);
+      if (authResponse.isExistUser == null && authResponse.isPersonalInfo!) {
+        authRepoInterface.saveUserToken(authResponse.token ?? '');
+        await authRepoInterface.updateToken();
+        authRepoInterface.clearSharedPrefGuestId();
+      }
+      responseModel = ResponseModel(true, authResponse.token ?? '',
+          authResponseModel: authResponse);
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
     }
     return responseModel;
   }
@@ -41,23 +62,45 @@ class VerificationService implements VerificationServiceInterface {
     return await verificationRepoInterface.verifyToken(phone, token);
   }
 
+/*  @override
+  Future<ResponseModel> verifyFirebaseOtp({required String phoneNumber, required String session, required String otp, required bool isSignUpPage, required String? token}) async {
+    ResponseModel responseModel = await verificationRepoInterface.verifyFirebaseOtp(phoneNumber: phoneNumber, session: session, otp: otp, isSignUpPage: isSignUpPage);
+    if(responseModel.isSuccess && isSignUpPage) {
+      authRepoInterface.saveUserToken(token!);
+      await authRepoInterface.updateToken();
+      authRepoInterface.clearSharedPrefGuestId();
+    }
+    return responseModel;
+  }*/
+
   @override
   Future<ResponseModel> verifyFirebaseOtp(
       {required String phoneNumber,
       required String session,
       required String otp,
+      required String loginType,
+      required String? token,
       required bool isSignUpPage,
-      required String? token}) async {
-    ResponseModel responseModel =
-        await verificationRepoInterface.verifyFirebaseOtp(
-            phoneNumber: phoneNumber,
-            session: session,
-            otp: otp,
-            isSignUpPage: isSignUpPage);
-    if (responseModel.isSuccess && isSignUpPage) {
-      authRepoInterface.saveUserToken(token!);
-      await authRepoInterface.updateToken();
-      authRepoInterface.clearSharedPrefGuestId();
+      required bool isForgetPassPage}) async {
+    ResponseModel responseModel = ResponseModel(false, '');
+    if (isForgetPassPage) {
+      responseModel =
+          await verificationRepoInterface.verifyForgetPassFirebaseOtp(
+              phoneNumber: phoneNumber, session: session, otp: otp);
+    } else {
+      responseModel = await verificationRepoInterface.verifyFirebaseOtp(
+          phoneNumber: phoneNumber,
+          session: session,
+          otp: otp,
+          loginType: loginType);
+      if (responseModel.isSuccess &&
+          responseModel.authResponseModel != null &&
+          responseModel.authResponseModel!.token != null) {
+        authRepoInterface
+            .saveUserToken(responseModel.authResponseModel!.token!);
+        await authRepoInterface.updateToken();
+        authRepoInterface.clearSharedPrefGuestId();
+      }
     }
     return responseModel;
   }

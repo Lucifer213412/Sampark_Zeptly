@@ -1,17 +1,18 @@
 import 'package:flutter/foundation.dart';
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/cart_widget.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/veg_filter_widget.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/veg_filter_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -38,6 +39,14 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
 
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     Get.find<CategoryController>().getSubCategoryList(widget.categoryID);
+
+    Get.find<CategoryController>().getCategoryStoreList(
+      widget.categoryID,
+      1,
+      Get.find<CategoryController>().type,
+      false,
+    );
+
     scrollController.addListener(() {
       if (scrollController.position.pixels ==
               scrollController.position.maxScrollExtent &&
@@ -121,7 +130,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
 
       return PopScope(
         canPop: true,
-        onPopInvoked: (didPop) async {
+        onPopInvokedWithResult: (didPop, result) async {
           if (catController.isSearching) {
             catController.toggleSearch();
           } else {
@@ -132,29 +141,56 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
           appBar: (ResponsiveHelper.isDesktop(context)
               ? const WebMenuBar()
               : AppBar(
+                  backgroundColor: Theme.of(context).cardColor,
+                  surfaceTintColor: Theme.of(context).cardColor,
+                  shadowColor: Theme.of(context).disabledColor.withOpacity(0.5),
+                  elevation: 2,
                   title: catController.isSearching
-                      ? TextField(
-                          autofocus: true,
-                          textInputAction: TextInputAction.search,
-                          decoration: const InputDecoration(
-                            hintText: 'Search...',
-                            border: InputBorder.none,
-                          ),
-                          style: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeLarge),
-                          onSubmitted: (String query) {
-                            catController.searchData(
-                              query,
-                              catController.subCategoryIndex == 0
-                                  ? widget.categoryID
-                                  : catController
-                                      .subCategoryList![
-                                          catController.subCategoryIndex]
-                                      .id
-                                      .toString(),
-                              catController.type,
-                            );
-                          })
+                      ? SizedBox(
+                          height: 45,
+                          child: TextField(
+                              autofocus: true,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: 'Search...',
+                                enabledBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                      Dimensions.radiusDefault),
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context).disabledColor),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(
+                                      Dimensions.radiusDefault),
+                                  borderSide: BorderSide(
+                                      color: Theme.of(context).disabledColor),
+                                ),
+                                suffixIcon: IconButton(
+                                  onPressed: () => catController.toggleSearch(),
+                                  icon: Icon(
+                                    catController.isSearching
+                                        ? Icons.close_sharp
+                                        : Icons.search,
+                                    color: Theme.of(context).disabledColor,
+                                  ),
+                                ),
+                              ),
+                              style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeLarge),
+                              onSubmitted: (String query) {
+                                catController.searchData(
+                                  query,
+                                  catController.subCategoryIndex == 0
+                                      ? widget.categoryID
+                                      : catController
+                                          .subCategoryList![
+                                              catController.subCategoryIndex]
+                                          .id
+                                          .toString(),
+                                  catController.type,
+                                );
+                              }),
+                        )
                       : Text(widget.categoryName,
                           style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeLarge,
@@ -172,18 +208,19 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
                       }
                     },
                   ),
-                  backgroundColor: Theme.of(context).cardColor,
-                  elevation: 0,
                   actions: [
-                    IconButton(
-                      onPressed: () => catController.toggleSearch(),
-                      icon: Icon(
-                        catController.isSearching
-                            ? Icons.close_sharp
-                            : Icons.search,
-                        color: Theme.of(context).textTheme.bodyLarge!.color,
-                      ),
-                    ),
+                    !catController.isSearching
+                        ? IconButton(
+                            onPressed: () => catController.toggleSearch(),
+                            icon: Icon(
+                              catController.isSearching
+                                  ? Icons.close_sharp
+                                  : Icons.search,
+                              color:
+                                  Theme.of(context).textTheme.bodyLarge!.color,
+                            ),
+                          )
+                        : const SizedBox(),
                     IconButton(
                       onPressed: () => Get.toNamed(RouteHelper.getCartRoute()),
                       icon: CartWidget(
@@ -241,193 +278,405 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
                 )),
           endDrawer: const MenuDrawer(),
           endDrawerEnableOpenDragGesture: false,
-          body: Center(
-              child: SizedBox(
-            width: Dimensions.webMaxWidth,
-            child: Column(children: [
-              (catController.subCategoryList != null &&
-                      !catController.isSearching)
-                  ? Center(
-                      child: Container(
-                      height: 40,
+          body: ResponsiveHelper.isDesktop(context)
+              ? SingleChildScrollView(
+                  child: FooterView(
+                    child: Center(
+                        child: SizedBox(
+                      width: Dimensions.webMaxWidth,
+                      child: Column(children: [
+                        (catController.subCategoryList != null &&
+                                !catController.isSearching)
+                            ? Center(
+                                child: Container(
+                                height: 40,
+                                width: Dimensions.webMaxWidth,
+                                color: Theme.of(context).cardColor,
+                                padding: const EdgeInsets.symmetric(
+                                    vertical: Dimensions.paddingSizeExtraSmall),
+                                child: ListView.builder(
+                                  key: scaffoldKey,
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount:
+                                      catController.subCategoryList!.length,
+                                  padding: const EdgeInsets.only(
+                                      left: Dimensions.paddingSizeSmall),
+                                  physics: const BouncingScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    return InkWell(
+                                      onTap: () =>
+                                          catController.setSubCategoryIndex(
+                                              index, widget.categoryID),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(
+                                            horizontal:
+                                                Dimensions.paddingSizeSmall,
+                                            vertical: Dimensions
+                                                .paddingSizeExtraSmall),
+                                        margin: const EdgeInsets.only(
+                                            right: Dimensions.paddingSizeSmall),
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                              Dimensions.radiusSmall),
+                                          color: index ==
+                                                  catController.subCategoryIndex
+                                              ? Theme.of(context)
+                                                  .primaryColor
+                                                  .withOpacity(0.1)
+                                              : Colors.transparent,
+                                        ),
+                                        child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.center,
+                                            children: [
+                                              Text(
+                                                catController
+                                                    .subCategoryList![index]
+                                                    .name!,
+                                                style: index ==
+                                                        catController
+                                                            .subCategoryIndex
+                                                    ? robotoMedium.copyWith(
+                                                        fontSize: Dimensions
+                                                            .fontSizeSmall,
+                                                        color: Theme.of(context)
+                                                            .primaryColor)
+                                                    : robotoRegular.copyWith(
+                                                        fontSize: Dimensions
+                                                            .fontSizeSmall),
+                                              ),
+                                            ]),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ))
+                            : const SizedBox(),
+                        Center(
+                            child: Container(
+                          width: Dimensions.webMaxWidth,
+                          color: Theme.of(context).cardColor,
+                          child: TabBar(
+                            controller: _tabController,
+                            indicatorColor: Theme.of(context).primaryColor,
+                            indicatorWeight: 3,
+                            labelColor: Theme.of(context).primaryColor,
+                            unselectedLabelColor:
+                                Theme.of(context).disabledColor,
+                            unselectedLabelStyle: robotoRegular.copyWith(
+                                color: Theme.of(context).disabledColor,
+                                fontSize: Dimensions.fontSizeSmall),
+                            labelStyle: robotoBold.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).primaryColor),
+                            tabs: [
+                              Tab(text: 'item'.tr),
+                              Tab(
+                                  text: Get.find<SplashController>()
+                                          .configModel!
+                                          .moduleConfig!
+                                          .module!
+                                          .showRestaurantText!
+                                      ? 'restaurants'.tr
+                                      : 'stores'.tr),
+                            ],
+                          ),
+                        )),
+                        SizedBox(
+                          height: 600,
+                          child: NotificationListener(
+                            onNotification: (dynamic scrollNotification) {
+                              if (scrollNotification is ScrollEndNotification) {
+                                if ((_tabController!.index == 1 &&
+                                        !catController.isStore) ||
+                                    _tabController!.index == 0 &&
+                                        catController.isStore) {
+                                  catController.setRestaurant(
+                                      _tabController!.index == 1);
+                                  if (catController.isSearching) {
+                                    catController.searchData(
+                                      catController.searchText,
+                                      catController.subCategoryIndex == 0
+                                          ? widget.categoryID
+                                          : catController
+                                              .subCategoryList![catController
+                                                  .subCategoryIndex]
+                                              .id
+                                              .toString(),
+                                      catController.type,
+                                    );
+                                  } else {
+                                    if (_tabController!.index == 1) {
+                                      catController.getCategoryStoreList(
+                                        catController.subCategoryIndex == 0
+                                            ? widget.categoryID
+                                            : catController
+                                                .subCategoryList![catController
+                                                    .subCategoryIndex]
+                                                .id
+                                                .toString(),
+                                        1,
+                                        catController.type,
+                                        false,
+                                      );
+                                    } else {
+                                      catController.getCategoryItemList(
+                                        catController.subCategoryIndex == 0
+                                            ? widget.categoryID
+                                            : catController
+                                                .subCategoryList![catController
+                                                    .subCategoryIndex]
+                                                .id
+                                                .toString(),
+                                        1,
+                                        catController.type,
+                                        false,
+                                      );
+                                    }
+                                  }
+                                }
+                              }
+                              return false;
+                            },
+                            child: TabBarView(
+                              controller: _tabController,
+                              children: [
+                                SingleChildScrollView(
+                                  controller: scrollController,
+                                  child: ItemsView(
+                                    isStore: false,
+                                    items: item,
+                                    stores: null,
+                                    noDataText: 'no_category_item_found'.tr,
+                                  ),
+                                ),
+                                SingleChildScrollView(
+                                  controller: storeScrollController,
+                                  child: ItemsView(
+                                    isStore: true,
+                                    items: null,
+                                    stores: stores,
+                                    noDataText: Get.find<SplashController>()
+                                            .configModel!
+                                            .moduleConfig!
+                                            .module!
+                                            .showRestaurantText!
+                                        ? 'no_category_restaurant_found'.tr
+                                        : 'no_category_store_found'.tr,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        catController.isLoading
+                            ? Center(
+                                child: Padding(
+                                padding: const EdgeInsets.all(
+                                    Dimensions.paddingSizeSmall),
+                                child: CircularProgressIndicator(
+                                    valueColor: AlwaysStoppedAnimation<Color>(
+                                        Theme.of(context).primaryColor)),
+                              ))
+                            : const SizedBox(),
+                      ]),
+                    )),
+                  ),
+                )
+              : SizedBox(
+                  width: Dimensions.webMaxWidth,
+                  child: Column(children: [
+                    const SizedBox(height: 10),
+                    (catController.subCategoryList != null &&
+                            !catController.isSearching)
+                        ? Center(
+                            child: Container(
+                            height: 40,
+                            width: Dimensions.webMaxWidth,
+                            color: Theme.of(context).cardColor,
+                            padding: const EdgeInsets.symmetric(
+                                vertical: Dimensions.paddingSizeExtraSmall),
+                            child: ListView.builder(
+                              key: scaffoldKey,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: catController.subCategoryList!.length,
+                              padding: const EdgeInsets.only(
+                                  left: Dimensions.paddingSizeSmall),
+                              physics: const BouncingScrollPhysics(),
+                              itemBuilder: (context, index) {
+                                return InkWell(
+                                  onTap: () =>
+                                      catController.setSubCategoryIndex(
+                                          index, widget.categoryID),
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: Dimensions.paddingSizeSmall,
+                                        vertical:
+                                            Dimensions.paddingSizeExtraSmall),
+                                    margin: const EdgeInsets.only(
+                                        right: Dimensions.paddingSizeSmall),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(
+                                          Dimensions.radiusSmall),
+                                      color: index ==
+                                              catController.subCategoryIndex
+                                          ? Theme.of(context)
+                                              .primaryColor
+                                              .withOpacity(0.1)
+                                          : Colors.transparent,
+                                    ),
+                                    child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            catController
+                                                .subCategoryList![index].name!,
+                                            style: index ==
+                                                    catController
+                                                        .subCategoryIndex
+                                                ? robotoMedium.copyWith(
+                                                    fontSize: Dimensions
+                                                        .fontSizeSmall,
+                                                    color: Theme.of(context)
+                                                        .primaryColor)
+                                                : robotoRegular.copyWith(
+                                                    fontSize: Dimensions
+                                                        .fontSizeSmall),
+                                          ),
+                                        ]),
+                                  ),
+                                );
+                              },
+                            ),
+                          ))
+                        : const SizedBox(),
+                    Center(
+                        child: Container(
                       width: Dimensions.webMaxWidth,
                       color: Theme.of(context).cardColor,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: Dimensions.paddingSizeExtraSmall),
-                      child: ListView.builder(
-                        key: scaffoldKey,
-                        scrollDirection: Axis.horizontal,
-                        itemCount: catController.subCategoryList!.length,
-                        padding: const EdgeInsets.only(
-                            left: Dimensions.paddingSizeSmall),
-                        physics: const BouncingScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          return InkWell(
-                            onTap: () => catController.setSubCategoryIndex(
-                                index, widget.categoryID),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: Dimensions.paddingSizeSmall,
-                                  vertical: Dimensions.paddingSizeExtraSmall),
-                              margin: const EdgeInsets.only(
-                                  right: Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(
-                                    Dimensions.radiusSmall),
-                                color: index == catController.subCategoryIndex
-                                    ? Theme.of(context)
-                                        .primaryColor
-                                        .withOpacity(0.1)
-                                    : Colors.transparent,
-                              ),
-                              child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      catController
-                                          .subCategoryList![index].name!,
-                                      style: index ==
-                                              catController.subCategoryIndex
-                                          ? robotoMedium.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall,
-                                              color: Theme.of(context)
-                                                  .primaryColor)
-                                          : robotoRegular.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall),
-                                    ),
-                                  ]),
-                            ),
-                          );
-                        },
+                      child: TabBar(
+                        controller: _tabController,
+                        indicatorColor: Theme.of(context).primaryColor,
+                        indicatorWeight: 3,
+                        labelColor: Theme.of(context).primaryColor,
+                        unselectedLabelColor: Theme.of(context).disabledColor,
+                        unselectedLabelStyle: robotoRegular.copyWith(
+                            color: Theme.of(context).disabledColor,
+                            fontSize: Dimensions.fontSizeSmall),
+                        labelStyle: robotoBold.copyWith(
+                            fontSize: Dimensions.fontSizeSmall,
+                            color: Theme.of(context).primaryColor),
+                        tabs: [
+                          Tab(text: 'item'.tr),
+                          Tab(
+                              text: Get.find<SplashController>()
+                                      .configModel!
+                                      .moduleConfig!
+                                      .module!
+                                      .showRestaurantText!
+                                  ? 'restaurants'.tr
+                                  : 'stores'.tr),
+                        ],
                       ),
-                    ))
-                  : const SizedBox(),
-              Center(
-                  child: Container(
-                width: Dimensions.webMaxWidth,
-                color: Theme.of(context).cardColor,
-                child: TabBar(
-                  controller: _tabController,
-                  indicatorColor: Theme.of(context).primaryColor,
-                  indicatorWeight: 3,
-                  labelColor: Theme.of(context).primaryColor,
-                  unselectedLabelColor: Theme.of(context).disabledColor,
-                  unselectedLabelStyle: robotoRegular.copyWith(
-                      color: Theme.of(context).disabledColor,
-                      fontSize: Dimensions.fontSizeSmall),
-                  labelStyle: robotoBold.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
-                      color: Theme.of(context).primaryColor),
-                  tabs: [
-                    Tab(text: 'item'.tr),
-                    Tab(
-                        text: Get.find<SplashController>()
-                                .configModel!
-                                .moduleConfig!
-                                .module!
-                                .showRestaurantText!
-                            ? 'restaurants'.tr
-                            : 'stores'.tr),
-                  ],
-                ),
-              )),
-              Expanded(
-                  child: NotificationListener(
-                onNotification: (dynamic scrollNotification) {
-                  if (scrollNotification is ScrollEndNotification) {
-                    if ((_tabController!.index == 1 &&
-                            !catController.isStore) ||
-                        _tabController!.index == 0 && catController.isStore) {
-                      catController.setRestaurant(_tabController!.index == 1);
-                      if (catController.isSearching) {
-                        catController.searchData(
-                          catController.searchText,
-                          catController.subCategoryIndex == 0
-                              ? widget.categoryID
-                              : catController
-                                  .subCategoryList![
-                                      catController.subCategoryIndex]
-                                  .id
-                                  .toString(),
-                          catController.type,
-                        );
-                      } else {
-                        if (_tabController!.index == 1) {
-                          catController.getCategoryStoreList(
-                            catController.subCategoryIndex == 0
-                                ? widget.categoryID
-                                : catController
-                                    .subCategoryList![
-                                        catController.subCategoryIndex]
-                                    .id
-                                    .toString(),
-                            1,
-                            catController.type,
-                            false,
-                          );
-                        } else {
-                          catController.getCategoryItemList(
-                            catController.subCategoryIndex == 0
-                                ? widget.categoryID
-                                : catController
-                                    .subCategoryList![
-                                        catController.subCategoryIndex]
-                                    .id
-                                    .toString(),
-                            1,
-                            catController.type,
-                            false,
-                          );
+                    )),
+                    Expanded(
+                        child: NotificationListener(
+                      onNotification: (dynamic scrollNotification) {
+                        if (scrollNotification is ScrollEndNotification) {
+                          if ((_tabController!.index == 1 &&
+                                  !catController.isStore) ||
+                              _tabController!.index == 0 &&
+                                  catController.isStore) {
+                            catController
+                                .setRestaurant(_tabController!.index == 1);
+                            if (catController.isSearching) {
+                              catController.searchData(
+                                catController.searchText,
+                                catController.subCategoryIndex == 0
+                                    ? widget.categoryID
+                                    : catController
+                                        .subCategoryList![
+                                            catController.subCategoryIndex]
+                                        .id
+                                        .toString(),
+                                catController.type,
+                              );
+                            } else {
+                              if (_tabController!.index == 1) {
+                                catController.getCategoryStoreList(
+                                  catController.subCategoryIndex == 0
+                                      ? widget.categoryID
+                                      : catController
+                                          .subCategoryList![
+                                              catController.subCategoryIndex]
+                                          .id
+                                          .toString(),
+                                  1,
+                                  catController.type,
+                                  false,
+                                );
+                              } else {
+                                catController.getCategoryItemList(
+                                  catController.subCategoryIndex == 0
+                                      ? widget.categoryID
+                                      : catController
+                                          .subCategoryList![
+                                              catController.subCategoryIndex]
+                                          .id
+                                          .toString(),
+                                  1,
+                                  catController.type,
+                                  false,
+                                );
+                              }
+                            }
+                          }
                         }
-                      }
-                    }
-                  }
-                  return false;
-                },
-                child: TabBarView(
-                  controller: _tabController,
-                  children: [
-                    SingleChildScrollView(
-                      controller: scrollController,
-                      child: ItemsView(
-                        isStore: false,
-                        items: item,
-                        stores: null,
-                        noDataText: 'no_category_item_found'.tr,
+                        return false;
+                      },
+                      child: TabBarView(
+                        controller: _tabController,
+                        children: [
+                          SingleChildScrollView(
+                            controller: scrollController,
+                            child: ItemsView(
+                              isStore: false,
+                              items: item,
+                              stores: null,
+                              noDataText: 'no_category_item_found'.tr,
+                            ),
+                          ),
+                          SingleChildScrollView(
+                            controller: storeScrollController,
+                            child: ItemsView(
+                              isStore: true,
+                              items: null,
+                              stores: stores,
+                              noDataText: Get.find<SplashController>()
+                                      .configModel!
+                                      .moduleConfig!
+                                      .module!
+                                      .showRestaurantText!
+                                  ? 'no_category_restaurant_found'.tr
+                                  : 'no_category_store_found'.tr,
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    SingleChildScrollView(
-                      controller: storeScrollController,
-                      child: ItemsView(
-                        isStore: true,
-                        items: null,
-                        stores: stores,
-                        noDataText: Get.find<SplashController>()
-                                .configModel!
-                                .moduleConfig!
-                                .module!
-                                .showRestaurantText!
-                            ? 'no_category_restaurant_found'.tr
-                            : 'no_category_store_found'.tr,
-                      ),
-                    ),
-                  ],
+                    )),
+                    catController.isLoading
+                        ? Center(
+                            child: Padding(
+                            padding: const EdgeInsets.all(
+                                Dimensions.paddingSizeSmall),
+                            child: CircularProgressIndicator(
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                    Theme.of(context).primaryColor)),
+                          ))
+                        : const SizedBox(),
+                  ]),
                 ),
-              )),
-              catController.isLoading
-                  ? Center(
-                      child: Padding(
-                      padding:
-                          const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                      child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                              Theme.of(context).primaryColor)),
-                    ))
-                  : const SizedBox(),
-            ]),
-          )),
         ),
       );
     });

@@ -1,9 +1,10 @@
+import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_model.dart';
-import 'package:grocery_app/features/notification/domain/repository/notification_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_model.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/repository/notification_repository_interface.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class NotificationRepository implements NotificationRepositoryInterface {
   final ApiClient apiClient;
@@ -31,6 +32,28 @@ class NotificationRepository implements NotificationRepositoryInterface {
   @override
   int? getSeenNotificationCount() {
     return sharedPreferences.getInt(AppConstants.notificationCount);
+  }
+
+  @override
+  List<int> getNotificationIdList() {
+    List<String>? list = [];
+    if (sharedPreferences.containsKey(AppConstants.notificationIdList)) {
+      list = sharedPreferences.getStringList(AppConstants.notificationIdList);
+    }
+    List<int> notificationIdList = [];
+    for (var id in list!) {
+      notificationIdList.add(jsonDecode(id));
+    }
+    return notificationIdList;
+  }
+
+  @override
+  void addSeenNotificationIdList(List<int> notificationList) {
+    List<String> list = [];
+    for (int id in notificationList) {
+      list.add(jsonEncode(id));
+    }
+    sharedPreferences.setStringList(AppConstants.notificationIdList, list);
   }
 
   @override

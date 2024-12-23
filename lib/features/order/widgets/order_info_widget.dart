@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/features/chat/domain/models/conversation_model.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/review/domain/models/review_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/rating_bar.dart';
-import 'package:grocery_app/features/chat/widgets/image_dialog_widget.dart';
-import 'package:grocery_app/features/order/widgets/delivery_details_widget.dart';
-import 'package:grocery_app/features/payment/widgets/offline_info_edit_dialog_widget.dart';
-import 'package:grocery_app/features/order/widgets/order_banner_view_widget.dart';
-import 'package:grocery_app/features/order/widgets/order_item_widget.dart';
-import 'package:grocery_app/features/parcel/widgets/details_widget.dart';
-import 'package:grocery_app/features/review/widgets/review_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/conversation_model.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/review/domain/models/review_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/features/chat/widgets/image_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/delivery_details_widget.dart';
+import 'package:zapitly_store_at_door/features/payment/widgets/offline_info_edit_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/order_banner_view_widget.dart';
+import 'package:zapitly_store_at_door/features/order/widgets/order_item_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/widgets/details_widget.dart';
+import 'package:zapitly_store_at_door/features/review/widgets/review_dialog_widget.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderInfoWidget extends StatelessWidget {
@@ -1113,12 +1113,9 @@ class OrderInfoWidget extends StatelessWidget {
                                                       .itemCampaignId ==
                                                   null)))
                               ? InkWell(
-                                  onTap: () {
-                                    openRefundDialogue(order, context);
-                                    // Get.toNamed(
-                                    //     RouteHelper.getRefundRequestRoute(
-                                    //         order.id.toString()));
-                                  },
+                                  onTap: () => Get.toNamed(
+                                      RouteHelper.getRefundRequestRoute(
+                                          order.id.toString())),
                                   child: Container(
                                     decoration: BoxDecoration(
                                       border: Border.all(
@@ -1405,72 +1402,6 @@ void openDialog(BuildContext context, String imageUrl) => showDialog(
                   icon: const Icon(Icons.cancel, color: Colors.red),
                 )),
           ]),
-        );
-      },
-    );
-
-void openRefundDialogue(OrderModel order, BuildContext context) => showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
-          child: Container(
-            height: 150,
-            // width: 200,
-            child:
-                Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              InkWell(
-                onTap: () {
-                  Get.toNamed(RouteHelper.getRefundRequestRoute(
-                      order.id.toString(), 'false'));
-                },
-                child: Container(
-                  width: 200,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                        color: Theme.of(context).primaryColor, width: 1),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: Dimensions.paddingSizeExtraSmall,
-                      vertical: Dimensions.paddingSizeSmall),
-                  child: Center(
-                    child: Text("Refund for All Items",
-                        style: robotoMedium.copyWith(
-                            fontSize: Dimensions.fontSizeSmall,
-                            color: Theme.of(context).primaryColor)),
-                  ),
-                ),
-              ),
-              SizedBox(
-                height: 20,
-              ),
-              InkWell(
-                onTap: () {
-                  Get.toNamed(RouteHelper.getRefundRequestRoute(
-                      order.id.toString(), 'true'));
-                },
-                child: Container(
-                  width: 200,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                        color: Theme.of(context).primaryColor, width: 1),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: Dimensions.paddingSizeExtraSmall,
-                      vertical: Dimensions.paddingSizeSmall),
-                  child: Center(
-                    child: Text("Refund for Partial Items",
-                        style: robotoMedium.copyWith(
-                            fontSize: Dimensions.fontSizeSmall,
-                            color: Theme.of(context).primaryColor)),
-                  ),
-                ),
-              )
-            ]),
-          ),
         );
       },
     );

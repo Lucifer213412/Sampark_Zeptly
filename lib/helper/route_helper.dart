@@ -1,85 +1,87 @@
 import 'dart:convert';
-import 'package:grocery_app/features/apartments/screens/list_of_apartments_screen.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/brands/screens/brands_product_screen.dart';
-import 'package:grocery_app/features/brands/screens/brands_screen.dart';
-import 'package:grocery_app/features/business/screens/subscription_payment_screen.dart';
-import 'package:grocery_app/features/business/screens/subscription_success_or_failed_screen.dart';
-import 'package:grocery_app/features/loyalty/screens/loyalty_screen.dart';
-import 'package:grocery_app/features/refer_and_earn/screens/refer_and_earn_screen.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/features/auth/domain/models/social_log_in_body.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/item/domain/models/basic_campaign_model.dart';
-import 'package:grocery_app/features/chat/domain/models/conversation_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/address/screens/add_address_screen.dart';
-import 'package:grocery_app/features/address/screens/address_screen.dart';
-import 'package:grocery_app/features/auth/screens/delivery_man_registration_screen.dart';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/features/auth/screens/sign_up_screen.dart';
-import 'package:grocery_app/features/auth/screens/store_registration_screen.dart';
-import 'package:grocery_app/features/category/screens/category_screen.dart';
-import 'package:grocery_app/features/location/screens/map_screen.dart';
-import 'package:grocery_app/features/store/screens/campaign_screen.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/html_type.dart';
-import 'package:grocery_app/common/widgets/image_viewer_screen.dart';
-import 'package:grocery_app/common/widgets/not_found.dart';
-import 'package:grocery_app/features/cart/screens/cart_screen.dart';
-import 'package:grocery_app/features/category/screens/category_item_screen.dart';
-import 'package:grocery_app/features/chat/screens/chat_screen.dart';
-import 'package:grocery_app/features/chat/screens/conversation_screen.dart';
-import 'package:grocery_app/features/checkout/screens/checkout_screen.dart';
-import 'package:grocery_app/features/payment/screens/offline_payment_screen.dart';
-import 'package:grocery_app/features/checkout/screens/order_successful_screen.dart';
-import 'package:grocery_app/features/payment/screens/payment_screen.dart';
-import 'package:grocery_app/features/payment/screens/payment_webview_screen.dart';
-import 'package:grocery_app/features/coupon/screens/coupon_screen.dart';
-import 'package:grocery_app/features/dashboard/screens/dashboard_screen.dart';
-import 'package:grocery_app/features/favourite/screens/favourite_screen.dart';
-import 'package:grocery_app/features/flash_sale/screens/flash_sale_details_screen.dart';
-import 'package:grocery_app/features/item/screens/item_campaign_screen.dart';
-import 'package:grocery_app/features/item/screens/item_details_screen.dart';
-import 'package:grocery_app/features/item/screens/popular_item_screen.dart';
-import 'package:grocery_app/features/verification/screens/forget_pass_screen.dart';
-import 'package:grocery_app/features/verification/screens/new_pass_screen.dart';
-import 'package:grocery_app/features/verification/screens/verification_screen.dart';
-import 'package:grocery_app/features/html/screens/html_viewer_screen.dart';
-import 'package:grocery_app/features/interest/screens/interest_screen.dart';
-import 'package:grocery_app/features/language/screens/language_screen.dart';
-import 'package:grocery_app/features/location/screens/access_location_screen.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/notification/screens/notification_screen.dart';
-import 'package:grocery_app/features/onboard/screens/onboarding_screen.dart';
-import 'package:grocery_app/features/order/screens/guest_track_order_screen.dart';
-import 'package:grocery_app/features/order/screens/order_details_screen.dart';
-import 'package:grocery_app/features/order/screens/order_screen.dart';
-import 'package:grocery_app/features/order/screens/order_tracking_screen.dart';
-import 'package:grocery_app/features/order/screens/refund_request_screen.dart';
-import 'package:grocery_app/features/parcel/screens/parcel_category_screen.dart';
-import 'package:grocery_app/features/parcel/screens/parcel_location_screen.dart';
-import 'package:grocery_app/features/parcel/screens/parcel_request_screen.dart';
-import 'package:grocery_app/features/profile/screens/profile_screen.dart';
-import 'package:grocery_app/features/profile/screens/update_profile_screen.dart';
-import 'package:grocery_app/features/store/screens/all_store_screen.dart';
-import 'package:grocery_app/features/store/screens/store_item_search_screen.dart';
-import 'package:grocery_app/features/store/screens/store_screen.dart';
-import 'package:grocery_app/features/review/screens/review_screen.dart';
-import 'package:grocery_app/features/search/screens/search_screen.dart';
-import 'package:grocery_app/features/splash/screens/splash_screen.dart';
-import 'package:grocery_app/features/support/screens/support_screen.dart';
-import 'package:grocery_app/features/update/screens/update_screen.dart';
+import 'dart:developer';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/screens/new_user_setup_screen.dart';
+import 'package:zapitly_store_at_door/features/brands/screens/brands_product_screen.dart';
+import 'package:zapitly_store_at_door/features/brands/screens/brands_screen.dart';
+import 'package:zapitly_store_at_door/features/business/screens/subscription_payment_screen.dart';
+import 'package:zapitly_store_at_door/features/business/screens/subscription_success_or_failed_screen.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/order_chat_model.dart';
+import 'package:zapitly_store_at_door/features/loyalty/screens/loyalty_screen.dart';
+import 'package:zapitly_store_at_door/features/profile/domain/models/update_user_model.dart';
+import 'package:zapitly_store_at_door/features/refer_and_earn/screens/refer_and_earn_screen.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_campaign_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/conversation_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/parcel_category_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/address/screens/add_address_screen.dart';
+import 'package:zapitly_store_at_door/features/address/screens/address_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/screens/delivery_man_registration_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/screens/sign_in_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/screens/sign_up_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/screens/store_registration_screen.dart';
+import 'package:zapitly_store_at_door/features/category/screens/category_screen.dart';
+import 'package:zapitly_store_at_door/features/location/screens/map_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/campaign_screen.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/html_type.dart';
+import 'package:zapitly_store_at_door/common/widgets/image_viewer_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/not_found.dart';
+import 'package:zapitly_store_at_door/features/cart/screens/cart_screen.dart';
+import 'package:zapitly_store_at_door/features/category/screens/category_item_screen.dart';
+import 'package:zapitly_store_at_door/features/chat/screens/chat_screen.dart';
+import 'package:zapitly_store_at_door/features/chat/screens/conversation_screen.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
+import 'package:zapitly_store_at_door/features/payment/screens/offline_payment_screen.dart';
+import 'package:zapitly_store_at_door/features/checkout/screens/order_successful_screen.dart';
+import 'package:zapitly_store_at_door/features/payment/screens/payment_screen.dart';
+import 'package:zapitly_store_at_door/features/payment/screens/payment_webview_screen.dart';
+import 'package:zapitly_store_at_door/features/coupon/screens/coupon_screen.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
+import 'package:zapitly_store_at_door/features/favourite/screens/favourite_screen.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/screens/flash_sale_details_screen.dart';
+import 'package:zapitly_store_at_door/features/item/screens/item_campaign_screen.dart';
+import 'package:zapitly_store_at_door/features/item/screens/item_details_screen.dart';
+import 'package:zapitly_store_at_door/features/item/screens/popular_item_screen.dart';
+import 'package:zapitly_store_at_door/features/verification/screens/forget_pass_screen.dart';
+import 'package:zapitly_store_at_door/features/verification/screens/new_pass_screen.dart';
+import 'package:zapitly_store_at_door/features/verification/screens/verification_screen.dart';
+import 'package:zapitly_store_at_door/features/html/screens/html_viewer_screen.dart';
+import 'package:zapitly_store_at_door/features/interest/screens/interest_screen.dart';
+import 'package:zapitly_store_at_door/features/language/screens/language_screen.dart';
+import 'package:zapitly_store_at_door/features/location/screens/access_location_screen.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/notification/screens/notification_screen.dart';
+import 'package:zapitly_store_at_door/features/onboard/screens/onboarding_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/guest_track_order_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/order_details_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/order_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/order_tracking_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/refund_request_screen.dart';
+import 'package:zapitly_store_at_door/features/parcel/screens/parcel_category_screen.dart';
+import 'package:zapitly_store_at_door/features/parcel/screens/parcel_location_screen.dart';
+import 'package:zapitly_store_at_door/features/parcel/screens/parcel_request_screen.dart';
+import 'package:zapitly_store_at_door/features/profile/screens/profile_screen.dart';
+import 'package:zapitly_store_at_door/features/profile/screens/update_profile_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/all_store_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_item_search_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/features/review/screens/review_screen.dart';
+import 'package:zapitly_store_at_door/features/search/screens/search_screen.dart';
+import 'package:zapitly_store_at_door/features/splash/screens/splash_screen.dart';
+import 'package:zapitly_store_at_door/features/support/screens/support_screen.dart';
+import 'package:zapitly_store_at_door/features/update/screens/update_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/wallet/screens/wallet_screen.dart';
+import 'package:zapitly_store_at_door/features/wallet/screens/wallet_screen.dart';
 
 class RouteHelper {
   static const String initial = '/';
@@ -144,11 +146,10 @@ class RouteHelper {
   static const String favourite = '/favourite';
   static const String brands = '/brands';
   static const String brandsItemScreen = '/brands-item-screen';
-  static const String listOfApartmentsScreen = '/list_of_apartments_screen';
 
   static const String subscriptionSuccess = '/subscription-success';
-  // static const String businessPlan = '/business-plan';
   static const String subscriptionPayment = '/subscription-payment';
+  static const String newUserSetupScreen = '/new-user-setup-screen';
 
   static String getInitialRoute({bool fromSplash = false}) =>
       '$initial?from-splash=$fromSplash';
@@ -165,14 +166,35 @@ class RouteHelper {
   static String getOnBoardingRoute() => onBoarding;
   static String getSignInRoute(String page) => '$signIn?page=$page';
   static String getSignUpRoute() => signUp;
-  static String getVerificationRoute(
-      String? number, String? token, String page, String pass,
-      {String? session}) {
+
+  /*static String getVerificationRoute(String? number, String? token, String page, String pass, {String? session}) {
     String? authSession;
-    if (session != null) {
+    if(session != null) {
       authSession = base64Url.encode(utf8.encode(session));
     }
     return '$verification?page=$page&number=$number&token=$token&pass=$pass&session=$authSession';
+  }*/
+  static String getVerificationRoute(String? number, String? email,
+      String? token, String page, String? pass, String loginType,
+      {String? session,
+      UpdateUserModel? updateUserModel,
+      String? name,
+      String? referalcode}) {
+    log("verification email ${name}");
+    String? authSession;
+    String? userModel;
+    if (session != null) {
+      log("verification email 111 ${email}");
+
+      authSession = base64Url.encode(utf8.encode(session));
+    }
+    if (updateUserModel != null) {
+      log("verification email 2222 ${email}");
+
+      List<int> encoded = utf8.encode(jsonEncode(updateUserModel.toJson()));
+      userModel = base64Encode(encoded);
+    }
+    return '$verification?name=$name&page=$page&number=$number&email=$email&token=$token&pass=$pass&login_type=$loginType&session=$authSession&user_model=$userModel&referalcode=$referalcode';
   }
 
   static String getAccessLocationRoute(String page) =>
@@ -181,14 +203,15 @@ class RouteHelper {
       '$pickMap?page=$page&route=${canRoute.toString()}';
   static String getInterestRoute() => interest;
   static String getMainRoute(String page) => '$main?page=$page';
-  static String getForgotPassRoute(
-      bool fromSocialLogin, SocialLogInBody? socialLogInBody) {
+  /*static String getForgotPassRoute(bool fromSocialLogin, SocialLogInBody? socialLogInBody) {
     String? data;
-    if (fromSocialLogin) {
+    if(fromSocialLogin) {
       data = base64Encode(utf8.encode(jsonEncode(socialLogInBody!.toJson())));
     }
     return '$forgotPassword?page=${fromSocialLogin ? 'social-login' : 'forgot-password'}&data=${fromSocialLogin ? data : 'null'}';
-  }
+  }*/
+
+  static String getForgotPassRoute() => forgotPassword;
 
   static String getResetPasswordRoute(
           String? phone, String token, String page) =>
@@ -217,7 +240,6 @@ class RouteHelper {
   }
 
   static String getAddressRoute() => address;
-  static String getListOfApartmentsRoute() => listOfApartmentsScreen;
   static String getOrderSuccessRoute(String orderID, String? contactNumber,
       {bool? createAccount, String guestId = ''}) {
     return '$orderSuccess?id=$orderID&contact_number=$contactNumber&create_account=$createAccount&guest_id=$guestId';
@@ -309,33 +331,40 @@ class RouteHelper {
   static String getOrderRoute() => order;
   static String getItemDetailsRoute(int? itemID, bool isRestaurant) =>
       '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
-  static String getWalletRoute({String? fundStatus, String? token}) =>
-      '$wallet?payment_status=$fundStatus&token=$token';
-  static String getLoyaltyRoute() => loyalty;
+  static String getWalletRoute(
+          {String? fundStatus, String? token, bool fromNotification = false}) =>
+      '$wallet?payment_status=$fundStatus&token=$token&from_notification=$fromNotification';
+  static String getLoyaltyRoute({bool fromNotification = false}) =>
+      '$loyalty?from_notification=$fromNotification';
   static String getReferAndEarnRoute() => referAndEarn;
   static String getChatRoute(
       {required NotificationBodyModel? notificationBody,
       User? user,
       int? conversationID,
       int? index,
-      bool? fromNotification}) {
+      bool? fromNotification,
+      OrderChatModel? orderChatModel}) {
     String notificationBody0 = 'null';
     if (notificationBody != null) {
       notificationBody0 =
           base64Encode(utf8.encode(jsonEncode(notificationBody.toJson())));
     }
+    String orderChat = 'null';
+    if (orderChatModel != null) {
+      orderChat =
+          base64Encode(utf8.encode(jsonEncode(orderChatModel.toJson())));
+    }
     String user0 = 'null';
     if (user != null) {
       user0 = base64Encode(utf8.encode(jsonEncode(user.toJson())));
     }
-    return '$messages?notification=$notificationBody0&user=$user0&conversation_id=$conversationID&index=$index&from=${fromNotification.toString()}';
+    return '$messages?notification=$notificationBody0&user=$user0&conversation_id=$conversationID&index=$index&from=${fromNotification.toString()}&order-chat=$orderChat';
   }
 
   static String getConversationRoute() => conversation;
   static String getRestaurantRegistrationRoute() => restaurantRegistration;
   static String getDeliverymanRegistrationRoute() => deliveryManRegistration;
-  static String getRefundRequestRoute(String orderID, String isPartialRefund) =>
-      '$refund?id=$orderID&isPartialRefund=$isPartialRefund';
+  static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
 
   static String getOfflinePaymentScreen({
     required PlaceOrderBodyModel placeOrderBody,
@@ -363,11 +392,16 @@ class RouteHelper {
   static String getSubscriptionSuccessRoute(
           {String? status, required bool fromSubscription, int? storeId}) =>
       '$subscriptionSuccess?flag=$status&from_subscription=$fromSubscription&store_id=$storeId';
-  //static String getBusinessPlanRoute(int? storeId) => '$businessPlan?id=$storeId';
-  // static String getBusinessPlanRoute(int? storeId, int? packageId) => '$businessPlan?id=$storeId&packageId=$packageId';
   static String getSubscriptionPaymentRoute(
           {required int? storeId, required int? packageId}) =>
       '$subscriptionPayment?store-id=$storeId&package-id=$packageId';
+  static String getNewUserSetupScreen(
+      {required String name,
+      required String loginType,
+      required String? phone,
+      required String? email}) {
+    return '$newUserSetupScreen?name=$name&login_type=$loginType&phone=$phone&email=$email';
+  }
 
   static List<GetPage> routes = [
     GetPage(
@@ -400,26 +434,66 @@ class RouteHelper {
                   Get.parameters['page'] == onBoarding,
               backFromThis: Get.parameters['page'] != splash &&
                   Get.parameters['page'] != onBoarding,
+              fromNotification: Get.parameters['page'] == notification,
+              fromResetPassword: Get.parameters['page'] == resetPassword,
             )),
     GetPage(name: signUp, page: () => const SignUpScreen()),
+    /*GetPage(name: verification, page: () {
+      List<int> decode = base64Decode(Get.parameters['pass']!.replaceAll(' ', '+'));
+      String data = utf8.decode(decode);
+      String? session;
+      if(Get.parameters['session'] != null && Get.parameters['session'] != 'null') {
+        session = utf8.decode(base64Url.decode(Get.parameters['session'] ?? ''));
+      }
+      return VerificationScreen(
+        number: Get.parameters['number'], fromSignUp: Get.parameters['page'] == signUp, token: Get.parameters['token'],
+        password: data, firebaseSession: session,
+      );
+    }),*/
+
     GetPage(
         name: verification,
         page: () {
-          List<int> decode =
-              base64Decode(Get.parameters['pass']!.replaceAll(' ', '+'));
-          String data = utf8.decode(decode);
+          String? pass;
+          if (Get.parameters['pass'] != 'null') {
+            List<int> decode =
+                base64Decode(Get.parameters['pass']!.replaceAll(' ', '+'));
+            pass = utf8.decode(decode);
+          }
           String? session;
           if (Get.parameters['session'] != null &&
               Get.parameters['session'] != 'null') {
             session =
                 utf8.decode(base64Url.decode(Get.parameters['session'] ?? ''));
           }
+          UpdateUserModel? userModel;
+          if (Get.parameters['user_model'] != null &&
+              Get.parameters['user_model'] != 'null') {
+            List<int> decode = base64Decode(Get.parameters['user_model'] != null
+                ? Get.parameters['user_model']!.replaceAll(' ', '+')
+                : '');
+            userModel =
+                UpdateUserModel.fromJson(jsonDecode(utf8.decode(decode)));
+          }
           return VerificationScreen(
-            number: Get.parameters['number'],
+            number: Get.parameters['number'] != '' &&
+                    Get.parameters['number'] != 'null'
+                ? Get.parameters['number']
+                : null,
             fromSignUp: Get.parameters['page'] == signUp,
+            name: Get.parameters['name'],
+            countrycode: '+91',
+            referalcode: Get.parameters['referalcode'],
             token: Get.parameters['token'],
-            password: data,
+            password: pass,
+            email: Get.parameters['email'] != '' &&
+                    Get.parameters['email'] != 'null'
+                ? Get.parameters['email']
+                : null,
+            loginType: Get.parameters['login_type']!,
             firebaseSession: session,
+            fromForgetPassword: Get.parameters['page'] == forgotPassword,
+            userModel: userModel,
           );
         }),
     GetPage(
@@ -446,7 +520,6 @@ class RouteHelper {
                     canRoute: Get.parameters['route'] == 'true',
                   );
         }),
-
     GetPage(name: interest, page: () => const InterestScreen()),
     GetPage(
         name: main,
@@ -463,19 +536,17 @@ class RouteHelper {
                                   ? 4
                                   : 0,
             ))),
-    GetPage(
-        name: forgotPassword,
-        page: () {
-          SocialLogInBody? data;
-          if (Get.parameters['page'] == 'social-login') {
-            List<int> decode =
-                base64Decode(Get.parameters['data']!.replaceAll(' ', '+'));
-            data = SocialLogInBody.fromJson(jsonDecode(utf8.decode(decode)));
-          }
-          return ForgetPassScreen(
-              fromSocialLogin: Get.parameters['page'] == 'social-login',
-              socialLogInBody: data);
-        }),
+
+    /*GetPage(name: forgotPassword, page: () {
+      SocialLogInBody? data;
+      if(Get.parameters['page'] == 'social-login') {
+        List<int> decode = base64Decode(Get.parameters['data']!.replaceAll(' ', '+'));
+        data = SocialLogInBody.fromJson(jsonDecode(utf8.decode(decode)));
+      }
+      return ForgetPassScreen(fromSocialLogin: Get.parameters['page'] == 'social-login', socialLogInBody: data);
+    }),*/
+
+    GetPage(name: forgotPassword, page: () => const ForgetPassScreen()),
     GetPage(
         name: resetPassword,
         page: () => NewPassScreen(
@@ -718,6 +789,7 @@ class RouteHelper {
         page: () => getRoute(AllStoreScreen(
               isPopular: Get.parameters['page'] == 'popular',
               isFeatured: Get.parameters['page'] == 'featured',
+              isTopOfferStore: Get.parameters['page'] == 'topOffer',
               isNearbyStore: Get.parameters['nearby'] == 'true',
             ))),
     GetPage(
@@ -767,9 +839,13 @@ class RouteHelper {
             fundStatus:
                 Get.parameters['flag'] ?? Get.parameters['payment_status'],
             token: Get.parameters['token'],
+            fromNotification: Get.parameters['from_notification'] == 'true',
           ));
         }),
-    GetPage(name: loyalty, page: () => getRoute(const LoyaltyScreen())),
+    GetPage(
+        name: loyalty,
+        page: () => getRoute(LoyaltyScreen(
+            fromNotification: Get.parameters['from_notification'] == 'true'))),
     GetPage(
         name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(
@@ -780,6 +856,11 @@ class RouteHelper {
             notificationBody = NotificationBodyModel.fromJson(jsonDecode(
                 utf8.decode(base64Url.decode(
                     Get.parameters['notification']!.replaceAll(' ', '+')))));
+          }
+          OrderChatModel? orderChat;
+          if (Get.parameters['order-chat'] != 'null') {
+            orderChat = OrderChatModel.fromJson(jsonDecode(utf8.decode(base64Url
+                .decode(Get.parameters['order-chat']!.replaceAll(' ', '+')))));
           }
           User? user;
           if (Get.parameters['user'] != 'null') {
@@ -797,6 +878,7 @@ class RouteHelper {
                     Get.parameters['conversation_id'] != 'null')
                 ? int.parse(Get.parameters['conversation_id']!)
                 : null,
+            orderChatModel: orderChat,
           ));
         }),
     GetPage(name: conversation, page: () => const ConversationScreen()),
@@ -808,10 +890,7 @@ class RouteHelper {
         page: () => const DeliveryManRegistrationScreen()),
     GetPage(
         name: refund,
-        page: () => RefundRequestScreen(
-              orderId: Get.parameters['id'],
-              isPartialRefund: Get.parameters['isPartialRefund'],
-            )),
+        page: () => RefundRequestScreen(orderId: Get.parameters['id'])),
     GetPage(
       name: offlinePaymentScreen,
       page: () {
@@ -852,7 +931,6 @@ class RouteHelper {
               brandId: int.parse(Get.parameters['brandId']!),
               brandName: Get.parameters['brandName']!,
             )),
-
     GetPage(
         name: subscriptionSuccess,
         page: () => SubscriptionSuccessOrFailedScreen(
@@ -862,13 +940,25 @@ class RouteHelper {
                     Get.parameters['store_id'] != 'null')
                 ? int.parse(Get.parameters['store_id']!)
                 : null)),
-    //GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!))),
-    // GetPage(name: businessPlan, page: () => BusinessPlanScreen(storeId: int.parse(Get.parameters['id']!), packageId: Get.parameters['id'] != 'null' ? int.parse(Get.parameters['id']!) : null)),
     GetPage(
         name: subscriptionPayment,
         page: () => SubscriptionPaymentScreen(
             storeId: int.parse(Get.parameters['store-id']!),
             packageId: int.parse(Get.parameters['package-id']!))),
+    GetPage(
+        name: newUserSetupScreen,
+        page: () => NewUserSetupScreen(
+              name: Get.parameters['name']!,
+              loginType: Get.parameters['login_type']!,
+              phone: Get.parameters['phone'] != '' &&
+                      Get.parameters['phone'] != 'null'
+                  ? Get.parameters['phone']!.replaceAll(' ', '+')
+                  : null,
+              email: Get.parameters['email'] != '' &&
+                      Get.parameters['email'] != 'null'
+                  ? Get.parameters['email']!.replaceAll(' ', '+')
+                  : null,
+            )),
   ];
 
   static Widget getRoute(Widget navigateTo,
@@ -881,7 +971,7 @@ class RouteHelper {
       minimumVersion =
           Get.find<SplashController>().configModel!.appMinimumVersionIos;
     }
-    return AppConstants.appVersion < minimumVersion!
+    return (AppConstants.appVersion < minimumVersion! && !GetPlatform.isWeb)
         ? const UpdateScreen(isUpdate: true)
         : Get.find<SplashController>().configModel!.maintenanceMode!
             ? const UpdateScreen(isUpdate: false)

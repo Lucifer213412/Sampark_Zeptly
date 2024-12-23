@@ -1,7 +1,7 @@
 import 'package:get/get_connect/http/src/response/response.dart';
-import 'package:grocery_app/common/models/transaction_model.dart';
-import 'package:grocery_app/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
-import 'package:grocery_app/features/loyalty/domain/services/loyalty_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/transaction_model.dart';
+import 'package:zapitly_store_at_door/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/loyalty/domain/services/loyalty_service_interface.dart';
 
 class LoyaltyService implements LoyaltyServiceInterface {
   final LoyaltyRepositoryInterface loyaltyRepositoryInterface;

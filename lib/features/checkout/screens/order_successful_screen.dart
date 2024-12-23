@@ -1,22 +1,22 @@
 import 'dart:async';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
-import 'package:grocery_app/features/checkout/widgets/payment_failed_dialog.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_failed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -61,7 +61,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (value) async {
+      onPopInvokedWithResult: (didPop, result) async {
         await Get.offAllNamed(RouteHelper.getInitialRoute());
       },
       child: Scaffold(
@@ -163,12 +163,13 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                                   onTap: () {
                                                     if (ResponsiveHelper
                                                         .isDesktop(context)) {
-                                                      Get.dialog(
-                                                          const SignInScreen(
-                                                              exitFromApp:
-                                                                  false,
-                                                              backFromThis:
-                                                                  false));
+                                                      Get.dialog(const Center(
+                                                          child:
+                                                              AuthDialogWidget(
+                                                                  exitFromApp:
+                                                                      false,
+                                                                  backFromThis:
+                                                                      false)));
                                                     } else {
                                                       Get.toNamed(RouteHelper
                                                           .getSignInRoute(

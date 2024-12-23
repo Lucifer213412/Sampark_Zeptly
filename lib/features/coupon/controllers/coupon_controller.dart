@@ -1,8 +1,8 @@
-import 'package:grocery_app/features/coupon/domain/models/coupon_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/models/coupon_model.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/coupon/domain/services/coupon_service_interface.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/services/coupon_service_interface.dart';
 
 class CouponController extends GetxController implements GetxService {
   final CouponServiceInterface couponServiceInterface;

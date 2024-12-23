@@ -1,12 +1,12 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/features/home/controllers/advertisement_controller.dart';
-import 'package:grocery_app/features/home/widgets/highlight_widget.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/advertisement_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/highlight_widget.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebHighlightWidget extends StatefulWidget {
   const WebHighlightWidget({super.key});
@@ -16,7 +16,8 @@ class WebHighlightWidget extends StatefulWidget {
 }
 
 class _WebHighlightWidgetState extends State<WebHighlightWidget> {
-  final CarouselController _carouselController = CarouselController();
+  final CarouselSliderController _carouselController =
+      CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {
@@ -97,8 +98,17 @@ class _WebHighlightWidgetState extends State<WebHighlightWidget> {
                                 : false,
                         enlargeCenterPage: false,
                         height: 280,
-                        viewportFraction: 1 / 3,
+                        viewportFraction:
+                            advertisementController.advertisementList!.length ==
+                                    1
+                                ? 1 / 2
+                                : 1 / 3,
                         disableCenter: false,
+                        initialPage:
+                            advertisementController.advertisementList!.length ==
+                                    2
+                                ? 1
+                                : 0,
                         onPageChanged: (index, reason) {
                           advertisementController.setCurrentIndex(index, true);
 

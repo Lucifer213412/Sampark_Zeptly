@@ -2,23 +2,23 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
-import 'package:grocery_app/common/widgets/address_widget.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_dropdown.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
 
 class ParcelViewWidget extends StatefulWidget {
   final bool isSender;
@@ -175,6 +175,8 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                           address.streetNumber,
                                                       house: address.house,
                                                       floor: address.floor,
+                                                      zoneData: responseModel
+                                                          .zoneData,
                                                     );
 
                                                     if (parcelController
@@ -236,6 +238,8 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                       address.streetNumber,
                                                   house: address.house,
                                                   floor: address.floor,
+                                                  zoneData:
+                                                      responseModel.zoneData,
                                                 );
                                                 parcelController
                                                     .setPickupAddress(
@@ -275,6 +279,8 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                                       address.streetNumber,
                                                   house: address.house,
                                                   floor: address.floor,
+                                                  zoneData:
+                                                      responseModel.zoneData,
                                                 );
                                                 parcelController
                                                     .setDestinationAddress(a);
@@ -306,8 +312,40 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                             child: CustomDropdown<int>(
                               onChange: (int? value, int index) async {
                                 if (parcelController.isSender) {
+                                  ZoneResponseModel responseModel =
+                                      await Get.find<LocationController>()
+                                          .getZone(
+                                              senderAddress[index]
+                                                  .latitude
+                                                  .toString(),
+                                              senderAddress[index]
+                                                  .longitude
+                                                  .toString(),
+                                              false);
+                                  AddressModel pickupAddress = AddressModel(
+                                    id: senderAddress[index].id,
+                                    addressType:
+                                        senderAddress[index].addressType,
+                                    contactPersonNumber: senderAddress[index]
+                                        .contactPersonNumber,
+                                    contactPersonName:
+                                        senderAddress[index].contactPersonName,
+                                    address: senderAddress[index].address,
+                                    latitude: senderAddress[index].latitude,
+                                    longitude: senderAddress[index].longitude,
+                                    zoneId: responseModel.isSuccess
+                                        ? responseModel.zoneIds[0]
+                                        : 0,
+                                    zoneIds: responseModel.zoneIds,
+                                    method: senderAddress[index].method,
+                                    streetNumber:
+                                        senderAddress[index].streetNumber,
+                                    house: senderAddress[index].house,
+                                    floor: senderAddress[index].floor,
+                                    zoneData: responseModel.zoneData,
+                                  );
                                   parcelController.setPickupAddress(
-                                      senderAddress[index], true);
+                                      pickupAddress, true);
                                   parcelController.setSenderAddressIndex(index);
                                   widget.streetController.text =
                                       senderAddress[index].streetNumber ?? '';
@@ -322,12 +360,44 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                           .contactPersonNumber ??
                                       '');
                                   parcelController.setCountryCode(
-                                      _addressCountryCode!, true);
+                                      _addressCountryCode ?? _countryCode!,
+                                      true);
 
                                   // widget.phoneController.text = senderAddress[index].contactPersonNumber ?? '';
                                 } else {
-                                  parcelController.setDestinationAddress(
-                                      receiverAddress[index]);
+                                  ZoneResponseModel responseModel =
+                                      await Get.find<LocationController>()
+                                          .getZone(
+                                              receiverAddress[index]
+                                                  .latitude
+                                                  .toString(),
+                                              receiverAddress[index]
+                                                  .longitude
+                                                  .toString(),
+                                              false);
+                                  AddressModel a = AddressModel(
+                                    id: receiverAddress[index].id,
+                                    addressType:
+                                        receiverAddress[index].addressType,
+                                    contactPersonNumber: receiverAddress[index]
+                                        .contactPersonNumber,
+                                    contactPersonName: receiverAddress[index]
+                                        .contactPersonName,
+                                    address: receiverAddress[index].address,
+                                    latitude: receiverAddress[index].latitude,
+                                    longitude: receiverAddress[index].longitude,
+                                    zoneId: responseModel.isSuccess
+                                        ? responseModel.zoneIds[0]
+                                        : 0,
+                                    zoneIds: responseModel.zoneIds,
+                                    method: receiverAddress[index].method,
+                                    streetNumber:
+                                        receiverAddress[index].streetNumber,
+                                    house: receiverAddress[index].house,
+                                    floor: receiverAddress[index].floor,
+                                    zoneData: responseModel.zoneData,
+                                  );
+                                  parcelController.setDestinationAddress(a);
                                   parcelController
                                       .setReceiverAddressIndex(index);
                                   widget.streetController.text =

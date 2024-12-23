@@ -1,15 +1,15 @@
 import 'package:get/get_utils/get_utils.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/cart/domain/models/online_cart_model.dart';
-import 'package:grocery_app/features/cart/domain/repositories/cart_repository_interface.dart';
-import 'package:grocery_app/features/cart/domain/services/cart_service_interface.dart';
-import 'package:grocery_app/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:grocery_app/helper/module_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart'
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/online_cart_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/repositories/cart_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/services/cart_service_interface.dart';
+import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart'
     as item_variation;
 
 class CartService implements CartServiceInterface {

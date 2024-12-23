@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 
 class WebConstrainedBox extends StatelessWidget {
   final int dataLength;

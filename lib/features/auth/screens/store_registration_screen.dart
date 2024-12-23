@@ -7,36 +7,36 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_tool_tip_widget.dart';
-import 'package:grocery_app/features/auth/widgets/business/base_card_widget.dart';
-import 'package:grocery_app/features/auth/widgets/business/web_business_plan_widget.dart';
-import 'package:grocery_app/features/auth/widgets/module_view_widget.dart';
-import 'package:grocery_app/features/auth/widgets/web_registration_stepper_widget.dart';
-import 'package:grocery_app/features/business/widgets/package_card_widget.dart';
-import 'package:grocery_app/features/dashboard/screens/dashboard_screen.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/auth/domain/models/store_body_model.dart';
-import 'package:grocery_app/common/models/translation.dart';
-import 'package:grocery_app/common/models/config_model.dart';
-import 'package:grocery_app/features/auth/controllers/store_registration_controller.dart';
-import 'package:grocery_app/features/auth/widgets/custom_time_picker_widget.dart';
-import 'package:grocery_app/features/auth/widgets/pass_view_widget.dart';
-import 'package:grocery_app/features/auth/widgets/select_location_view_widget.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/validate_check.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_tool_tip_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/business/base_card_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/business/web_business_plan_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/module_view_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/web_registration_stepper_widget.dart';
+import 'package:zapitly_store_at_door/features/business/widgets/package_card_widget.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/store_body_model.dart';
+import 'package:zapitly_store_at_door/common/models/translation.dart';
+import 'package:zapitly_store_at_door/common/models/config_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/store_registration_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/custom_time_picker_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/pass_view_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/select_location_view_widget.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/validate_check.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
 
 class StoreRegistrationScreen extends StatefulWidget {
   const StoreRegistrationScreen({super.key});
@@ -142,7 +142,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen>
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
-      onPopInvoked: (didPop) async {
+      onPopInvokedWithResult: (didPop, result) async {
         if (Get.find<StoreRegistrationController>().storeStatus == 0.6 &&
             firstTime) {
           Get.find<StoreRegistrationController>().storeStatusChange(0.1);

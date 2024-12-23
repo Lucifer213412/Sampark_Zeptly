@@ -1,12 +1,13 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/request/request.dart';
-import 'package:grocery_app/api/api_checker.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/common/models/error_response.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_checker.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/common/models/error_response.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -85,6 +86,8 @@ class ApiClient extends GetxService {
     }
     return header;
   }
+
+  Map<String, String> getHeader() => _mainHeaders;
 
   Future<Response> getData(String uri,
       {Map<String, dynamic>? query,
@@ -237,8 +240,9 @@ class ApiClient extends GetxService {
     }
     if (kDebugMode) {
       print('====> API Response: [${response0.statusCode}] $uri');
+      log("the api ${uri} ${response.request!.headers} response is the ${response.body} ");
       if (!ResponsiveHelper.isWeb() || response.statusCode != 500) {
-        print('${response0.body}');
+        log('${response0.body}');
       }
     }
     if (handleError) {

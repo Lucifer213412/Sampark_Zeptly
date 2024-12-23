@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
 
 class ZoneModel {
   List<int>? zoneIds;

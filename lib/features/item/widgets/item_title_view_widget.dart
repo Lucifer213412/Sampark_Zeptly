@@ -1,22 +1,22 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_tool_tip_widget.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/organic_tag.dart';
-import 'package:grocery_app/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_tool_tip_widget.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
 
 class ItemTitleViewWidget extends StatelessWidget {
   final Item? item;
@@ -173,6 +173,36 @@ class ItemTitleViewWidget extends StatelessWidget {
                         ),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                (itemController.item!.genericName != null &&
+                        itemController.item!.genericName!.isNotEmpty)
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                              children: List.generate(
+                                  itemController.item!.genericName!.length,
+                                  (index) {
+                            return Text(
+                              '${itemController.item!.genericName![index]}${itemController.item!.genericName!.length - 1 == index ? '.' : ', '}',
+                              style: robotoRegular.copyWith(
+                                  color: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge!
+                                      .color
+                                      ?.withOpacity(0.5)),
+                            );
+                          })),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+                        ],
+                      )
+                    : const SizedBox(),
+                SizedBox(
+                    height: (itemController.item!.genericName != null &&
+                            itemController.item!.genericName!.isNotEmpty)
+                        ? Dimensions.paddingSizeSmall
+                        : 0),
+
                 Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -194,6 +224,7 @@ class ItemTitleViewWidget extends StatelessWidget {
                   OrganicTag(item: item!, fromDetails: true),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
                 InkWell(
                   onTap: () {
                     if (inStorePage) {
@@ -213,12 +244,18 @@ class ItemTitleViewWidget extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                RatingBar(
-                    rating: item!.avgRating,
-                    ratingCount: item!.ratingCount,
-                    size: 18),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
+                //const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                if (item!.ratingCount! > 0)
+                  RatingBar(
+                      rating: item!.avgRating,
+                      ratingCount: item!.ratingCount,
+                      size: 18),
+                SizedBox(
+                    height: item!.ratingCount! > 0
+                        ? Dimensions.paddingSizeSmall
+                        : 0),
+
                 Row(children: [
                   discount! > 0
                       ? Flexible(
@@ -234,7 +271,7 @@ class ItemTitleViewWidget extends StatelessWidget {
                           ),
                         )
                       : const SizedBox(),
-                  const SizedBox(width: 10),
+                  SizedBox(width: discount > 0 ? 10 : 0),
                   Text(
                     '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
                     '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
@@ -255,78 +292,89 @@ class ItemTitleViewWidget extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(children: [
-                        Flexible(
-                            child: Text(
-                          item?.name ?? '',
-                          style: robotoMedium.copyWith(
-                              fontSize: Dimensions.fontSizeExtraLarge),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        )),
-                        SizedBox(
-                            width:
-                                item!.isStoreHalalActive! && item!.isHalalItem!
+                        Expanded(
+                          child: Row(children: [
+                            Flexible(
+                                child: Text(
+                              item?.name ?? '',
+                              style: robotoMedium.copyWith(
+                                  fontSize: Dimensions.fontSizeExtraLarge),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            )),
+                            SizedBox(
+                                width: item!.isStoreHalalActive! &&
+                                        item!.isHalalItem!
                                     ? Dimensions.paddingSizeExtraSmall
                                     : 0),
-                        item!.isStoreHalalActive! && item!.isHalalItem!
-                            ? CustomToolTip(
-                                message: 'this_is_a_halal_food'.tr,
-                                preferredDirection: AxisDirection.up,
-                                child: const CustomAssetImageWidget(
-                                    Images.halalTag,
-                                    height: 30,
-                                    width: 30),
-                              )
-                            : const SizedBox(),
-                        item!.availableTimeStarts != null
-                            ? const SizedBox()
-                            : GetBuilder<FavouriteController>(
-                                builder: (favouriteController) {
-                                return Row(
-                                  children: [
-                                    // Text(
-                                    //   favouriteController.localWishes.contains(item.id) ? (item.wishlistCount+1).toString() : favouriteController.localRemovedWishes
-                                    //       .contains(item.id) ? (item.wishlistCount-1).toString() : item.wishlistCount.toString(),
-                                    //   style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
-                                    // ),
-                                    // SizedBox(width: 5),
-
-                                    InkWell(
-                                      onTap: () {
-                                        if (isLoggedIn) {
-                                          if (favouriteController.wishItemIdList
-                                              .contains(item!.id)) {
-                                            favouriteController
-                                                .removeFromFavouriteList(
-                                                    item!.id, false);
-                                          } else {
-                                            favouriteController
-                                                .addToFavouriteList(
-                                                    item, null, false);
-                                          }
-                                        } else {
-                                          showCustomSnackBar(
-                                              'you_are_not_logged_in'.tr);
-                                        }
-                                      },
-                                      child: Icon(
-                                        favouriteController.wishItemIdList
-                                                .contains(item!.id)
-                                            ? Icons.favorite
-                                            : Icons.favorite_border,
-                                        size: 25,
-                                        color: favouriteController
-                                                .wishItemIdList
-                                                .contains(item!.id)
-                                            ? Theme.of(context).primaryColor
-                                            : Theme.of(context).disabledColor,
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              }),
+                            item!.isStoreHalalActive! && item!.isHalalItem!
+                                ? CustomToolTip(
+                                    message: 'this_is_a_halal_food'.tr,
+                                    preferredDirection: AxisDirection.up,
+                                    child: const CustomAssetImageWidget(
+                                        Images.halalTag,
+                                        height: 30,
+                                        width: 30),
+                                  )
+                                : const SizedBox(),
+                            /*item!.availableTimeStarts != null ? const SizedBox() : */
+                          ]),
+                        ),
+                        GetBuilder<FavouriteController>(
+                            builder: (favouriteController) {
+                          return InkWell(
+                            onTap: () {
+                              if (isLoggedIn) {
+                                if (favouriteController.wishItemIdList
+                                    .contains(item!.id)) {
+                                  favouriteController.removeFromFavouriteList(
+                                      item!.id, false);
+                                } else {
+                                  favouriteController.addToFavouriteList(
+                                      item, null, false);
+                                }
+                              } else {
+                                showCustomSnackBar('you_are_not_logged_in'.tr);
+                              }
+                            },
+                            child: Icon(
+                              favouriteController.wishItemIdList
+                                      .contains(item!.id)
+                                  ? Icons.favorite
+                                  : Icons.favorite_border,
+                              size: 30,
+                              color: favouriteController.wishItemIdList
+                                      .contains(item!.id)
+                                  ? Theme.of(context).primaryColor
+                                  : Theme.of(context).disabledColor,
+                            ),
+                          );
+                        }),
                       ]),
                       const SizedBox(height: 5),
+                      (item!.genericName != null &&
+                              item!.genericName!.isNotEmpty)
+                          ? Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Wrap(
+                                    children: List.generate(
+                                        item!.genericName!.length, (index) {
+                                  return Text(
+                                    '${item!.genericName![index]}${item!.genericName!.length - 1 == index ? '.' : ', '}',
+                                    style: robotoRegular.copyWith(
+                                        color: Theme.of(context)
+                                            .textTheme
+                                            .bodyLarge!
+                                            .color
+                                            ?.withOpacity(0.5)),
+                                  );
+                                })),
+                                const SizedBox(
+                                    height: Dimensions.paddingSizeExtraSmall),
+                              ],
+                            )
+                          : const SizedBox(),
                       InkWell(
                         onTap: () {
                           if (inStorePage) {

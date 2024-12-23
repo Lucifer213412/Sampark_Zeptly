@@ -1,6 +1,6 @@
 {
-    "name": "GroceryApp",
-    "short_name": "GroceryApp",
+    "name": "Zapitly: Store at Door",
+    "short_name": "Zapitly: Store at Door",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#2A9849",

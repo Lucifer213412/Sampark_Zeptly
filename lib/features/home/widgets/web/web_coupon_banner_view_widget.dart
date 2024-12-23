@@ -3,13 +3,13 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/coupon/controllers/coupon_controller.dart';
-import 'package:grocery_app/features/home/widgets/views/promo_code_banner_view.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/views/promo_code_banner_view.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class WebCouponBannerViewWidget extends StatefulWidget {
   const WebCouponBannerViewWidget({super.key});
@@ -20,7 +20,8 @@ class WebCouponBannerViewWidget extends StatefulWidget {
 }
 
 class _WebCouponBannerViewWidgetState extends State<WebCouponBannerViewWidget> {
-  final CarouselController carouselController = CarouselController();
+  final CarouselSliderController carouselController =
+      CarouselSliderController();
 
   @override
   Widget build(BuildContext context) {

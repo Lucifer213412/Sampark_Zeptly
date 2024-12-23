@@ -1,29 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:get/get.dart';
-import 'package:image_compression_flutter/image_compression_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:grocery_app/features/checkout/widgets/guest_create_account.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/common/models/config_model.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_dropdown.dart';
-import 'package:grocery_app/features/cart/widgets/delivery_option_button_widget.dart';
-import 'package:grocery_app/features/checkout/widgets/coupon_section.dart';
-import 'package:grocery_app/features/checkout/widgets/delivery_instruction_view.dart';
-import 'package:grocery_app/features/checkout/widgets/delivery_section.dart';
-import 'package:grocery_app/features/checkout/widgets/deliveryman_tips_section.dart';
-import 'package:grocery_app/features/checkout/widgets/partial_pay_view.dart';
-import 'package:grocery_app/features/checkout/widgets/payment_section.dart';
-import 'package:grocery_app/features/checkout/widgets/time_slot_section.dart';
-import 'package:grocery_app/features/checkout/widgets/web_delivery_instruction_view.dart';
-import 'package:grocery_app/features/store/widgets/camera_button_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/guest_create_account.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/common/models/config_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
+import 'package:zapitly_store_at_door/features/cart/widgets/delivery_option_button_widget.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_section.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/delivery_instruction_view.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/delivery_section.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/deliveryman_tips_section.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/partial_pay_view.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_section.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/time_slot_section.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/web_delivery_instruction_view.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/camera_button_sheet_widget.dart';
 import 'dart:io';
 
 class TopSection extends StatelessWidget {
@@ -412,7 +412,11 @@ class TopSection extends StatelessWidget {
 
         ///Create Account with existing info
 
-        isGuestLoggedIn
+        isGuestLoggedIn &&
+                Get.find<SplashController>()
+                    .configModel!
+                    .centralizeLoginSetup!
+                    .manualLoginStatus!
             ? GuestCreateAccount(
                 guestPasswordController: guestPasswordController,
                 guestConfirmPasswordController: guestConfirmPasswordController,
@@ -420,7 +424,14 @@ class TopSection extends StatelessWidget {
                 guestConfirmPasswordNode: guestConfirmPasswordNode,
               )
             : const SizedBox(),
-        SizedBox(height: isGuestLoggedIn ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(
+            height: isGuestLoggedIn &&
+                    Get.find<SplashController>()
+                        .configModel!
+                        .centralizeLoginSetup!
+                        .manualLoginStatus!
+                ? Dimensions.paddingSizeSmall
+                : 0),
 
         /// Time Slot
         TimeSlotSection(

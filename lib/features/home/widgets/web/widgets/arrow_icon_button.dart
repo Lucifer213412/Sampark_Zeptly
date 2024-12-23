@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/common/widgets/hover/on_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
 
 class ArrowIconButton extends StatelessWidget {
   final bool isRight;

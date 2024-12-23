@@ -4,20 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/features/location/domain/models/prediction_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/location/domain/repositories/location_repository_interface.dart';
-import 'package:grocery_app/features/location/domain/services/location_service_interface.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/location/widgets/permission_dialog_widget.dart';
-import 'package:grocery_app/features/parcel/domain/models/place_details_model.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/repositories/location_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/location/domain/services/location_service_interface.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/permission_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/domain/models/place_details_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class LocationService implements LocationServiceInterface {
   final LocationRepositoryInterface locationRepoInterface;
@@ -41,7 +41,8 @@ class LocationService implements LocationServiceInterface {
     Position myPosition;
     try {
       Position newLocalData = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+          locationSettings:
+              const LocationSettings(accuracy: LocationAccuracy.high));
       myPosition = newLocalData;
     } catch (e) {
       myPosition = Position(

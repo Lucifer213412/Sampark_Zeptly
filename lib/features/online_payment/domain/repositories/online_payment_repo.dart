@@ -1,5 +1,5 @@
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/online_payment/domain/repositories/online_payment_repo_interface.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/online_payment/domain/repositories/online_payment_repo_interface.dart';
 
 class OnlinePaymentRepo implements OnlinePaymentRepoInterface {
   final ApiClient apiClient;

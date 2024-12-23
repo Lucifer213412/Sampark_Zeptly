@@ -1,11 +1,16 @@
+import 'dart:convert';
+
 import 'package:get/get.dart';
-import 'package:grocery_app/features/category/domain/models/category_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/features/category/domain/reposotories/category_repository_interface.dart';
+import 'package:zapitly_store_at_door/api/local_client.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/features/category/domain/reposotories/category_repository_interface.dart';
 
 class CategoryRepository implements CategoryRepositoryInterface {
   final ApiClient apiClient;
@@ -20,9 +25,11 @@ class CategoryRepository implements CategoryRepositoryInterface {
       bool categoryStoreList = false,
       bool? allCategory,
       String? id,
-      String? type}) async {
+      String? type,
+      DataSourceEnum? source}) async {
     if (categoryList) {
-      return await _getCategoryList(allCategory!);
+      return await _getCategoryList(
+          allCategory!, source ?? DataSourceEnum.client);
     } else if (subCategoryList) {
       return await _getSubCategoryList(id);
     } else if (categoryItemList) {
@@ -32,22 +39,46 @@ class CategoryRepository implements CategoryRepositoryInterface {
     }
   }
 
-  Future<List<CategoryModel>?> _getCategoryList(bool allCategory) async {
+  Future<List<CategoryModel>?> _getCategoryList(
+      bool allCategory, DataSourceEnum source) async {
     List<CategoryModel>? categoryList;
-    Response response = await apiClient.getData(AppConstants.categoryUri,
-        headers: allCategory
-            ? {
-                'Content-Type': 'application/json; charset=UTF-8',
-                AppConstants.localizationKey:
-                    Get.find<LocalizationController>().locale.languageCode
-              }
-            : null);
-    if (response.statusCode == 200) {
-      categoryList = [];
-      response.body.forEach((category) {
-        categoryList!.add(CategoryModel.fromJson(category));
-      });
+    Map<String, String>? header = allCategory
+        ? {
+            'Content-Type': 'application/json; charset=UTF-8',
+            AppConstants.localizationKey:
+                Get.find<LocalizationController>().locale.languageCode,
+          }
+        : null;
+
+    Map<String, String>? cacheHeader = header ?? apiClient.getHeader();
+
+    String cacheId = AppConstants.categoryUri +
+        Get.find<SplashController>().module!.id!.toString();
+
+    switch (source) {
+      case DataSourceEnum.client:
+        Response response =
+            await apiClient.getData(AppConstants.categoryUri, headers: header);
+        if (response.statusCode == 200) {
+          categoryList = [];
+          response.body.forEach((category) {
+            categoryList!.add(CategoryModel.fromJson(category));
+          });
+          LocalClient.organize(DataSourceEnum.client, cacheId,
+              jsonEncode(response.body), cacheHeader);
+        }
+
+      case DataSourceEnum.local:
+        String? cacheResponseData = await LocalClient.organize(
+            DataSourceEnum.local, cacheId, null, null);
+        if (cacheResponseData != null) {
+          categoryList = [];
+          jsonDecode(cacheResponseData).forEach((category) {
+            categoryList!.add(CategoryModel.fromJson(category));
+          });
+        }
     }
+
     return categoryList;
   }
 

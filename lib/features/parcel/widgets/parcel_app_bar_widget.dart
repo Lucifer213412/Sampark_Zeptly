@@ -1,14 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/notification/controllers/notification_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/controllers/notification_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class ParcelAppBarWidget extends StatelessWidget
     implements PreferredSizeWidget {
@@ -29,7 +29,9 @@ class ParcelAppBarWidget extends StatelessWidget
       title: GetBuilder<SplashController>(builder: (splashController) {
         return Row(children: [
           (splashController.module != null &&
-                  splashController.configModel!.module == null)
+                  splashController.configModel!.module == null &&
+                  splashController.moduleList != null &&
+                  splashController.moduleList!.length != 1)
               ? InkWell(
                   onTap: () => splashController.removeModule(),
                   child: Image.asset(Images.moduleIcon,
@@ -40,7 +42,9 @@ class ParcelAppBarWidget extends StatelessWidget
               : const SizedBox(),
           SizedBox(
               width: (splashController.module != null &&
-                      splashController.configModel!.module == null)
+                      splashController.configModel!.module == null &&
+                      splashController.moduleList != null &&
+                      splashController.moduleList!.length != 1)
                   ? Dimensions.paddingSizeSmall
                   : 0),
           Expanded(

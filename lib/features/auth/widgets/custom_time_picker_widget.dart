@@ -2,12 +2,12 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/auth/controllers/store_registration_controller.dart';
-import 'package:grocery_app/features/auth/widgets/min_max_time_picker_widget.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/store_registration_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/min_max_time_picker_widget.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 
 class CustomTimePickerWidget extends StatelessWidget {
   const CustomTimePickerWidget({super.key});

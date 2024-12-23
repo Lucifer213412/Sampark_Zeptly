@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/search/domain/models/popular_categories_model.dart';
-import 'package:grocery_app/features/search/domain/models/search_suggestion_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/search/domain/repositories/search_repository_interface.dart';
-import 'package:grocery_app/features/search/domain/services/search_service_interface.dart';
-import 'package:grocery_app/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/popular_categories_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/models/search_suggestion_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/search/domain/repositories/search_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/search/domain/services/search_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
 
 class SearchService implements SearchServiceInterface {
   final SearchRepositoryInterface searchRepositoryInterface;

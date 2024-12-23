@@ -2,22 +2,22 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:grocery_app/common/widgets/demo_reset_dialog_widget.dart';
-import 'package:grocery_app/features/chat/controllers/chat_controller.dart';
-import 'package:grocery_app/features/chat/enums/user_type_enum.dart';
-import 'package:grocery_app/features/notification/controllers/notification_controller.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/demo_reset_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/chat/controllers/chat_controller.dart';
+import 'package:zapitly_store_at_door/features/chat/enums/user_type_enum.dart';
+import 'package:zapitly_store_at_door/features/notification/controllers/notification_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
-import 'package:grocery_app/features/dashboard/screens/dashboard_screen.dart';
-import 'package:grocery_app/features/notification/widgets/notifiation_popup_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
+import 'package:zapitly_store_at_door/features/notification/widgets/notifiation_popup_dialog_widget.dart';
 
 class NotificationHelper {
   static Future<void> initialize(
@@ -34,32 +34,44 @@ class NotificationHelper {
     flutterLocalNotificationsPlugin.initialize(initializationsSettings,
         onDidReceiveNotificationResponse: (NotificationResponse load) async {
       try {
-        NotificationBodyModel payload;
         if (load.payload!.isNotEmpty) {
-          payload = NotificationBodyModel.fromJson(jsonDecode(load.payload!));
-          if (payload.notificationType == NotificationType.order) {
-            if (AuthHelper.isGuestLoggedIn()) {
-              Get.to(
-                  () => const DashboardScreen(pageIndex: 3, fromSplash: false));
-            } else {
-              Get.offAllNamed(RouteHelper.getOrderDetailsRoute(
-                  int.parse(payload.orderId.toString()),
-                  fromNotification: true));
-            }
-          } else if (payload.notificationType == NotificationType.general) {
-            Get.offAllNamed(
-                RouteHelper.getNotificationRoute(fromNotification: true));
-          } else if (payload.notificationType == NotificationType.otp ||
-              payload.notificationType == NotificationType.block ||
-              payload.notificationType == NotificationType.unblock) {
-          } else if (payload.notificationType == NotificationType.add_fund) {
-            Get.offAllNamed(RouteHelper.getWalletRoute());
-          } else {
-            Get.offAllNamed(RouteHelper.getChatRoute(
-                notificationBody: payload,
-                conversationID: payload.conversationId,
-                fromNotification: true));
-          }
+          NotificationBodyModel payload =
+              NotificationBodyModel.fromJson(jsonDecode(load.payload!));
+
+          final Map<NotificationType, Function> notificationActions = {
+            NotificationType.order: () {
+              if (AuthHelper.isGuestLoggedIn()) {
+                Get.to(() =>
+                    const DashboardScreen(pageIndex: 3, fromSplash: false));
+              } else {
+                Get.toNamed(RouteHelper.getOrderDetailsRoute(
+                    int.parse(payload.orderId.toString()),
+                    fromNotification: true));
+              }
+            },
+            NotificationType.block: () => Get.toNamed(
+                RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.unblock: () => Get.toNamed(
+                RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.message: () => Get.toNamed(
+                RouteHelper.getChatRoute(
+                    notificationBody: payload,
+                    conversationID: payload.conversationId,
+                    fromNotification: true)),
+            NotificationType.otp: () => null,
+            NotificationType.add_fund: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.referral_earn: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.cashback: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.loyalty_point: () => Get.toNamed(
+                RouteHelper.getLoyaltyRoute(fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(
+                RouteHelper.getNotificationRoute(fromNotification: true)),
+          };
+
+          notificationActions[payload.notificationType]?.call();
         }
       } catch (_) {}
       return;
@@ -113,6 +125,7 @@ class NotificationHelper {
         }
         NotificationHelper.showNotification(
             message, flutterLocalNotificationsPlugin);
+      } else if (message.data['type'] == 'demo_reset') {
       } else {
         NotificationHelper.showNotification(
             message, flutterLocalNotificationsPlugin);
@@ -150,27 +163,35 @@ class NotificationHelper {
         if (message.data.isNotEmpty) {
           NotificationBodyModel notificationBody =
               convertNotification(message.data);
-          if (notificationBody.notificationType == NotificationType.order) {
-            Get.offAllNamed(RouteHelper.getOrderDetailsRoute(
-                int.parse(message.data['order_id']),
-                fromNotification: true));
-          } else if (notificationBody.notificationType ==
-              NotificationType.general) {
-            Get.offAllNamed(
-                RouteHelper.getNotificationRoute(fromNotification: true));
-          } else if (notificationBody.notificationType ==
-                  NotificationType.otp ||
-              notificationBody.notificationType == NotificationType.block ||
-              notificationBody.notificationType == NotificationType.unblock) {
-          } else if (notificationBody.notificationType ==
-              NotificationType.add_fund) {
-            Get.offAllNamed(RouteHelper.getWalletRoute());
-          } else {
-            Get.offAllNamed(RouteHelper.getChatRoute(
-                notificationBody: notificationBody,
-                conversationID: notificationBody.conversationId,
-                fromNotification: true));
-          }
+
+          final Map<NotificationType, Function> notificationActions = {
+            NotificationType.order: () => Get.toNamed(
+                RouteHelper.getOrderDetailsRoute(
+                    int.parse(message.data['order_id']),
+                    fromNotification: true)),
+            NotificationType.block: () => Get.toNamed(
+                RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.unblock: () => Get.toNamed(
+                RouteHelper.getSignInRoute(RouteHelper.notification)),
+            NotificationType.message: () => Get.toNamed(
+                RouteHelper.getChatRoute(
+                    notificationBody: notificationBody,
+                    conversationID: notificationBody.conversationId,
+                    fromNotification: true)),
+            NotificationType.otp: () => null,
+            NotificationType.add_fund: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.referral_earn: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.cashback: () =>
+                Get.toNamed(RouteHelper.getWalletRoute(fromNotification: true)),
+            NotificationType.loyalty_point: () => Get.toNamed(
+                RouteHelper.getLoyaltyRoute(fromNotification: true)),
+            NotificationType.general: () => Get.toNamed(
+                RouteHelper.getNotificationRoute(fromNotification: true)),
+          };
+
+          notificationActions[notificationBody.notificationType]?.call();
         }
       } catch (_) {}
     });
@@ -219,8 +240,8 @@ class NotificationHelper {
       FlutterLocalNotificationsPlugin fln) async {
     const AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
-      'groceryapp',
-      'groceryapp',
+      'Zapitly:Store at Door',
+      AppConstants.appName,
       playSound: true,
       importance: Importance.max,
       priority: Priority.max,
@@ -248,8 +269,8 @@ class NotificationHelper {
     );
     AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
-      'groceryapp',
-      'groceryapp',
+      'Zapitly:Store at Door',
+      AppConstants.appName,
       importance: Importance.max,
       styleInformation: bigTextStyleInformation,
       priority: Priority.max,
@@ -285,8 +306,8 @@ class NotificationHelper {
     );
     final AndroidNotificationDetails androidPlatformChannelSpecifics =
         AndroidNotificationDetails(
-      'groceryapp',
-      'groceryapp',
+      'Zapitly:Store at Door',
+      AppConstants.appName,
       largeIcon: FilePathAndroidBitmap(largeIconPath),
       priority: Priority.max,
       playSound: true,
@@ -313,32 +334,62 @@ class NotificationHelper {
   }
 
   static NotificationBodyModel convertNotification(Map<String, dynamic> data) {
-    if (data['type'] == 'general' ||
-        data['type'] == 'referral_code' ||
-        data['type'] == 'referral_earn' ||
-        data['type'] == 'cashback') {
-      return NotificationBodyModel(notificationType: NotificationType.general);
-    } else if (data['type'] == 'otp') {
-      return NotificationBodyModel(notificationType: NotificationType.otp);
-    } else if (data['type'] == 'add_fund') {
-      return NotificationBodyModel(notificationType: NotificationType.add_fund);
-    } else if (data['type'] == 'block') {
-      return NotificationBodyModel(notificationType: NotificationType.block);
-    } else if (data['type'] == 'unblock') {
-      return NotificationBodyModel(notificationType: NotificationType.unblock);
-    } else if (data['type'] == 'order_status') {
-      return NotificationBodyModel(
-          notificationType: NotificationType.order,
-          orderId: int.parse(data['order_id']));
-    } else {
-      return NotificationBodyModel(
-        notificationType: NotificationType.message,
-        deliverymanId: data['sender_type'] == 'delivery_man' ? 0 : null,
-        adminId: data['sender_type'] == 'admin' ? 0 : null,
-        restaurantId: data['sender_type'] == 'vendor' ? 0 : null,
-        conversationId: int.parse(data['conversation_id'].toString()),
-      );
+    final type = data['type'];
+
+    switch (type) {
+      case 'referral_code':
+        return NotificationBodyModel(
+            notificationType: NotificationType.general);
+      case 'referral_earn':
+        return NotificationBodyModel(
+            notificationType: NotificationType.referral_earn);
+      case 'cashback':
+        return NotificationBodyModel(
+            notificationType: NotificationType.cashback);
+      case 'loyalty_point':
+        return NotificationBodyModel(
+            notificationType: NotificationType.loyalty_point);
+      case 'otp':
+        return NotificationBodyModel(notificationType: NotificationType.otp);
+      case 'add_fund':
+        return NotificationBodyModel(
+            notificationType: NotificationType.add_fund);
+      case 'block':
+        return NotificationBodyModel(notificationType: NotificationType.block);
+      case 'unblock':
+        return NotificationBodyModel(
+            notificationType: NotificationType.unblock);
+      case 'order_status':
+        return _handleOrderNotification(data);
+      case 'message':
+        return _handleMessageNotification(data);
+      default:
+        return NotificationBodyModel(
+            notificationType: NotificationType.general);
     }
+  }
+
+  static NotificationBodyModel _handleOrderNotification(
+      Map<String, dynamic> data) {
+    final orderId = data['order_id'];
+    return NotificationBodyModel(
+      orderId: int.tryParse(orderId) ?? 0,
+      notificationType: NotificationType.order,
+    );
+  }
+
+  static NotificationBodyModel _handleMessageNotification(
+      Map<String, dynamic> data) {
+    final conversationId = data['conversation_id'];
+    final senderType = data['sender_type'];
+
+    return NotificationBodyModel(
+      notificationType: NotificationType.message,
+      deliverymanId: senderType == 'delivery_man' ? 0 : null,
+      adminId: senderType == 'admin' ? 0 : null,
+      restaurantId: senderType == 'vendor' ? 0 : null,
+      conversationId: int.parse(conversationId.toString()),
+    );
   }
 }
 

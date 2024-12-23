@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:url_launcher/url_launcher_string.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 
 class RegistrationCardWidget extends StatelessWidget {
   final bool isStore;
@@ -20,8 +21,17 @@ class RegistrationCardWidget extends StatelessWidget {
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         child: Opacity(
             opacity: 0.05,
-            child: Image.asset(Images.landingBg,
-                height: 200, width: context.width, fit: BoxFit.fill)),
+            child: SizedBox(
+              height: 200,
+              width: context.width,
+              child: CustomAssetImageWidget(
+                  isStore
+                      ? Images.landingSellerBg
+                      : Images.landingDeliverymanBg,
+                  height: 200,
+                  width: context.width,
+                  fit: BoxFit.fill),
+            )),
       ),
       Container(
         height: 200,
@@ -79,15 +89,12 @@ class RegistrationCardWidget extends StatelessWidget {
                               width: 100,
                               height: 40,
                               onPressed: () async {
-                                String url = isStore
-                                    ? splashController.landingModel!
-                                            .joinSellerButtonUrl ??
-                                        ''
-                                    : splashController.landingModel!
-                                            .joinDeliveryManButtonUrl ??
-                                        '';
-                                if (await canLaunchUrlString(url)) {
-                                  launchUrlString(url);
+                                if (isStore) {
+                                  Get.toNamed(RouteHelper
+                                      .getRestaurantRegistrationRoute());
+                                } else {
+                                  Get.toNamed(RouteHelper
+                                      .getDeliverymanRegistrationRoute());
                                 }
                               },
                             )
@@ -95,15 +102,19 @@ class RegistrationCardWidget extends StatelessWidget {
                     ]),
               )),
           Expanded(
-              flex: 4,
+              flex: 2,
               child: Padding(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                child: Image.asset(
+                padding: const EdgeInsets.only(
+                  top: Dimensions.paddingSizeLarge,
+                  bottom: Dimensions.paddingSizeLarge,
+                  left: Dimensions.paddingSizeLarge,
+                  right: 100,
+                ),
+                child: CustomAssetImageWidget(
                     isStore
                         ? Images.landingStoreOpen
-                        : Images.landingDeliveryMan,
-                    height: 200,
-                    width: 200),
+                        : Images.landingDeliveryman,
+                    fit: BoxFit.fill),
               )),
         ]),
       ),

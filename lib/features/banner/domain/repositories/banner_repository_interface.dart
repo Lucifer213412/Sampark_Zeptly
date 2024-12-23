@@ -1,4 +1,5 @@
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class BannerRepositoryInterface implements RepositoryInterface {
   @override
@@ -8,5 +9,6 @@ abstract class BannerRepositoryInterface implements RepositoryInterface {
       bool isTaxiBanner = false,
       bool isFeaturedBanner = false,
       bool isParcelOtherBanner = false,
-      bool isPromotionalBanner = false});
+      bool isPromotionalBanner = false,
+      DataSourceEnum? source});
 }

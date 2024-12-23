@@ -1,7 +1,6 @@
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,30 +18,26 @@ class ProfileBgWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(children: [
       Stack(clipBehavior: Clip.none, children: [
-        Center(
-          child: Container(
-            width: Dimensions.webMaxWidth,
-            height: 170,
-            color: Theme.of(context).primaryColor,
-          ),
+        Container(
+          width: 1170,
+          height: 260,
+          color: Theme.of(context).primaryColor,
         ),
         SizedBox(
           width: context.width,
-          height: 160,
+          height: 260,
           child: Center(
               child: Image.asset(Images.profileBg,
-                  height: 260,
-                  width: Dimensions.webMaxWidth,
-                  fit: BoxFit.fill)),
+                  height: 260, width: 1170, fit: BoxFit.fill)),
         ),
         Positioned(
-          top: 125,
+          top: 200,
           left: 0,
           right: 0,
           bottom: 0,
           child: Center(
             child: Container(
-              width: Dimensions.webMaxWidth,
+              width: 1170,
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(Dimensions.radiusExtraLarge)),
@@ -58,16 +53,16 @@ class ProfileBgWidget extends StatelessWidget {
           child: Text(
             'profile'.tr,
             textAlign: TextAlign.center,
-            style: robotoRegular.copyWith(
+            style: robotoMedium.copyWith(
                 fontSize: Dimensions.fontSizeLarge,
+                fontWeight: FontWeight.w600,
                 color: Theme.of(context).cardColor),
           ),
         ),
         backButton
             ? Positioned(
                 top: MediaQuery.of(context).padding.top,
-                left: Get.find<LocalizationController>().isLtr ? 10 : null,
-                right: Get.find<LocalizationController>().isLtr ? null : 10,
+                left: 10,
                 child: IconButton(
                   icon: Icon(Icons.arrow_back_ios,
                       color: Theme.of(context).cardColor, size: 20),
@@ -76,7 +71,7 @@ class ProfileBgWidget extends StatelessWidget {
               )
             : const SizedBox(),
         Positioned(
-          top: 80,
+          top: 150,
           left: 0,
           right: 0,
           child: circularImage,

@@ -1,24 +1,26 @@
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/item_view.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_page_title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
 
 class AllStoreScreen extends StatefulWidget {
   final bool isPopular;
   final bool isFeatured;
   final bool isNearbyStore;
+  final bool isTopOfferStore;
   const AllStoreScreen(
       {super.key,
       required this.isPopular,
       required this.isFeatured,
-      required this.isNearbyStore});
+      required this.isNearbyStore,
+      required this.isTopOfferStore});
 
   @override
   State<AllStoreScreen> createState() => _AllStoreScreenState();
@@ -35,6 +37,8 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
       Get.find<StoreController>().getFeaturedStoreList();
     } else if (widget.isPopular) {
       Get.find<StoreController>().getPopularStoreList(false, 'all', false);
+    } else if (widget.isTopOfferStore) {
+      Get.find<StoreController>().getTopOfferStoreList(false, false);
     } else {
       Get.find<StoreController>().getLatestStoreList(false, 'all', false);
     }
@@ -59,7 +63,9 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                       : widget.isNearbyStore
                           ? 'best_store_nearby'.tr
                           : 'popular_stores'.tr
-                  : '${'new_on'.tr} ${AppConstants.appName}',
+                  : widget.isTopOfferStore
+                      ? 'top_offers_near_me'.tr
+                      : '${'new_on'.tr} ${AppConstants.appName}',
           type: widget.isFeatured ? null : storeController.type,
           onVegFilterTap: (String type) {
             if (widget.isPopular) {
@@ -105,7 +111,9 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                                     .showRestaurantText!
                                 ? 'popular_restaurants'.tr
                                 : 'popular_stores'.tr
-                            : '${'new_on'.tr} ${AppConstants.appName}',
+                            : widget.isTopOfferStore
+                                ? 'top_offers_near_me'.tr
+                                : '${'new_on'.tr} ${AppConstants.appName}',
                   ),
                   SizedBox(
                     width: Dimensions.webMaxWidth,
@@ -128,7 +136,9 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                             ? storeController.featuredStoreList
                             : widget.isPopular
                                 ? storeController.popularStoreList
-                                : storeController.latestStoreList,
+                                : widget.isTopOfferStore
+                                    ? storeController.topOfferStoreList
+                                    : storeController.latestStoreList,
                       );
                     }),
                   ),

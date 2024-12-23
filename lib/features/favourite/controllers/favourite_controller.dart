@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/favourite/domain/services/favourite_service_interface.dart';
+import 'package:zapitly_store_at_door/features/favourite/domain/services/favourite_service_interface.dart';
 
 class FavouriteController extends GetxController implements GetxService {
   final FavouriteServiceInterface favouriteServiceInterface;

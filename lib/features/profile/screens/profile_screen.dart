@@ -1,28 +1,28 @@
-import 'package:grocery_app/features/profile/widgets/notification_status_change_bottom_sheet.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/controllers/theme_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/common/widgets/menu_drawer.dart';
-import 'package:grocery_app/common/widgets/web_menu_bar.dart';
-import 'package:grocery_app/features/profile/widgets/profile_button_widget.dart';
-import 'package:grocery_app/features/profile/widgets/profile_card_widget.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/notification_status_change_bottom_sheet.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/profile_button_widget.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/profile_card_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/profile/widgets/web_profile_widget.dart';
+import 'package:zapitly_store_at_door/features/profile/widgets/web_profile_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -52,6 +52,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
+      // backgroundColor: Colors.red,
       backgroundColor: Theme.of(context).colorScheme.surface,
       key: UniqueKey(),
       body: GetBuilder<ProfileController>(builder: (profileController) {
@@ -122,7 +123,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         children: [
                                           Text(
                                             isLoggedIn
-                                                ? '${profileController.userInfoModel?.fName} ${profileController.userInfoModel?.lName ?? ''}'
+                                                ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
                                                 : 'guest_user'.tr,
                                             style: robotoBold.copyWith(
                                                 fontSize: Dimensions
@@ -153,11 +154,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                             .getUserInfo();
                                                       }
                                                     } else {
-                                                      await Get.dialog(
-                                                          const SignInScreen(
-                                                              exitFromApp: true,
-                                                              backFromThis:
-                                                                  true));
+                                                      Get.dialog(const Center(
+                                                          child:
+                                                              AuthDialogWidget(
+                                                                  exitFromApp:
+                                                                      false,
+                                                                  backFromThis:
+                                                                      false)));
                                                     }
                                                   },
                                                   child: Text(
@@ -213,9 +216,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                 profileController.getUserInfo();
                                               }
                                             } else {
-                                              Get.dialog(const SignInScreen(
-                                                  exitFromApp: true,
-                                                  backFromThis: true));
+                                              Get.dialog(const Center(
+                                                  child: AuthDialogWidget(
+                                                      exitFromApp: false,
+                                                      backFromThis: false)));
                                             }
                                           },
                                           child: Container(
@@ -352,29 +356,27 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         height: isLoggedIn
                                             ? Dimensions.paddingSizeSmall
                                             : 0),
-                                    isLoggedIn
-                                        ? profileController
-                                                    .userInfoModel!.socialId ==
-                                                null
-                                            ? ProfileButtonWidget(
-                                                icon: Icons.lock,
-                                                title: 'change_password'.tr,
-                                                onTap: () {
-                                                  Get.toNamed(RouteHelper
-                                                      .getResetPasswordRoute(
-                                                          '',
-                                                          '',
-                                                          'password-change'));
-                                                })
-                                            : const SizedBox()
+                                    isLoggedIn &&
+                                            Get.find<SplashController>()
+                                                .configModel!
+                                                .centralizeLoginSetup!
+                                                .manualLoginStatus!
+                                        ? ProfileButtonWidget(
+                                            icon: Icons.lock,
+                                            title: 'change_password'.tr,
+                                            onTap: () {
+                                              Get.toNamed(RouteHelper
+                                                  .getResetPasswordRoute('', '',
+                                                      'password-change'));
+                                            })
                                         : const SizedBox(),
                                     SizedBox(
-                                        height: isLoggedIn
-                                            ? profileController.userInfoModel!
-                                                        .socialId ==
-                                                    null
-                                                ? Dimensions.paddingSizeSmall
-                                                : 0
+                                        height: isLoggedIn &&
+                                                Get.find<SplashController>()
+                                                    .configModel!
+                                                    .centralizeLoginSetup!
+                                                    .manualLoginStatus!
+                                            ? Dimensions.paddingSizeSmall
                                             : 0),
                                     isLoggedIn
                                         ? ProfileButtonWidget(
@@ -420,7 +422,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                                   .paddingSizeExtraSmall),
                                           Text(
                                               AppConstants.appVersion
-                                                  .toString(),
+                                                  .toStringAsFixed(2),
                                               style: robotoMedium.copyWith(
                                                   fontSize: Dimensions
                                                       .fontSizeExtraSmall)),

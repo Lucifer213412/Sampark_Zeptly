@@ -4,30 +4,33 @@ import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/location/domain/models/prediction_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/location/widgets/web_landing_page_shimmer_widget.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_loader.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/footer_view.dart';
-import 'package:grocery_app/features/location/screens/pick_map_screen.dart';
-import 'package:grocery_app/features/location/widgets/landing_card_widget.dart';
-import 'package:grocery_app/features/location/widgets/registration_card_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_tool_tip_widget.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/dynamic_text_color.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/web_landing_page_shimmer_widget.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_loader.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
+import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/landing_card_widget.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/registration_card_widget.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:intl/intl.dart' as intl;
 
@@ -151,10 +154,15 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                 BorderRadius.circular(Dimensions.radiusDefault),
                             child: Opacity(
                                 opacity: 0.05,
-                                child: Image.asset(Images.landingBg,
-                                    height: 130,
-                                    width: context.width,
-                                    fit: BoxFit.fill)),
+                                child: SizedBox(
+                                  height: 130,
+                                  width: context.width,
+                                  child: CustomAssetImageWidget(
+                                      Images.landingBg,
+                                      height: 130,
+                                      width: context.width,
+                                      fit: BoxFit.fill),
+                                )),
                           ),
                           Container(
                             height: 130,
@@ -171,27 +179,32 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                   child: Padding(
                                     padding: const EdgeInsets.all(
                                         Dimensions.paddingSizeSmall),
-                                    child: Column(children: [
-                                      Image.asset(Images.landingChooseLocation,
-                                          height: 70, width: 70),
-                                      const SizedBox(
-                                          height:
-                                              Dimensions.paddingSizeExtraSmall),
-                                      Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal:
-                                                Dimensions.paddingSizeLarge),
-                                        child: Text(
-                                          splashController.landingModel
-                                                  ?.fixedLocationTitle ??
-                                              '',
-                                          textAlign: TextAlign.center,
-                                          style: robotoMedium.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall),
-                                        ),
-                                      ),
-                                    ]),
+                                    child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          const CustomAssetImageWidget(
+                                              Images.landingChooseLocation,
+                                              height: 70,
+                                              width: 70),
+                                          const SizedBox(
+                                              height: Dimensions
+                                                  .paddingSizeExtraSmall),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: Dimensions
+                                                    .paddingSizeLarge),
+                                            child: Text(
+                                              splashController.landingModel
+                                                      ?.fixedLocationTitle ??
+                                                  '',
+                                              textAlign: TextAlign.center,
+                                              style: robotoMedium.copyWith(
+                                                  fontSize:
+                                                      Dimensions.fontSizeSmall),
+                                            ),
+                                          ),
+                                        ]),
                                   )),
                               Expanded(
                                   flex: 7,
@@ -628,25 +641,223 @@ class _WebLandingPageState extends State<WebLandingPage> {
                               : const SizedBox();
                         }),
                         const SizedBox(height: 40),
+                        (splashController.landingModel?.availableZoneStatus ==
+                                    1 &&
+                                splashController.landingModel!
+                                    .availableZoneList!.isNotEmpty)
+                            ? Row(children: [
+                                Expanded(
+                                  flex: 2,
+                                  child: CustomImage(
+                                    height: 350,
+                                    image:
+                                        '${splashController.landingModel?.availableZoneImageFullUrl}',
+                                  ),
+                                ),
+                                const SizedBox(width: 100),
+                                Expanded(
+                                  flex: 3,
+                                  child: SizedBox(
+                                    height: 350,
+                                    child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          DynamicTextColor(
+                                              dynamicText: splashController
+                                                      .landingModel
+                                                      ?.availableZoneTitle ??
+                                                  ''),
+                                          const SizedBox(
+                                              height: Dimensions
+                                                  .paddingSizeDefault),
+                                          Text(
+                                            splashController.landingModel
+                                                    ?.availableZoneShortDescription ??
+                                                '',
+                                            style: robotoRegular.copyWith(
+                                                color: Theme.of(context)
+                                                    .disabledColor),
+                                          ),
+                                          const SizedBox(
+                                              height: Dimensions
+                                                  .paddingSizeExtraOverLarge),
+                                          Expanded(
+                                            child: SingleChildScrollView(
+                                              child: Wrap(
+                                                children: List.generate(
+                                                    splashController
+                                                            .landingModel
+                                                            ?.availableZoneList
+                                                            ?.length ??
+                                                        0, (index) {
+                                                  var modules = splashController
+                                                          .landingModel
+                                                          ?.availableZoneList?[
+                                                              index]
+                                                          .modules ??
+                                                      [];
+                                                  var modulesText =
+                                                      modules.join(', ');
+
+                                                  return Padding(
+                                                    padding: const EdgeInsets
+                                                        .only(
+                                                        right: Dimensions
+                                                            .paddingSizeSmall,
+                                                        bottom: Dimensions
+                                                            .paddingSizeSmall),
+                                                    child: MouseRegion(
+                                                      onEnter: (_) =>
+                                                          splashController
+                                                              .setHover(
+                                                                  index, true),
+                                                      onExit: (_) =>
+                                                          splashController
+                                                              .setHover(
+                                                                  index, false),
+                                                      child: CustomToolTip(
+                                                        content: SizedBox(
+                                                          width: 200,
+                                                          child: Column(
+                                                              mainAxisSize:
+                                                                  MainAxisSize
+                                                                      .min,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              children: [
+                                                                Text(
+                                                                  splashController
+                                                                          .landingModel
+                                                                          ?.availableZoneList?[
+                                                                              index]
+                                                                          .displayName ??
+                                                                      '',
+                                                                  style: robotoBold
+                                                                      .copyWith(
+                                                                          color:
+                                                                              Theme.of(context).cardColor),
+                                                                ),
+                                                                const SizedBox(
+                                                                    height: Dimensions
+                                                                        .paddingSizeSmall),
+                                                                Text(
+                                                                  modulesText
+                                                                          .isEmpty
+                                                                      ? 'no_modules_are_available'
+                                                                          .tr
+                                                                      : '$modulesText ${'modules_are_available'.tr}',
+                                                                  style: robotoRegular.copyWith(
+                                                                      color: Theme.of(
+                                                                              context)
+                                                                          .cardColor,
+                                                                      fontSize:
+                                                                          Dimensions
+                                                                              .fontSizeSmall),
+                                                                ),
+                                                              ]),
+                                                        ),
+                                                        preferredDirection:
+                                                            AxisDirection.up,
+                                                        child: Container(
+                                                          padding: const EdgeInsets
+                                                              .symmetric(
+                                                              horizontal: Dimensions
+                                                                  .paddingSizeDefault,
+                                                              vertical: Dimensions
+                                                                  .paddingSizeSmall),
+                                                          decoration:
+                                                              BoxDecoration(
+                                                            color: Theme.of(
+                                                                    context)
+                                                                .cardColor,
+                                                            borderRadius:
+                                                                BorderRadius.circular(
+                                                                    Dimensions
+                                                                        .radiusDefault),
+                                                            border: Border.all(
+                                                                color: Theme.of(
+                                                                        context)
+                                                                    .disabledColor
+                                                                    .withOpacity(
+                                                                        0.6),
+                                                                width: 1),
+                                                            boxShadow:
+                                                                splashController
+                                                                            .hoverStates[
+                                                                        index]
+                                                                    ? [
+                                                                        const BoxShadow(
+                                                                            color: Colors
+                                                                                .black12,
+                                                                            spreadRadius:
+                                                                                1,
+                                                                            blurRadius:
+                                                                                5)
+                                                                      ]
+                                                                    : [],
+                                                          ),
+                                                          child: Text(
+                                                            splashController
+                                                                    .landingModel
+                                                                    ?.availableZoneList?[
+                                                                        index]
+                                                                    .displayName ??
+                                                                '',
+                                                            style: robotoBold.copyWith(
+                                                                color: splashController
+                                                                            .hoverStates[
+                                                                        index]
+                                                                    ? Theme.of(
+                                                                            context)
+                                                                        .primaryColor
+                                                                    : Theme.of(
+                                                                            context)
+                                                                        .textTheme
+                                                                        .bodyMedium!
+                                                                        .color!),
+                                                            maxLines: 1,
+                                                            overflow:
+                                                                TextOverflow
+                                                                    .ellipsis,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  );
+                                                }),
+                                              ),
+                                            ),
+                                          ),
+                                        ]),
+                                  ),
+                                ),
+                              ])
+                            : const SizedBox(),
+                        SizedBox(
+                            height: (splashController.landingModel
+                                            ?.availableZoneStatus ==
+                                        1 &&
+                                    splashController.landingModel!
+                                        .availableZoneList!.isNotEmpty)
+                                ? 40
+                                : 0),
                         Row(children: _generateChooseUsList(splashController)),
                         SizedBox(
                             height: AppConstants.whyChooseUsList.isNotEmpty
                                 ? 40
                                 : 0),
-                        RegistrationCardWidget(
-                            isStore: true, splashController: splashController),
+                        splashController.landingModel?.joinSellerStatus == 1
+                            ? RegistrationCardWidget(
+                                isStore: true,
+                                splashController: splashController)
+                            : const SizedBox(),
                         SizedBox(
                             height: splashController.landingModel != null &&
-                                    (splashController
-                                                .landingModel!
-                                                .downloadUserAppLinks!
-                                                .playstoreUrlStatus ==
-                                            '1' ||
-                                        splashController
-                                                .landingModel!
-                                                .downloadUserAppLinks!
-                                                .appleStoreUrlStatus ==
-                                            '1')
+                                    splashController
+                                            .landingModel!.joinSellerStatus ==
+                                        1
                                 ? 40
                                 : 0),
                         splashController.landingModel != null &&
@@ -761,9 +972,18 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                   ])
                             : const SizedBox(),
                         const SizedBox(height: 40),
-                        RegistrationCardWidget(
-                            isStore: false, splashController: splashController),
-                        const SizedBox(height: 40),
+                        splashController.landingModel?.joinDeliveryManStatus ==
+                                1
+                            ? RegistrationCardWidget(
+                                isStore: false,
+                                splashController: splashController)
+                            : const SizedBox(),
+                        SizedBox(
+                            height: splashController
+                                        .landingModel?.joinDeliveryManStatus ==
+                                    1
+                                ? 40
+                                : 0),
                       ]);
               }))),
     );

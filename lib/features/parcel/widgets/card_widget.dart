@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 
 class CardWidget extends StatelessWidget {
   final Widget child;

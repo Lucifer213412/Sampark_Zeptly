@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/address/domain/services/address_service_interface.dart';
-import 'package:grocery_app/features/checkout/controllers/checkout_controller.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/services/address_service_interface.dart';
+import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
 
 class AddressController extends GetxController implements GetxService {
   final AddressServiceInterface addressServiceInterface;
@@ -25,7 +25,7 @@ class AddressController extends GetxController implements GetxService {
     ResponseModel responseModel =
         await addressServiceInterface.addAddress(addressModel);
     responseModel =
-        _processSuccessResponse(responseModel, fromCheckout, storeZoneId);
+        await _processSuccessResponse(responseModel, fromCheckout, storeZoneId);
     _isLoading = false;
     update();
     return responseModel;
@@ -70,8 +70,8 @@ class AddressController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  ResponseModel _processSuccessResponse(
-      ResponseModel responseModel, bool fromCheckout, int? storeZoneId) {
+  Future<ResponseModel> _processSuccessResponse(
+      ResponseModel responseModel, bool fromCheckout, int? storeZoneId) async {
     if (responseModel.isSuccess) {
       if (fromCheckout && !responseModel.zoneIds!.contains(storeZoneId)) {
         responseModel = ResponseModel(
@@ -84,8 +84,8 @@ class AddressController extends GetxController implements GetxService {
                 ? 'your_selected_location_is_from_different_zone'.tr
                 : 'your_selected_location_is_from_different_zone_store'.tr));
       } else {
-        getAddressList();
-        Get.find<CheckoutController>().setAddressIndex(0);
+        await getAddressList();
+        Get.find<CheckoutController>().setAddressIndex(1);
         responseModel = ResponseModel(true, responseModel.message);
       }
     }

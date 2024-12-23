@@ -1,4 +1,4 @@
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 
 class CartSuggestItemModel {
   int? totalSize;

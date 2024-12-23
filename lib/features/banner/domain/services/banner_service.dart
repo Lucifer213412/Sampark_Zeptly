@@ -1,18 +1,20 @@
-import 'package:grocery_app/features/banner/domain/models/banner_model.dart';
-import 'package:grocery_app/features/banner/domain/models/others_banner_model.dart';
-import 'package:grocery_app/features/banner/domain/models/promotional_banner_model.dart';
-import 'package:grocery_app/features/banner/domain/repositories/banner_repository_interface.dart';
-import 'package:grocery_app/features/banner/domain/services/banner_service_interface.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/others_banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/models/promotional_banner_model.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/repositories/banner_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/banner/domain/services/banner_service_interface.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
 
 class BannerService implements BannerServiceInterface {
   final BannerRepositoryInterface bannerRepositoryInterface;
   BannerService({required this.bannerRepositoryInterface});
 
   @override
-  Future<BannerModel?> getBannerList() async {
-    return await bannerRepositoryInterface.getList(isBanner: true);
+  Future<BannerModel?> getBannerList({required DataSourceEnum source}) async {
+    return await bannerRepositoryInterface.getList(
+        isBanner: true, source: source);
   }
 
   @override
@@ -26,8 +28,10 @@ class BannerService implements BannerServiceInterface {
   }
 
   @override
-  Future<ParcelOtherBannerModel?> getParcelOtherBannerList() async {
-    return await bannerRepositoryInterface.getList(isParcelOtherBanner: true);
+  Future<ParcelOtherBannerModel?> getParcelOtherBannerList(
+      {required DataSourceEnum source}) async {
+    return await bannerRepositoryInterface.getList(
+        isParcelOtherBanner: true, source: source);
   }
 
   @override

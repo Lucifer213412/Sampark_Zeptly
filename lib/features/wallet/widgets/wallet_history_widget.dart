@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/wallet/controllers/wallet_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/features/wallet/controllers/wallet_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 import '../../../common/widgets/history_item_widget.dart';
 
 class WalletHistoryWidget extends StatelessWidget {
@@ -178,14 +178,14 @@ class WalletShimmer extends StatelessWidget {
                               height: 10,
                               width: 50,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                           const SizedBox(height: 10),
                           Container(
                               height: 10,
                               width: 70,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                         ]),
                     Column(
@@ -195,14 +195,14 @@ class WalletShimmer extends StatelessWidget {
                               height: 10,
                               width: 50,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                           const SizedBox(height: 10),
                           Container(
                               height: 10,
                               width: 70,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                         ]),
                   ],

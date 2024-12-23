@@ -1,18 +1,20 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/category/domain/models/category_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/category/domain/reposotories/category_repository_interface.dart';
-import 'package:grocery_app/features/category/domain/services/category_service_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/category/domain/reposotories/category_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/category/domain/services/category_service_interface.dart';
 
 class CategoryService implements CategoryServiceInterface {
   final CategoryRepositoryInterface categoryRepositoryInterface;
   CategoryService({required this.categoryRepositoryInterface});
 
   @override
-  Future<List<CategoryModel>?> getCategoryList(bool allCategory) async {
+  Future<List<CategoryModel>?> getCategoryList(bool allCategory,
+      {DataSourceEnum? source}) async {
     return await categoryRepositoryInterface.getList(
-        allCategory: allCategory, categoryList: true);
+        allCategory: allCategory, categoryList: true, source: source);
   }
 
   @override

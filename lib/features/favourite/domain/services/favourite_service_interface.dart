@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 
 abstract class FavouriteServiceInterface {
   Future<Response> getFavouriteList();

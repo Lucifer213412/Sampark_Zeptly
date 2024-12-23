@@ -1,5 +1,5 @@
-import 'package:grocery_app/features/business/domain/models/business_plan_body.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/business_plan_body.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
 
 abstract class BusinessServiceInterface {
   Future<PackageModel?> getPackageList();

@@ -1,11 +1,12 @@
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/language/domain/models/language_model.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/language/domain/models/language_model.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/language/domain/service/language_service_interface.dart';
+import 'package:zapitly_store_at_door/features/language/domain/service/language_service_interface.dart';
 
 class LocalizationController extends GetxController implements GetxService {
   final LanguageServiceInterface languageServiceInterface;
@@ -40,7 +41,8 @@ class LocalizationController extends GetxController implements GetxService {
     if (AddressHelper.getUserAddressFromSharedPref() != null &&
         !fromBottomSheet) {
       HomeScreen.loadData(true);
-    } else {
+    } else if (ResponsiveHelper.isDesktop(Get.context) &&
+        AddressHelper.getUserAddressFromSharedPref() == null) {
       Get.find<SplashController>().getLandingPageData();
     }
 

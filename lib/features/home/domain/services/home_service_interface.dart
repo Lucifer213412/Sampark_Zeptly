@@ -1,4 +1,4 @@
-import 'package:grocery_app/features/home/domain/models/cashback_model.dart';
+import 'package:zapitly_store_at_door/features/home/domain/models/cashback_model.dart';
 
 abstract class HomeServiceInterface {
   Future<List<CashBackModel>> getCashBackOfferList();

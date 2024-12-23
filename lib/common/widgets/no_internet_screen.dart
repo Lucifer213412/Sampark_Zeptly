@@ -1,7 +1,7 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -33,9 +33,10 @@ class NoInternetScreen extends StatelessWidget {
             const SizedBox(height: 40),
             GestureDetector(
               onTap: () async {
-                if (await Connectivity().checkConnectivity() !=
-                    ConnectivityResult.none) {
-                  // Get.off((_) => child);
+                final List<ConnectivityResult> connectivityResult =
+                    await (Connectivity().checkConnectivity());
+
+                if (!connectivityResult.contains(ConnectivityResult.none)) {
                   Get.off(child);
                 }
               },

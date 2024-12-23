@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/loyalty/domain/services/loyalty_service_interface.dart';
-import 'package:grocery_app/common/models/transaction_model.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/loyalty/domain/services/loyalty_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/transaction_model.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
 
 class LoyaltyController extends GetxController implements GetxService {
   final LoyaltyServiceInterface loyaltyServiceInterface;

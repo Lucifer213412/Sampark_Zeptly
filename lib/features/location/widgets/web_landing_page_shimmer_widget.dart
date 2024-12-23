@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 
 class WebLandingPageShimmerWidget extends StatelessWidget {
   const WebLandingPageShimmerWidget({super.key});

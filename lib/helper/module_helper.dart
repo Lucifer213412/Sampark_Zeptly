@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/common/models/config_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/common/models/config_model.dart';
 
 class ModuleHelper {
   static ModuleModel? getModule() {

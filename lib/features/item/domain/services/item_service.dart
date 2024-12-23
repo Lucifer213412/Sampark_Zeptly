@@ -1,44 +1,53 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/item/domain/models/basic_medicine_model.dart';
-import 'package:grocery_app/features/item/domain/models/common_condition_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/item/domain/repositories/item_repository_interface.dart';
-import 'package:grocery_app/features/item/domain/services/item_service_interface.dart';
-import 'package:grocery_app/helper/module_helper.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_medicine_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/common_condition_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/repositories/item_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/item/domain/services/item_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/module_helper.dart';
 
 class ItemService implements ItemServiceInterface {
   final ItemRepositoryInterface itemRepositoryInterface;
   ItemService({required this.itemRepositoryInterface});
 
   @override
-  Future<List<Item>?> getPopularItemList(String type) async {
+  Future<List<Item>?> getPopularItemList(
+      String type, DataSourceEnum? source) async {
     return await itemRepositoryInterface.getList(
-        type: type, isPopularItem: true);
+        type: type, isPopularItem: true, source: source);
   }
 
   @override
-  Future<ItemModel?> getReviewedItemList(String type) async {
+  Future<ItemModel?> getReviewedItemList(
+      String type, DataSourceEnum? source) async {
     return await itemRepositoryInterface.getList(
-        type: type, isReviewedItem: true);
+        type: type, isReviewedItem: true, source: source);
   }
 
   @override
-  Future<ItemModel?> getFeaturedCategoriesItemList() async {
-    return await itemRepositoryInterface.getList(isFeaturedCategoryItems: true);
+  Future<ItemModel?> getFeaturedCategoriesItemList(
+      DataSourceEnum? source) async {
+    return await itemRepositoryInterface.getList(
+        isFeaturedCategoryItems: true, source: source);
   }
 
   @override
-  Future<List<Item>?> getRecommendedItemList(String type) async {
+  Future<List<Item>?> getRecommendedItemList(
+      String type, DataSourceEnum? source) async {
     return await itemRepositoryInterface.getList(
-        type: type, isRecommendedItems: true);
+        type: type, isRecommendedItems: true, source: source);
   }
 
   @override
-  Future<List<Item>?> getDiscountedItemList(String type) async {
+  Future<List<Item>?> getDiscountedItemList(
+      String type, DataSourceEnum? source) async {
     return await itemRepositoryInterface.getList(
-        isDiscountedItems: true, type: type);
+        isDiscountedItems: true, type: type, source: source);
   }
 
   @override
@@ -47,8 +56,8 @@ class ItemService implements ItemServiceInterface {
   }
 
   @override
-  Future<BasicMedicineModel?> getBasicMedicine() async {
-    return await itemRepositoryInterface.getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source) async {
+    return await itemRepositoryInterface.getBasicMedicine(source);
   }
 
   @override
@@ -153,6 +162,8 @@ class ItemService implements ItemServiceInterface {
 
   @override
   List<int> initializeVariationIndexes(List<ChoiceOptions>? choiceOptions) {
+    log("the choice second is the {}");
+    log("the choice options ${choiceOptions}");
     List<int> variationIndex = [];
     for (int i = 0; i < choiceOptions!.length; i++) {
       variationIndex.add(0);
@@ -217,9 +228,9 @@ class ItemService implements ItemServiceInterface {
   }
 
   @override
-  int setQuantity(bool isIncrement, bool moduleStock, int? stock, int qty,
-      int? quantityLimit,
-      {bool getxSnackBar = false}) {
+  Future<int> setQuantity(bool isIncrement, bool moduleStock, int? stock,
+      int qty, int? quantityLimit,
+      {bool getxSnackBar = false}) async {
     int quantity = qty;
     if (isIncrement) {
       if (moduleStock && quantity >= stock!) {

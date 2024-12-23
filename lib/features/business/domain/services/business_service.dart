@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/business/domain/models/business_plan_body.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/features/business/domain/repositories/business_repo_interface.dart';
-import 'package:grocery_app/features/business/widgets/business_payment_method_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/business_plan_body.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/business/domain/repositories/business_repo_interface.dart';
+import 'package:zapitly_store_at_door/features/business/widgets/business_payment_method_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'business_service_interface.dart';
 import 'package:universal_html/html.dart' as html;
 

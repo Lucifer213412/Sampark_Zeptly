@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/onboard/domain/repository/onboard_repository_interface.dart';
-import 'package:grocery_app/features/onboard/domain/service/onboard_service_interface.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/repository/onboard_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/service/onboard_service_interface.dart';
 
 class OnboardService implements OnboardServiceInterface {
   final OnboardRepositoryInterface onboardRepositoryInterface;

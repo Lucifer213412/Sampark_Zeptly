@@ -2,12 +2,12 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/common/widgets/card_design/visit_again_card.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/home/widgets/components/custom_triangle_shape.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/card_design/visit_again_card.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/components/custom_triangle_shape.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class VisitAgainView extends StatefulWidget {
   final bool? fromFood;
@@ -98,55 +98,50 @@ class VisitAgainShimmerView extends StatelessWidget {
         Container(
           height: 150,
           width: double.infinity,
-          color: Theme.of(context).primaryColor,
+          color: Theme.of(context).cardColor,
         ),
         Padding(
           padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-          child: Shimmer(
-            duration: const Duration(seconds: 2),
-            enabled: true,
-            child: Column(children: [
-              Container(
+          child: Column(children: [
+            Shimmer(
+              child: Container(
                 height: 10,
                 width: 100,
-                color: Colors.grey[300],
+                color: Theme.of(context).shadowColor,
               ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              Container(
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+            Shimmer(
+              child: Container(
                 height: 10,
                 width: 200,
-                color: Colors.grey[300],
+                color: Theme.of(context).shadowColor,
               ),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              CarouselSlider.builder(
-                itemCount: 5,
-                options: CarouselOptions(
-                  aspectRatio: 2.2,
-                  enlargeCenterPage: true,
-                  disableCenter: true,
-                ),
-                itemBuilder: (BuildContext context, int index, int realIndex) {
-                  return Container(
-                    decoration: BoxDecoration(
-                      borderRadius:
-                          BorderRadius.circular(Dimensions.radiusDefault),
-                      color: Colors.grey[300],
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+            CarouselSlider.builder(
+              itemCount: 5,
+              options: CarouselOptions(
+                aspectRatio: 2.2,
+                enlargeCenterPage: true,
+                disableCenter: true,
+              ),
+              itemBuilder: (BuildContext context, int index, int realIndex) {
+                return ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  child: Shimmer(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius:
+                            BorderRadius.circular(Dimensions.radiusDefault),
+                        color: Theme.of(context).shadowColor,
+                      ),
                     ),
-                  );
-                },
-              ),
-            ]),
-          ),
-        ),
-        const Positioned(
-          top: 20,
-          left: 10,
-          child: TriangleWidget(),
-        ),
-        const Positioned(
-          top: 10,
-          right: 100,
-          child: TriangleWidget(),
+                  ),
+                );
+              },
+            ),
+          ]),
         ),
       ]),
     );

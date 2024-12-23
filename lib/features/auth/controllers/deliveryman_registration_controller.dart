@@ -1,15 +1,15 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/auth/domain/models/delivery_man_body.dart';
-import 'package:grocery_app/features/auth/domain/models/delivery_man_vehicles_model.dart';
-import 'package:grocery_app/features/auth/domain/services/deliveryman_registration_service_interface.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/delivery_man_body.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/delivery_man_vehicles_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/services/deliveryman_registration_service_interface.dart';
 
 class DeliverymanRegistrationController extends GetxController
     implements GetxService {

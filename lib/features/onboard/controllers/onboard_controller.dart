@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/onboard/domain/models/onboarding_model.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/models/onboarding_model.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/onboard/domain/service/onboard_service_interface.dart';
+import 'package:zapitly_store_at_door/features/onboard/domain/service/onboard_service_interface.dart';
 
 class OnBoardingController extends GetxController implements GetxService {
   final OnboardServiceInterface onboardServiceInterface;

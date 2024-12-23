@@ -1,16 +1,17 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/store/domain/models/cart_suggested_item_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/store/domain/models/recommended_product_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_banner_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_response_model.dart';
-import 'package:grocery_app/features/store/domain/repositories/store_repository_interface.dart';
-import 'package:grocery_app/features/store/domain/services/store_service_interface.dart';
-import 'package:grocery_app/helper/address_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/cart_suggested_item_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/recommended_product_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_banner_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/repositories/store_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/store/domain/services/store_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/address_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class StoreService implements StoreServiceInterface {
   final StoreRepositoryInterface storeRepositoryInterface;
@@ -18,31 +19,49 @@ class StoreService implements StoreServiceInterface {
 
   @override
   Future<StoreModel?> getStoreList(
-      int offset, String filterBy, String storeType) async {
+      int offset, String filterBy, String storeType,
+      {required DataSourceEnum source}) async {
     return await storeRepositoryInterface.getList(
-        offset: offset, isStoreList: true, filterBy: filterBy, type: storeType);
+        offset: offset,
+        isStoreList: true,
+        filterBy: filterBy,
+        type: storeType,
+        source: source);
   }
 
   @override
-  Future<List<Store>?> getPopularStoreList(String type) async {
+  Future<List<Store>?> getPopularStoreList(String type,
+      {required DataSourceEnum source}) async {
     return await storeRepositoryInterface.getList(
-        isPopularStoreList: true, type: type);
+        isPopularStoreList: true, type: type, source: source);
   }
 
   @override
-  Future<List<Store>?> getLatestStoreList(String type) async {
+  Future<List<Store>?> getLatestStoreList(String type,
+      {required DataSourceEnum source}) async {
     return await storeRepositoryInterface.getList(
-        isLatestStoreList: true, type: type);
+        isLatestStoreList: true, type: type, source: source);
   }
 
   @override
-  Future<Response> getFeaturedStoreList() async {
-    return await storeRepositoryInterface.getList(isFeaturedStoreList: true);
+  Future<List<Store>?> getTopOfferStoreList(
+      {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(
+        isTopOfferStoreList: true, source: source);
   }
 
   @override
-  Future<Response> getVisitAgainStoreList() async {
-    return await storeRepositoryInterface.getList(isVisitAgainStoreList: true);
+  Future<List<Store>?> getFeaturedStoreList(
+      {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(
+        isFeaturedStoreList: true, source: source);
+  }
+
+  @override
+  Future<List<Store>?> getVisitAgainStoreList(
+      {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(
+        isVisitAgainStoreList: true, source: source);
   }
 
   @override
@@ -97,8 +116,10 @@ class StoreService implements StoreServiceInterface {
   }
 
   @override
-  Future<List<Store>?> getRecommendedStoreList() async {
-    return await storeRepositoryInterface.getList(isRecommendedStoreList: true);
+  Future<List<Store>?> getRecommendedStoreList(
+      {required DataSourceEnum source}) async {
+    return await storeRepositoryInterface.getList(
+        isRecommendedStoreList: true, source: source);
   }
 
   @override

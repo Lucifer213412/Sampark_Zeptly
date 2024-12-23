@@ -1,14 +1,14 @@
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/home/widgets/web/web_store_shimmer_widget.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
-import 'package:grocery_app/common/widgets/item_shimmer.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_store_shimmer_widget.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/web_item_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/web_item_widget.dart';
 
 class WebItemsView extends StatefulWidget {
   final List<Item?>? items;

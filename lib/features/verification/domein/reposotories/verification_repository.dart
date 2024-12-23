@@ -1,10 +1,13 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/verification/domein/reposotories/verification_repository_interface.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/auth_response_model.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/models/verification_data_model.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/reposotories/verification_repository_interface.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class VerificationRepository implements VerificationRepositoryInterface {
   final ApiClient apiClient;
@@ -29,12 +32,19 @@ class VerificationRepository implements VerificationRepositoryInterface {
   @override
   Future<ResponseModel> resetPassword(String? resetToken, String number,
       String password, String confirmPassword) async {
+    var num;
+    if (number.startsWith('+')) {
+      num = "${number}";
+    } else {
+      num = '+${number}';
+    }
+
     Response response = await apiClient.postData(
       AppConstants.resetPasswordUri,
       {
         "_method": "put",
         "reset_token": resetToken,
-        "phone": number,
+        "phone": "${num}",
         "password": password,
         "confirm_password": confirmPassword
       },
@@ -47,30 +57,79 @@ class VerificationRepository implements VerificationRepositoryInterface {
     }
   }
 
-  @override
+/*  @override
   Future<ResponseModel> verifyPhone(String? phone, String otp) async {
-    Response response = await apiClient
-        .postData(AppConstants.verifyPhoneUri, {"phone": phone, "otp": otp});
+    Response response = await apiClient.postData(AppConstants.verifyPhoneUri, {"phone": phone, "otp": otp});
     if (response.statusCode == 200) {
       return ResponseModel(true, response.body["message"]);
     } else {
       return ResponseModel(false, response.statusText);
     }
+  }*/
+
+  @override
+  Future<Response> verifyPhone(VerificationDataModel data) async {
+    return await apiClient.postData(AppConstants.verifyPhoneUri, data.toJson(),
+        handleError: false);
   }
+
+/*  @override
+  Future<ResponseModel> verifyFirebaseOtp({required String phoneNumber, required String session, required String otp, required bool isSignUpPage}) async {
+    Response response = await apiClient.postData(AppConstants.firebaseAuthVerify,
+        {'sessionInfo' : session,
+          'phoneNumber' : phoneNumber,
+          'code' : otp,
+          'is_reset_token' : isSignUpPage ? 0 : 1,
+        },
+    );
+    if (response.statusCode == 200) {
+      return ResponseModel(true, response.body["message"]);
+    } else {
+      return ResponseModel(false, response.statusText);
+    }
+  }*/
 
   @override
   Future<ResponseModel> verifyFirebaseOtp(
       {required String phoneNumber,
       required String session,
       required String otp,
-      required bool isSignUpPage}) async {
+      required String loginType}) async {
+    String guestId = AuthHelper.getGuestId();
+    Map<String, dynamic> data = {
+      'session_info': session,
+      'phone': phoneNumber,
+      'otp': otp,
+      'login_type': loginType,
+    };
+    if (guestId.isNotEmpty) {
+      data.addAll({"guest_id": guestId});
+    }
+    Response response =
+        await apiClient.postData(AppConstants.firebaseAuthVerify, data);
+    if (response.statusCode == 200) {
+      AuthResponseModel authResponse =
+          AuthResponseModel.fromJson(response.body);
+      return ResponseModel(true, response.body["message"],
+          authResponseModel: authResponse);
+    } else {
+      return ResponseModel(false, response.statusText);
+    }
+  }
+
+  @override
+  Future<ResponseModel> verifyForgetPassFirebaseOtp(
+      {required String phoneNumber,
+      required String session,
+      required String otp}) async {
     Response response = await apiClient.postData(
-      AppConstants.firebaseAuthVerify,
+      AppConstants.firebaseResetPassword,
       {
         'sessionInfo': session,
         'phoneNumber': phoneNumber,
         'code': otp,
-        'is_reset_token': isSignUpPage ? 0 : 1,
+        'is_reset_token': 1,
+        '_method': 'PUT'
       },
     );
     if (response.statusCode == 200) {

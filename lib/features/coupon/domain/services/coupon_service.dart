@@ -1,6 +1,6 @@
-import 'package:grocery_app/features/coupon/domain/models/coupon_model.dart';
-import 'package:grocery_app/features/coupon/domain/repositories/coupon_repository_interface.dart';
-import 'package:grocery_app/features/coupon/domain/services/coupon_service_interface.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/models/coupon_model.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/repositories/coupon_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/coupon/domain/services/coupon_service_interface.dart';
 
 class CouponService implements CouponServiceInterface {
   final CouponRepositoryInterface couponRepositoryInterface;

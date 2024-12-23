@@ -1,5 +1,6 @@
-import 'package:grocery_app/features/item/domain/models/basic_medicine_model.dart';
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/basic_medicine_model.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class ItemRepositoryInterface implements RepositoryInterface {
   // Future<dynamic> getPopularItemList(String type);
@@ -12,13 +13,14 @@ abstract class ItemRepositoryInterface implements RepositoryInterface {
       bool isFeaturedCategoryItems = false,
       bool isRecommendedItems = false,
       bool isCommonConditions = false,
-      bool isDiscountedItems = false});
+      bool isDiscountedItems = false,
+      DataSourceEnum? source});
   // Future<dynamic> getReviewedItemList(String type);
   // Future<dynamic> getFeaturedCategoriesItemList();
   // Future<dynamic> getRecommendedItemList(String type);
   // Future<dynamic> getDiscountedItemList();
   // Future<dynamic> getItemDetails(int? itemID);
-  Future<BasicMedicineModel?> getBasicMedicine();
+  Future<BasicMedicineModel?> getBasicMedicine(DataSourceEnum source);
   @override
   Future get(String? id, {bool isConditionWiseItem = false});
   // Future<dynamic> getCommonConditions();

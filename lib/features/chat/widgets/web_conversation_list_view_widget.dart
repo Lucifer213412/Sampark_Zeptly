@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/chat/controllers/chat_controller.dart';
-import 'package:grocery_app/features/chat/enums/user_type_enum.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/notification/domain/models/notification_body_model.dart';
-import 'package:grocery_app/features/chat/domain/models/conversation_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/date_converter.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/common/widgets/paginated_list_view.dart';
+import 'package:zapitly_store_at_door/features/chat/controllers/chat_controller.dart';
+import 'package:zapitly_store_at_door/features/chat/enums/user_type_enum.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/chat/domain/models/conversation_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
 
 class WebConversationListViewWidget extends StatefulWidget {
   final ScrollController scrollController;
@@ -56,7 +56,7 @@ class _WebConversationListViewWidgetState
                 },
                 child: SingleChildScrollView(
                   controller: widget.scrollController,
-                  physics: const NeverScrollableScrollPhysics(),
+                  // physics: const NeverScrollableScrollPhysics(),
                   padding:
                       const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                   child: SizedBox(
@@ -74,7 +74,8 @@ class _WebConversationListViewWidgetState
                           itemCount: widget.conversation!.conversations!.length,
                           physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
-                          padding: EdgeInsets.zero,
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: Dimensions.paddingSizeLarge),
                           itemBuilder: (context, index) {
                             String? type;
                             if (widget.conversation!.conversations![index]!
@@ -175,10 +176,7 @@ class _WebConversationListViewWidgetState
                                         widget.chatController
                                             .setNotificationBody(
                                           NotificationBodyModel(
-                                            type: widget
-                                                .conversation!
-                                                .conversations![index]!
-                                                .senderType,
+                                            type: type,
                                             notificationType:
                                                 NotificationType.message,
                                             adminId: type == UserType.admin.name

@@ -1,13 +1,13 @@
-import 'package:grocery_app/features/category/controllers/category_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/features/home/widgets/category_pop_up.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/category_pop_up.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
@@ -640,32 +640,33 @@ class FoodCategoryShimmer extends StatelessWidget {
               bottom: Dimensions.paddingSizeDefault,
               left: Dimensions.paddingSizeDefault,
               top: Dimensions.paddingSizeDefault),
-          child: Shimmer(
-            duration: const Duration(seconds: 2),
-            enabled: true,
-            child: SizedBox(
-              width: 60,
-              child: Column(children: [
-                Container(
-                    height: 60,
-                    width: double.infinity,
-                    margin: const EdgeInsets.only(
-                        bottom: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(100)),
-                      color: Colors.grey[300],
-                    )),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                Expanded(
+          child: SizedBox(
+            width: 60,
+            child: Column(children: [
+              ClipOval(
+                child: Shimmer(
+                  child: Container(
+                      height: 60,
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(
+                          bottom: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Theme.of(context).shadowColor,
+                      )),
+                ),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+              Expanded(
+                child: Shimmer(
                   child: Container(
                     height: 10,
                     width: 50,
-                    color: Colors.grey[300],
+                    color: Theme.of(context).shadowColor,
                   ),
                 ),
-              ]),
-            ),
+              ),
+            ]),
           ),
         );
       },

@@ -1,17 +1,17 @@
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/menu/domain/models/menu_model.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/menu/domain/models/menu_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -59,8 +59,9 @@ class MenuButtonWidget extends StatelessWidget {
                         Get.offAllNamed(
                             RouteHelper.getSignInRoute(RouteHelper.splash));
                       } else {
-                        Get.dialog(const SignInScreen(
-                            exitFromApp: true, backFromThis: true));
+                        Get.dialog(const Center(
+                            child: AuthDialogWidget(
+                                exitFromApp: false, backFromThis: false)));
                       }
                     }),
                 useSafeArea: false);
@@ -69,8 +70,9 @@ class MenuButtonWidget extends StatelessWidget {
               Get.find<FavouriteController>().removeFavourite();
               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
             } else {
-              Get.dialog(
-                  const SignInScreen(exitFromApp: true, backFromThis: true));
+              Get.dialog(const Center(
+                  child: AuthDialogWidget(
+                      exitFromApp: false, backFromThis: false)));
             }
           }
         } else if (menu.route.startsWith('http')) {

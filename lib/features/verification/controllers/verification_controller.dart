@@ -1,7 +1,8 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/verification/domein/services/verification_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/models/verification_data_model.dart';
+import 'package:zapitly_store_at_door/features/verification/domein/services/verification_service_interface.dart';
 
 class VerificationController extends GetxController implements GetxService {
   final VerificationServiceInterface verificationServiceInterface;
@@ -14,9 +15,16 @@ class VerificationController extends GetxController implements GetxService {
   String _verificationCode = '';
   String get verificationCode => _verificationCode;
 
-  void updateVerificationCode(String query) {
+/*  void updateVerificationCode(String query) {
     _verificationCode = query;
     update();
+  }*/
+
+  void updateVerificationCode(String query, {bool canUpdate = true}) {
+    _verificationCode = query;
+    if (canUpdate) {
+      update();
+    }
   }
 
   Future<ResponseModel> forgetPassword(String? email) async {
@@ -40,12 +48,28 @@ class VerificationController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> verifyPhone(String? phone, String? token) async {
+/*  Future<ResponseModel> verifyPhone(String? phone, String? token) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel = await verificationServiceInterface
-        .verifyPhone(phone, _verificationCode, token);
+    ResponseModel responseModel = await verificationServiceInterface.verifyPhone(phone, _verificationCode, token);
     if (responseModel.isSuccess) {
+      Get.find<ProfileController>().getUserInfo();
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }*/
+
+  Future<ResponseModel> verifyPhone(
+      {required VerificationDataModel data}) async {
+    _isLoading = true;
+    update();
+    ResponseModel responseModel =
+        await verificationServiceInterface.verifyPhone(data);
+    if (responseModel.isSuccess &&
+        responseModel.authResponseModel != null &&
+        responseModel.authResponseModel!.isExistUser == null &&
+        responseModel.authResponseModel!.isPersonalInfo!) {
       Get.find<ProfileController>().getUserInfo();
     }
     _isLoading = false;
@@ -63,12 +87,26 @@ class VerificationController extends GetxController implements GetxService {
     return responseModel;
   }
 
+/*  Future<ResponseModel> verifyFirebaseOtp({required String phoneNumber, required String session, required String otp, required bool isSignUpPage, required String? token}) async {
+    _isLoading = true;
+    update();
+    ResponseModel responseModel = await verificationServiceInterface.verifyFirebaseOtp(phoneNumber: phoneNumber, session: session, otp: otp, isSignUpPage: isSignUpPage, token: token);
+    if (responseModel.isSuccess && isSignUpPage) {
+      Get.find<ProfileController>().getUserInfo();
+    }
+    _isLoading = false;
+    update();
+    return responseModel;
+  }*/
+
   Future<ResponseModel> verifyFirebaseOtp(
       {required String phoneNumber,
       required String session,
       required String otp,
+      required String loginType,
+      required String? token,
       required bool isSignUpPage,
-      required String? token}) async {
+      required bool isForgetPassPage}) async {
     _isLoading = true;
     update();
     ResponseModel responseModel =
@@ -76,9 +114,12 @@ class VerificationController extends GetxController implements GetxService {
             phoneNumber: phoneNumber,
             session: session,
             otp: otp,
+            loginType: loginType,
+            token: token,
             isSignUpPage: isSignUpPage,
-            token: token);
-    if (responseModel.isSuccess && isSignUpPage) {
+            isForgetPassPage: isForgetPassPage);
+
+    if (responseModel.isSuccess && isSignUpPage && !isForgetPassPage) {
       Get.find<ProfileController>().getUserInfo();
     }
     _isLoading = false;

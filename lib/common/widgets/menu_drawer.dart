@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/hover/on_hover.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/auth/screens/sign_in_screen.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/confirmation_dialog.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
 
 class MenuDrawer extends StatefulWidget {
   const MenuDrawer({super.key});
@@ -188,9 +188,9 @@ class MenuDrawerState extends State<MenuDrawer>
                     icon: Images.support,
                     description: 'are_you_sure_to_logout'.tr,
                     isLogOut: true,
-                    onYesPressed: () {
+                    onYesPressed: () async {
                       Get.find<ProfileController>().clearUserInfo();
-                      Get.find<AuthController>().clearSharedData();
+                      await Get.find<AuthController>().clearSharedData();
                       Get.find<CartController>().clearCartList();
                       Get.find<AuthController>().socialLogout();
                       Get.find<FavouriteController>().removeFavourite();
@@ -206,7 +206,10 @@ class MenuDrawerState extends State<MenuDrawer>
             Get.find<FavouriteController>().removeFavourite();
             if (ResponsiveHelper.isDesktop(context)) {
               Get.dialog(
-                  const SignInScreen(exitFromApp: false, backFromThis: false));
+                  const Center(
+                      child: AuthDialogWidget(
+                          exitFromApp: false, backFromThis: false)),
+                  barrierDismissible: false);
             } else {
               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
             }

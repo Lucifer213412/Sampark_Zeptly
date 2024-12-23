@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:grocery_app/util/images.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:flutter/cupertino.dart';
 
 class CustomImage extends StatelessWidget {
@@ -9,6 +9,7 @@ class CustomImage extends StatelessWidget {
   final BoxFit? fit;
   final bool isNotification;
   final String placeholder;
+  final bool isHovered;
   const CustomImage(
       {super.key,
       required this.image,
@@ -16,33 +17,39 @@ class CustomImage extends StatelessWidget {
       this.width,
       this.fit = BoxFit.cover,
       this.isNotification = false,
-      this.placeholder = ''});
+      this.placeholder = '',
+      this.isHovered = false});
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: image,
-      height: height,
-      width: width,
-      fit: fit,
-      placeholder: (context, url) => Image.asset(
-          placeholder.isNotEmpty
-              ? placeholder
-              : isNotification
-                  ? Images.notificationPlaceholder
-                  : Images.placeholder,
-          height: height,
-          width: width,
-          fit: fit),
-      errorWidget: (context, url, error) => Image.asset(
-          placeholder.isNotEmpty
-              ? placeholder
-              : isNotification
-                  ? Images.notificationPlaceholder
-                  : Images.placeholder,
-          height: height,
-          width: width,
-          fit: fit),
+    return AnimatedScale(
+      scale: isHovered ? 1.1 : 1.0, // Scale to 1.2 when hovered
+      duration: const Duration(milliseconds: 300), // Animation duration
+      curve: Curves.easeInOut,
+      child: CachedNetworkImage(
+        imageUrl: image,
+        height: height,
+        width: width,
+        fit: BoxFit.fill,
+        placeholder: (context, url) => Image.asset(
+            placeholder.isNotEmpty
+                ? placeholder
+                : isNotification
+                    ? Images.notificationPlaceholder
+                    : Images.placeholder,
+            height: height,
+            width: width,
+            fit: BoxFit.fill),
+        errorWidget: (context, url, error) => Image.asset(
+            placeholder.isNotEmpty
+                ? placeholder
+                : isNotification
+                    ? Images.notificationPlaceholder
+                    : Images.placeholder,
+            height: height,
+            width: width,
+            fit: BoxFit.fill),
+      ),
     );
   }
 }

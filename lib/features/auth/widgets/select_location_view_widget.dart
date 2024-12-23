@@ -5,25 +5,25 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/common/widgets/custom_text_field.dart';
-import 'package:grocery_app/features/auth/widgets/zone_selection_widget.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/location/widgets/permission_dialog_widget.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/auth/controllers/store_registration_controller.dart';
-import 'package:grocery_app/features/auth/widgets/module_view_widget.dart';
-import 'package:grocery_app/features/location/widgets/location_search_dialog_widget.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/validate_check.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_app_bar.dart';
-import 'package:grocery_app/common/widgets/custom_button.dart';
-import 'package:grocery_app/common/widgets/custom_dropdown.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/zone_selection_widget.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/permission_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/store_registration_controller.dart';
+import 'package:zapitly_store_at_door/features/auth/widgets/module_view_widget.dart';
+import 'package:zapitly_store_at_door/features/location/widgets/location_search_dialog_widget.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/validate_check.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
 
 class SelectLocationViewWidget extends StatefulWidget {
   final bool fromView;
@@ -554,7 +554,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
     Future.delayed(const Duration(milliseconds: 500), () {
       _mapController?.animateCamera(CameraUpdate.newLatLngBounds(
         boundsFromLatLngList(zoneLatLongList),
-        ResponsiveHelper.isDesktop(context) ? 30 : 100.5,
+        ResponsiveHelper.isDesktop(Get.context) ? 30 : 100.5,
       ));
     });
 

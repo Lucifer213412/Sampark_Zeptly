@@ -1,22 +1,36 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/splash/domain/models/landing_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/splash/domain/repositories/splash_repository_interface.dart';
-import 'package:grocery_app/features/splash/domain/services/splash_service_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/common/models/config_model.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/splash/domain/models/landing_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/splash/domain/repositories/splash_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/splash/domain/services/splash_service_interface.dart';
 
 class SplashService implements SplashServiceInterface {
   final SplashRepositoryInterface splashRepositoryInterface;
   SplashService({required this.splashRepositoryInterface});
 
   @override
-  Future<Response> getConfigData() async {
-    return await splashRepositoryInterface.getConfigData();
+  Future<Response> getConfigData({required DataSourceEnum source}) async {
+    Response response =
+        await splashRepositoryInterface.getConfigData(source: source);
+    return response;
   }
 
   @override
-  Future<LandingModel?> getLandingPageData() async {
-    return await splashRepositoryInterface.getLandingPageData();
+  ConfigModel? prepareConfigData(Response response) {
+    ConfigModel? configModel;
+    if (response.statusCode == 200) {
+      configModel = ConfigModel.fromJson(response.body);
+    }
+    return configModel;
+  }
+
+  @override
+  Future<LandingModel?> getLandingPageData(
+      {required DataSourceEnum source}) async {
+    return await splashRepositoryInterface.getLandingPageData(source: source);
   }
 
   @override
@@ -40,8 +54,10 @@ class SplashService implements SplashServiceInterface {
   }
 
   @override
-  Future<List<ModuleModel>?> getModules({Map<String, String>? headers}) async {
-    return await splashRepositoryInterface.getModules(headers: headers);
+  Future<List<ModuleModel>?> getModules(
+      {Map<String, String>? headers, required DataSourceEnum source}) async {
+    return await splashRepositoryInterface.getModules(
+        headers: headers, source: source);
   }
 
   @override

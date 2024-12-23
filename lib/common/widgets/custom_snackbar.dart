@@ -1,5 +1,7 @@
-import 'package:grocery_app/common/widgets/coustom_toast.dart';
-import 'package:grocery_app/util/dimensions.dart';
+import 'dart:developer';
+
+import 'package:zapitly_store_at_door/common/widgets/coustom_toast.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -7,6 +9,8 @@ void showCustomSnackBar(String? message,
     {bool isError = true, bool getXSnackBar = false}) {
   if (message != null && message.isNotEmpty) {
     if (getXSnackBar) {
+      log("Yadav are here");
+
       Get.showSnackbar(GetSnackBar(
         backgroundColor: isError ? Colors.red : Colors.green,
         message: message,
@@ -22,6 +26,7 @@ void showCustomSnackBar(String? message,
         dismissDirection: DismissDirection.horizontal,
       ));
     } else {
+      log("Ahirs are here");
       ScaffoldMessenger.of(Get.context!).showSnackBar(SnackBar(
         dismissDirection: DismissDirection.endToStart,
         elevation: 0.0,

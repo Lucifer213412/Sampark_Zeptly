@@ -1,12 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/util/images.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 
 class CustomFavouriteWidget extends StatefulWidget {
   final Store? store;
@@ -67,10 +65,11 @@ class _CustomFavouriteWidgetState extends State<CustomFavouriteWidget>
       child: ScaleTransition(
         scale: Tween(begin: 0.7, end: 1.0).animate(
             CurvedAnimation(parent: _controller, curve: Curves.easeOut)),
-        child: CustomAssetImageWidget(
-            widget.isWished ? Images.favouriteIcon : Images.unFavouriteIcon,
-            height: widget.size,
-            width: widget.size),
+        child: Icon(
+            widget.isWished ? Icons.favorite : Icons.favorite_border_rounded,
+            color: Theme.of(context).primaryColor,
+            size: widget.size),
+        // child: CustomAssetImageWidget(widget.isWished ? Images.favouriteIcon : Images.unFavouriteIcon, height: widget.size, width: widget.size),
       ),
     );
   }

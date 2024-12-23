@@ -1,13 +1,13 @@
-import 'package:grocery_app/common/widgets/card_design/store_card_with_distance.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/store/domain/models/store_model.dart';
-import 'package:grocery_app/features/home/widgets/web/web_new_on_view_widget.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/common/widgets/card_design/store_card.dart';
-import 'package:grocery_app/common/widgets/rating_bar.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/card_design/store_card_with_distance.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_on_view_widget.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/common/widgets/card_design/store_card.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
@@ -25,9 +25,7 @@ class NewOnMartView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? storeList = /*(isNewStore || isPharmacy || isShop) ?*/
-          storeController
-              .latestStoreList /* : storeController.popularStoreList*/;
+      List<Store>? storeList = storeController.latestStoreList;
 
       return storeList != null
           ? storeList.isNotEmpty
@@ -82,9 +80,7 @@ class NewOnMartView extends StatelessWidget {
                                       right: Dimensions.paddingSizeDefault,
                                       bottom: Dimensions.paddingSizeSmall,
                                       top: Dimensions.paddingSizeSmall),
-                                  child: StoreCard(
-                                      store: storeList[index],
-                                      isNewStore: isNewStore),
+                                  child: StoreCard(store: storeList[index]),
                                 );
                               },
                             ),

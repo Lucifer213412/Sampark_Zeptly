@@ -1,9 +1,9 @@
 import 'package:get/get_connect.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/common/models/module_model.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/features/location/domain/models/zone_data_model.dart';
-import 'package:grocery_app/features/auth/domain/models/store_body_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/location/domain/models/zone_data_model.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/store_body_model.dart';
 
 abstract class StoreRegistrationServiceInterface {
   Future<List<ZoneDataModel>?> getZoneList();

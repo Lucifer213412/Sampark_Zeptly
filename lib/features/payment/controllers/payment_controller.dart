@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/payment/domain/models/offline_method_model.dart';
-import 'package:grocery_app/features/payment/domain/services/payment_service_interface.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/models/offline_method_model.dart';
+import 'package:zapitly_store_at_door/features/payment/domain/services/payment_service_interface.dart';
 
 class PaymentController extends GetxController implements GetxService {
   final PaymentServiceInterface paymentServiceInterface;
@@ -63,5 +63,10 @@ class PaymentController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return success;
+  }
+
+  void changeLoadingStatus(bool status) {
+    _isLoading = status;
+    update();
   }
 }

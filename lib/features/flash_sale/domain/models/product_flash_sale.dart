@@ -1,5 +1,5 @@
-import 'package:grocery_app/features/flash_sale/domain/models/flash_sale_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/domain/models/flash_sale_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 
 class ProductFlashSale {
   int? totalSize;

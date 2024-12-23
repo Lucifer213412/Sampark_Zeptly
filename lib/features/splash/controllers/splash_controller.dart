@@ -1,22 +1,33 @@
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/banner/controllers/banner_controller.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/features/item/controllers/campaign_controller.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/profile/controllers/profile_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/features/favourite/controllers/favourite_controller.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/splash/domain/models/landing_model.dart';
-import 'package:grocery_app/common/models/config_model.dart';
-import 'package:grocery_app/common/models/module_model.dart';
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
+import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/splash/domain/models/landing_model.dart';
+import 'package:zapitly_store_at_door/common/models/config_model.dart';
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/address/controllers/address_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/common/widgets/custom_snackbar.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/splash/domain/services/splash_service_interface.dart';
-import 'package:grocery_app/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/splash/domain/services/splash_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/helper/splash_route_helper.dart';
+import 'package:universal_html/html.dart' as html;
 
 class SplashController extends GetxController implements GetxService {
   final SplashServiceInterface splashServiceInterface;
@@ -73,14 +84,43 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> getConfigData(
-      {bool loadModuleData = false, bool loadLandingData = false}) async {
+  Future<void> getConfigData(
+      {NotificationBodyModel? notificationBody,
+      bool loadModuleData = false,
+      bool loadLandingData = false,
+      DataSourceEnum source = DataSourceEnum.local,
+      bool fromMainFunction = false,
+      bool fromDemoReset = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
-    Response response = await splashServiceInterface.getConfigData();
-    bool isSuccess = false;
+    Response response;
+    if (source == DataSourceEnum.local && !fromDemoReset) {
+      response = await splashServiceInterface.getConfigData(
+          source: DataSourceEnum.local);
+      _handleConfigResponse(response, loadModuleData, loadLandingData,
+          fromMainFunction, fromDemoReset, notificationBody);
+      getConfigData(
+          loadModuleData: loadModuleData,
+          loadLandingData: loadLandingData,
+          source: DataSourceEnum.client);
+    } else {
+      response = await splashServiceInterface.getConfigData(
+          source: DataSourceEnum.client);
+      _handleConfigResponse(response, loadModuleData, loadLandingData,
+          fromMainFunction, fromDemoReset, notificationBody);
+    }
+  }
+
+  Future<void> _handleConfigResponse(
+      Response response,
+      bool loadModuleData,
+      bool loadLandingData,
+      bool fromMainFunction,
+      bool fromDemoReset,
+      NotificationBodyModel? notificationBody) async {
     if (response.statusCode == 200) {
       _data = response.body;
+      log("rao rao rao ${response.body}");
       _configModel = ConfigModel.fromJson(response.body);
       if (_configModel!.module != null) {
         setModule(_configModel!.module);
@@ -91,22 +131,58 @@ class SplashController extends GetxController implements GetxService {
       if (loadLandingData) {
         await getLandingPageData();
       }
-      isSuccess = true;
+      if (fromMainFunction) {
+        _mainConfigRouting();
+      } else if (fromDemoReset) {
+        Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: true));
+      } else {
+        route(body: notificationBody);
+      }
+      _onRemoveLoader();
     } else {
       if (response.statusText == ApiClient.noInternetMessage) {
         _hasConnection = false;
       }
-      isSuccess = false;
     }
     update();
-    return isSuccess;
   }
 
-  Future<void> getLandingPageData() async {
-    LandingModel? landingModel =
-        await splashServiceInterface.getLandingPageData();
+  _mainConfigRouting() async {
+    if (Get.find<AuthController>().isLoggedIn()) {
+      Get.find<AuthController>().updateToken();
+      if (Get.find<SplashController>().module != null) {
+        await Get.find<FavouriteController>().getFavouriteList();
+      }
+    }
+  }
+
+  void _onRemoveLoader() {
+    final preloader = html.document.querySelector('.preloader');
+    if (preloader != null) {
+      preloader.remove();
+    }
+  }
+
+  Future<void> getLandingPageData(
+      {DataSourceEnum source = DataSourceEnum.local}) async {
+    LandingModel? landingModel;
+    if (source == DataSourceEnum.local) {
+      landingModel = await splashServiceInterface.getLandingPageData(
+          source: DataSourceEnum.local);
+      _prepareLandingModel(landingModel);
+      getLandingPageData(source: DataSourceEnum.client);
+    } else {
+      landingModel = await splashServiceInterface.getLandingPageData(
+          source: DataSourceEnum.client);
+      _prepareLandingModel(landingModel);
+    }
+  }
+
+  _prepareLandingModel(LandingModel? landingModel) {
     if (landingModel != null) {
       _landingModel = landingModel;
+      hoverStates = List<bool>.generate(
+          _landingModel!.availableZoneList!.length, (index) => false);
     }
     update();
   }
@@ -172,10 +248,24 @@ class SplashController extends GetxController implements GetxService {
     return module;
   }
 
-  Future<void> getModules({Map<String, String>? headers}) async {
+  Future<void> getModules(
+      {Map<String, String>? headers,
+      DataSourceEnum dataSource = DataSourceEnum.local}) async {
     _moduleIndex = 0;
-    List<ModuleModel>? moduleList =
-        await splashServiceInterface.getModules(headers: headers);
+    List<ModuleModel>? moduleList;
+    if (dataSource == DataSourceEnum.local) {
+      moduleList = await splashServiceInterface.getModules(
+          headers: headers, source: DataSourceEnum.local);
+      _prepareModuleList(moduleList);
+      getModules(headers: headers, dataSource: DataSourceEnum.client);
+    } else {
+      moduleList = await splashServiceInterface.getModules(
+          headers: headers, source: DataSourceEnum.client);
+      _prepareModuleList(moduleList);
+    }
+  }
+
+  _prepareModuleList(List<ModuleModel>? moduleList) {
     if (moduleList != null) {
       _moduleList = [];
       _moduleList!.addAll(moduleList);
@@ -199,6 +289,12 @@ class SplashController extends GetxController implements GetxService {
     if (_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
       Get.find<CartController>().getCartDataOnline();
+      Get.find<ItemController>().clearItemLists();
+      Get.find<BannerController>().clearBanner();
+      Get.find<CategoryController>().clearCategoryList();
+      Get.find<CampaignController>().itemAndBasicCampaignNull();
+      Get.find<FlashSaleController>().setEmptyFlashSale(fromModule: true);
+
       if (AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();
         await _showInterestPage();
@@ -225,7 +321,7 @@ class SplashController extends GetxController implements GetxService {
       Get.find<AddressController>().getAddressList();
     }
     Get.find<StoreController>().getFeaturedStoreList();
-    Get.find<CampaignController>().itemCampaignNull();
+    Get.find<CampaignController>().itemAndBasicCampaignNull();
   }
 
   void removeCacheModule() {
@@ -288,5 +384,12 @@ class SplashController extends GetxController implements GetxService {
 
   void getReferBottomSheetStatus() {
     _showReferBottomSheet = splashServiceInterface.getReferBottomSheetStatus();
+  }
+
+  var hoverStates = <bool>[];
+
+  void setHover(int index, bool state) {
+    hoverStates[index] = state;
+    update();
   }
 }

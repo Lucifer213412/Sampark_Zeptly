@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_cancellation_body.dart';
-import 'package:grocery_app/features/order/domain/models/order_details_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/order/domain/services/order_service_interface.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_cancellation_body.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_details_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/services/order_service_interface.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 
 class OrderController extends GetxController implements GetxService {
   final OrderServiceInterface orderServiceInterface;
@@ -53,12 +53,12 @@ class OrderController extends GetxController implements GetxService {
 
   List<CancellationData>? _orderCancelReasons;
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
-  List<OrderDetailsModel>? orderDetailList = [];
-  List selectedRefundsDetailList = [];
-  List<Map<String, dynamic>> selectedRefundList = [];
 
   bool _isExpanded = false;
   bool get isExpanded => _isExpanded;
+
+  List<String?>? _supportReasons;
+  List<String?>? get supportReasons => _supportReasons;
 
   void expandedUpdate(bool status) {
     _isExpanded = status;
@@ -87,12 +87,6 @@ class OrderController extends GetxController implements GetxService {
     if (canUpdate) {
       update();
     }
-  }
-
-  void updateAField(int index, String field, dynamic value) {
-    selectedRefundList[index][field] = value;
-
-    update();
   }
 
   void pickRefundImage(bool isRemove) async {
@@ -169,6 +163,11 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
+  Future<void> getSupportReasons() async {
+    _supportReasons = await orderServiceInterface.getSupportReasonsList();
+    update();
+  }
+
   Future<List<OrderDetailsModel>?> getOrderDetails(String orderID) async {
     _orderDetails = null;
     _isLoading = true;
@@ -191,30 +190,6 @@ class OrderController extends GetxController implements GetxService {
     }
     update();
     return _orderDetails;
-  }
-
-  Future<List<OrderDetailsModel>?> fetchOrderDetails(String orderID) async {
-    _orderDetails = null;
-    _isLoading = true;
-    _showCancelled = false;
-
-    if (_trackModel == null ||
-        (_trackModel!.orderType != 'parcel' &&
-            !_trackModel!.prescriptionOrder!)) {
-      List<OrderDetailsModel>? detailsList =
-          await orderServiceInterface.getOrderDetails(orderID,
-              AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId());
-      _isLoading = false;
-      if (detailsList != null) {
-        _orderDetails = [];
-        _orderDetails!.addAll(detailsList);
-      }
-    } else {
-      _isLoading = false;
-      _orderDetails = [];
-    }
-    orderDetailList?.addAll(_orderDetails ?? []);
-    update();
   }
 
   Future<ResponseModel?> trackOrder(
@@ -321,36 +296,5 @@ class OrderController extends GetxController implements GetxService {
       createAccount: createAccount,
       guestId: guestId,
     );
-  }
-
-  Future<Map<String, dynamic>> uploadRefundImage(XFile image) async {
-    try {
-      final response = await orderServiceInterface.uploadRefundImage(image);
-      if (response.isNotEmpty) {
-        return response[0];
-      }
-    } catch (e) {
-      print('Error uploading image: $e');
-    }
-    return {};
-  }
-
-  Future<void> submitPartialRefundRequest(String orderId) async {
-    if (selectedRefundsDetailList.isEmpty) {
-      Get.snackbar('Error', 'Please select at least one item for refund');
-      return;
-    }
-
-    List<Map<String, dynamic>> items = selectedRefundList;
-
-    Map<String, dynamic> body = {"order_id": orderId, "items": items};
-
-    try {
-      await orderServiceInterface.submitPartialRefundRequest(body);
-      Get.snackbar('Success', 'Refund request submitted successfully');
-      Get.back();
-    } catch (e) {
-      Get.snackbar('Error', 'Failed to submit refund request');
-    }
   }
 }

@@ -1,13 +1,14 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:grocery_app/features/order/domain/models/order_cancellation_body.dart';
-import 'package:grocery_app/features/order/domain/models/order_details_model.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_cancellation_body.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_details_model.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
 
 abstract class OrderServiceInterface {
   Future<PaginatedOrderModel?> getRunningOrderList(
       int offset, bool fromDashboard);
   Future<PaginatedOrderModel?> getHistoryOrderList(int offset);
+  Future<List<String?>?> getSupportReasonsList();
   Future<List<OrderDetailsModel>?> getOrderDetails(
       String orderID, String? guestId);
   Future<List<CancellationData>?> getCancelReasons();
@@ -35,6 +36,4 @@ abstract class OrderServiceInterface {
       int? storeId,
       required bool createAccount,
       required String guestId});
-  Future<List<Map<String, String>>> uploadRefundImage(XFile image);
-  Future<void> submitPartialRefundRequest(Map<String, dynamic> body);
 }

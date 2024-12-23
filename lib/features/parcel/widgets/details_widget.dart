@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class DetailsWidget extends StatelessWidget {
   final String title;
@@ -38,7 +38,9 @@ class DetailsWidget extends StatelessWidget {
                     color: Theme.of(context).hintColor),
               )
             : const SizedBox(),
-        (address!.house != null && address!.house!.isNotEmpty)
+        (address!.house != null &&
+                address?.house != 'null' &&
+                address!.house!.isNotEmpty)
             ? Text(
                 '${'house'.tr}: ${address!.house!}, ',
                 maxLines: 1,

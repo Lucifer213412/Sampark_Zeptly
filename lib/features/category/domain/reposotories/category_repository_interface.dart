@@ -1,4 +1,5 @@
-import 'package:grocery_app/interfaces/repository_interface.dart';
+import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
+import 'package:zapitly_store_at_door/interfaces/repository_interface.dart';
 
 abstract class CategoryRepositoryInterface implements RepositoryInterface {
   @override
@@ -10,7 +11,8 @@ abstract class CategoryRepositoryInterface implements RepositoryInterface {
       bool categoryStoreList = false,
       bool? allCategory,
       String? id,
-      String? type});
+      String? type,
+      DataSourceEnum? source});
   Future<dynamic> getSearchData(
       String? query, String? categoryID, bool isStore, String type);
   Future<dynamic> saveUserInterests(List<int?> interests);

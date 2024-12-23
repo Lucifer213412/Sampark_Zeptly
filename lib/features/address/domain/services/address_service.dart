@@ -1,7 +1,7 @@
-import 'package:grocery_app/common/models/response_model.dart';
-import 'package:grocery_app/features/address/domain/models/address_model.dart';
-import 'package:grocery_app/features/address/domain/repositories/address_repository_interface.dart';
-import 'package:grocery_app/features/address/domain/services/address_service_interface.dart';
+import 'package:zapitly_store_at_door/common/models/response_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/address/domain/repositories/address_repository_interface.dart';
+import 'package:zapitly_store_at_door/features/address/domain/services/address_service_interface.dart';
 
 class AddressService implements AddressServiceInterface {
   final AddressRepositoryInterface addressRepoInterface;

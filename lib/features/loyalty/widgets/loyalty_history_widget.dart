@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/loyalty/controllers/loyalty_controller.dart';
-import 'package:grocery_app/common/widgets/history_item_widget.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/no_data_screen.dart';
+import 'package:zapitly_store_at_door/features/loyalty/controllers/loyalty_controller.dart';
+import 'package:zapitly_store_at_door/common/widgets/history_item_widget.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 
 class LoyaltyHistoryWidget extends StatelessWidget {
   const LoyaltyHistoryWidget({super.key});
@@ -110,14 +110,14 @@ class WalletShimmer extends StatelessWidget {
                               height: 10,
                               width: 50,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                           const SizedBox(height: 10),
                           Container(
                               height: 10,
                               width: 70,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                         ]),
                     Column(
@@ -127,14 +127,14 @@ class WalletShimmer extends StatelessWidget {
                               height: 10,
                               width: 50,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                           const SizedBox(height: 10),
                           Container(
                               height: 10,
                               width: 70,
                               decoration: BoxDecoration(
-                                  color: Colors.grey[300],
+                                  color: Theme.of(context).shadowColor,
                                   borderRadius: BorderRadius.circular(2))),
                         ]),
                   ],

@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/api/api_client.dart';
-import 'package:grocery_app/features/business/domain/models/business_plan_body.dart';
-import 'package:grocery_app/features/business/domain/models/package_model.dart';
-import 'package:grocery_app/features/business/domain/repositories/business_repo_interface.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/business_plan_body.dart';
+import 'package:zapitly_store_at_door/features/business/domain/models/package_model.dart';
+import 'package:zapitly_store_at_door/features/business/domain/repositories/business_repo_interface.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:universal_html/html.dart' as html;
 
 class BusinessRepo implements BusinessRepoInterface<dynamic> {

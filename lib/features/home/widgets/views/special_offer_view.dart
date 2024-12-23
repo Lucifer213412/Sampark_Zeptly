@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:grocery_app/features/item/controllers/item_controller.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/common/widgets/title_widget.dart';
-import 'package:grocery_app/common/widgets/card_design/item_card.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
 
 class SpecialOfferView extends StatelessWidget {
   final bool isFood;
@@ -19,6 +19,8 @@ class SpecialOfferView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? discountedItemList = itemController.discountedItemList;
+
+      // print()
 
       return discountedItemList != null
           ? discountedItemList.isNotEmpty
@@ -118,6 +120,8 @@ class ItemShimmerView extends StatelessWidget {
                     duration: const Duration(seconds: 2),
                     enabled: true,
                     child: Container(
+                      padding: const EdgeInsets.all(
+                          Dimensions.paddingSizeExtraSmall),
                       height: 285,
                       width: 200,
                       decoration: BoxDecoration(
@@ -130,7 +134,7 @@ class ItemShimmerView extends StatelessWidget {
                           height: 150,
                           width: double.infinity,
                           decoration: BoxDecoration(
-                            color: Colors.grey[300],
+                            color: Theme.of(context).shadowColor,
                             borderRadius:
                                 BorderRadius.circular(Dimensions.radiusLarge),
                           ),
@@ -140,21 +144,33 @@ class ItemShimmerView extends StatelessWidget {
                               const EdgeInsets.all(Dimensions.paddingSizeSmall),
                           child: Column(children: [
                             Container(
-                              height: 20,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).shadowColor,
+                                borderRadius: BorderRadius.circular(
+                                    Dimensions.radiusSmall),
+                              ),
+                              height: 15,
                               width: 100,
-                              color: Colors.grey[300],
                             ),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                             Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).shadowColor,
+                                borderRadius: BorderRadius.circular(
+                                    Dimensions.radiusSmall),
+                              ),
                               height: 20,
                               width: 200,
-                              color: Colors.grey[300],
                             ),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                             Container(
-                              height: 20,
+                              height: 15,
                               width: 100,
-                              color: Colors.grey[300],
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).shadowColor,
+                                borderRadius: BorderRadius.circular(
+                                    Dimensions.radiusSmall),
+                              ),
                             ),
                           ]),
                         ),

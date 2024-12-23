@@ -1,19 +1,19 @@
 import 'package:flutter_slidable/flutter_slidable.dart';
-import 'package:grocery_app/common/widgets/custom_asset_image_widget.dart';
-import 'package:grocery_app/common/widgets/custom_ink_well.dart';
-import 'package:grocery_app/features/cart/controllers/cart_controller.dart';
-import 'package:grocery_app/features/language/controllers/language_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/cart/domain/models/cart_model.dart';
-import 'package:grocery_app/features/item/domain/models/item_model.dart';
-import 'package:grocery_app/helper/price_converter.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
-import 'package:grocery_app/common/widgets/item_bottom_sheet.dart';
-import 'package:grocery_app/common/widgets/quantity_button.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/item_bottom_sheet.dart';
+import 'package:zapitly_store_at_door/common/widgets/quantity_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -42,6 +42,13 @@ class CartItemWidget extends StatelessWidget {
         : cart.item!.storeDiscount;
     String? discountType =
         cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
+    String genericName = '';
+
+    if (cart.item!.genericName != null && cart.item!.genericName!.isNotEmpty) {
+      for (String name in cart.item!.genericName!) {
+        genericName += name;
+      }
+    }
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
@@ -228,6 +235,25 @@ class CartItemWidget extends StatelessWidget {
                                     height: 13, width: 13)
                                 : const SizedBox(),
                           ]),
+                          (genericName.isNotEmpty)
+                              ? Padding(
+                                  padding: const EdgeInsets.only(top: 2.0),
+                                  child: Row(children: [
+                                    Flexible(
+                                      child: Text(
+                                        genericName,
+                                        style: robotoMedium.copyWith(
+                                          fontSize: Dimensions.fontSizeSmall,
+                                          color:
+                                              Theme.of(context).disabledColor,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ]),
+                                )
+                              : const SizedBox(),
                           const SizedBox(height: 2),
                           Wrap(children: [
                             Text(

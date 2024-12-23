@@ -1,7 +1,8 @@
-import 'package:grocery_app/features/notification/domain/models/notification_model.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
-import 'package:grocery_app/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/notification/domain/models/notification_model.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:flutter/material.dart';
 
 class NotificationDialogWidget extends StatelessWidget {
@@ -33,18 +34,19 @@ class NotificationDialogWidget extends StatelessWidget {
                       notificationModel.imageFullUrl!.isNotEmpty)
                   ? Container(
                       width: MediaQuery.of(context).size.width,
+                      height: 150,
                       margin: const EdgeInsets.symmetric(
                           horizontal: Dimensions.paddingSizeLarge),
                       decoration: BoxDecoration(
                           borderRadius:
                               BorderRadius.circular(Dimensions.radiusSmall),
                           color:
-                              Theme.of(context).primaryColor.withOpacity(0.20)),
+                              Theme.of(context).primaryColor.withOpacity(0.05)),
                       child: ClipRRect(
                         borderRadius:
                             BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          isNotification: true,
+                          placeholder: Images.placeholder,
                           image: '${notificationModel.imageFullUrl}',
                           width: MediaQuery.of(context).size.width,
                           fit: BoxFit.contain,

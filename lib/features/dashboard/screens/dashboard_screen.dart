@@ -3,31 +3,31 @@ import 'dart:io';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
-import 'package:grocery_app/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
-import 'package:grocery_app/features/home/controllers/home_controller.dart';
-import 'package:grocery_app/features/location/controllers/location_controller.dart';
-import 'package:grocery_app/features/splash/controllers/splash_controller.dart';
-import 'package:grocery_app/features/order/controllers/order_controller.dart';
-import 'package:grocery_app/features/order/domain/models/order_model.dart';
-import 'package:grocery_app/features/address/screens/address_screen.dart';
-import 'package:grocery_app/features/auth/controllers/auth_controller.dart';
-import 'package:grocery_app/features/dashboard/widgets/bottom_nav_item_widget.dart';
-import 'package:grocery_app/features/parcel/controllers/parcel_controller.dart';
-import 'package:grocery_app/features/store/controllers/store_controller.dart';
-import 'package:grocery_app/helper/auth_helper.dart';
-import 'package:grocery_app/helper/responsive_helper.dart';
-import 'package:grocery_app/helper/route_helper.dart';
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/images.dart';
-import 'package:grocery_app/common/widgets/cart_widget.dart';
-import 'package:grocery_app/common/widgets/custom_dialog.dart';
-import 'package:grocery_app/features/checkout/widgets/congratulation_dialogue.dart';
-import 'package:grocery_app/features/dashboard/widgets/address_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
-import 'package:grocery_app/features/favourite/screens/favourite_screen.dart';
-import 'package:grocery_app/features/home/screens/home_screen.dart';
-import 'package:grocery_app/features/menu/screens/menu_screen.dart';
-import 'package:grocery_app/features/order/screens/order_screen.dart';
+import 'package:zapitly_store_at_door/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
+import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
+import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
+import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
+import 'package:zapitly_store_at_door/features/address/screens/address_screen.dart';
+import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
+import 'package:zapitly_store_at_door/features/dashboard/widgets/bottom_nav_item_widget.dart';
+import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_dialog.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/congratulation_dialogue.dart';
+import 'package:zapitly_store_at_door/features/dashboard/widgets/address_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
+import 'package:zapitly_store_at_door/features/favourite/screens/favourite_screen.dart';
+import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/menu/screens/menu_screen.dart';
+import 'package:zapitly_store_at_door/features/order/screens/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -67,8 +67,10 @@ class DashboardScreenState extends State<DashboardScreen> {
       if (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 &&
           Get.find<AuthController>().getEarningPint().isNotEmpty &&
           !ResponsiveHelper.isDesktop(Get.context)) {
-        Future.delayed(const Duration(seconds: 1),
-            () => showAnimatedDialog(context, const CongratulationDialogue()));
+        Future.delayed(
+            const Duration(seconds: 1),
+            () => showAnimatedDialog(
+                Get.context!, const CongratulationDialogue()));
       }
       suggestAddressBottomSheet();
       Get.find<OrderController>().getRunningOrders(1, fromDashboard: true);
@@ -96,7 +98,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         Get.find<HomeController>().getRegistrationSuccessfulSharedPref();
     if (canShowBottomSheet) {
       Future.delayed(const Duration(seconds: 1), () {
-        ResponsiveHelper.isDesktop(context)
+        ResponsiveHelper.isDesktop(Get.context)
             ? Get.dialog(
                     const Dialog(child: StoreRegistrationSuccessBottomSheet()))
                 .then((value) {
@@ -107,7 +109,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                 setState(() {});
               })
             : showModalBottomSheet(
-                context: context,
+                context: Get.context!,
                 isScrollControlled: true,
                 backgroundColor: Colors.transparent,
                 builder: (con) => const StoreRegistrationSuccessBottomSheet(),
@@ -129,7 +131,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         active) {
       Future.delayed(const Duration(seconds: 1), () {
         showModalBottomSheet(
-          context: context,
+          context: Get.context!,
           isScrollControlled: true,
           backgroundColor: Colors.transparent,
           builder: (con) => const AddressBottomSheetWidget(),
@@ -148,7 +150,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     return GetBuilder<SplashController>(builder: (splashController) {
       return PopScope(
         canPop: false,
-        onPopInvoked: (value) async {
+        onPopInvokedWithResult: (didPop, result) async {
           if (_pageIndex != 0) {
             _setPage(0);
           } else {

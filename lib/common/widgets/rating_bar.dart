@@ -1,5 +1,5 @@
-import 'package:grocery_app/util/dimensions.dart';
-import 'package:grocery_app/util/styles.dart';
+import 'package:zapitly_store_at_door/util/dimensions.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 
 class RatingBar extends StatelessWidget {
@@ -34,13 +34,13 @@ class RatingBar extends StatelessWidget {
                   color: Theme.of(context).primaryColor, size: size),
               ClipRect(
                 clipper: _Clipper(part: partNumber),
-                child: Icon(Icons.star, color: Colors.grey, size: size),
+                child: Icon(Icons.star, color: Colors.grey[300], size: size),
               )
             ],
           ),
         ));
       } else {
-        starList.add(Icon(Icons.star, color: Colors.grey, size: size));
+        starList.add(Icon(Icons.star, color: Colors.grey[300], size: size));
       }
     }
     ratingCount != null

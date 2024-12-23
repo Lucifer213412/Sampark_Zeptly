@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:grocery_app/util/app_constants.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
       fontFamily: AppConstants.fontFamily,
@@ -10,6 +10,7 @@ ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
       hintColor: const Color(0xFFbebebe),
       cardColor: const Color(0xFF30313C),
       shadowColor: Colors.white.withOpacity(0.03),
+      textTheme: const TextTheme(bodyMedium: TextStyle(color: Colors.white70)),
       textButtonTheme: TextButtonThemeData(
           style: TextButton.styleFrom(foregroundColor: color)),
       colorScheme: ColorScheme.dark(primary: color, secondary: color)

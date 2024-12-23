@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
-import 'package:grocery_app/util/html_type.dart';
-import 'package:grocery_app/features/html/domain/services/html_service_interface.dart';
+import 'package:zapitly_store_at_door/util/html_type.dart';
+import 'package:zapitly_store_at_door/features/html/domain/services/html_service_interface.dart';
 
 class HtmlController extends GetxController implements GetxService {
   final HtmlServiceInterface htmlServiceInterface;
