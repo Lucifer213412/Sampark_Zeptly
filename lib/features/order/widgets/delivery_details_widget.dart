@@ -6,7 +6,9 @@ import 'package:zapitly_store_at_door/util/styles.dart';
 class DeliveryDetailsWidget extends StatelessWidget {
   final bool from;
   final String? address;
-  const DeliveryDetailsWidget({super.key, this.from = true, this.address});
+  var comefrom;
+  DeliveryDetailsWidget(
+      {super.key, this.from = true, this.address, this.comefrom});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class DeliveryDetailsWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
         Text(
           address ?? '',
-          maxLines: 1,
+          maxLines: comefrom == 'showadd' ? 2 : 1,
           overflow: TextOverflow.ellipsis,
           style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
         )

@@ -21,6 +21,7 @@ abstract class AuthServiceInterface {
       bool alreadyInApp = false});
   Future<ResponseModel> updatePersonalInfo(
       {required String name,
+      String? lastname,
       required String? phone,
       required String loginType,
       required String? email,

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/api/api_client.dart';
@@ -53,6 +54,7 @@ class BrandsRepository implements BrandsRepositoryInterface {
     Response response = await apiClient.getData(
         '${AppConstants.brandItemUri}/$brandId?offset=$offset&limit=12');
     if (response.statusCode == 200) {
+      log("print kro page");
       brandItemModel = ItemModel.fromJson(response.body);
     }
     return brandItemModel;

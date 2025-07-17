@@ -86,43 +86,43 @@ class SocialLoginWidget extends StatelessWidget {
                               fontSize: Dimensions.fontSizeLarge))
                       : const SizedBox(),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
-                  googleLoginActive
-                      ? Container(
-                          height: 50,
-                          padding: const EdgeInsets.all(1),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: const BorderRadius.all(
-                                Radius.circular(Dimensions.radiusDefault)),
-                            boxShadow: [
-                              BoxShadow(
-                                  color:
-                                      Colors.grey[Get.isDarkMode ? 700 : 300]!,
-                                  spreadRadius: 1,
-                                  blurRadius: 5,
-                                  offset: const Offset(2, 2))
-                            ],
-                          ),
-                          child: CustomInkWell(
-                            onTap: () => _googleLogin(googleSignIn),
-                            radius: Dimensions.radiusDefault,
-                            child: Padding(
-                              padding: const EdgeInsets.all(
-                                  Dimensions.paddingSizeSmall),
-                              child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Image.asset(Images.google,
-                                        height: 20, width: 20),
-                                    const SizedBox(
-                                        width: Dimensions.paddingSizeSmall),
-                                    Text('continue_with_google'.tr,
-                                        style: robotoMedium.copyWith()),
-                                  ]),
-                            ),
-                          ),
-                        )
-                      : const SizedBox(),
+                  // googleLoginActive
+                  //     ? Container(
+                  //         height: 50,
+                  //         padding: const EdgeInsets.all(1),
+                  //         decoration: BoxDecoration(
+                  //           color: Theme.of(context).cardColor,
+                  //           borderRadius: const BorderRadius.all(
+                  //               Radius.circular(Dimensions.radiusDefault)),
+                  //           boxShadow: [
+                  //             BoxShadow(
+                  //                 color:
+                  //                     Colors.grey[Get.isDarkMode ? 700 : 300]!,
+                  //                 spreadRadius: 1,
+                  //                 blurRadius: 5,
+                  //                 offset: const Offset(2, 2))
+                  //           ],
+                  //         ),
+                  //         child: CustomInkWell(
+                  //           onTap: () => _googleLogin(googleSignIn),
+                  //           radius: Dimensions.radiusDefault,
+                  //           child: Padding(
+                  //             padding: const EdgeInsets.all(
+                  //                 Dimensions.paddingSizeSmall),
+                  //             child: Row(
+                  //                 mainAxisAlignment: MainAxisAlignment.center,
+                  //                 children: [
+                  //                   Image.asset(Images.google,
+                  //                       height: 20, width: 20),
+                  //                   const SizedBox(
+                  //                       width: Dimensions.paddingSizeSmall),
+                  //                   Text('continue_with_google'.tr,
+                  //                       style: robotoMedium.copyWith()),
+                  //                 ]),
+                  //           ),
+                  //         ),
+                  //       )
+                  //     : const SizedBox(),
                   SizedBox(
                       height:
                           googleLoginActive ? Dimensions.paddingSizeLarge : 0),
@@ -239,7 +239,7 @@ class SocialLoginWidget extends StatelessWidget {
                       child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Image.asset(Images.otp, height: 20, width: 20),
+                            // Image.asset(Images.otp, height: 20, width: 20),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
                             Text('otp_sign_in'.tr,
                                 style: robotoMedium.copyWith()),

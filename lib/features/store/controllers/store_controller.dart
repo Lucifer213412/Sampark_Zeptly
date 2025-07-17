@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
@@ -119,6 +121,7 @@ class StoreController extends GetxController implements GetxService {
             double.parse(
                 AddressHelper.getUserAddressFromSharedPref()!.longitude!)) /
         1000;
+    distance = 20;
     return distance;
   }
 
@@ -358,10 +361,13 @@ class StoreController extends GetxController implements GetxService {
           await storeServiceInterface.getFeaturedStoreList(source: dataSource);
       _prepareFeaturedStore(stores);
       getFeaturedStoreList(dataSource: DataSourceEnum.client);
+      // log("yha mera featured store chla storecontrollerss rinnnnnnnss qq yyyyy ${stores?[0].id}");
+      update();
     } else {
       stores =
           await storeServiceInterface.getFeaturedStoreList(source: dataSource);
       _prepareFeaturedStore(stores);
+      update();
     }
   }
 
@@ -423,16 +429,56 @@ class StoreController extends GetxController implements GetxService {
   }
 
   void setCategoryList() {
-    if (Get.find<CategoryController>().categoryList != null && _store != null) {
-      _categoryList = [];
-      _categoryList!.add(CategoryModel(id: 0, name: 'all'.tr));
-      for (var category in Get.find<CategoryController>().categoryList!) {
-        if (_store!.categoryIds!.contains(category.id)) {
-          _categoryList!.add(category);
-        }
-      }
+    final startTime = DateTime.now(); // Start time log
+    log("Start filtering at: $startTime");
+
+    final categoryList = Get.find<CategoryController>().categoryList;
+    final categoryIds = _store?.categoryIds;
+
+    if (categoryList != null && categoryIds != null) {
+      final categoryIdSet = categoryIds.toSet(); // Fast O(1) lookup
+      _categoryList = [
+        CategoryModel(id: 0, name: 'all'.tr),
+        ...categoryList.where((category) => categoryIdSet.contains(category.id))
+      ];
+      log("Filtered ${_categoryList!.length - 1} categories");
     }
+
+    final endTime = DateTime.now();
+    final duration = endTime.difference(startTime);
+    log("Filtering finished at: $endTime");
+    log("Total time taken: ${duration.inMilliseconds} ms");
   }
+
+  // void setCategoryList() {
+  //   if (Get.find<CategoryController>().categoryList != null && _store != null) {
+  //     _categoryList = [];
+  //     _categoryList!.add(CategoryModel(id: 0, name: 'all'.tr));
+
+  //     // Convert list to set for faster lookup
+  //     final categoryIdSet = _store!.categoryIds!.toSet();
+
+  //     for (var category in Get.find<CategoryController>().categoryList!) {
+  //       if (categoryIdSet.contains(category.id)) {
+  //         _categoryList!.add(category);
+  //         log("the ---------------hhhhhhhhhhh");
+  //       }
+  //     }
+  //   }
+  // }
+
+  // void setCategoryList() {
+  //   if (Get.find<CategoryController>().categoryList != null && _store != null) {
+  //     _categoryList = [];
+  //     _categoryList!.add(CategoryModel(id: 0, name: 'all'.tr));
+  //     for (var category in Get.find<CategoryController>().categoryList!) {
+  //       if (_store!.categoryIds!.contains(category.id)) {
+  //         _categoryList!.add(category);
+  //         log("the ---------------hhhhhhhhhhh");
+  //       }
+  //     }
+  //   }
+  // }
 
   Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
@@ -462,6 +508,7 @@ class StoreController extends GetxController implements GetxService {
         _store = storeDetails;
         Get.find<CheckoutController>().initializeTimeSlot(_store!);
         if (!fromCart && slug.isEmpty) {
+          log("the store latitude and longitude ${_store!.latitude}");
           Get.find<CheckoutController>().getDistanceInKM(
             LatLng(
               double.parse(
@@ -469,8 +516,8 @@ class StoreController extends GetxController implements GetxService {
               double.parse(
                   AddressHelper.getUserAddressFromSharedPref()!.longitude!),
             ),
-            LatLng(double.parse(_store!.latitude!),
-                double.parse(_store!.longitude!)),
+            LatLng(double.parse(_store!.latitude ?? ""),
+                double.parse(_store!.longitude ?? "")),
           );
         }
         if (slug.isNotEmpty) {

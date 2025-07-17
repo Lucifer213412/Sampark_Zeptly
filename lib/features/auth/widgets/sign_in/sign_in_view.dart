@@ -290,42 +290,40 @@ class _SignInViewState extends State<SignInView> {
           if (status.isSuccess) {
             if (status.isSuccess &&
                 !status.authResponseModel!.isPersonalInfo!) {
-              log("status of the login ${status.authResponseModel?.data?.email ?? ""}");
+              log("status of the login ${status.authResponseModel?.data?.lName ?? ""}");
               if (ResponsiveHelper.isDesktop(Get.context)) {
                 Get.back();
                 var emails = status.authResponseModel?.data?.email ?? "";
-                var names =
-                    "${status.authResponseModel?.data?.fName ?? ""}${status.authResponseModel?.data?.lName ?? ""}";
+                var names = status.authResponseModel?.data?.fName ?? "";
+                var lastname = status.authResponseModel?.data?.lName ?? "";
                 var phones = status.authResponseModel?.data?.phone ?? "";
                 var logins = 'manual';
                 var refers = status.authResponseModel?.data?.refby;
                 _updatePersonalInfo(
                   '91',
                   email: emails,
+                  lastname: lastname,
                   name: names,
                   phone: phones,
                   logintype: logins,
                   refcode: refers,
                 );
-                // Get.dialog(NewUserSetupScreen(
-                //     name: '',
-                //     loginType: loginType.name,
-                //     phone: numberWithCountryCode,
-                //     email: ''));
               } else {
-                log("numberdaar oneee");
+                log("numberdaar oneee ${status.authResponseModel?.data?.lName ?? ""}");
                 var emails = status.authResponseModel?.data?.email ?? "";
-                var names =
-                    "${status.authResponseModel?.data?.fName ?? ""}${status.authResponseModel?.data?.lName ?? ""}";
+                var names = status.authResponseModel?.data?.fName ?? "";
                 var phones = status.authResponseModel?.data?.phone ?? "";
+                var lastname = status.authResponseModel?.data?.lName ?? "";
+
                 var logins = 'manual';
                 var refers = status.authResponseModel?.data?.refby;
-                log("numberdaar oneee ${phones} ${logins} ${names} ${emails}");
+                log("numberdaar oneee ${phones} ${logins} ${names} ${emails} the lastname ${lastname}");
 
                 _updatePersonalInfo(
                   '91',
                   email: emails,
                   name: names,
+                  lastname: lastname,
                   phone: phones,
                   logintype: logins,
                   refcode: refers,
@@ -348,19 +346,25 @@ class _SignInViewState extends State<SignInView> {
   }
 
   void _updatePersonalInfo(String numberWithCountryCode,
-      {var name, var phone, var logintype, var email, var refcode}) {
+      {var name,
+      var phone,
+      var logintype,
+      var email,
+      var refcode,
+      var lastname}) {
     AuthController authController = Get.find<AuthController>();
-
+    log("the last name of this is the ${lastname}");
     authController
         .updatePersonalInfo(
       name: name ?? "",
       phone: phone,
+      lastname: lastname,
       loginType: logintype,
       email: email ?? "",
       referCode: refcode,
     )
         .then((response) {
-      log("{rao s s s ####}");
+      log("rao s s s #### $name");
       if (response.isSuccess) {
         // Get.offAllNamed(RouteHelper.getInitialRoute());
         Get.find<LocationController>()

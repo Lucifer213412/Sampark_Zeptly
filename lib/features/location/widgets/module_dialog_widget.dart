@@ -51,7 +51,11 @@ class ModuleDialogWidget extends StatelessWidget {
                           const EdgeInsets.all(Dimensions.paddingSizeLarge),
                       itemBuilder: (context, index) {
                         return InkWell(
-                          onTap: () {
+                          onTap:
+                              // index != 0
+                              //     ? () {}
+                              //     :
+                              () {
                             Get.find<SplashController>()
                                 .setModule(splashController.moduleList![index]);
                             callback();
@@ -60,7 +64,13 @@ class ModuleDialogWidget extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius:
                                   BorderRadius.circular(Dimensions.radiusSmall),
-                              color: Theme.of(context).cardColor,
+                              color:
+                                  //  index != 0
+                                  //     ? Theme.of(context)
+                                  //         .disabledColor
+                                  //         .withOpacity(0.2)
+                                  //     :
+                                  Theme.of(context).cardColor,
                               boxShadow: const [
                                 BoxShadow(
                                     color: Colors.black12,

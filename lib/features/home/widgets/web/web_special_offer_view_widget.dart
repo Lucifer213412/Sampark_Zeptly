@@ -1,14 +1,28 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/not_available_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebSpecialOfferView extends StatefulWidget {
   final bool isFood;
@@ -60,6 +74,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? discountedItemList = itemController.discountedItemList;
 
+      log("the items ${discountedItemList}");
       if (discountedItemList != null &&
           discountedItemList.length > 5 &&
           isFirstTime) {
@@ -82,8 +97,8 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                       child: Column(children: [
                         Padding(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: Dimensions.paddingSizeExtraLarge,
-                              vertical: Dimensions.paddingSizeExtremeLarge),
+                              horizontal: Dimensions.paddingSizeExtremeLarge,
+                              vertical: Dimensions.paddingSizeExtraSmall),
                           child: TitleWidget(
                             title: 'special_offer'.tr,
                             image: Images.discountOfferIcon,
@@ -96,22 +111,238 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                           width: Get.width,
                           child: ListView.builder(
                             controller: scrollController,
+
+                            // physics: NeverScrollableScrollPhysics(),
                             scrollDirection: Axis.horizontal,
                             physics: const BouncingScrollPhysics(),
                             padding: const EdgeInsets.only(
                                 left: Dimensions.paddingSizeExtraLarge),
                             itemCount: discountedItemList.length,
                             itemBuilder: (context, index) {
-                              return Padding(
-                                padding: const EdgeInsets.only(
-                                    bottom: Dimensions.paddingSizeExtraLarge,
-                                    right: Dimensions.paddingSizeDefault,
-                                    top: Dimensions.paddingSizeExtraSmall),
-                                child: ItemCard(
-                                  item: discountedItemList[index],
-                                  isShop: widget.isShop,
-                                  isFood: widget.isFood,
-                                ),
+                              return OnHover(
+                                isItem: true,
+                                child: TextHover(builder: (hovered) {
+                                  return InkWell(
+                                    onTap: () => Get.find<ItemController>()
+                                        .navigateToItemPage(
+                                            storename: discountedItemList[index]
+                                                .storeName,
+                                            discountedItemList[index],
+                                            context),
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Container(
+                                        width: 210,
+                                        height: 285,
+                                        decoration: BoxDecoration(
+                                          border: Border.all(
+                                              color: Colors.grey, width: 0.3),
+                                          borderRadius: BorderRadius.circular(
+                                              Dimensions.radiusSmall),
+                                          color: Theme.of(context).cardColor,
+                                        ),
+                                        child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Expanded(
+                                                child: Stack(children: [
+                                                  Padding(
+                                                    padding: const EdgeInsets
+                                                        .fromLTRB(
+                                                        Dimensions
+                                                            .paddingSizeExtraLarge,
+                                                        Dimensions
+                                                            .paddingSizeExtraLarge,
+                                                        Dimensions
+                                                            .paddingSizeExtraLarge,
+                                                        Dimensions
+                                                            .paddingSizetooLarge),
+                                                    child: ClipRRect(
+                                                      borderRadius:
+                                                          const BorderRadius
+                                                              .all(
+                                                              Radius.circular(
+                                                                  Dimensions
+                                                                      .radiusSmall)),
+                                                      child: CustomImage(
+                                                        isHovered: hovered,
+                                                        image:
+                                                            '${discountedItemList[index].imageFullUrl}',
+                                                        fit: BoxFit.cover,
+                                                        width: double.infinity,
+                                                        height: double.infinity,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  AddFavouriteView(
+                                                    top: 10,
+                                                    right: 10,
+                                                    item: Item(
+                                                        id: discountedItemList[
+                                                                index]
+                                                            .id),
+                                                  ),
+                                                  DiscountTag(
+                                                    discount: Get.find<
+                                                            ItemController>()
+                                                        .getDiscount(
+                                                            discountedItemList[
+                                                                index]),
+                                                    discountType: Get.find<
+                                                            ItemController>()
+                                                        .getDiscountType(
+                                                            discountedItemList[
+                                                                index]),
+                                                  ),
+                                                  Positioned(
+                                                    bottom: 0,
+                                                    left: 0,
+                                                    right: 0,
+                                                    child: Padding(
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          horizontal: Dimensions
+                                                              .paddingSizeDefault),
+                                                      child: Stack(
+                                                        clipBehavior: Clip.none,
+                                                        children: [
+                                                          Container(
+                                                            padding:
+                                                                const EdgeInsets
+                                                                    .all(
+                                                                    Dimensions
+                                                                        .paddingSizeSmall),
+                                                            decoration:
+                                                                BoxDecoration(
+                                                              borderRadius: const BorderRadius
+                                                                  .only(
+                                                                  topLeft: Radius
+                                                                      .circular(
+                                                                          Dimensions
+                                                                              .radiusDefault),
+                                                                  topRight: Radius
+                                                                      .circular(
+                                                                          Dimensions
+                                                                              .radiusDefault)),
+                                                              color: Theme.of(
+                                                                      context)
+                                                                  .cardColor,
+                                                              boxShadow: [
+                                                                BoxShadow(
+                                                                    color: Colors
+                                                                        .grey
+                                                                        .withOpacity(
+                                                                            0.2),
+                                                                    spreadRadius:
+                                                                        1,
+                                                                    blurRadius:
+                                                                        5,
+                                                                    offset:
+                                                                        const Offset(
+                                                                            0,
+                                                                            1.2))
+                                                              ],
+                                                            ),
+                                                            child: Column(
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .center,
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .spaceBetween,
+                                                              children: [
+                                                                Text(
+                                                                    discountedItemList[
+                                                                            index]
+                                                                        .name!,
+                                                                    style:
+                                                                        robotoBold,
+                                                                    maxLines: 1,
+                                                                    overflow:
+                                                                        TextOverflow
+                                                                            .ellipsis),
+                                                                Row(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .center,
+                                                                    children: [
+                                                                      Icon(
+                                                                          Icons
+                                                                              .star,
+                                                                          size:
+                                                                              15,
+                                                                          color:
+                                                                              Theme.of(context).primaryColor),
+                                                                      const SizedBox(
+                                                                          width:
+                                                                              Dimensions.paddingSizeExtraSmall),
+                                                                      Text(
+                                                                          discountedItemList[index].avgRating!.toStringAsFixed(
+                                                                              1),
+                                                                          style:
+                                                                              robotoRegular),
+                                                                      const SizedBox(
+                                                                          width:
+                                                                              Dimensions.paddingSizeExtraSmall),
+                                                                      Text(
+                                                                          "(${discountedItemList[index].ratingCount})",
+                                                                          style: robotoRegular.copyWith(
+                                                                              fontSize: Dimensions.fontSizeSmall,
+                                                                              color: Theme.of(context).disabledColor)),
+                                                                    ]),
+                                                                Row(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .center,
+                                                                    children: [
+                                                                      discountedItemList[index].discount! >
+                                                                              0
+                                                                          ? Flexible(
+                                                                              child: Text(
+                                                                                  PriceConverter.convertPrice(
+                                                                                    Get.find<ItemController>().getStartingPrice(discountedItemList[index]),
+                                                                                  ),
+                                                                                  style: robotoRegular.copyWith(
+                                                                                    fontSize: Dimensions.fontSizeExtraSmall,
+                                                                                    color: Theme.of(context).disabledColor,
+                                                                                    decoration: TextDecoration.lineThrough,
+                                                                                  )))
+                                                                          : const SizedBox(),
+                                                                      SizedBox(
+                                                                          width: discountedItemList[index].discount! > 0
+                                                                              ? Dimensions.paddingSizeExtraSmall
+                                                                              : 0),
+                                                                      Text(
+                                                                        PriceConverter
+                                                                            .convertPrice(
+                                                                          Get.find<ItemController>()
+                                                                              .getStartingPrice(discountedItemList[index]),
+                                                                          discount:
+                                                                              discountedItemList[index].discount,
+                                                                          discountType:
+                                                                              discountedItemList[index].discountType,
+                                                                        ),
+                                                                        style:
+                                                                            robotoMedium,
+                                                                        textDirection:
+                                                                            TextDirection.ltr,
+                                                                      ),
+                                                                    ]),
+                                                              ],
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ]),
+                                              ),
+                                            ]),
+                                      ),
+                                    ),
+                                  );
+                                }),
                               );
                             },
                           ),
@@ -119,31 +350,12 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                       ]),
                     ),
                   ),
-                  if (showBackButton)
-                    Positioned(
-                      top: 200,
-                      left: 0,
-                      child: ArrowIconButton(
-                        isRight: false,
-                        onTap: () => scrollController.animateTo(
-                            scrollController.offset - Dimensions.webMaxWidth,
-                            duration: const Duration(milliseconds: 500),
-                            curve: Curves.easeInOut),
-                      ),
-                    ),
-                  if (showForwardButton)
-                    Positioned(
-                      top: 200,
-                      right: 0,
-                      child: ArrowIconButton(
-                        onTap: () => scrollController.animateTo(
-                            scrollController.offset + Dimensions.webMaxWidth,
-                            duration: const Duration(milliseconds: 500),
-                            curve: Curves.easeInOut),
-                      ),
-                    ),
                 ])
-              : const SizedBox()
+              : Container(
+                  // height: 200,
+                  // width: 200,
+                  // color: Colors.amber,
+                  )
           : WebItemShimmerView(itemController: itemController);
     });
   }

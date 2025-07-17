@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:ui';
+import 'package:camera/camera.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
@@ -34,12 +35,15 @@ import 'helper/get_di.dart' as di;
 // void callPreloaderRemoveScript() {
 //   removePreloader();
 // }
+late List<CameraDescription> cameras;
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // yeh mobile mei krdena
+  // cameras = await availableCameras();
 
   if (ResponsiveHelper.isMobilePhone()) {
     HttpOverrides.global = MyHttpOverrides();

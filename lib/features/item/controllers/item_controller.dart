@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
@@ -61,7 +64,7 @@ class ItemController extends GetxController implements GetxService {
 
   String _popularType = 'all';
   String get popularType => _popularType;
-
+  bool? shownot = false;
   String _reviewedType = 'all';
   String get reviewType => _reviewedType;
 
@@ -76,6 +79,9 @@ class ItemController extends GetxController implements GetxService {
 
   int _cartIndex = -1;
   int get cartIndex => _cartIndex;
+  set cartIndex(int value) {
+    _cartIndex = value;
+  }
 
   Item? _item;
   Item? get item => _item;
@@ -429,33 +435,41 @@ class ItemController extends GetxController implements GetxService {
     _cartIndex = -1;
   }
 
-  Future<int> setExistInCart(Item? item, List<List<bool?>>? selectedVariations,
+  Future<int> setExistInCart(var item, List<List<bool?>>? selectedVariations,
       {bool notify = false}) async {
-    String variationType = await itemServiceInterface.prepareVariationType(
-        item!.choiceOptions, _variationIndex);
+    log("the ahir zz  Full Item:\n${item?.id}");
 
+    String variationType = await itemServiceInterface.prepareVariationType(
+        item?.choiceOptions, _variationIndex);
+    log("the ahir zz ${variationType} Full Item:\n${item?.id}");
     if (ModuleHelper.getModuleConfig(ModuleHelper.getModule() != null
             ? ModuleHelper.getModule()!.moduleType
             : ModuleHelper.getCacheModule()!.moduleType)
         .newVariation!) {
+      log("the ahir zz two");
+
       _cartIndex = await itemServiceInterface.isExistInCartForBottomSheet(
           Get.find<CartController>().cartList,
-          item.id,
+          item?.id,
           null,
           selectedVariations);
+      log("the ahir zz _cartIndex $_cartIndex");
     } else {
       _cartIndex = Get.find<CartController>()
-          .isExistInCart(item.id, variationType, false, null);
+          .isExistInCart(item?.id, variationType, false, null);
+      log("the ahir zz _cartIndex second  $_cartIndex");
     }
 
     if (_cartIndex != -1) {
+      log("the ahir zz _cartIndex third $_cartIndex");
+
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;
       _addOnActiveList = itemServiceInterface.initializeCartAddonActiveList(
           Get.find<CartController>().cartList[_cartIndex].addOnIds,
-          item.addOns);
+          item?.addOns);
       _addOnQtyList = itemServiceInterface.initializeCartAddonsQtyList(
           Get.find<CartController>().cartList[_cartIndex].addOnIds,
-          item.addOns);
+          item?.addOns);
     } else {
       _quantity = 1;
     }
@@ -569,7 +583,7 @@ class ItemController extends GetxController implements GetxService {
       item.storeDiscount == 0 ? item.discountType : 'percent';
 
   void navigateToItemPage(Item? item, BuildContext context,
-      {bool inStore = false, bool isCampaign = false}) {
+      {bool inStore = false, bool isCampaign = false, var storename}) {
     if (Get.find<SplashController>()
             .configModel!
             .moduleConfig!
@@ -593,17 +607,29 @@ class ItemController extends GetxController implements GetxService {
     } else {
       Get.toNamed(RouteHelper.getItemDetailsRoute(item.id, inStore),
           arguments: ItemDetailsScreen(
-              item: item, inStorePage: inStore, isCampaign: isCampaign));
+              name: storename,
+              item: item,
+              inStorePage: inStore,
+              isCampaign: isCampaign));
     }
   }
 
+  var ahirss = false;
+  var raosabh = false;
+
   void itemDirectlyAddToCart(Item? item, BuildContext context,
-      {bool inStore = false, bool isCampaign = false}) {
+      {bool inStore = false, bool isCampaign = false}) async {
+    ahirss = true;
+    raosabh = true;
+    update();
+
     if (((item!.foodVariations != null && item.foodVariations!.isEmpty) &&
             item.moduleType == AppConstants.food) ||
         (item.variations != null &&
             item.variations!.isEmpty &&
             item.moduleType != AppConstants.food)) {
+      log("zzzzzzzzzzz111111111111111111111111111111111111111111xxxxxxx");
+
       double price = item.price!;
       double discount = item.discount!;
       double discountPrice = PriceConverter.convertWithDiscount(
@@ -677,7 +703,12 @@ class ItemController extends GetxController implements GetxService {
             ),
             barrierDismissible: false);
       } else {
-        Get.find<CartController>().addToCartOnline(onlineCart);
+        log("aaaaaaaaaaaaaaa111111111111111111111111111111111111111111xxxxxxx");
+
+        await Get.find<CartController>().addToCartOnline(onlineCart);
+        ahirss = false;
+        raosabh = false;
+        update();
         showCartSnackBar();
       }
     } else if (Get.find<SplashController>()
@@ -686,6 +717,8 @@ class ItemController extends GetxController implements GetxService {
             .module!
             .showRestaurantText! ||
         item.moduleType == AppConstants.food) {
+      log("222222222222222111111111111111111111111111111111111111111xxxxxxx");
+
       ResponsiveHelper.isMobile(context)
           ? Get.bottomSheet(
               ItemBottomSheet(
@@ -701,8 +734,13 @@ class ItemController extends GetxController implements GetxService {
                       isCampaign: isCampaign)),
             );
     } else {
+      log("111111111111111111111111111111111111111111xxxxxxx");
       Get.toNamed(RouteHelper.getItemDetailsRoute(item.id, inStore),
           arguments: ItemDetailsScreen(item: item, inStorePage: inStore));
     }
+    ahirss = false;
+    raosabh = false;
+
+    update();
   }
 }

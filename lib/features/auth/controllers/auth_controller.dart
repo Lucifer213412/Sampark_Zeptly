@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
@@ -156,6 +158,7 @@ class AuthController extends GetxController implements GetxService {
 
   Future<ResponseModel> updatePersonalInfo(
       {required String name,
+      String? lastname,
       required String? phone,
       required String loginType,
       required String? email,
@@ -163,10 +166,12 @@ class AuthController extends GetxController implements GetxService {
       bool alreadyInApp = false}) async {
     _isLoading = true;
     update();
+    log("the last last last $lastname");
     ResponseModel responseModel = await authServiceInterface.updatePersonalInfo(
         name: name,
         phone: phone,
         email: email,
+        lastname: lastname,
         loginType: loginType,
         referCode: referCode,
         alreadyInApp: alreadyInApp);

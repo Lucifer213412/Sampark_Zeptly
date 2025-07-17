@@ -21,6 +21,7 @@ import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/features/menu/widgets/portion_widget.dart';
+import 'package:http/http.dart' as http;
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
@@ -80,13 +81,17 @@ class _MenuScreenState extends State<MenuScreen> {
                                   ),
                                 ),
                               )
-                            : Text(
-                                isLoggedIn
-                                    ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
-                                    : 'guest_user'.tr,
-                                style: robotoBold.copyWith(
-                                    fontSize: Dimensions.fontSizeExtraLarge,
-                                    color: Theme.of(context).cardColor),
+                            : Row(
+                                children: [
+                                  Text(
+                                    isLoggedIn
+                                        ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
+                                        : 'guest_user'.tr,
+                                    style: robotoBold.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraLarge,
+                                        color: Theme.of(context).cardColor),
+                                  ),
+                                ],
                               ),
                         SizedBox(
                             height: isLoggedIn &&
@@ -350,37 +355,37 @@ class _MenuScreenState extends State<MenuScreen> {
                                             : true,
                                       )
                                     : const SizedBox(),
-                                (Get.find<SplashController>()
-                                            .configModel!
-                                            .toggleDmRegistration! &&
-                                        !ResponsiveHelper.isDesktop(context))
-                                    ? PortionWidget(
-                                        icon: Images.dmIcon,
-                                        title: 'join_as_a_delivery_man'.tr,
-                                        route: RouteHelper
-                                            .getDeliverymanRegistrationRoute(),
-                                        hideDivider: (Get.find<
-                                                        SplashController>()
-                                                    .configModel!
-                                                    .toggleStoreRegistration! &&
-                                                !ResponsiveHelper.isDesktop(
-                                                    context))
-                                            ? false
-                                            : true,
-                                      )
-                                    : const SizedBox(),
-                                (Get.find<SplashController>()
-                                            .configModel!
-                                            .toggleStoreRegistration! &&
-                                        !ResponsiveHelper.isDesktop(context))
-                                    ? PortionWidget(
-                                        icon: Images.storeIcon,
-                                        title: 'open_store'.tr,
-                                        hideDivider: true,
-                                        route: RouteHelper
-                                            .getRestaurantRegistrationRoute(),
-                                      )
-                                    : const SizedBox(),
+                                // (Get.find<SplashController>()
+                                //             .configModel!
+                                //             .toggleDmRegistration! &&
+                                //         !ResponsiveHelper.isDesktop(context))
+                                //     ? PortionWidget(
+                                //         icon: Images.dmIcon,
+                                //         title: 'join_as_a_delivery_man'.tr,
+                                //         route: RouteHelper
+                                //             .getDeliverymanRegistrationRoute(),
+                                //         hideDivider: (Get.find<
+                                //                         SplashController>()
+                                //                     .configModel!
+                                //                     .toggleStoreRegistration! &&
+                                //                 !ResponsiveHelper.isDesktop(
+                                //                     context))
+                                //             ? false
+                                //             : true,
+                                //       )
+                                //     : const SizedBox(),
+                                // (Get.find<SplashController>()
+                                //             .configModel!
+                                //             .toggleStoreRegistration! &&
+                                //         !ResponsiveHelper.isDesktop(context))
+                                //     ? PortionWidget(
+                                //         icon: Images.storeIcon,
+                                //         title: 'open_store'.tr,
+                                //         hideDivider: true,
+                                //         route: RouteHelper
+                                //             .getRestaurantRegistrationRoute(),
+                                //       )
+                                //     : const SizedBox(),
                               ]),
                             )
                           ])
@@ -415,10 +420,10 @@ class _MenuScreenState extends State<MenuScreen> {
                         vertical: Dimensions.paddingSizeDefault),
                     margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                     child: Column(children: [
-                      PortionWidget(
-                          icon: Images.chatIcon,
-                          title: 'live_chat'.tr,
-                          route: RouteHelper.getConversationRoute()),
+                      // PortionWidget(
+                      //     icon: Images.chatIcon,
+                      //     title: 'live_chat'.tr,
+                      //     route: RouteHelper.getConversationRoute()),
                       PortionWidget(
                           icon: Images.helpIcon,
                           title: 'help_and_support'.tr,
@@ -499,6 +504,7 @@ class _MenuScreenState extends State<MenuScreen> {
                               onYesPressed: () async {
                                 Get.find<ProfileController>().clearUserInfo();
                                 Get.find<AuthController>().socialLogout();
+
                                 Get.find<CartController>()
                                     .clearCartList(canRemoveOnline: false);
                                 Get.find<FavouriteController>()

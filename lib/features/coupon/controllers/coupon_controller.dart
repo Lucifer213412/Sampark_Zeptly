@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:zapitly_store_at_door/features/coupon/domain/models/coupon_model.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
@@ -64,13 +66,20 @@ class CouponController extends GetxController implements GetxService {
     CouponModel? couponModel =
         await couponServiceInterface.applyCoupon(coupon, storeID);
     if (couponModel != null) {
+      log("Zzz 1111");
       _coupon = couponModel;
       if (_coupon!.couponType == 'free_delivery') {
+        log("Zzz 2222");
+
         _processFreeDeliveryCoupon(deliveryCharge!, order);
       } else {
+        log("Zzz 3333");
+
         _processCoupon(order);
       }
     } else {
+      log("Zzz 44444");
+
       _discount = 0.0;
     }
     _isLoading = false;

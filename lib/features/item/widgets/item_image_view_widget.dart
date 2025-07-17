@@ -54,6 +54,7 @@ class ItemImageViewWidget extends StatelessWidget {
                       image:
                           '${isCampaign ? imageListForCampaign[index] : imageList[index]}',
                       height: 200,
+                      fit: BoxFit.fill,
                       width: MediaQuery.of(context).size.width,
                     ),
                   );

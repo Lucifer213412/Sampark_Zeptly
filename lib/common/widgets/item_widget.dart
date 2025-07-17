@@ -169,7 +169,7 @@ class ItemWidget extends StatelessWidget {
                                           ? 100
                                           : 90),
                               width: imageWidth ?? (desktop ? 120 : 90),
-                              fit: BoxFit.cover,
+                              fit: BoxFit.fill,
                             ),
                           ),
                           (isStore || isCornerTag!)
@@ -214,6 +214,7 @@ class ItemWidget extends StatelessWidget {
                                 Row(
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
+                                    mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
                                       Flexible(
                                         child: Text(
@@ -245,22 +246,6 @@ class ItemWidget extends StatelessWidget {
                                               width: 10,
                                               fit: BoxFit.contain)
                                           : const SizedBox(),
-                                      (Get.find<SplashController>()
-                                                  .configModel!
-                                                  .moduleConfig!
-                                                  .module!
-                                                  .unit! &&
-                                              item != null &&
-                                              item!.unitType != null)
-                                          ? Text(
-                                              '(${item!.unitType ?? ''})',
-                                              style: robotoRegular.copyWith(
-                                                  fontSize: Dimensions
-                                                      .fontSizeExtraSmall,
-                                                  color: Theme.of(context)
-                                                      .hintColor),
-                                            )
-                                          : const SizedBox(),
                                       SizedBox(
                                           width: item!.isStoreHalalActive! &&
                                                   item!.isHalalItem!
@@ -281,23 +266,27 @@ class ItemWidget extends StatelessWidget {
                                               : 0),
                                     ]),
                                 const SizedBox(height: 3),
-                                (isStore
-                                        ? store!.address != null
-                                        : item!.storeName != null)
-                                    ? Text(
-                                        isStore
-                                            ? store!.address ?? ''
-                                            : item!.storeName ?? '',
-                                        style: robotoRegular.copyWith(
-                                          fontSize:
-                                              Dimensions.fontSizeExtraSmall,
-                                          color:
-                                              Theme.of(context).disabledColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      )
-                                    : const SizedBox(),
+                                Row(
+                                  children: [
+                                    (isStore
+                                            ? store!.address != null
+                                            : item!.storeName != null)
+                                        ? Text(
+                                            isStore
+                                                ? store!.address ?? ''
+                                                : item!.storeName ?? '',
+                                            style: robotoRegular.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeExtraSmall,
+                                              color: Theme.of(context)
+                                                  .disabledColor,
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          )
+                                        : const SizedBox(),
+                                  ],
+                                ),
                                 (genericName.isNotEmpty)
                                     ? Flexible(
                                         child: Padding(
@@ -324,34 +313,65 @@ class ItemWidget extends StatelessWidget {
                                                 : item!.storeName != null))
                                         ? 3
                                         : 3),
-                                !isStore && (item!.ratingCount! > 0)
-                                    ? Row(children: [
-                                        Icon(Icons.star,
-                                            size: 16,
-                                            color:
-                                                Theme.of(context).primaryColor),
-                                        const SizedBox(
-                                            width: Dimensions
-                                                .paddingSizeExtraSmall),
-                                        Text(
-                                          item!.avgRating!.toStringAsFixed(1),
-                                          style: robotoMedium.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall),
-                                        ),
-                                        const SizedBox(
-                                            width: Dimensions
-                                                .paddingSizeExtraSmall),
-                                        Text(
-                                          '(${item!.ratingCount})',
-                                          style: robotoRegular.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall,
-                                              color:
-                                                  Theme.of(context).hintColor),
-                                        ),
-                                      ])
-                                    : const SizedBox(),
+                                Row(
+                                  children: [
+                                    !isStore && (item!.ratingCount! > 0)
+                                        ? Row(children: [
+                                            Icon(Icons.star,
+                                                size: 16,
+                                                color: Theme.of(context)
+                                                    .primaryColor),
+                                            const SizedBox(
+                                                width: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            Text(
+                                              item!.avgRating!
+                                                  .toStringAsFixed(1),
+                                              style: robotoMedium.copyWith(
+                                                  fontSize:
+                                                      Dimensions.fontSizeSmall),
+                                            ),
+                                            const SizedBox(
+                                                width: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            Text(
+                                              '(${item!.ratingCount})',
+                                              style: robotoRegular.copyWith(
+                                                  fontSize:
+                                                      Dimensions.fontSizeSmall,
+                                                  color: Theme.of(context)
+                                                      .hintColor),
+                                            ),
+                                          ])
+                                        : const SizedBox(),
+                                    item!.stock == 0
+                                        ? Row(
+                                            children: [
+                                              const SizedBox(
+                                                width: 3,
+                                              ),
+                                              Container(
+                                                  decoration: BoxDecoration(
+                                                      color:
+                                                          Colors.red.shade300,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              10)),
+                                                  child: const Padding(
+                                                    padding:
+                                                        EdgeInsets.all(2.0),
+                                                    child: Text(
+                                                      " Out of Stock ",
+                                                      style: TextStyle(
+                                                          color: Colors.white,
+                                                          fontSize: 10),
+                                                    ),
+                                                  )),
+                                            ],
+                                          )
+                                        : SizedBox(),
+                                  ],
+                                ),
                                 SizedBox(
                                     height: (!isStore && desktop) ||
                                             (!isStore &&
@@ -396,6 +416,24 @@ class ItemWidget extends StatelessWidget {
                                                   Dimensions.fontSizeSmall),
                                           textDirection: TextDirection.ltr,
                                         ),
+                                        (Get.find<SplashController>()
+                                                    .configModel!
+                                                    .moduleConfig!
+                                                    .module!
+                                                    .unit! &&
+                                                item != null &&
+                                                item!.unitType != null)
+                                            ? Text(
+                                                ' (${item?.weightz ?? ""} ${item!.unitType ?? ''})',
+                                                style: robotoRegular.copyWith(
+                                                  fontSize: Dimensions
+                                                      .fontSizeExtraSmall,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors
+                                                      .green, // Set card color to green
+                                                ),
+                                              )
+                                            : const SizedBox(),
                                         SizedBox(
                                             width: discount! > 0
                                                 ? Dimensions
@@ -418,6 +456,9 @@ class ItemWidget extends StatelessWidget {
                                               )
                                             : const SizedBox(),
                                       ]),
+                                const SizedBox(
+                                  height: 3,
+                                ),
                               ]),
                         ),
                         Column(

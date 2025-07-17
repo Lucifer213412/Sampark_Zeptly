@@ -176,14 +176,16 @@ class AuthService implements AuthServiceInterface {
 
   @override
   Future<ResponseModel> updatePersonalInfo(
-      {required String name,
+      {required String? name,
       required String? phone,
+      String? lastname,
       required String loginType,
       required String? email,
       required String? referCode,
       bool alreadyInApp = false}) async {
     Response response = await authRepositoryInterface.updatePersonalInfo(
-        name: name,
+        name: name ?? "",
+        lastname: lastname ?? "",
         phone: phone,
         email: email,
         loginType: loginType,

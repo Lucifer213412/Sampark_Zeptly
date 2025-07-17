@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +26,7 @@ import 'package:zapitly_store_at_door/features/checkout/domain/services/checkout
 import 'package:zapitly_store_at_door/features/checkout/widgets/order_successfull_dialog.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/partial_pay_dialog_widget.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
@@ -244,8 +247,8 @@ class CheckoutController extends GetxController implements GetxService {
     return checkoutServiceInterface.getSharedPrefDmTipIndex();
   }
 
-  void setTotalAmount(double amount) {
-    _viewTotalPrice = amount;
+  void setTotalAmount(double amount, var gst) {
+    _viewTotalPrice = amount + gst;
   }
 
   void clearPrevData() {
@@ -444,11 +447,16 @@ class CheckoutController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String? message = response.body['message'];
       orderID = response.body['order_id'].toString();
+      log("rao sabh one one");
+
       if (response.body['user_id'] != null) {
+        log("rao sabh two  two");
+
         userID = response.body['user_id'].toString();
       }
 
       if (!isOfflinePay) {
+        log("rao sabh three three");
         callback(
             true,
             message,
@@ -459,17 +467,24 @@ class CheckoutController extends GetxController implements GetxService {
             fromCart,
             isCashOnDeliveryActive,
             placeOrderBody.contactPersonNumber!,
+            paymentmethodname: placeOrderBody.paymentMethod,
             userID);
       } else {
+        log("rao sabh four  four");
+
         Get.find<CartController>().getCartDataOnline();
       }
       _orderAttachment = null;
       _rawAttachment = null;
+      log("rao sabh six  six");
+
       if (kDebugMode) {
         print('-------- Order placed successfully $orderID ----------');
       }
     } else {
       if (!isOfflinePay) {
+        log("rao sabh seven  seven");
+
         callback(
             false,
             response.statusText,
@@ -477,11 +492,14 @@ class CheckoutController extends GetxController implements GetxService {
             zoneID,
             amount,
             maximumCodOrderAmount,
+            paymentmethodname: placeOrderBody.paymentMethod,
             fromCart,
             isCashOnDeliveryActive,
             placeOrderBody.contactPersonNumber,
             userID);
       } else {
+        log("rao sabh eight  eight");
+
         showCustomSnackBar(response.statusText);
       }
     }
@@ -549,33 +567,56 @@ class CheckoutController extends GetxController implements GetxService {
       bool fromCart,
       bool isCashOnDeliveryActive,
       String? contactNumber,
-      String userID) async {
+      String userID,
+      {String? paymentmethodname}) async {
     if (isSuccess) {
-      if (fromCart) {
-        Get.find<CartController>().clearCartList();
-      }
+      log("the cash on delivery ${paymentmethodname}");
+      // if (fromCart && paymentmethodname.toString() == 'cash_on_delivery') {
+      //   log("rao sabh ahirs ahirs one one");
+      //   Get.find<CartController>().clearCartList();
+      // }
+      // if (fromCart && paymentmethodname.toString() == 'wallet') {
+      //   log("rao sabh ahirs ahirs one one");
+      //   Get.find<CartController>().clearCartList();
+      // }
       setGuestAddress(null);
+      log("rao sabh ahirs ahirs two two");
+
       if (!Get.find<OrderController>().showBottomSheet) {
         Get.find<OrderController>().showRunningOrders(canUpdate: false);
+        log("rao sabh ahirs ahirs three three");
       }
       if (isDmTipSave) {
+        log("rao sabh ahirs ahirs four four");
+
         saveSharedPrefDmTipIndex(selectedTips.toString());
       }
       stopLoader(canUpdate: false);
       HomeScreen.loadData(true);
       if (paymentMethodIndex == 2) {
+        log("rao sabh ahirs ahirs five five five");
+        log("the payment method is the rao sabh $digitalPaymentName");
+
         if (GetPlatform.isWeb) {
+          log("rao sabh ahirs ahirs six six six");
+
           // Get.back();
           await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
+          // if (digitalPaymentName.toString() == 'qr_scanner') {
+          //   selectedUrl =
+          //       'https://demo.aidigitalmart.com/payment/paytm-scanner/pay';
+          // } else {
           selectedUrl =
               '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<ProfileController>().userInfoModel?.id ?? (userID.isNotEmpty ? userID : AuthHelper.getGuestId())}'
               '&payment_method=$digitalPaymentName&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
-
+          // }
           html.window.open(selectedUrl, "_self");
         } else {
+          log("rao sabh ahirs ahirs seven seven");
+
           Get.offNamed(RouteHelper.getPaymentRoute(
             orderID,
             Get.find<ProfileController>().userInfoModel?.id ??
@@ -589,16 +630,29 @@ class CheckoutController extends GetxController implements GetxService {
           ));
         }
       } else {
+        log("rao sabh ahirs ahirs eight eight");
+
         double total = ((amount / 100) *
             Get.find<SplashController>()
                 .configModel!
                 .loyaltyPointItemPurchasePoint!);
         if (AuthHelper.isLoggedIn()) {
+          log("rao sabh ahirs ahirs nine nine");
+
           Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
         }
         if (ResponsiveHelper.isDesktop(Get.context) &&
             AuthHelper.isLoggedIn()) {
-          Get.offNamed(RouteHelper.getInitialRoute());
+          log("rao sabh ahirs ahirs ten ten");
+
+          // Get.offNamed(RouteHelper.getInitialRoute());
+          Get.toNamed(
+            RouteHelper.getStoreRoute(
+                id: store!.id, page: true ?? false ? 'module' : 'item'),
+            arguments: StoreScreen(
+                storename: store?.name ?? "", store: store, fromModule: false),
+          );
+
           Future.delayed(
               const Duration(seconds: 2),
               () => Get.dialog(Center(
@@ -607,10 +661,14 @@ class CheckoutController extends GetxController implements GetxService {
                       width: 500,
                       child: OrderSuccessfulDialog(orderID: orderID)))));
         } else {
+          log("rao sabh ahirs ahirs eleven eleven");
+
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber,
               createAccount: _isCreateAccount));
         }
       }
+      log("rao sabh ahirs ahirs tweleve tweleve");
+
       clearPrevData();
       Get.find<CouponController>().removeCouponData(false);
       updateTips(
@@ -619,7 +677,17 @@ class CheckoutController extends GetxController implements GetxService {
             : 0,
         notify: false,
       );
+      if (fromCart && paymentmethodname.toString() == 'cash_on_delivery') {
+        log("rao sabh ahirs ahirs one one");
+        Get.find<CartController>().clearCartList();
+      }
+      if (fromCart && paymentmethodname.toString() == 'wallet') {
+        log("rao sabh ahirs ahirs two two");
+        Get.find<CartController>().clearCartList();
+      }
     } else {
+      log("rao sabh ahirs ahirs thirtteen thirteen");
+
       showCustomSnackBar(message);
     }
   }

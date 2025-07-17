@@ -20,8 +20,8 @@ class QuantityButton extends StatelessWidget {
     return InkWell(
       onTap: onTap as void Function()?,
       child: Container(
-        height: fromSheet ? 30 : 22,
-        width: fromSheet ? 30 : 22,
+        height: fromSheet ? 30 : 28,
+        width: fromSheet ? 30 : 28,
         margin:
             const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
@@ -32,12 +32,12 @@ class QuantityButton extends StatelessWidget {
                   ? Theme.of(context).colorScheme.error
                   : isIncrement
                       ? Theme.of(context).primaryColor
-                      : Theme.of(context).disabledColor),
+                      : Theme.of(context).primaryColor),
           color: showRemoveIcon
               ? Theme.of(context).cardColor
               : isIncrement
                   ? color ?? Theme.of(context).primaryColor
-                  : Theme.of(context).disabledColor.withOpacity(0.2),
+                  : color ?? Theme.of(context).primaryColor,
         ),
         alignment: Alignment.center,
         child: Icon(
@@ -46,12 +46,12 @@ class QuantityButton extends StatelessWidget {
               : isIncrement
                   ? Icons.add
                   : Icons.remove,
-          size: 15,
+          size: 20,
           color: showRemoveIcon
               ? Theme.of(context).colorScheme.error
               : isIncrement
                   ? Theme.of(context).cardColor
-                  : Theme.of(context).disabledColor,
+                  : Theme.of(context).cardColor,
         ),
       ),
     );

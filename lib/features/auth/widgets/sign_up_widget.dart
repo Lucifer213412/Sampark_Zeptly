@@ -216,10 +216,22 @@ class SignUpWidgetState extends State<SignUpWidget> {
                         ),
                       ),
                     ]),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    ResponsiveHelper.isDesktop(context)
+                        ? SizedBox()
+                        : const Align(
+                            alignment: Alignment.topLeft,
+                            child: Text(
+                              "  Please enter only whatsapp number.",
+                              style: TextStyle(color: Colors.red, fontSize: 12),
+                            ),
+                          ),
                     SizedBox(
                         height: isDesktop
                             ? Dimensions.paddingSizeExtraLarge
-                            : Dimensions.paddingSizeLarge),
+                            : Dimensions.paddingSizeDefault),
                     !isDesktop
                         ? CustomTextField(
                             labelText: 'email'.tr,
@@ -468,16 +480,28 @@ class SignUpWidgetState extends State<SignUpWidget> {
           log("dart maths four");
 
           if (ResponsiveHelper.isDesktop(context)) {
-            Get.back();
-            Get.dialog(VerificationScreen(
-              number: numberWithCountryCode,
-              email: null,
-              token: status.message,
-              fromSignUp: true,
-              fromForgetPassword: false,
-              loginType: CentralizeLoginType.manual.name,
-              password: password,
+            String name = _nameController.text.trim();
+
+            Get.toNamed(RouteHelper.getVerificationRoute(
+              name: name,
+              numberWithCountryCode,
+              email,
+              status.message,
+              referalcode: _referCodeController.text.trim(),
+              RouteHelper.signUp,
+              data,
+              CentralizeLoginType.manual.name,
             ));
+            // Get.back();
+            // Get.dialog(VerificationScreen(
+            //   number: numberWithCountryCode,
+            //   email: null,
+            //   token: status.message,
+            //   fromSignUp: true,
+            //   fromForgetPassword: false,
+            //   loginType: CentralizeLoginType.manual.name,
+            //   password: password,
+            // ));
           } else {
             log("dart maths five");
             String name = _nameController.text.trim();

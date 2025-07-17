@@ -1,3 +1,6 @@
+import 'dart:developer';
+
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
 import 'package:zapitly_store_at_door/features/profile/widgets/notification_status_change_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
@@ -32,9 +35,121 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchlatlong() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var zoness;
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+    zoness = prefs?.getString('zoneid');
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
   @override
   void initState() {
     super.initState();
+    fetchLatLng();
+    fetchlatlong();
 
     if (AuthHelper.isLoggedIn() &&
         Get.find<ProfileController>().userInfoModel == null) {
@@ -49,7 +164,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             Get.find<SplashController>().configModel!.loyaltyPointStatus == 1;
 
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
+      appBar: ResponsiveHelper.isDesktop(context)
+          ? WebMenuBar(
+              num: "1",
+              token: '${prefs?.getString(AppConstants.token)}',
+              zones: zoness,
+              lang: longitude,
+              lat: latitude,
+              address: prefs?.getString('name') ?? '',
+            )
+          : null,
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
       // backgroundColor: Colors.red,
@@ -123,7 +247,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         children: [
                                           Text(
                                             isLoggedIn
-                                                ? '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}'
+                                                ? '${profileController.userInfoModel?.fName ?? ''}  ${profileController.userInfoModel?.lName ?? ''}'
                                                 : 'guest_user'.tr,
                                             style: robotoBold.copyWith(
                                                 fontSize: Dimensions

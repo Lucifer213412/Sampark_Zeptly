@@ -84,17 +84,17 @@ class _LanguageBottomSheetWidgetState extends State<LanguageBottomSheetWidget> {
             child: CustomButton(
               buttonText: 'update'.tr,
               onPressed: () {
-                if (localizationController.languages.isNotEmpty &&
-                    localizationController.selectedLanguageIndex != -1) {
-                  localizationController.saveCacheLanguage(Locale(
-                    AppConstants
-                        .languages[localizationController.selectedLanguageIndex]
-                        .languageCode!,
-                    AppConstants
-                        .languages[localizationController.selectedLanguageIndex]
-                        .countryCode,
-                  ));
-                }
+                // if (localizationController.languages.isNotEmpty &&
+                //     localizationController.selectedLanguageIndex != -1) {
+                //   localizationController.saveCacheLanguage(Locale(
+                //     AppConstants
+                //         .languages[localizationController.selectedLanguageIndex]
+                //         .languageCode!,
+                //     AppConstants
+                //         .languages[localizationController.selectedLanguageIndex]
+                //         .countryCode,
+                //   ));
+                // }
                 Get.back();
               },
             ),

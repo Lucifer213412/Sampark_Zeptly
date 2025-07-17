@@ -3,18 +3,18 @@ import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 
 class BottomNavItemWidget extends StatelessWidget {
-  final String selectedIcon;
-  final String unSelectedIcon;
-  final String title;
+  final String? selectedIcon;
+  final String? unSelectedIcon;
+  final String? title;
   final Function? onTap;
   final bool isSelected;
   const BottomNavItemWidget(
       {super.key,
       this.onTap,
       this.isSelected = false,
-      required this.title,
-      required this.selectedIcon,
-      required this.unSelectedIcon});
+      this.title,
+      this.selectedIcon,
+      this.unSelectedIcon});
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class BottomNavItemWidget extends StatelessWidget {
         onTap: onTap as void Function()?,
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Image.asset(
-            isSelected ? selectedIcon : unSelectedIcon,
+            isSelected ? selectedIcon ?? "" : unSelectedIcon ?? "",
             height: 25,
             width: 25,
             color: isSelected
@@ -35,7 +35,7 @@ class BottomNavItemWidget extends StatelessWidget {
                   ? Dimensions.paddingSizeExtraSmall
                   : Dimensions.paddingSizeSmall),
           Text(
-            title,
+            title ?? "",
             style: robotoRegular.copyWith(
                 color: isSelected
                     ? Theme.of(context).primaryColor

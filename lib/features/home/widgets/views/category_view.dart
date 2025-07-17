@@ -103,7 +103,7 @@ class CategoryView extends StatelessWidget {
                                                                 '${categoryController.categoryList![index].imageFullUrl}',
                                                             height: 75,
                                                             width: 75,
-                                                            fit: BoxFit.cover,
+                                                            fit: BoxFit.contain,
                                                           ),
                                                         ),
                                                         (index == 9 &&

@@ -1,19 +1,26 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/checkout/controllers/checkout_controller.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/guest_delivery_address.dart';
+import 'package:http/http.dart' as http;
 
-class DeliverySection extends StatelessWidget {
+class DeliverySection extends StatefulWidget {
   final CheckoutController checkoutController;
   final List<AddressModel> address;
   final List<DropdownItem<int>> addressList;
@@ -22,8 +29,15 @@ class DeliverySection extends StatelessWidget {
   final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
   final FocusNode guestEmailNode;
+  final String? lati;
+  final String? longi;
+  final int? storeId;
+
   const DeliverySection({
     super.key,
+    this.lati,
+    this.longi,
+    this.storeId,
     required this.checkoutController,
     required this.address,
     required this.addressList,
@@ -35,20 +49,177 @@ class DeliverySection extends StatelessWidget {
   });
 
   @override
+  State<DeliverySection> createState() => _DeliverySectionState();
+}
+
+class _DeliverySectionState extends State<DeliverySection> {
+  DateTime? _lastSnackbarTime; // Define this globally or in a controller
+  bool showing = false;
+  Future<bool> fetchAddress({
+    required BuildContext context,
+    required String latitude,
+    required String longitude,
+    required String storeId,
+  }) async {
+    setState(() {
+      showing = true;
+    });
+    final Uri url = Uri.parse(
+      'https://demo.aidigitalmart.com/grocery/api/v1/customer/order/select-address?lat=$latitude&lng=$longitude&store_id=$storeId',
+    );
+
+    try {
+      print("API Response:11 $url");
+
+      final prefs = await SharedPreferences.getInstance();
+      final String? token = prefs.getString(AppConstants.token);
+
+      var headers = {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Authorization': 'Bearer $token',
+        'moduleId': '1',
+        'zoneId': '[1]',
+        'X-localization': 'en',
+        'latitude': latitude,
+        'longitude': longitude,
+      };
+
+      final response = await http.get(url, headers: headers);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        print('API Response: 11   $data');
+        log("API Response: 11 $url");
+
+        if (data['status'] == true) {
+          setState(() {
+            showing = false;
+          });
+          return true;
+        } else {
+          setState(() {
+            showing = false;
+          });
+          if (_lastSnackbarTime == null ||
+              DateTime.now().difference(_lastSnackbarTime!) >
+                  const Duration(seconds: 3)) {
+            _lastSnackbarTime = DateTime.now();
+
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(
+                duration: Duration(seconds: 2),
+                backgroundColor: Colors.red,
+                content: Text(
+                  'Store does not exist in this address range Please change address.',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ),
+            );
+            setState(() {
+              showing = false;
+            });
+            return false;
+          }
+        }
+      } else {
+        setState(() {
+          showing = false;
+        });
+        print('API Failed: ${response.statusCode}');
+      }
+    } catch (e) {
+      setState(() {
+        showing = false;
+      });
+      print('Error: $e');
+    }
+    setState(() {
+      showing = false;
+    });
+
+    // Default fallback
+    return false;
+  }
+
+  bool isLoadingAddress = false;
+  bool isAddressValidated = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Agar sirf ek hi valid address hai (0 index default hota hai mostly)
+    if (widget.address.length == 2) {
+      int defaultIndex = 1; // 1st actual address
+
+      // Yeh isliye use hota hai taaki UI render ke baad kaam kare
+      WidgetsBinding.instance.addPostFrameCallback((_) async {
+        setState(() {
+          isLoadingAddress = true; // loading... dikhaao
+        });
+
+        final selectedAddress = widget.address[defaultIndex];
+
+        // API se check karo ki store hai ya nahi
+        bool isValid = await fetchAddress(
+          context: context,
+          latitude: selectedAddress.latitude!,
+          longitude: selectedAddress.longitude!,
+          storeId: widget.checkoutController.store?.id.toString() ?? '1',
+        );
+
+        setState(() {
+          isLoadingAddress = false; // loading hataao
+        });
+
+        if (!isValid) {
+          setState(() {});
+          widget.checkoutController
+              .setAddressIndex(null); // Ya 0 if default needed
+          setState(() {});
+          return; // Agar API ne bola "status: false", toh kuch mat karo
+        }
+        // ✅ Agar valid mila toh ab select karo
+        widget.checkoutController.setAddressIndex(defaultIndex);
+        widget.checkoutController.streetNumberController.text =
+            selectedAddress.streetNumber ?? '';
+        widget.checkoutController.houseController.text =
+            selectedAddress.house ?? '';
+        widget.checkoutController.floorController.text =
+            selectedAddress.floor ?? '';
+
+        // Distance calculate karo (agar zarurat hai)
+        widget.checkoutController.getDistanceInKM(
+          LatLng(
+            double.parse(selectedAddress.latitude!),
+            double.parse(selectedAddress.longitude!),
+          ),
+          LatLng(
+            double.parse(widget.checkoutController.store!.latitude!),
+            double.parse(widget.checkoutController.store!.longitude!),
+          ),
+        );
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
-    bool takeAway = (checkoutController.orderType == 'take_away');
+    bool takeAway = (widget.checkoutController.orderType == 'take_away');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Column(children: [
       isGuestLoggedIn
           ? GuestDeliveryAddress(
-              checkoutController: checkoutController,
-              guestNumberNode: guestNumberNode,
-              guestNameTextEditingController: guestNameTextEditingController,
+              checkoutController: widget.checkoutController,
+              guestNumberNode: widget.guestNumberNode,
+              guestNameTextEditingController:
+                  widget.guestNameTextEditingController,
               guestNumberTextEditingController:
-                  guestNumberTextEditingController,
-              guestEmailController: guestEmailController,
-              guestEmailNode: guestEmailNode,
+                  widget.guestNumberTextEditingController,
+              guestEmailController: widget.guestEmailController,
+              guestEmailNode: widget.guestEmailNode,
             )
           : !takeAway
               ? Container(
@@ -76,23 +247,49 @@ class DeliverySection extends StatelessWidget {
                                       RouteHelper.getAddAddressRoute(
                                           true,
                                           false,
-                                          checkoutController.store!.zoneId));
+                                          widget.checkoutController.store!
+                                              .zoneId));
                                   if (address != null) {
-                                    checkoutController.getDistanceInKM(
+                                    setState(() => isLoadingAddress = true);
+
+                                    bool isValid = await fetchAddress(
+                                      context: context,
+                                      latitude: address.latitude,
+                                      longitude: address.longitude,
+                                      storeId: widget
+                                              .checkoutController.store?.id
+                                              .toString() ??
+                                          '1',
+                                    );
+
+                                    setState(() => isLoadingAddress = false);
+
+                                    if (!isValid) {
+                                      // ❌ Store out of range -> dropdown clear karo
+                                      setState(() {
+                                        widget.checkoutController
+                                            .setAddressIndex(null);
+                                      });
+                                      return;
+                                    }
+
+                                    widget.checkoutController.getDistanceInKM(
                                       LatLng(double.parse(address.latitude),
                                           double.parse(address.longitude)),
                                       LatLng(
-                                          double.parse(checkoutController
+                                          double.parse(widget.checkoutController
                                               .store!.latitude!),
-                                          double.parse(checkoutController
+                                          double.parse(widget.checkoutController
                                               .store!.longitude!)),
                                     );
-                                    checkoutController.streetNumberController
+                                    widget
+                                        .checkoutController
+                                        .streetNumberController
                                         .text = address.streetNumber ?? '';
-                                    checkoutController.houseController.text =
-                                        address.house ?? '';
-                                    checkoutController.floorController.text =
-                                        address.floor ?? '';
+                                    widget.checkoutController.houseController
+                                        .text = address.house ?? '';
+                                    widget.checkoutController.floorController
+                                        .text = address.floor ?? '';
                                   }
                                 },
                                 icon: const Icon(Icons.add, size: 20),
@@ -101,11 +298,13 @@ class DeliverySection extends StatelessWidget {
                                         fontSize: Dimensions.fontSizeSmall)),
                               ),
                             ]),
-                        isDesktop
-                            ? Stack(children: [
-                                Container(
-                                  constraints:
-                                      const BoxConstraints(minHeight: 90),
+                        (widget.address.length == 1)
+                            ? InkWell(
+                                onTap: () async {},
+                                child: Container(
+                                  width: double.infinity,
+                                  constraints: BoxConstraints(
+                                      minHeight: isDesktop ? 90 : 75),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(
                                         Dimensions.radiusDefault),
@@ -113,297 +312,188 @@ class DeliverySection extends StatelessWidget {
                                         .primaryColor
                                         .withOpacity(0.1),
                                   ),
-                                  child: Container(
-                                    height: 45,
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical:
-                                          Dimensions.paddingSizeExtraSmall,
-                                      horizontal:
-                                          Dimensions.paddingSizeExtraSmall,
-                                    ),
-                                    child: AddressWidget(
-                                      address: address[
-                                          checkoutController.addressIndex!],
-                                      fromAddress: false,
-                                      fromCheckout: true,
+                                  child: const Padding(
+                                    padding: EdgeInsets.fromLTRB(8, 12, 8, 8),
+                                    child: Text(
+                                      "  Add Your Address",
+                                      style: TextStyle(
+                                          fontWeight: FontWeight.bold),
                                     ),
                                   ),
                                 ),
-                                Positioned.fill(
-                                  child: Align(
-                                    alignment: Alignment.centerRight,
-                                    child: PopupMenuButton(
-                                        position: PopupMenuPosition.under,
-                                        icon: const Icon(
-                                            Icons.keyboard_arrow_down),
-                                        onSelected: (value) {},
-                                        itemBuilder: (context) => List.generate(
-                                            address.length,
-                                            (index) => PopupMenuItem(
-                                                  child: InkWell(
-                                                    onTap: () {
-                                                      checkoutController
-                                                          .getDistanceInKM(
-                                                        LatLng(
-                                                          double.parse(
-                                                              address[index]
-                                                                  .latitude!),
-                                                          double.parse(
-                                                              address[index]
-                                                                  .longitude!),
-                                                        ),
-                                                        LatLng(
-                                                            double.parse(
-                                                                checkoutController
-                                                                    .store!
-                                                                    .latitude!),
-                                                            double.parse(
-                                                                checkoutController
-                                                                    .store!
-                                                                    .longitude!)),
-                                                      );
-                                                      checkoutController
-                                                          .setAddressIndex(
-                                                              index);
-                                                      checkoutController
-                                                          .streetNumberController
-                                                          .text = address[
-                                                                  checkoutController
-                                                                      .addressIndex!]
-                                                              .streetNumber ??
-                                                          '';
-                                                      checkoutController
-                                                          .houseController
-                                                          .text = address[
-                                                                  checkoutController
-                                                                      .addressIndex!]
-                                                              .house ??
-                                                          '';
-                                                      checkoutController
-                                                          .floorController
-                                                          .text = address[
-                                                                  checkoutController
-                                                                      .addressIndex!]
-                                                              .floor ??
-                                                          '';
-                                                      Navigator.pop(context);
-                                                    },
-                                                    child: Row(
-                                                        crossAxisAlignment:
-                                                            CrossAxisAlignment
-                                                                .start,
-                                                        children: [
-                                                          Container(
-                                                            height: 20,
-                                                            width: 20,
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(3),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              shape: BoxShape
-                                                                  .circle,
-                                                              border: Border.all(
-                                                                  color: checkoutController
-                                                                              .addressIndex ==
-                                                                          index
-                                                                      ? Theme.of(
-                                                                              context)
-                                                                          .primaryColor
-                                                                      : Theme.of(
-                                                                              context)
-                                                                          .disabledColor),
-                                                            ),
-                                                            child: checkoutController
-                                                                        .addressIndex ==
-                                                                    index
-                                                                ? Container(
-                                                                    height: 15,
-                                                                    width: 15,
-                                                                    decoration: BoxDecoration(
-                                                                        shape: BoxShape
-                                                                            .circle,
-                                                                        color: Theme.of(context)
-                                                                            .primaryColor),
-                                                                  )
-                                                                : const SizedBox(),
-                                                          ),
-                                                          const SizedBox(
-                                                              width: Dimensions
-                                                                  .paddingSizeSmall),
-                                                          Expanded(
-                                                            child: Column(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .start,
-                                                              children: [
-                                                                Text(
-                                                                    address[index]
-                                                                        .addressType!
-                                                                        .tr,
-                                                                    style: robotoMedium.copyWith(
-                                                                        fontSize:
-                                                                            Dimensions.fontSizeSmall)),
-                                                                const SizedBox(
-                                                                    height: Dimensions
-                                                                        .paddingSizeExtraSmall),
-                                                                Text(
-                                                                  address[index]
-                                                                      .address!,
-                                                                  maxLines: 1,
-                                                                  overflow:
-                                                                      TextOverflow
-                                                                          .ellipsis,
-                                                                  style: robotoRegular.copyWith(
-                                                                      fontSize:
-                                                                          Dimensions
-                                                                              .fontSizeExtraSmall,
-                                                                      color: Theme.of(
-                                                                              context)
-                                                                          .disabledColor),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ]),
-                                                  ),
-                                                ))),
-                                  ),
-                                ),
-                              ])
+                              )
                             : Container(
+                                width: double.infinity,
                                 constraints: BoxConstraints(
-                                    minHeight:
-                                        ResponsiveHelper.isDesktop(context)
-                                            ? 90
-                                            : 75),
+                                    minHeight: isDesktop ? 90 : 60),
                                 decoration: BoxDecoration(
+                                  border: Border.all(width: 0.5),
                                   borderRadius: BorderRadius.circular(
                                       Dimensions.radiusDefault),
-                                  color: Theme.of(context)
-                                      .primaryColor
-                                      .withOpacity(0.1),
+                                  // color: Theme.of(context)
+                                  //     .primaryColor
+                                  //     .withOpacity(0.1),
                                 ),
-                                child: CustomDropdown<int>(
-                                  onChange: (int? value, int index) {
-                                    checkoutController.getDistanceInKM(
-                                      LatLng(
-                                        double.parse(address[index].latitude!),
-                                        double.parse(address[index].longitude!),
+                                child: showing == true
+                                    ? Center(
+                                        child: Align(
+                                            alignment: Alignment.topLeft,
+                                            child: Text("     Please Wait...")))
+                                    : DropdownButtonHideUnderline(
+                                        child: DropdownButton2(
+                                          isExpanded: true,
+                                          value: (widget.checkoutController
+                                                          .addressIndex !=
+                                                      null &&
+                                                  widget.checkoutController
+                                                          .addressIndex! >
+                                                      0 &&
+                                                  widget.checkoutController
+                                                          .addressIndex! <
+                                                      widget.address.length)
+                                              ? widget.checkoutController
+                                                  .addressIndex
+                                              : null,
+                                          onChanged: (int? newIndex) async {
+                                            if (newIndex != null &&
+                                                newIndex > 0 &&
+                                                newIndex <
+                                                    widget.address.length) {
+                                              final selectedAddress =
+                                                  widget.address[newIndex];
+
+                                              // ✅ Call fetchAddress API to validate store availability
+                                              bool isValid = await fetchAddress(
+                                                context: context,
+                                                latitude:
+                                                    selectedAddress.latitude!,
+                                                longitude:
+                                                    selectedAddress.longitude!,
+                                                storeId: widget
+                                                        .checkoutController
+                                                        .store
+                                                        ?.id
+                                                        .toString() ??
+                                                    '1',
+                                              );
+
+                                              setState(() {
+                                                isLoadingAddress =
+                                                    false; // Hide loading
+                                              });
+                                              if (!isValid) {
+                                                setState(() {});
+                                                widget.checkoutController
+                                                    .setAddressIndex(
+                                                        null); // Ya 0 if default needed
+
+                                                return; // ❌ Stop if no store in range
+                                              }
+                                              // ✅ Proceed if valid store found
+                                              widget.checkoutController
+                                                  .getDistanceInKM(
+                                                LatLng(
+                                                  double.parse(selectedAddress
+                                                      .latitude!),
+                                                  double.parse(selectedAddress
+                                                      .longitude!),
+                                                ),
+                                                LatLng(
+                                                  double.parse(widget
+                                                      .checkoutController
+                                                      .store!
+                                                      .latitude!),
+                                                  double.parse(widget
+                                                      .checkoutController
+                                                      .store!
+                                                      .longitude!),
+                                                ),
+                                              );
+
+                                              widget.checkoutController
+                                                  .setAddressIndex(newIndex);
+                                              widget
+                                                  .checkoutController
+                                                  .streetNumberController
+                                                  .text = selectedAddress
+                                                      .streetNumber ??
+                                                  '';
+                                              widget.checkoutController
+                                                      .houseController.text =
+                                                  selectedAddress.house ?? '';
+                                              widget.checkoutController
+                                                      .floorController.text =
+                                                  selectedAddress.floor ?? '';
+                                            }
+                                          },
+                                          items: List.generate(
+                                              widget.address.length - 1,
+                                              (index) {
+                                            int actualIndex = index + 1;
+                                            final addr =
+                                                widget.address[actualIndex];
+                                            return DropdownMenuItem(
+                                              value: actualIndex,
+                                              child: Padding(
+                                                padding:
+                                                    const EdgeInsets.fromLTRB(
+                                                        4, 0, 4, 0),
+                                                child: Text(
+                                                  "House no.-${addr.house}, Street-${addr.streetNumber}, "
+                                                  "${addr.floor != null ? 'Floor-${addr.floor}, ' : ''}"
+                                                  "${addr.address ?? ''}",
+                                                  style: const TextStyle(
+                                                      fontSize: 14),
+                                                  maxLines: 2,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                            );
+                                          }),
+                                          hint: Text(
+                                            isLoadingAddress
+                                                ? "Loading..."
+                                                : "Choose Address",
+                                            style: const TextStyle(
+                                                color: Colors.black),
+                                          ),
+                                          style: TextStyle(
+                                            color: Theme.of(context)
+                                                .textTheme
+                                                .bodyLarge
+                                                ?.color,
+                                            fontSize: 16,
+                                          ),
+                                          dropdownStyleData: DropdownStyleData(
+                                            maxHeight: 1000,
+                                            decoration: BoxDecoration(
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      Dimensions.radiusDefault),
+                                              border: Border.all(
+                                                color: Colors.black,
+                                                width: 0.8,
+                                              ),
+                                            ),
+                                          ),
+                                          buttonStyleData: ButtonStyleData(
+                                            height: 50,
+                                            decoration: BoxDecoration(
+                                              color:
+                                                  Theme.of(context).cardColor,
+                                              borderRadius:
+                                                  BorderRadius.circular(
+                                                      Dimensions.radiusDefault),
+                                              border: Border.all(
+                                                  color: Colors.green,
+                                                  width: 0.8),
+                                            ),
+                                          ),
+                                        ),
                                       ),
-                                      LatLng(
-                                          double.parse(checkoutController
-                                              .store!.latitude!),
-                                          double.parse(checkoutController
-                                              .store!.longitude!)),
-                                    );
-                                    checkoutController.setAddressIndex(index);
-
-                                    checkoutController.streetNumberController
-                                        .text = address[checkoutController
-                                                .addressIndex!]
-                                            .streetNumber ??
-                                        '';
-                                    checkoutController.houseController.text =
-                                        address[checkoutController
-                                                    .addressIndex!]
-                                                .house ??
-                                            '';
-                                    checkoutController.floorController.text =
-                                        address[checkoutController
-                                                    .addressIndex!]
-                                                .floor ??
-                                            '';
-                                  },
-                                  dropdownButtonStyle: DropdownButtonStyle(
-                                    height: 45,
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical:
-                                          Dimensions.paddingSizeExtraSmall,
-                                      horizontal:
-                                          Dimensions.paddingSizeExtraSmall,
-                                    ),
-                                    primaryColor: Theme.of(context)
-                                        .textTheme
-                                        .bodyLarge!
-                                        .color,
-                                  ),
-                                  dropdownStyle: DropdownStyle(
-                                    elevation: 10,
-                                    borderRadius: BorderRadius.circular(
-                                        Dimensions.radiusDefault),
-                                    padding: const EdgeInsets.all(
-                                        Dimensions.paddingSizeExtraSmall),
-                                  ),
-                                  items: addressList,
-                                  child: AddressWidget(
-                                    address: address[
-                                        checkoutController.addressIndex!],
-                                    fromAddress: false,
-                                    fromCheckout: true,
-                                  ),
-                                ),
-                              ),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                        !isDesktop
-                            ? CustomTextField(
-                                labelText: 'street_number'.tr,
-                                titleText: 'write_street_number'.tr,
-                                inputType: TextInputType.streetAddress,
-                                focusNode: checkoutController.streetNode,
-                                nextFocus: checkoutController.houseNode,
-                                controller:
-                                    checkoutController.streetNumberController,
                               )
-                            : const SizedBox(),
-                        SizedBox(
-                            height:
-                                !isDesktop ? Dimensions.paddingSizeLarge : 0),
-                        Row(children: [
-                          isDesktop
-                              ? Expanded(
-                                  child: CustomTextField(
-                                    titleText: 'write_street_number'.tr,
-                                    labelText: 'street_number'.tr,
-                                    inputType: TextInputType.streetAddress,
-                                    focusNode: checkoutController.streetNode,
-                                    nextFocus: checkoutController.houseNode,
-                                    controller: checkoutController
-                                        .streetNumberController,
-                                  ),
-                                )
-                              : const SizedBox(),
-                          SizedBox(
-                              width:
-                                  isDesktop ? Dimensions.paddingSizeSmall : 0),
-
-                          Expanded(
-                            child: CustomTextField(
-                              titleText: 'write_house_number'.tr,
-                              labelText: 'house'.tr,
-                              inputType: TextInputType.text,
-                              focusNode: checkoutController.houseNode,
-                              nextFocus: checkoutController.floorNode,
-                              controller: checkoutController.houseController,
-                            ),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                          Expanded(
-                            child: CustomTextField(
-                              titleText: 'write_floor_number'.tr,
-                              labelText: 'floor'.tr,
-                              inputType: TextInputType.text,
-                              focusNode: checkoutController.floorNode,
-                              inputAction: TextInputAction.done,
-                              controller: checkoutController.floorController,
-                            ),
-                          ),
-                          //const SizedBox(height: Dimensions.paddingSizeLarge),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                      ]),
-                )
+                      ]))
               : const SizedBox(),
     ]);
   }

@@ -74,13 +74,17 @@ class ReviewItemCard extends StatelessWidget {
                                   borderRadius: const BorderRadius.all(
                                       Radius.circular(
                                           Dimensions.radiusDefault)),
-                                  child: CustomImage(
-                                    isHovered: hovered,
-                                    placeholder: Images.placeholder,
-                                    image: '${item!.imageFullUrl}',
-                                    fit: BoxFit.cover,
-                                    width: double.infinity,
-                                    height: double.infinity,
+                                  child: Column(
+                                    children: [
+                                      CustomImage(
+                                        isHovered: hovered,
+                                        placeholder: Images.placeholder,
+                                        image: '${item!.imageFullUrl}',
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),
@@ -234,6 +238,25 @@ class ReviewItemCard extends StatelessWidget {
                               ),
                             ),
                           ),
+                          item?.stock == 0
+                              ? Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Container(
+                                      decoration: BoxDecoration(
+                                          color: Colors.red.shade300,
+                                          borderRadius:
+                                              BorderRadius.circular(10)),
+                                      child: const Padding(
+                                        padding: EdgeInsets.all(2.0),
+                                        child: Text(
+                                          " Out of Stock ",
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12),
+                                        ),
+                                      )),
+                                )
+                              : SizedBox(),
                           AddFavouriteView(
                             top: 10,
                             right: 10,

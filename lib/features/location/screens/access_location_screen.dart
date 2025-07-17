@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
@@ -40,11 +42,121 @@ class AccessLocationScreen extends StatefulWidget {
 }
 
 class _AccessLocationScreenState extends State<AccessLocationScreen> {
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
   bool _canExit = GetPlatform.isWeb ? true : false;
 
   @override
   void initState() {
     super.initState();
+    fetchLatLng();
+    fetchLonglat();
     if (AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
     }
@@ -79,8 +191,12 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
         }
       },
       child: Scaffold(
-        appBar:
-            CustomAppBar(title: 'set_location'.tr, backButton: widget.fromHome),
+        appBar: CustomAppBar(
+            lang: longitude,
+            lat: latitude,
+            address: prefs?.getString('name') ?? 'your_location',
+            title: 'set_location'.tr,
+            backButton: widget.fromHome),
         endDrawer: const MenuDrawer(),
         endDrawerEnableOpenDragGesture: false,
         backgroundColor: Theme.of(context).colorScheme.surface,
@@ -93,11 +209,50 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
             bool isLoggedIn = AuthHelper.isLoggedIn();
             return (ResponsiveHelper.isDesktop(context) &&
                     AddressHelper.getUserAddressFromSharedPref() == null)
-                ? WebLandingPage(
-                    fromSignUp: widget.fromSignUp,
-                    fromHome: widget.fromHome,
-                    route: widget.route,
-                  )
+                ? Center(
+                    child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: FooterView(
+                        child: SizedBox(
+                            width: 700,
+                            child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Image.asset(Images.deliveryLocation,
+                                      height: 220),
+                                  const SizedBox(
+                                      height: Dimensions.paddingSizeLarge),
+                                  Text('find_stores_and_items'.tr.toUpperCase(),
+                                      textAlign: TextAlign.center,
+                                      style: robotoMedium.copyWith(
+                                          fontSize:
+                                              Dimensions.fontSizeExtraLarge)),
+                                  Padding(
+                                    padding: const EdgeInsets.all(
+                                        Dimensions.paddingSizeLarge),
+                                    child: Text(
+                                      'by_allowing_location_access'.tr,
+                                      textAlign: TextAlign.center,
+                                      style: robotoRegular.copyWith(
+                                          fontSize: Dimensions.fontSizeSmall,
+                                          color:
+                                              Theme.of(context).disabledColor),
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                      height: Dimensions.paddingSizeLarge),
+                                  Padding(
+                                    padding: ResponsiveHelper.isWeb()
+                                        ? EdgeInsets.zero
+                                        : const EdgeInsets.symmetric(
+                                            horizontal:
+                                                Dimensions.paddingSizeLarge),
+                                    child: BottomButton(
+                                        fromSignUp: widget.fromSignUp,
+                                        route: widget.route),
+                                  ),
+                                ]))),
+                  ))
                 : isLoggedIn
                     ? Column(children: [
                         Expanded(

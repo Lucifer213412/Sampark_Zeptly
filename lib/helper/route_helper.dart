@@ -164,7 +164,8 @@ class RouteHelper {
 
   static String getLanguageRoute(String page) => '$language?page=$page';
   static String getOnBoardingRoute() => onBoarding;
-  static String getSignInRoute(String page) => '$signIn?page=$page';
+  static String getSignInRoute(String page, {String? newscreen}) =>
+      '$signIn?page=$page';
   static String getSignUpRoute() => signUp;
 
   /*static String getVerificationRoute(String? number, String? token, String page, String pass, {String? session}) {
@@ -216,8 +217,21 @@ class RouteHelper {
   static String getResetPasswordRoute(
           String? phone, String token, String page) =>
       '$resetPassword?phone=$phone&token=$token&page=$page';
-  static String getSearchRoute({String? queryText}) =>
-      '$search?query=${queryText ?? ''}';
+  // yha change kiya hai
+  static String getSearchRoute({
+    String? queryText,
+    String? storename,
+    String? usenewapi,
+    String? storeid, // <-- this should be a comma
+  }) {
+    return '$search?query=${queryText ?? ''}'
+        '&storename=${storename ?? ''}'
+        '&usenewapi=${usenewapi ?? ''}'
+        '&storeid=${storeid ?? ''}';
+  }
+
+  // static String getSearchRoute({String? queryText}) =>
+  //     '$search?query=${queryText ?? ''}';
   static String getStoreRoute({required int? id, required String page}) {
     return '$store?id=$id&page=$page';
   }
@@ -556,7 +570,11 @@ class RouteHelper {
             )),
     GetPage(
         name: search,
-        page: () => getRoute(SearchScreen(queryText: Get.parameters['query']))),
+        page: () => getRoute(SearchScreen(
+            queryText: Get.parameters['query'],
+            storename: Get.parameters['storename'],
+            storeid: Get.parameters['storeid'],
+            usenewapi: Get.parameters['usenewapi']))),
     GetPage(
         name: store,
         page: () {
@@ -821,10 +839,18 @@ class RouteHelper {
                   base64Url.decode(
                       Get.parameters['destination']!.replaceAll(' ', '+'))))),
             ))),
+    // GetPage(
+    //     name: searchStoreItem,
+    //     page: () => getRoute(
+    //         StoreItemSearchScreen(storeID: Get.parameters['id'].toString()))),
     GetPage(
         name: searchStoreItem,
-        page: () =>
-            getRoute(StoreItemSearchScreen(storeID: Get.parameters['id']))),
+        page: () => getRoute(SearchScreen(
+              queryText: Get.parameters['query'],
+              storename: Get.parameters['storename'],
+              storeid: Get.parameters['storeid'],
+              usenewapi: Get.parameters['usenewapi'],
+            ))),
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(
         name: itemDetails,

@@ -51,8 +51,8 @@ class WebRecommendedStoreView extends StatelessWidget {
                   child: storeController.recommendedStoreList!.isNotEmpty
                       ? GridView.builder(
                           itemCount:
-                              storeController.recommendedStoreList!.length > 9
-                                  ? 9
+                              storeController.recommendedStoreList!.length > 6
+                                  ? 6
                                   : storeController
                                       .recommendedStoreList!.length,
                           shrinkWrap: true,
@@ -61,7 +61,7 @@ class WebRecommendedStoreView extends StatelessWidget {
                           physics: const NeverScrollableScrollPhysics(),
                           gridDelegate:
                               const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 3,
+                            crossAxisCount: 2,
                             crossAxisSpacing: Dimensions.paddingSizeDefault,
                             mainAxisSpacing: Dimensions.paddingSizeDefault,
                             mainAxisExtent: 60,
@@ -75,6 +75,12 @@ class WebRecommendedStoreView extends StatelessWidget {
                                           .recommendedStoreList![index].id,
                                       page: 'store'),
                                   arguments: StoreScreen(
+                                      storedata: storeController
+                                              .recommendedStoreList![index]
+                                              .items ??
+                                          [],
+                                      storename: storeController
+                                          .recommendedStoreList![index].name,
                                       store: storeController
                                           .recommendedStoreList![index],
                                       fromModule: false),
@@ -90,17 +96,26 @@ class WebRecommendedStoreView extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(
                                         Dimensions.radiusDefault),
                                   ),
-                                  child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(
-                                        Dimensions.radiusDefault),
-                                    child: CustomImage(
-                                      isHovered: hovered,
-                                      image:
-                                          '${storeController.recommendedStoreList![index].logoFullUrl}',
-                                      fit: BoxFit.cover,
-                                      height: 60,
-                                      width: double.infinity,
-                                    ),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        "${storeController.recommendedStoreList![index].name}",
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(fontSize: 10),
+                                      ),
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(
+                                            Dimensions.radiusDefault),
+                                        child: CustomImage(
+                                          isHovered: hovered,
+                                          image:
+                                              '${storeController.recommendedStoreList![index].logoFullUrl}',
+                                          fit: BoxFit.cover,
+                                          height: 40,
+                                          width: double.infinity,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 );
                               }),

@@ -1,11 +1,17 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter/foundation.dart';
+import 'package:in_app_update/in_app_update.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
 import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
+import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
@@ -28,11 +34,90 @@ class SplashScreen extends StatefulWidget {
 class SplashScreenState extends State<SplashScreen> {
   final GlobalKey<ScaffoldState> _globalKey = GlobalKey();
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
+  void ahir() async {
+    final startTime = DateTime.now(); // ✅ Start Time
+
+    // await Get.find<CategoryController>().getCategoryList(true);
+    final storeController = Get.find<StoreController>();
+    await Get.find<StoreController>().getStoreItemList(
+        storeController.featuredStoreList?[0].id, 1, 'all', false);
+    var storeList = storeController.featuredStoreList;
+    log(" the hadinwal sabh ji hai qqqqqq ---------${storeList?.length} ");
+
+    var lengthofstore = storeList?.length;
+    log("Rahul sabh hhhhhhh  qqq ${Get.find<CategoryController>().categoryList?[0].name ?? 0} ${storeController.store} ${storeController.store?.name ?? ""}");
+    if (Get.find<CategoryController>().categoryList != null &&
+        storeController.store != null &&
+        storeController.store?.name != null) {
+      log("bhai null nhi hhqtttrrrrrr");
+      Get.find<StoreController>().setCategoryList();
+
+      final endTime = DateTime.now(); // ✅ End Time
+      final duration = endTime.difference(startTime).inMilliseconds;
+      log("⏱️ Time taken till here rrrrrrrrrrrrtttttttt: ${duration / 1000} seconds"); // ✅ Print in seconds
+    }
+  }
+
+  Future<void> setInitialValue() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('myValue', 1); // Step 1: Set value to 1
+    print('Value set to 1');
+  }
+
+  AppUpdateInfo? _updateInfo;
+
+  Future<void> checkForUpdate() async {
+    if (kDebugMode) {
+      // Show fake dialog in debug for testing
+      _showUpdateDialog(); // your custom dialog function
+      return;
+    }
+
+    try {
+      _updateInfo = await InAppUpdate.checkForUpdate();
+
+      if (_updateInfo?.updateAvailability ==
+          UpdateAvailability.updateAvailable) {
+        _showUpdateDialog();
+      }
+    } catch (e) {
+      print("Update check failed: $e");
+    }
+  }
+
+  void _showUpdateDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false, // User can't dismiss the dialog
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Update Available'),
+          content: const Text(
+              'A new version of the app is available. Please update to continue.'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Update Now'),
+              onPressed: () async {
+                Navigator.of(context).pop(); // Close dialog
+                try {
+                  await InAppUpdate.performImmediateUpdate();
+                } catch (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Update failed: $e")),
+                  );
+                }
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
 
   @override
   void initState() {
     super.initState();
-
+    checkForUpdate();
     bool firstTime = true;
     _onConnectivityChanged = Connectivity()
         .onConnectivityChanged
@@ -62,10 +147,12 @@ class SplashScreenState extends State<SplashScreen> {
     Get.find<SplashController>().initSharedData();
     if ((AuthHelper.getGuestId().isNotEmpty || AuthHelper.isLoggedIn()) &&
         Get.find<SplashController>().cacheModule != null) {
+      log("behord aala");
       Get.find<CartController>().getCartDataOnline();
     }
     // _route();
     Get.find<SplashController>().getConfigData(notificationBody: widget.body);
+    ahir();
   }
 
   @override

@@ -94,7 +94,7 @@ class _NotAvailableBottomSheetWidgetState
                             fontSize: Dimensions.fontSizeDefault,
                             color: isSelected
                                 ? Theme.of(context).textTheme.bodyMedium!.color
-                                : Theme.of(context).disabledColor),
+                                : Colors.black),
                       ),
                     ),
                   );

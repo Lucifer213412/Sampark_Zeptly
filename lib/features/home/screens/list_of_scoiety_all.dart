@@ -7,10 +7,14 @@ import 'package:get/get_core/src/get_main.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
 import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
+import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
 import 'package:zapitly_store_at_door/features/search/widgets/search_field_widget.dart';
+import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -51,35 +55,11 @@ class _ListofthesocietyState extends State<Listofthesociety> {
     }
   }
 
-  void storeapi() async {
-    try {
-      var response = await http.post(
-        Uri.parse(
-            "${AppConstants.baseUrl}${AppConstants.storeUri}/all?store_type=all&offset=1&limit=12"),
-        headers: {
-          "Content-Type": "application/json",
-          'zone_id': '1',
-          'module_id': '1',
-          'latitude': '28.4360704',
-          'longitude': '77.0441216',
-        },
-      );
-
-      if (response.statusCode == 200) {
-        log("the store api reponse ${jsonDecode(response.body)}");
-      } else {
-        log("the store response Error: ${response.statusCode}");
-      }
-    } catch (e) {
-      log("the store response  Error: ${e}");
-    }
-  }
-
   void location() async {
     try {
       log("the %%%%%%% ${widget.lat} and ${widget.long}");
       var response = await http.get(Uri.parse(
-          "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${widget.lat.toString()}&lng=${widget.long.toString()}&radius=500"));
+          "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${widget.lat.toString()}&lng=${widget.long.toString()}&radius=1000"));
       if (response.statusCode == 200) {
         var jsondecodes = jsonDecode(response.body);
         notres = false;
@@ -108,6 +88,47 @@ class _ListofthesocietyState extends State<Listofthesociety> {
     }
   }
 
+  static Future<void> updateLatLong(
+      String newLatitude, String newLongitude) async {
+    SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
+    try {
+      String? addressJson =
+          sharedPreferences.getString(AppConstants.userAddress);
+      if (addressJson != null) {
+        // Existing address ko decode karo
+        AddressModel addressModel =
+            AddressModel.fromJson(jsonDecode(addressJson));
+
+        // Sirf latitude aur longitude update karo
+        addressModel.latitude = newLatitude;
+        addressModel.longitude = newLongitude;
+
+        // Updated model ko dobara JSON me convert karke save karo
+        String updatedJson = jsonEncode(addressModel.toJson());
+        await sharedPreferences.setString(
+            AppConstants.userAddress, updatedJson);
+
+        // API client ke headers update karo, taaki poore app me nayi location use ho
+        Get.find<ApiClient>().updateHeader(
+          sharedPreferences.getString(AppConstants.token),
+          addressModel.zoneIds,
+          [],
+          sharedPreferences.getString(AppConstants.languageCode),
+          Get.find<SplashController>().module?.id,
+          addressModel.latitude,
+          addressModel.longitude,
+        );
+
+        debugPrint(
+            "✅ Latitude and Longitude updated: $newLatitude, $newLongitude");
+      } else {
+        debugPrint("⚠️ No saved address found to update.");
+      }
+    } catch (e) {
+      debugPrint("❌ Error updating latitude and longitude: $e");
+    }
+  }
+
   Future<void> savefulllocation(
       {var id,
       var name,
@@ -126,6 +147,8 @@ class _ListofthesocietyState extends State<Listofthesociety> {
     await prefs.setString('id', id.toString());
     await prefs.setString('name', name.toString());
     await prefs.setString('latitude', latitude.toString());
+    await prefs.setString('longitude', longitude.toString());
+
     await prefs.setString('zoneid', zoneid.toString());
     await prefs.setString('country', country.toString());
     await prefs.setString('state', state.toString());
@@ -140,7 +163,6 @@ class _ListofthesocietyState extends State<Listofthesociety> {
   @override
   void initState() {
     super.initState();
-    storeapi();
     location();
     _searchController.addListener(() {
       filterLocations(
@@ -154,7 +176,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
         backgroundColor: ResponsiveHelper.isDesktop(context)
             ? Colors.transparent
             : Colors.white,
-        endDrawer: const MenuDrawer(),
+        // endDrawer: const MenuDrawer(),
         appBar: AppBar(
           centerTitle: true,
           automaticallyImplyLeading: false,
@@ -182,6 +204,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                           child: SizedBox(
                             width: Dimensions.webMaxWidth,
                             child: SearchFieldWidget(
+                              showfocus: false,
                               controller: _searchController,
                               radius: 0,
                               hint: 'Search for your apartment',
@@ -198,8 +221,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                               },
                               iconPressed: () {
                                 _searchController.clear();
-                                filterLocations(
-                                    ''); // Reset filter on clearing text
+                                filterLocations('');
                               },
                             ),
                           ),
@@ -234,11 +256,17 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                     zoneid: filteredLocations?[index].zoneId,
                                     name: filteredLocations?[index].name,
                                   );
-                                  log("the name of the location is ${filteredLocations?[index].name}");
+                                  log("the name of the location is dusra hai ${filteredLocations?[index].name} ---- ${filteredLocations?[index].latitude.toString()}----${filteredLocations?[index].longitude.toString()}");
+                                  updateLatLong(
+                                      "${filteredLocations?[index].latitude.toString()}",
+                                      "${filteredLocations?[index].longitude}");
+
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => HomeScreen()));
+                                          builder: (context) => DashboardScreen(
+                                                pageIndex: 0,
+                                              )));
                                 },
                                 child: Padding(
                                   padding: const EdgeInsets.all(8.0),
@@ -253,22 +281,100 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                         Row(
                                           children: [
                                             ClipRRect(
-                                              child: Image.network(
-                                                'https://prateekgroup.com/Views/lp_grandcity/images/about_img1.jpg',
-                                                height: 70,
-                                                width: 100,
-                                                fit: BoxFit.cover,
+                                              child: ClipRRect(
+                                                child: filteredLocations?[index]
+                                                            .name ==
+                                                        'Avenue 71'
+                                                    ? Image.asset(
+                                                        'assets/image/Avenue 71.png',
+                                                        height: 70,
+                                                        width: 100,
+                                                        fit: BoxFit.cover,
+                                                      )
+                                                    : filteredLocations?[index]
+                                                                .name ==
+                                                            'Andour Heights'
+                                                        ? Image.asset(
+                                                            'assets/image/Whiteland-Blissville-76.png',
+                                                            height: 70,
+                                                            width: 100,
+                                                            fit: BoxFit.cover,
+                                                          )
+                                                        : filteredLocations?[
+                                                                        index]
+                                                                    .name ==
+                                                                'DLF ALAMEDA'
+                                                            ? Image.asset(
+                                                                'assets/image/Almaeda 73.png',
+                                                                height: 70,
+                                                                width: 100,
+                                                                fit: BoxFit
+                                                                    .cover,
+                                                              )
+                                                            : filteredLocations?[
+                                                                            index]
+                                                                        .name ==
+                                                                    'Corona Gracieux Sector 76'
+                                                                ? Image.asset(
+                                                                    'assets/image/Corona-Gracieux-76.png',
+                                                                    height: 70,
+                                                                    width: 100,
+                                                                    fit: BoxFit
+                                                                        .cover,
+                                                                  )
+                                                                : filteredLocations?[index]
+                                                                            .name ==
+                                                                        'Suncity avenue Sector 76'
+                                                                    ? Image
+                                                                        .asset(
+                                                                        'assets/image/Suncity Avenue 76.png',
+                                                                        height:
+                                                                            70,
+                                                                        width:
+                                                                            100,
+                                                                        fit: BoxFit
+                                                                            .cover,
+                                                                      )
+                                                                    : filteredLocations?[index].name ==
+                                                                            'Whiteland Blissville Sector 76'
+                                                                        ? Image
+                                                                            .asset(
+                                                                            'assets/image/Whiteland-Blissville-76.png',
+                                                                            height:
+                                                                                70,
+                                                                            width:
+                                                                                100,
+                                                                            fit:
+                                                                                BoxFit.cover,
+                                                                          )
+                                                                        : filteredLocations?[index].name ==
+                                                                                'Ninex City Sector 76'
+                                                                            ? Image.asset(
+                                                                                'assets/image/Ninex Sec 76.png',
+                                                                                height: 70,
+                                                                                width: 100,
+                                                                                fit: BoxFit.cover,
+                                                                              )
+                                                                            : Image.asset(
+                                                                                'assets/image/Pyramid Sec-76.png',
+                                                                                height: 70,
+                                                                                width: 100,
+                                                                                fit: BoxFit.cover,
+                                                                              ),
                                               ),
                                             ),
                                             SizedBox(width: 16),
-                                            Text(
-                                              filteredLocations?[index].name ??
-                                                  "",
-                                              style: robotoMedium.copyWith(
-                                                  fontSize: 16,
-                                                  letterSpacing: 0.5),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
+                                            Expanded(
+                                              child: Text(
+                                                filteredLocations?[index]
+                                                        .name ??
+                                                    "",
+                                                style: robotoMedium.copyWith(
+                                                    fontSize: 16,
+                                                    letterSpacing: 0.5),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
                                             ),
                                           ],
                                         ),
@@ -355,12 +461,18 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                                     name:
                                                         filteredLocations?[index]
                                                             .name);
-                                                log("the name of the location is ${filteredLocations?[index].name}");
+                                                log("the name of the location is konsa hai ${filteredLocations?[index].name}");
+                                                updateLatLong(
+                                                    "${filteredLocations?[index].latitude.toString()}",
+                                                    "${filteredLocations?[index].longitude.toString()}");
+
                                                 Navigator.pushReplacement(
                                                     context,
                                                     MaterialPageRoute(
                                                         builder: (context) =>
-                                                            HomeScreen()));
+                                                            DashboardScreen(
+                                                              pageIndex: 0,
+                                                            )));
                                               },
                                               child: Container(
                                                   padding: EdgeInsets.fromLTRB(

@@ -205,12 +205,12 @@ class ItemRepository implements ItemRepositoryInterface {
       {required DataSourceEnum source}) async {
     List<Item>? recommendedItemList;
     String cacheId =
-        '${AppConstants.recommendedItemsUri}$type&limit=30${Get.find<SplashController>().module!.id!}';
+        '${AppConstants.recommendedItemsUri}$type&limit=8${Get.find<SplashController>().module!.id!}';
 
     switch (source) {
       case DataSourceEnum.client:
         Response response = await apiClient
-            .getData('${AppConstants.recommendedItemsUri}$type&limit=30');
+            .getData('${AppConstants.recommendedItemsUri}$type&limit=8');
         if (response.statusCode == 200) {
           recommendedItemList = [];
           recommendedItemList.addAll(ItemModel.fromJson(response.body).items!);
@@ -249,7 +249,7 @@ class ItemRepository implements ItemRepositoryInterface {
     String cacheId =
         '${AppConstants.discountedItemsUri}?type=$type&offset=1&limit=50${Get.find<SplashController>().module!.id!}';
 
-    print('======source is: $source');
+    print('======source is the: $source');
     switch (source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(

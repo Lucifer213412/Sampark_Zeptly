@@ -123,63 +123,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     };
   }
 
-  var idz;
-  var namez;
-  var latitude;
-  var longitude;
-  var notres = false;
-  var store;
-  List<Map<String, String>> addressesWithId =
-      []; // List to store the addresses and ids
-  Map<String, String>? selectedAddressWithId; // Selected address and ID
-
-  List<Locationmodel>? locationdart;
-  var c = 0;
-
-  void locationchecksss(var lat, var long) async {
-    try {
-      log("the %%%%%%% ${lat} and ${long}");
-      var response = await http.get(Uri.parse(
-          "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=500"));
-      if (response.statusCode == 200) {
-        var jsondecodes = jsonDecode(response.body);
-        addressesWithId.clear(); // Clear the previous list
-        if (jsondecodes.isNotEmpty) {
-          for (var apartment in jsondecodes) {
-            if (apartment['address'] != null && apartment['id'] != null) {
-              // Add both address and id to the list
-              addressesWithId.add({
-                'address': apartment['address'],
-                'id': apartment['id'].toString(),
-              });
-            }
-          }
-          store = true;
-          setState(() {});
-        } else {
-          c = 2;
-          store = false;
-          log("%%%%%%% the data is not found ");
-          setState(() {});
-        }
-        log("%%%%%%% check society response $jsondecodes");
-      } else {
-        c = 2;
-
-        notres = true;
-        log("%%%%%%% check society response ${response.statusCode}");
-        setState(() {});
-      }
-    } catch (e) {
-      notres = true;
-      c = 2;
-
-      log("%%%%%%% the answers ${e}");
-      setState(() {});
-    }
-  }
-
-  var ctcontroller = TextEditingController();
   void fetchLatLng() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
@@ -187,6 +130,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
     log("IDz: ${locationData['id']}");
     log("Namez: ${namez} ${locationData['name']}");
+    log("Latitudez pppppp: ${locationData['pincode']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -200,24 +144,130 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     log("tttttttttttttttttttttttttt ${longitude}");
 
     if (latitude != null && longitude != null) {
-      locationchecksss(latitude, longitude);
+      // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
     log("the lll ${latitude} ${longitude}");
     if (prefs.getString('latitude') == null ||
-        prefs.getString('longitude') == null) {
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
       // getUserCurrentLocation();
     }
     setState(() {});
   }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    namez = locationData['name'];
+    idz = locationData['id'];
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+
+    // ✅ Clear and add default
+    addressesWithId.clear();
+    addressesWithId.add({
+      'address': "${locationData['name']}, ${locationData['address']}",
+      'pincode': "${locationData['pincode']}",
+      'id': "${locationData['id']}",
+      'latitude': "${locationData['latitude']}",
+      'longitude': "$longitude",
+    });
+    log("The address ee ${locationData['latitude']} ${longitude} ${locationData['id']}");
+
+    // ✅ Set default as selected
+    selectedAddressWithId = addressesWithId[0];
+    addressid = selectedAddressWithId?['id'] ?? '';
+    pincodecontroller.text = selectedAddressWithId?['pincode'] ?? '';
+    ctcontroller.text = selectedAddressWithId?['address'] ?? '';
+
+    // ✅ Await locationchecksss and call setState after data update
+    if (latitude != null && longitude != null) {
+      await locationchecksss(latitude, longitude); // wait until complete
+    }
+
+    setState(() {}); // ✅ Rebuild Dropdown after all addresses loaded
+  }
+
+  List<Map<String, String>> addressesWithId =
+      []; // List to store the addresses and ids
+  Map<String, String>? selectedAddressWithId; // Selected address and ID
+
+  List<Locationmodel>? locationdart;
+  var c = 0;
+  var show = true;
+  Future<void> locationchecksss(var lat, var long) async {
+    try {
+      var response = await http.get(Uri.parse(
+          "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=1000"));
+
+      if (response.statusCode == 200) {
+        var jsondecodes = jsonDecode(response.body);
+
+        if (jsondecodes.isNotEmpty) {
+          for (var apartment in jsondecodes) {
+            if (apartment['address'] != null &&
+                apartment['id'] != null &&
+                apartment['pin_code'] != null) {
+              if (!addressesWithId
+                  .any((a) => a['id'] == apartment['id'].toString())) {
+                addressesWithId.add({
+                  'address': "${apartment['name']}, ${apartment['address']}",
+                  'pincode': apartment['pin_code'].toString(),
+                  'id': apartment['id'].toString(),
+                  'latitude': apartment['latitude'].toString(),
+                  'longitude': apartment['longitude'].toString(),
+                });
+              }
+            }
+          }
+          store = true;
+          setState(() {
+            show = false;
+          });
+        } else {
+          c = 2;
+          store = false;
+          setState(() {
+            show = false;
+          });
+        }
+        log("%%%%%%% check society response $jsondecodes");
+      } else {
+        c = 2;
+        notres = true;
+        setState(() {
+          show = false;
+        });
+      }
+    } catch (e) {
+      notres = true;
+      c = 2;
+      log("%%%%%%% the answers ${e}");
+      setState(() {
+        show = false;
+      });
+    }
+  }
+
+  var ctcontroller = TextEditingController();
+  var pincodecontroller = TextEditingController();
 
   var addressid;
   @override
   void initState() {
     super.initState();
     fetchLatLng();
-
+    fetchLonglat();
     initCall();
 
     if (widget.address != null) {
@@ -287,6 +337,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(
+          lang: longitude,
+          lat: latitude,
+          address: prefs?.getString('name') ?? 'your_location',
           title: widget.forGuest
               ? 'set_address'.tr
               : widget.address == null
@@ -295,614 +348,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       body: SafeArea(
         child: GetBuilder<ProfileController>(builder: (profileController) {
           return GetBuilder<LocationController>(builder: (locationController) {
-            // ct.text = locationController.address!;
-
-            return ResponsiveHelper.isDesktop(context)
-                ? SingleChildScrollView(
-                    child: FooterView(
-                      child: Column(
-                        children: [
-                          Container(
-                            height: 64,
-                            color: Theme.of(context)
-                                .primaryColor
-                                .withOpacity(0.10),
-                            child: Center(
-                                child: Text('address'.tr, style: robotoMedium)),
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-                          Center(
-                            child: SizedBox(
-                              width: Dimensions.webMaxWidth,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.all(
-                                        Dimensions.paddingSizeLarge),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          Dimensions.radiusDefault),
-                                      color: Theme.of(context).cardColor,
-                                      boxShadow: const [
-                                        BoxShadow(
-                                            color: Colors.black12,
-                                            blurRadius: 5,
-                                            spreadRadius: 1)
-                                      ],
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Container(
-                                          width: 680,
-                                          height: 250,
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                                Dimensions.radiusSmall),
-                                            border: Border.all(
-                                                width: 2,
-                                                color: Theme.of(context)
-                                                    .primaryColor),
-                                          ),
-                                          child: ClipRRect(
-                                            borderRadius: BorderRadius.circular(
-                                                Dimensions.radiusSmall),
-                                            child: Stack(
-                                                clipBehavior: Clip.none,
-                                                children: [
-                                                  GoogleMap(
-                                                    initialCameraPosition:
-                                                        CameraPosition(
-                                                            target:
-                                                                _initialPosition,
-                                                            zoom: 16),
-                                                    minMaxZoomPreference:
-                                                        const MinMaxZoomPreference(
-                                                            0, 16),
-                                                    onTap: (latLng) {
-                                                      if (ResponsiveHelper
-                                                          .isDesktop(
-                                                              Get.context)) {
-                                                      } else {
-                                                        Get.toNamed(
-                                                          RouteHelper
-                                                              .getPickMapRoute(
-                                                                  'add-address',
-                                                                  false),
-                                                          arguments:
-                                                              PickMapScreen(
-                                                            fromAddAddress:
-                                                                true,
-                                                            fromSignUp: false,
-                                                            googleMapController:
-                                                                locationController
-                                                                    .mapController,
-                                                            route: null,
-                                                            canRoute: false,
-                                                          ),
-                                                        );
-                                                      }
-                                                    },
-                                                    zoomControlsEnabled: false,
-                                                    compassEnabled: false,
-                                                    indoorViewEnabled: true,
-                                                    mapToolbarEnabled: false,
-                                                    onCameraIdle: () {
-                                                      locationController
-                                                          .updatePosition(
-                                                              _cameraPosition,
-                                                              true);
-                                                    },
-                                                    onCameraMove: ((position) =>
-                                                        _cameraPosition =
-                                                            position),
-                                                    onMapCreated:
-                                                        (GoogleMapController
-                                                            controller) {
-                                                      locationController
-                                                          .setMapController(
-                                                              controller);
-                                                      if (widget.address ==
-                                                          null) {
-                                                        locationController
-                                                            .getCurrentLocation(
-                                                                true,
-                                                                mapController:
-                                                                    controller);
-                                                      }
-                                                    },
-                                                    style: Get.isDarkMode
-                                                        ? Get.find<
-                                                                ThemeController>()
-                                                            .darkMap
-                                                        : Get.find<
-                                                                ThemeController>()
-                                                            .lightMap,
-                                                    gestureRecognizers: <Factory<
-                                                        OneSequenceGestureRecognizer>>{
-                                                      Factory<OneSequenceGestureRecognizer>(
-                                                          () =>
-                                                              EagerGestureRecognizer()),
-                                                      Factory<PanGestureRecognizer>(
-                                                          () =>
-                                                              PanGestureRecognizer()),
-                                                      Factory<ScaleGestureRecognizer>(
-                                                          () =>
-                                                              ScaleGestureRecognizer()),
-                                                      Factory<TapGestureRecognizer>(
-                                                          () =>
-                                                              TapGestureRecognizer()),
-                                                      Factory<VerticalDragGestureRecognizer>(
-                                                          () =>
-                                                              VerticalDragGestureRecognizer()),
-                                                    },
-                                                  ),
-                                                  locationController.loading
-                                                      ? const Center(
-                                                          child:
-                                                              CircularProgressIndicator())
-                                                      : const SizedBox(),
-                                                  Center(
-                                                      child: !locationController
-                                                              .loading
-                                                          ? Image.asset(
-                                                              Images.pickMarker,
-                                                              height: 50,
-                                                              width: 50)
-                                                          : const CircularProgressIndicator()),
-                                                  Positioned(
-                                                    bottom: 10,
-                                                    right: 0,
-                                                    child: InkWell(
-                                                      onTap: () =>
-                                                          _checkPermission(() {
-                                                        locationController
-                                                            .getCurrentLocation(
-                                                                true,
-                                                                mapController:
-                                                                    locationController
-                                                                        .mapController);
-                                                      }),
-                                                      child: Container(
-                                                        width: 30,
-                                                        height: 30,
-                                                        margin: const EdgeInsets
-                                                            .only(
-                                                            right: Dimensions
-                                                                .paddingSizeLarge),
-                                                        decoration: BoxDecoration(
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                    Dimensions
-                                                                        .radiusSmall),
-                                                            color:
-                                                                Colors.white),
-                                                        child: Icon(
-                                                            Icons.my_location,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .primaryColor,
-                                                            size: 20),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Positioned(
-                                                    top: 10,
-                                                    right: 0,
-                                                    child: InkWell(
-                                                      onTap: () {
-                                                        if (ResponsiveHelper
-                                                            .isDesktop(
-                                                                Get.context)) {
-                                                          showGeneralDialog(
-                                                              context: context,
-                                                              pageBuilder:
-                                                                  (_, __, ___) {
-                                                                return SizedBox(
-                                                                    height: 300,
-                                                                    width: 300,
-                                                                    child: PickMapScreen(
-                                                                        fromSignUp:
-                                                                            false,
-                                                                        canRoute:
-                                                                            false,
-                                                                        fromAddAddress:
-                                                                            true,
-                                                                        route:
-                                                                            null,
-                                                                        googleMapController:
-                                                                            locationController.mapController));
-                                                              });
-                                                        } else {
-                                                          Get.toNamed(
-                                                            RouteHelper
-                                                                .getPickMapRoute(
-                                                                    'add-address',
-                                                                    false),
-                                                            arguments:
-                                                                PickMapScreen(
-                                                              fromAddAddress:
-                                                                  true,
-                                                              fromSignUp: false,
-                                                              googleMapController:
-                                                                  locationController
-                                                                      .mapController,
-                                                              route: null,
-                                                              canRoute: false,
-                                                            ),
-                                                          );
-                                                        }
-                                                      },
-                                                      child: Container(
-                                                        width: 30,
-                                                        height: 30,
-                                                        margin: const EdgeInsets
-                                                            .only(
-                                                            right: Dimensions
-                                                                .paddingSizeLarge),
-                                                        decoration: BoxDecoration(
-                                                            borderRadius:
-                                                                BorderRadius.circular(
-                                                                    Dimensions
-                                                                        .radiusSmall),
-                                                            color:
-                                                                Colors.white),
-                                                        child: Icon(
-                                                            Icons.fullscreen,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .primaryColor,
-                                                            size: 20),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ]),
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        // DropdownButton<Map<String, String>>(
-                                        //   value: locationdart?[0].id,
-                                        //   hint: Text("Select Address"),
-                                        //   items: addressesWithId.map(
-                                        //       (Map<String, String>
-                                        //           addressWithId) {
-                                        //     return DropdownMenuItem<
-                                        //         Map<String, String>>(
-                                        //       value: addressWithId,
-                                        //       child: Text(
-                                        //           "${addressWithId['address']} (ID: ${addressWithId['id']})"), // Show address and ID
-                                        //     );
-                                        //   }).toList(),
-                                        //   onChanged:
-                                        //       (Map<String, String>? newValue) {
-                                        //     setState(() {
-                                        //       selectedAddressWithId = newValue;
-                                        //     });
-                                        //   },
-                                        // ),
-                                        SizedBox(height: 20),
-                                        // Text(
-                                        //   'label_as'.tr,
-                                        //   style: robotoRegular.copyWith(
-                                        //       fontSize:
-                                        //           Dimensions.fontSizeSmall,
-                                        //       color: Theme.of(context)
-                                        //           .textTheme
-                                        //           .bodyMedium!
-                                        //           .color),
-                                        // ),
-                                        // DropdownButton<Map<String, String>>(
-                                        //   value: locationdart?[0].id,
-                                        //   hint: Text("Select Address"),
-                                        //   items: addressesWithId.map(
-                                        //       (Map<String, String>
-                                        //           addressWithId) {
-                                        //     return DropdownMenuItem<
-                                        //         Map<String, String>>(
-                                        //       value: addressWithId,
-                                        //       child: Text(
-                                        //           "${addressWithId['address']} (ID: ${addressWithId['id']})"), // Show address and ID
-                                        //     );
-                                        //   }).toList(),
-                                        //   onChanged:
-                                        //       (Map<String, String>? newValue) {
-                                        //     setState(() {
-                                        //       selectedAddressWithId = newValue;
-                                        //     });
-                                        //   },
-                                        // ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeSmall),
-                                        SizedBox(
-                                            height: 50,
-                                            child: ListView.builder(
-                                              shrinkWrap: true,
-                                              scrollDirection: Axis.horizontal,
-                                              itemCount: locationController
-                                                  .addressTypeList.length,
-                                              itemBuilder: (context, index) =>
-                                                  Padding(
-                                                padding: const EdgeInsets.only(
-                                                    right: Dimensions
-                                                        .paddingSizeSmall),
-                                                child: InkWell(
-                                                  onTap: () {
-                                                    _otherSelect = index == 2;
-                                                    locationController
-                                                        .setAddressTypeIndex(
-                                                            index);
-                                                  },
-                                                  child: Container(
-                                                    padding: const EdgeInsets
-                                                        .symmetric(
-                                                        horizontal: Dimensions
-                                                            .paddingSizeLarge,
-                                                        vertical: Dimensions
-                                                            .paddingSizeSmall),
-                                                    decoration: BoxDecoration(
-                                                      borderRadius: BorderRadius
-                                                          .circular(Dimensions
-                                                              .radiusDefault),
-                                                      color: locationController
-                                                                  .addressTypeIndex ==
-                                                              index
-                                                          ? Theme.of(context)
-                                                              .primaryColor
-                                                          : Theme.of(context)
-                                                              .cardColor,
-                                                      boxShadow: const [
-                                                        BoxShadow(
-                                                            color:
-                                                                Colors.black12,
-                                                            spreadRadius: 1,
-                                                            blurRadius: 5)
-                                                      ],
-                                                      // border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
-                                                    ),
-                                                    child: Row(
-                                                      children: [
-                                                        SizedBox(
-                                                          height: 24,
-                                                          width: 24,
-                                                          child: Image.asset(
-                                                            index == 0
-                                                                ? Images
-                                                                    .homeIcon
-                                                                : index == 1
-                                                                    ? Images
-                                                                        .workIcon
-                                                                    : Images
-                                                                        .otherIcon,
-                                                            color: locationController
-                                                                        .addressTypeIndex ==
-                                                                    index
-                                                                ? Theme.of(
-                                                                        context)
-                                                                    .cardColor
-                                                                : Theme.of(
-                                                                        context)
-                                                                    .disabledColor,
-                                                          ),
-                                                        ),
-                                                        const SizedBox(
-                                                            width: Dimensions
-                                                                .paddingSizeSmall),
-                                                        Text(
-                                                          index == 0
-                                                              ? 'home'.tr
-                                                              : index == 1
-                                                                  ? 'office'.tr
-                                                                  : 'others'.tr,
-                                                          style: robotoRegular.copyWith(
-                                                              color: locationController
-                                                                          .addressTypeIndex ==
-                                                                      index
-                                                                  ? Theme.of(
-                                                                          context)
-                                                                      .cardColor
-                                                                  : Theme.of(
-                                                                          context)
-                                                                      .disabledColor),
-                                                        )
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                            )),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeSmall),
-                                        _otherSelect
-                                            ? SizedBox(
-                                                height: 90,
-                                                width: 680,
-                                                child: CustomTextField(
-                                                  titleText:
-                                                      '${'level_name'.tr}(${'optional'.tr})',
-                                                  hintText:
-                                                      'write_level_name'.tr,
-                                                  showTitle: true,
-                                                  inputType: TextInputType.text,
-                                                  controller: _levelController,
-                                                  focusNode: _levelNode,
-                                                  nextFocus: _addressNode,
-                                                  capitalization:
-                                                      TextCapitalization.words,
-                                                ),
-                                              )
-                                            : const SizedBox(),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        SizedBox(
-                                          height: 90,
-                                          width: 680,
-                                          child: CustomTextField(
-                                            suffixIcon: Icons.my_location,
-                                            showTitle: true,
-                                            titleText: 'delivery_address'.tr,
-                                            hintText:
-                                                'write_delivery_address'.tr,
-                                            inputType:
-                                                TextInputType.streetAddress,
-                                            controller: ctcontroller,
-                                            focusNode: _addressNode,
-                                            nextFocus: _nameNode,
-                                            onChanged: (text) =>
-                                                locationController
-                                                    .setPlaceMark(text),
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                      width: Dimensions.paddingSizeLarge),
-                                  Expanded(
-                                      child: Container(
-                                    padding: const EdgeInsets.all(
-                                        Dimensions.paddingSizeLarge),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(
-                                          Dimensions.radiusDefault),
-                                      color: Theme.of(context).cardColor,
-                                      boxShadow: const [
-                                        BoxShadow(
-                                            color: Colors.black12,
-                                            blurRadius: 5,
-                                            spreadRadius: 1)
-                                      ],
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        CustomTextField(
-                                          showTitle: true,
-                                          titleText: 'contact_person_name'.tr,
-                                          hintText: 'write_name'.tr,
-                                          showLabelText: false,
-                                          inputType: TextInputType.name,
-                                          controller:
-                                              _contactPersonNameController,
-                                          focusNode: _nameNode,
-                                          nextFocus: _numberNode,
-                                          capitalization:
-                                              TextCapitalization.words,
-                                        ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        CustomTextField(
-                                          showTitle: true,
-                                          titleText: 'contact_person_number'.tr,
-                                          hintText: 'write_number'.tr,
-                                          showLabelText: false,
-                                          controller:
-                                              _contactPersonNumberController,
-                                          focusNode: _numberNode,
-                                          nextFocus: widget.forGuest
-                                              ? _emailFocus
-                                              : _streetNode,
-                                          inputType: TextInputType.phone,
-                                          isPhone: true,
-                                          onCountryChanged:
-                                              (CountryCode countryCode) {
-                                            _countryDialCode =
-                                                countryCode.dialCode;
-                                          },
-                                          countryDialCode: _countryDialCode ??
-                                              Get.find<LocalizationController>()
-                                                  .locale
-                                                  .countryCode,
-                                        ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        widget.forGuest
-                                            ? CustomTextField(
-                                                showTitle: true,
-                                                titleText: 'email'.tr,
-                                                hintText: 'email'.tr,
-                                                showLabelText: false,
-                                                controller: _emailController,
-                                                focusNode: _emailFocus,
-                                                nextFocus: _streetNode,
-                                                inputType:
-                                                    TextInputType.emailAddress,
-                                              )
-                                            : const SizedBox(),
-                                        SizedBox(
-                                            height: widget.forGuest
-                                                ? Dimensions.paddingSizeLarge
-                                                : 0),
-                                        CustomTextField(
-                                          showTitle: true,
-                                          hintText: 'street_number'.tr,
-                                          titleText:
-                                              '${'street_number'.tr} (${'optional'.tr})',
-                                          showLabelText: false,
-                                          inputType:
-                                              TextInputType.streetAddress,
-                                          focusNode: _streetNode,
-                                          nextFocus: _houseNode,
-                                          controller: _streetNumberController,
-                                        ),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        Row(children: [
-                                          Expanded(
-                                            child: CustomTextField(
-                                              showTitle: true,
-                                              hintText: 'house_name'.tr,
-                                              titleText:
-                                                  '${'house'.tr} (${'optional'.tr})',
-                                              showLabelText: false,
-                                              inputType: TextInputType.text,
-                                              focusNode: _houseNode,
-                                              nextFocus: _floorNode,
-                                              controller: _houseController,
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                              width:
-                                                  Dimensions.paddingSizeSmall),
-                                          Expanded(
-                                            child: CustomTextField(
-                                              hintText: 'floor_number'.tr,
-                                              showLabelText: false,
-                                              showTitle: true,
-                                              titleText:
-                                                  "${'floor'.tr} (${'optional'.tr})",
-                                              inputType: TextInputType.text,
-                                              focusNode: _floorNode,
-                                              inputAction: TextInputAction.done,
-                                              controller: _floorController,
-                                            ),
-                                          ),
-                                        ]),
-                                        const SizedBox(
-                                            height:
-                                                Dimensions.paddingSizeLarge),
-                                        button(locationController),
-                                      ],
-                                    ),
-                                  )),
-                                ],
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
+            return show == true
+                ? const Center(
+                    child: CircularProgressIndicator(),
                   )
                 : Column(children: [
                     Expanded(
@@ -916,265 +364,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                               child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Container(
-                                    //   height: 140,
-                                    //   width: MediaQuery.of(context).size.width,
-                                    //   decoration: BoxDecoration(
-                                    //     borderRadius: BorderRadius.circular(
-                                    //         Dimensions.radiusSmall),
-                                    //     border: Border.all(
-                                    //         width: 2,
-                                    //         color:
-                                    //             Theme.of(context).primaryColor),
-                                    //   ),
-                                    //   child: ClipRRect(
-                                    //     borderRadius: BorderRadius.circular(
-                                    //         Dimensions.radiusSmall),
-                                    //     child: Stack(
-                                    //         clipBehavior: Clip.none,
-                                    //         children: [
-                                    //           GoogleMap(
-                                    //             initialCameraPosition:
-                                    //                 CameraPosition(
-                                    //                     target:
-                                    //                         _initialPosition,
-                                    //                     zoom: 16),
-                                    //             minMaxZoomPreference:
-                                    //                 const MinMaxZoomPreference(
-                                    //                     0, 16),
-                                    //             onTap: (latLng) {
-                                    //               if (ResponsiveHelper
-                                    //                   .isDesktop(Get.context)) {
-                                    //                 showGeneralDialog(
-                                    //                     context: context,
-                                    //                     pageBuilder:
-                                    //                         (_, __, ___) {
-                                    //                       return SizedBox(
-                                    //                           height: 300,
-                                    //                           width: 300,
-                                    //                           child: PickMapScreen(
-                                    //                               fromSignUp:
-                                    //                                   false,
-                                    //                               canRoute:
-                                    //                                   false,
-                                    //                               fromAddAddress:
-                                    //                                   true,
-                                    //                               route: null,
-                                    //                               googleMapController:
-                                    //                                   locationController
-                                    //                                       .mapController));
-                                    //                     });
-                                    //                 // Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
-                                    //               } else {
-                                    //                 Get.toNamed(
-                                    //                   RouteHelper
-                                    //                       .getPickMapRoute(
-                                    //                           'add-address',
-                                    //                           false),
-                                    //                   arguments: PickMapScreen(
-                                    //                     fromAddAddress: true,
-                                    //                     fromSignUp: false,
-                                    //                     googleMapController:
-                                    //                         locationController
-                                    //                             .mapController,
-                                    //                     route: null,
-                                    //                     canRoute: false,
-                                    //                   ),
-                                    //                 );
-                                    //               }
-                                    //             },
-                                    //             zoomControlsEnabled: false,
-                                    //             compassEnabled: false,
-                                    //             indoorViewEnabled: true,
-                                    //             mapToolbarEnabled: false,
-                                    //             onCameraIdle: () {
-                                    //               locationController
-                                    //                   .updatePosition(
-                                    //                       _cameraPosition,
-                                    //                       true);
-                                    //             },
-                                    //             onCameraMove: ((position) {
-                                    //               _cameraPosition = position;
-                                    //             }),
-                                    //             onMapCreated:
-                                    //                 (GoogleMapController
-                                    //                     controller) {
-                                    //               locationController
-                                    //                   .setMapController(
-                                    //                       controller);
-                                    //               if (widget.address == null) {
-                                    //                 locationController
-                                    //                     .getCurrentLocation(
-                                    //                         true,
-                                    //                         mapController:
-                                    //                             controller);
-                                    //               }
-                                    //             },
-                                    //             style: Get.isDarkMode
-                                    //                 ? Get.find<
-                                    //                         ThemeController>()
-                                    //                     .darkMap
-                                    //                 : Get.find<
-                                    //                         ThemeController>()
-                                    //                     .lightMap,
-                                    //             gestureRecognizers: <Factory<
-                                    //                 OneSequenceGestureRecognizer>>{
-                                    //               Factory<OneSequenceGestureRecognizer>(
-                                    //                   () =>
-                                    //                       EagerGestureRecognizer()),
-                                    //               Factory<PanGestureRecognizer>(
-                                    //                   () =>
-                                    //                       PanGestureRecognizer()),
-                                    //               Factory<ScaleGestureRecognizer>(
-                                    //                   () =>
-                                    //                       ScaleGestureRecognizer()),
-                                    //               Factory<TapGestureRecognizer>(
-                                    //                   () =>
-                                    //                       TapGestureRecognizer()),
-                                    //               Factory<VerticalDragGestureRecognizer>(
-                                    //                   () =>
-                                    //                       VerticalDragGestureRecognizer()),
-                                    //             },
-                                    //           ),
-                                    //           locationController.loading
-                                    //               ? const Center(
-                                    //                   child:
-                                    //                       CircularProgressIndicator())
-                                    //               : const SizedBox(),
-                                    //           Center(
-                                    //               child: !locationController
-                                    //                       .loading
-                                    //                   ? Image.asset(
-                                    //                       Images.pickMarker,
-                                    //                       height: 50,
-                                    //                       width: 50)
-                                    //                   : const CircularProgressIndicator()),
-                                    //           Positioned(
-                                    //             bottom: 10,
-                                    //             right: 0,
-                                    //             child: InkWell(
-                                    //               onTap: () =>
-                                    //                   _checkPermission(() {
-                                    //                 locationController
-                                    //                     .getCurrentLocation(
-                                    //                         true,
-                                    //                         mapController:
-                                    //                             locationController
-                                    //                                 .mapController);
-                                    //               }),
-                                    //               child: Container(
-                                    //                 width: 30,
-                                    //                 height: 30,
-                                    //                 margin: const EdgeInsets
-                                    //                     .only(
-                                    //                     right: Dimensions
-                                    //                         .paddingSizeLarge),
-                                    //                 decoration: BoxDecoration(
-                                    //                     borderRadius: BorderRadius
-                                    //                         .circular(Dimensions
-                                    //                             .radiusSmall),
-                                    //                     color: Colors.white),
-                                    //                 child: Icon(
-                                    //                     Icons.my_location,
-                                    //                     color: Theme.of(context)
-                                    //                         .primaryColor,
-                                    //                     size: 20),
-                                    //               ),
-                                    //             ),
-                                    //           ),
-                                    //           Positioned(
-                                    //             top: 10,
-                                    //             right: 0,
-                                    //             child: InkWell(
-                                    //               onTap: () {
-                                    //                 if (ResponsiveHelper
-                                    //                     .isDesktop(
-                                    //                         Get.context)) {
-                                    //                   showGeneralDialog(
-                                    //                       context: context,
-                                    //                       pageBuilder:
-                                    //                           (_, __, ___) {
-                                    //                         return SizedBox(
-                                    //                             height: 300,
-                                    //                             width: 300,
-                                    //                             child: PickMapScreen(
-                                    //                                 fromSignUp:
-                                    //                                     false,
-                                    //                                 canRoute:
-                                    //                                     false,
-                                    //                                 fromAddAddress:
-                                    //                                     true,
-                                    //                                 route: null,
-                                    //                                 googleMapController:
-                                    //                                     locationController
-                                    //                                         .mapController));
-                                    //                       });
-                                    //                 } else {
-                                    //                   Get.toNamed(
-                                    //                     RouteHelper
-                                    //                         .getPickMapRoute(
-                                    //                             'add-address',
-                                    //                             false),
-                                    //                     arguments:
-                                    //                         PickMapScreen(
-                                    //                       fromAddAddress: true,
-                                    //                       fromSignUp: false,
-                                    //                       googleMapController:
-                                    //                           locationController
-                                    //                               .mapController,
-                                    //                       route: null,
-                                    //                       canRoute: false,
-                                    //                     ),
-                                    //                   );
-                                    //                 }
-                                    //               },
-                                    //               child: Container(
-                                    //                 width: 30,
-                                    //                 height: 30,
-                                    //                 margin: const EdgeInsets
-                                    //                     .only(
-                                    //                     right: Dimensions
-                                    //                         .paddingSizeLarge),
-                                    //                 decoration: BoxDecoration(
-                                    //                     borderRadius: BorderRadius
-                                    //                         .circular(Dimensions
-                                    //                             .radiusSmall),
-                                    //                     color: Colors.white),
-                                    //                 child: Icon(
-                                    //                     Icons.fullscreen,
-                                    //                     color: Theme.of(context)
-                                    //                         .primaryColor,
-                                    //                     size: 20),
-                                    //               ),
-                                    //             ),
-                                    //           ),
-                                    //         ]),
-                                    //   ),
-                                    // ),
-
                                     const SizedBox(
                                         height: Dimensions.paddingSizeSmall),
 
-                                    // Center(
-                                    //     child: Text(
-                                    //   'add_the_location_correctly'.tr,
-                                    //   style: robotoRegular.copyWith(
-                                    //       color:
-                                    //           Theme.of(context).disabledColor,
-                                    //       fontSize:
-                                    //           Dimensions.fontSizeExtraSmall),
-                                    // )),
-                                    // const SizedBox(
-                                    //     height: Dimensions.paddingSizeLarge),
-                                    // Text(
-                                    //   'label_as'.tr,
-                                    //   style: robotoRegular.copyWith(
-                                    //       fontSize: Dimensions.fontSizeSmall,
-                                    //       color: Theme.of(context)
-                                    //           .textTheme
-                                    //           .bodyMedium!
-                                    //           .color),
-                                    // ),
                                     const SizedBox(
                                         height: Dimensions.paddingSizeSmall),
                                     SizedBox(
@@ -1270,11 +462,52 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         : const SizedBox(),
 
                                     const SizedBox(
+                                        height: Dimensions.paddingSizeLarge),
+                                    widget.address != null
+                                        ? Container(
+                                            decoration: BoxDecoration(
+                                                color: Colors.green.shade300,
+                                                borderRadius:
+                                                    BorderRadius.circular(10)),
+                                            child: Padding(
+                                              padding:
+                                                  const EdgeInsets.all(8.0),
+                                              child: Column(
+                                                children: [
+                                                  Align(
+                                                    alignment:
+                                                        Alignment.topLeft,
+                                                    child: Text(
+                                                      "Current Address",
+                                                      style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight:
+                                                              FontWeight.w700),
+                                                    ),
+                                                  ),
+                                                  Align(
+                                                    alignment:
+                                                        Alignment.topLeft,
+                                                    child: Text(
+                                                      "${widget.address?.address ?? ""}",
+                                                      style: TextStyle(
+                                                          color: Colors.black,
+                                                          fontWeight: FontWeight
+                                                              .normal),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
+                                          )
+                                        : SizedBox(),
+
+                                    const SizedBox(
                                         height:
-                                            Dimensions.paddingSizeExtremeLarge),
+                                            Dimensions.paddingSizeExtraLarge),
                                     Container(
                                       width: double.infinity,
-                                      padding: EdgeInsets.symmetric(
+                                      padding: const EdgeInsets.symmetric(
                                           horizontal:
                                               8.0), // Padding around text
                                       decoration: BoxDecoration(
@@ -1293,38 +526,114 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                             DropdownButton<Map<String, String>>(
                                           value: selectedAddressWithId,
                                           hint: Text(
-                                            "Select Address",
-                                            style:
-                                                TextStyle(color: Colors.black),
+                                            widget.address == null
+                                                ? "Select Location"
+                                                : "Edit Location",
+                                            style: const TextStyle(
+                                                color: Colors.black),
                                           ),
                                           items: addressesWithId.map(
                                               (Map<String, String>
                                                   addressWithId) {
+                                            bool isSelected =
+                                                selectedAddressWithId ==
+                                                    addressWithId;
+
                                             return DropdownMenuItem<
                                                 Map<String, String>>(
                                               value: addressWithId,
-                                              child: Text(
-                                                  "${addressWithId['address']}"), // Show address and ID
+                                              child: Container(
+                                                margin: const EdgeInsets
+                                                    .symmetric(
+                                                    vertical:
+                                                        10.0), // <-- margin between items
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.start,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Container(
+                                                      height: 15,
+                                                      width: 15,
+                                                      decoration: BoxDecoration(
+                                                        border: Border.all(
+                                                          width: 1.5,
+                                                          color: Colors
+                                                              .black, // Always black outer border
+                                                        ),
+                                                        shape: BoxShape.circle,
+                                                      ),
+                                                      child: isSelected
+                                                          ? Padding(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(
+                                                                      3.0), // margin inside border
+                                                              child: Container(
+                                                                decoration:
+                                                                    const BoxDecoration(
+                                                                  color: Colors
+                                                                      .green, // inner red circle
+                                                                  shape: BoxShape
+                                                                      .circle,
+                                                                ),
+                                                              ),
+                                                            )
+                                                          : null,
+                                                    ),
+                                                    const SizedBox(width: 10),
+                                                    Expanded(
+                                                      child: Text(
+                                                          "${addressWithId['address']}."),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
                                             );
                                           }).toList(),
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                               color: Colors
                                                   .black), // Text color inside the dropdown
-                                          icon: Icon(Icons.arrow_drop_down,
+                                          icon: const Icon(
+                                              Icons.arrow_drop_down,
                                               color: Colors
                                                   .black), // Arrow icon color
                                           isExpanded: true,
                                           underline:
                                               Container(), // No underline under the dropdown
+                                          itemHeight: null,
+
+                                          selectedItemBuilder:
+                                              (BuildContext context) {
+                                            return addressesWithId.map(
+                                                (Map<String, String>
+                                                    addressWithId) {
+                                              return Align(
+                                                alignment: Alignment.centerLeft,
+                                                child: Text(
+                                                  "${addressWithId['address']}.", // Only text when collapsed
+                                                  style: const TextStyle(
+                                                      color: Colors.black),
+                                                ),
+                                              );
+                                            }).toList();
+                                          },
 
                                           onChanged:
                                               (Map<String, String>? newValue) {
                                             setState(() {
                                               selectedAddressWithId = newValue;
                                               addressid = newValue?['id'] ?? '';
+                                              pincodecontroller.text =
+                                                  newValue?['pincode'] ?? '';
                                               ctcontroller.text =
                                                   newValue?['address'] ?? '';
-                                              log("The adress ${ctcontroller.text.toString()}   ${addressid}"); // Set selected address to the TextField
+                                              latitude =
+                                                  newValue?['latitude']; // 🆕
+                                              longitude =
+                                                  newValue?['longitude'];
+                                              log("The address ${ctcontroller.text.toString()} --- ${newValue?['latitude'] ?? ''} -- $longitude  $addressid"); // Set selected address to the TextField
                                             });
                                           },
                                         ),
@@ -1332,20 +641,88 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     ),
 
                                     const SizedBox(
-                                        height:
-                                            Dimensions.paddingSizeExtremeLarge),
-
+                                        height: Dimensions.paddingSizeLarge),
+                                    SizedBox(
+                                        height: widget.forGuest
+                                            ? Dimensions.paddingSizeExtremeLarge
+                                            : 0),
                                     CustomTextField(
-                                      labelText: 'delivery_address'.tr,
-                                      titleText: 'write_delivery_address'.tr,
-                                      // inputType: TextInputType.streetAddress,
-                                      controller: ctcontroller,
-                                      // focusNode: _addressNode,
-                                      isEnabled: false,
-                                      // nextFocus: _nameNode,
-                                      // onChanged: (text) =>
-                                      // locationController.setPlaceMark(text),
+                                      labelText: '${'house/Flat'}',
+                                      titleText: 'write_house_number'.tr,
+                                      inputType: TextInputType.text,
+                                      focusNode: _houseNode,
+                                      nextFocus: _floorNode,
+                                      controller: _houseController,
                                     ),
+
+                                    const SizedBox(
+                                        height: Dimensions.paddingSizeLarge),
+                                    Row(children: [
+                                      Expanded(
+                                          child: CustomTextField(
+                                        labelText: '${'street_number'.tr}',
+                                        titleText: 'write_street_number'.tr,
+                                        inputType: TextInputType.streetAddress,
+                                        focusNode: _streetNode,
+                                        nextFocus: _houseNode,
+                                        controller: _streetNumberController,
+                                      )),
+                                      const SizedBox(
+                                          width: Dimensions
+                                              .paddingSizeExtremeLarge),
+                                      Expanded(
+                                        child: CustomTextField(
+                                          labelText: "${'floor'.tr}",
+                                          titleText: 'write_floor_number'.tr,
+                                          inputType: TextInputType.text,
+                                          focusNode: _floorNode,
+                                          inputAction: TextInputAction.done,
+                                          controller: _floorController,
+                                        ),
+                                      ),
+                                    ]),
+                                    const SizedBox(
+                                        height: Dimensions.paddingSizeLarge),
+                                    TextFormField(
+                                      enabled: false,
+
+                                      // inputType: TextInputType.streetAddress,
+                                      controller: pincodecontroller,
+                                      // focusNode: _addressNode,
+                                      // showBorder: false,
+                                      decoration: InputDecoration(
+                                        labelText: 'Pincode',
+                                        // hintText: 'e.g. Rahul',
+                                        // prefixIcon: Icon(Icons.person),
+                                        border: OutlineInputBorder(
+                                          borderRadius: BorderRadius.circular(
+                                              12.0), // Border radius added
+                                        ),
+                                        enabledBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                          borderSide: BorderSide(
+                                              color: Colors
+                                                  .blue), // Enabled border styling
+                                        ),
+                                        focusedBorder: OutlineInputBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(12.0),
+                                          borderSide: BorderSide(
+                                              color: Colors.green,
+                                              width: 2.0), // Focused border
+                                        ),
+                                      ),
+                                    ),
+                                    // CustomTextField(
+                                    //   labelText: 'Pincode',
+                                    //   titleText: 'Pincode',
+                                    //   // inputType: TextInputType.streetAddress,
+                                    //   controller: pincodecontroller,
+                                    //   // focusNode: _addressNode,
+                                    //   // showBorder: false,
+                                    //   isEnabled: false,
+                                    // ),
                                     const SizedBox(
                                         height:
                                             Dimensions.paddingSizeExtremeLarge),
@@ -1397,49 +774,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                             prefixIcon: Icons.mail,
                                           )
                                         : const SizedBox(),
-                                    SizedBox(
-                                        height: widget.forGuest
-                                            ? Dimensions.paddingSizeExtremeLarge
-                                            : 0),
-                                    CustomTextField(
-                                      labelText:
-                                          '${'street_number'.tr} (${'optional'.tr})',
-                                      titleText: 'write_street_number'.tr,
-                                      inputType: TextInputType.streetAddress,
-                                      focusNode: _streetNode,
-                                      nextFocus: _houseNode,
-                                      controller: _streetNumberController,
-                                    ),
-                                    const SizedBox(
-                                        height:
-                                            Dimensions.paddingSizeExtremeLarge),
-                                    Row(children: [
-                                      Expanded(
-                                        child: CustomTextField(
-                                          labelText:
-                                              '${'house/Flat'} (${'optional'.tr})',
-                                          titleText: 'write_house_number'.tr,
-                                          inputType: TextInputType.text,
-                                          focusNode: _houseNode,
-                                          nextFocus: _floorNode,
-                                          controller: _houseController,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                          width: Dimensions
-                                              .paddingSizeExtremeLarge),
-                                      Expanded(
-                                        child: CustomTextField(
-                                          labelText:
-                                              "${'floor'.tr} (${'optional'.tr})",
-                                          titleText: 'write_floor_number'.tr,
-                                          inputType: TextInputType.text,
-                                          focusNode: _floorNode,
-                                          inputAction: TextInputAction.done,
-                                          controller: _floorController,
-                                        ),
-                                      ),
-                                    ]),
+
                                     const SizedBox(
                                         height: Dimensions.paddingSizeLarge),
                                   ]))),
@@ -1473,7 +808,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       child: CustomButton(
         radius: Dimensions.radiusSmall,
         isBold: false,
-        isLoading: locationController.isLoading,
+        isLoading: savees,
         buttonText: widget.forGuest
             ? 'done'.tr
             : widget.address == null
@@ -1512,6 +847,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   AddressModel? _prepareAddressModel(LocationController locationController,
       bool isValid, String numberWithCountryCode) {
+    setState(() {
+      savees = true;
+    });
     String? addressType =
         locationController.addressTypeList[locationController.addressTypeIndex];
     if (locationController.addressTypeIndex == 2) {
@@ -1520,20 +858,47 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           : locationController
               .addressTypeList[locationController.addressTypeIndex];
     }
+
     if (ctcontroller.text.isEmpty) {
+      setState(() {
+        savees = false;
+      });
       showCustomSnackBar('please_enter_the_delivery_address'.tr);
     } else if (_contactPersonNameController.text.isEmpty) {
+      setState(() {
+        savees = false;
+      });
       showCustomSnackBar('please_enter_the_contact_person_name'.tr);
     } else if (_contactPersonNumberController.text.isEmpty) {
+      setState(() {
+        savees = false;
+      });
       showCustomSnackBar('please_enter_the_phone_number'.tr);
     } else if (!isValid) {
+      setState(() {
+        savees = false;
+      });
       showCustomSnackBar('invalid_phone_number'.tr);
     } else if (widget.forGuest && _emailController.text.isEmpty) {
       showCustomSnackBar('please_enter_contact_person_email'.tr);
+      setState(() {
+        savees = false;
+      });
+    } else if (_streetNumberController.text.isEmpty) {
+      showCustomSnackBar('please enter the street number');
+      setState(() {
+        savees = false;
+      });
+    } else if (_houseController.text.isEmpty) {
+      showCustomSnackBar('please enter the house/flat number');
+      setState(() {
+        savees = false;
+      });
     } else {
       AddressModel addressModel = AddressModel(
         id: int.parse(addressid),
         addressType: addressType,
+        pincode: pincodecontroller.text.toString(),
         contactPersonName: _contactPersonNameController.text,
         contactPersonNumber:
             _countryDialCode! + _contactPersonNumberController.text,
@@ -1550,6 +915,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     return null;
   }
 
+  var savees = false;
+
   void _addAddress(AddressModel addressModel) {
     Get.find<AddressController>()
         .addAddress(addressModel, widget.fromCheckout, widget.zoneId)
@@ -1558,6 +925,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         widget.fromNavBar
             ? Get.back()
             : Get.offNamed(RouteHelper.getAddressRoute());
+
+        setState(() {
+          savees = false;
+        });
+
         showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
       } else if (response.isSuccess && widget.fromCheckout) {
         AddressModel? addressModel;

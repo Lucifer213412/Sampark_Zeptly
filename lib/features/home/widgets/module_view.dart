@@ -29,8 +29,8 @@ class ModuleView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       GetBuilder<BannerController>(builder: (bannerController) {
-        return Container();
-        // return const BannerView(isFeatured: true);
+        // return Container();
+        return const BannerView(isFeatured: true);
       }),
       splashController.moduleList != null
           ? splashController.moduleList!.isNotEmpty
@@ -50,7 +50,11 @@ class ModuleView extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius:
                             BorderRadius.circular(Dimensions.radiusDefault),
-                        color: Theme.of(context).cardColor,
+                        color:
+                            // index == 0
+                            // ?
+                            Theme.of(context).cardColor,
+                        // : Colors.grey.shade300,
                         border: Border.all(
                             color: Theme.of(context).primaryColor, width: 0.15),
                         boxShadow: [
@@ -63,7 +67,11 @@ class ModuleView extends StatelessWidget {
                         ],
                       ),
                       child: CustomInkWell(
-                        onTap: () => splashController.switchModule(index, true),
+                        onTap: () {
+                          // if (index == 0) {
+                          splashController.switchModule(index, true);
+                          // }
+                        },
                         radius: Dimensions.radiusDefault,
                         child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -125,18 +133,18 @@ class ModuleView extends StatelessWidget {
         }
         return (!AuthHelper.isLoggedIn() ||
                 locationController.addressList != null)
-            ? addressList.isNotEmpty
+            ? addressList.length > 1
                 ? Column(
                     children: [
                       const SizedBox(height: Dimensions.paddingSizeLarge),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
+                      const Padding(
+                        padding: EdgeInsets.symmetric(
                             horizontal: Dimensions.paddingSizeSmall),
                         child: TitleWidget(title: 'Last Delivery'),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       SizedBox(
-                        height: 80,
+                        height: 100,
                         child: ListView.builder(
                           physics: const BouncingScrollPhysics(),
                           itemCount: addressList.length,
@@ -146,33 +154,37 @@ class ModuleView extends StatelessWidget {
                               right: Dimensions.paddingSizeSmall,
                               top: Dimensions.paddingSizeExtraSmall),
                           itemBuilder: (context, index) {
-                            return Container(
-                              width: 300,
-                              padding: const EdgeInsets.only(
-                                  right: Dimensions.paddingSizeSmall),
-                              child: AddressWidget(
-                                address: addressList[index],
-                                fromAddress: false,
-                                onTap: () {
-                                  log("ahiri 108-----------");
-                                  if (AddressHelper
-                                              .getUserAddressFromSharedPref()!
-                                          .id !=
-                                      addressList[index]!.id) {
-                                    Get.dialog(const CustomLoaderWidget(),
-                                        barrierDismissible: false);
-                                    Get.find<LocationController>()
-                                        .saveAddressAndNavigate(
-                                      addressList[index],
-                                      false,
-                                      null,
-                                      false,
-                                      ResponsiveHelper.isDesktop(context),
-                                    );
-                                  }
-                                },
-                              ),
-                            );
+                            log("The address is the  ${addressList.length} ${addressList[0]?.contactPersonName}");
+                            return addressList[index]?.house == null ||
+                                    addressList[index]?.streetNumber == null
+                                ? const SizedBox()
+                                : Container(
+                                    width: 330,
+                                    padding: const EdgeInsets.only(
+                                        right: Dimensions.paddingSizeSmall),
+                                    child: AddressWidget(
+                                      address: addressList[index],
+                                      fromAddress: false,
+                                      // onTap: () {
+                                      // log("ahiri 108-----------");
+                                      // if (AddressHelper
+                                      //             .getUserAddressFromSharedPref()!
+                                      //         .id !=
+                                      //     addressList[index]!.id) {
+                                      //   Get.dialog(const CustomLoaderWidget(),
+                                      //       barrierDismissible: false);
+                                      //   Get.find<LocationController>()
+                                      //       .saveAddressAndNavigate(
+                                      //     addressList[index],
+                                      //     false,
+                                      //     null,
+                                      //     false,
+                                      //     ResponsiveHelper.isDesktop(context),
+                                      //   );
+                                      // }
+                                      // },
+                                    ),
+                                  );
                           },
                         ),
                       ),
@@ -184,7 +196,6 @@ class ModuleView extends StatelessWidget {
                     locationController.addressList == null);
       }),
       const PopularStoreView(isPopular: false, isFeatured: true),
-      // const SizedBox(height: 120),
     ]);
   }
 }

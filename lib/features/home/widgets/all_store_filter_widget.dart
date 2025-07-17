@@ -20,7 +20,8 @@ class AllStoreFilterWidget extends StatelessWidget {
         child: Container(
           width: Dimensions.webMaxWidth,
           transform: Matrix4.translationValues(0, -2, 0),
-          color: Theme.of(context).colorScheme.surface,
+          // color: Theme.of(context).colorScheme.surface,
+          color: Colors.grey.shade100,
           padding: const EdgeInsets.only(
               left: Dimensions.paddingSizeDefault,
               top: Dimensions.paddingSizeSmall),
@@ -30,6 +31,9 @@ class AllStoreFilterWidget extends StatelessWidget {
                     child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          SizedBox(
+                            height: 20,
+                          ),
                           Text(
                             Get.find<SplashController>()
                                     .configModel!

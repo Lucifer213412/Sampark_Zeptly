@@ -25,7 +25,7 @@ class ApiClient extends GetxService {
   ApiClient({required this.appBaseUrl, required this.sharedPreferences}) {
     token = sharedPreferences.getString(AppConstants.token);
     if (kDebugMode) {
-      print('Token: $token');
+      log('Token: $token');
     }
     AddressModel? addressModel;
     try {
@@ -47,8 +47,8 @@ class ApiClient extends GetxService {
         addressModel?.areaIds,
         sharedPreferences.getString(AppConstants.languageCode),
         moduleID,
-        addressModel?.latitude,
-        addressModel?.longitude);
+        addressModel?.latitude.toString(),
+        addressModel?.longitude.toString());
   }
 
   Map<String, String> updateHeader(
@@ -66,19 +66,27 @@ class ApiClient extends GetxService {
         sharedPreferences.getString(AppConstants.cacheModuleId) != null) {
       header.addAll({
         AppConstants.moduleId:
-            '${moduleID ?? ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.cacheModuleId)!)).id}'
+            '${moduleID ?? ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.cacheModuleId) ?? '1')).id}'
       });
     }
+    if (moduleID == null) {
+      header.addAll({AppConstants.moduleId: '1'});
+    }
+    // log("the newly HEaders ${latitude} ${jsonEncode(latitude??"")}");
     header.addAll({
       'Content-Type': 'application/json; charset=UTF-8',
-      AppConstants.zoneId: zoneIDs != null ? jsonEncode(zoneIDs) : '',
+      AppConstants.zoneId: zoneIDs != null ? jsonEncode(zoneIDs) : '[1]',
 
       ///this will add in ride module
       // AppConstants.operationAreaId: operationIds != null ? jsonEncode(operationIds) : '',
       AppConstants.localizationKey:
           languageCode ?? AppConstants.languages[0].languageCode!,
-      AppConstants.latitude: latitude != null ? jsonEncode(latitude) : '',
-      AppConstants.longitude: longitude != null ? jsonEncode(longitude) : '',
+      AppConstants.latitude: latitude != null
+          ?
+          // " 28.433241"
+          latitude.toString()
+          : '',
+      AppConstants.longitude: longitude != null ? longitude.toString() : '',
       'Authorization': 'Bearer $token'
     });
     if (setHeader) {
@@ -95,7 +103,7 @@ class ApiClient extends GetxService {
       bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
+        log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
       }
       http.Response response = await http
           .get(
@@ -106,7 +114,7 @@ class ApiClient extends GetxService {
       return handleResponse(response, uri, handleError);
     } catch (e) {
       if (kDebugMode) {
-        print('------------${e.toString()}');
+        log('------------${e.toString()}');
       }
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
@@ -118,8 +126,9 @@ class ApiClient extends GetxService {
       bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
-        print('====> API Body: $body');
+        log("the headers ====> API Call: ${headers}  ${_mainHeaders}");
+        log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
+        log('====> API Body: $body');
       }
       http.Response response = await http
           .post(
@@ -139,8 +148,8 @@ class ApiClient extends GetxService {
       {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
-        print('====> API Body: $body with ${multipartBody.length} picture');
+        log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
+        log('====> API Body: $body with ${multipartBody.length} picture');
       }
       http.MultipartRequest request =
           http.MultipartRequest('POST', Uri.parse(appBaseUrl + uri));
@@ -169,8 +178,8 @@ class ApiClient extends GetxService {
       {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
-        print('====> API Body: $body');
+        log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
+        log('====> API Body: $body');
       }
       http.Response response = await http
           .put(
@@ -189,7 +198,7 @@ class ApiClient extends GetxService {
       {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        print('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
+        log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
       }
       http.Response response = await http
           .delete(
@@ -239,7 +248,7 @@ class ApiClient extends GetxService {
       response0 = Response(statusCode: 0, statusText: noInternetMessage);
     }
     if (kDebugMode) {
-      print('====> API Response: [${response0.statusCode}] $uri');
+      log('====> API Response: [${response0.statusCode}] $uri');
       log("the api ${uri} ${response.request!.headers} response is the ${response.body} ");
       if (!ResponsiveHelper.isWeb() || response.statusCode != 500) {
         log('${response0.body}');

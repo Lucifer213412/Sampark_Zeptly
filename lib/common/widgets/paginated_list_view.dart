@@ -10,12 +10,15 @@ class PaginatedListView extends StatefulWidget {
   final int? totalSize;
   final int? offset;
   final Widget itemView;
+  final String? comefrom;
+
   final bool enabledPagination;
   final bool reverse;
   const PaginatedListView({
     super.key,
     required this.scrollController,
     required this.onPaginate,
+    this.comefrom,
     required this.totalSize,
     required this.offset,
     required this.itemView,
@@ -96,7 +99,11 @@ class _PaginatedListViewState extends State<PaginatedListView> {
                   ? const EdgeInsets.all(Dimensions.paddingSizeSmall)
                   : EdgeInsets.zero,
               child: _isLoading
-                  ? const CircularProgressIndicator()
+                  ? Padding(
+                      padding: EdgeInsets.only(
+                          bottom: widget.comefrom == 'showover' ? 40.0 : 20),
+                      child: const CircularProgressIndicator(),
+                    )
                   : (ResponsiveHelper.isDesktop(context) &&
                           widget.totalSize != null)
                       ? InkWell(

@@ -47,17 +47,25 @@ class BannerView extends StatelessWidget {
                         Expanded(
                           child: CarouselSlider.builder(
                             options: CarouselOptions(
-                              autoPlay: true,
+                              // autoPlay: true,
+                              autoPlay: bannerList.length > 1,
+
                               enlargeCenterPage: true,
                               disableCenter: true,
-                              viewportFraction: 0.6,
+                              // viewportFraction: 0.6,
+                              viewportFraction:
+                                  bannerList.length > 1 ? 0.6 : 0.95,
                               autoPlayInterval: const Duration(seconds: 7),
                               onPageChanged: (index, reason) {
                                 bannerController.setCurrentIndex(index, true);
                               },
+                              scrollPhysics: bannerList.length == 1
+                                  ? const NeverScrollableScrollPhysics()
+                                  : null,
                             ),
                             itemCount:
                                 bannerList.isEmpty ? 1 : bannerList.length,
+
                             itemBuilder: (context, index, _) {
                               return InkWell(
                                 onTap: () async {
@@ -135,9 +143,10 @@ class BannerView extends StatelessWidget {
                             },
                           ),
                         ),
-                        const SizedBox(
+
+                        bannerList.length == 1?SizedBox():const SizedBox(
                             height: Dimensions.paddingSizeExtraSmall),
-                        Row(
+                        bannerList.length == 1?SizedBox():  Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children:
                               bannerController.bannerImageList!.map((bnr) {
@@ -175,7 +184,9 @@ class BannerView extends StatelessWidget {
                             );
                           }).toList(),
                         ),
+
                       ],
+
                     )
                   : Shimmer(
                       duration: const Duration(seconds: 2),

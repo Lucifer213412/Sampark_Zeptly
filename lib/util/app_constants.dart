@@ -12,20 +12,39 @@ class AppConstants {
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
   static const int balanceInputLen = 10;
-  static const String webHostedUrl =
-      'https://Zapitly:Store at Door-web.6amtech.com';
+
   static const bool useReactWebsite = false;
 
+  //qa urls
+  static const String webHostedUrl = 'https://demo.aidigitalmart.com/grocery';
   static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
-  // static const String baseUrl = 'https://Zapitly:Store at Door-admin.6amtech.com';
 
+  // static const String webHostedUrl =
+  //     'https://demo.aidigitalmart.com/grocery-multi';
+  // static const String baseUrl = 'https://demo.aidigitalmart.com/grocery-multi';
+  //production urls
+
+  // static const String webHostedUrl = 'https://demo.aidigitalmart.com/grocery';
+  // static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
   static const String categoryUri = '/api/v1/categories';
+  static const String checkadress = '/api/v1/customer/order/select-address';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
+  static const String subscriptions = '/api/v1/customer/subscriptions';
+  static const String subscriptioncart = '/api/v1/customer/subscriptions/cart';
+  static const String subscriptionupdatetstatus =
+      '/api/v1/customer/subscriptions/update-status';
+  static const String subscriptioneditquantity =
+      '/api/v1/customer/subscriptions/cart';
+  static const String deleteitemtommorrow =
+      '/api/v1/customer/subscriptions/cart';
+  static const String requesthistorylist =
+      '/api/v1/customer/request-history-list';
   static const String storeOrderListUri = '/api/v1/customer/store-order-list';
   static const String storeOrderListByAttachmentUri =
       '/api/v1/customer/store-order-list-by-attachment';
   static const String popularItemUri = '/api/v1/items/popular';
+
   static const String reviewedItemUri = '/api/v1/items/most-reviewed';
   static const String otplogin = 'api/v1/auth/send-otp-login';
   static const String searchItemUri = '/api/v1/items/details/';
@@ -177,6 +196,7 @@ class AppConstants {
   static const String advertisementListUri = '/api/v1/advertisement/list';
   static const String searchSuggestionsUri =
       '/api/v1/items/item-or-store-search';
+  static const String storesearchapi = '/api/v1/items/store-item-search';
   static const String searchPopularCategoriesUri = '/api/v1/categories/popular';
   static const String firebaseAuthVerify = '/api/v1/auth/firebase-verify-token';
   static const String personalInformationUri = '/api/v1/auth/update-info';
@@ -304,21 +324,21 @@ class AppConstants {
         languageName: 'English',
         countryCode: 'US',
         languageCode: 'en'),
-    LanguageModel(
-        imageUrl: Images.arabic,
-        languageName: 'عربى',
-        countryCode: 'SA',
-        languageCode: 'ar'),
-    LanguageModel(
-        imageUrl: Images.spanish,
-        languageName: 'Spanish',
-        countryCode: 'ES',
-        languageCode: 'es'),
-    LanguageModel(
-        imageUrl: Images.bengali,
-        languageName: 'Bengali',
-        countryCode: 'BN',
-        languageCode: 'bn'),
+    // LanguageModel(
+    //     imageUrl: Images.arabic,
+    //     languageName: 'عربى',
+    //     countryCode: 'SA',
+    //     languageCode: 'ar'),
+    // LanguageModel(
+    //     imageUrl: Images.spanish,
+    //     languageName: 'Spanish',
+    //     countryCode: 'ES',
+    //     languageCode: 'es'),
+    // LanguageModel(
+    //     imageUrl: Images.bengali,
+    //     languageName: 'Bengali',
+    //     countryCode: 'BN',
+    //     languageCode: 'bn'),
   ];
 
   static List<String> joinDropdown = [

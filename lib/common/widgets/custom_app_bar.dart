@@ -1,3 +1,4 @@
+import 'package:zapitly_store_at_door/features/home/screens/user_subscription.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -12,13 +13,29 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool backButton;
   final Function? onBackPressed;
+  final String? address;
+  final String? lat;
+  final String? lang;
   final bool showCart;
+  final String? num;
+  final String? subscription;
+  final String? store;
+  final String? token;
+  final String? zoness;
   final Function(String value)? onVegFilterTap;
   final String? type;
   final String? leadingIcon;
   const CustomAppBar(
       {super.key,
       required this.title,
+      this.address,
+      this.zoness,
+      this.num,
+      this.store,
+      this.subscription,
+      this.lat,
+      this.token,
+      this.lang,
       this.backButton = true,
       this.onBackPressed,
       this.showCart = false,
@@ -29,7 +46,13 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return ResponsiveHelper.isDesktop(context)
-        ? const WebMenuBar()
+        ? WebMenuBar(
+            num: num,
+            store: store,
+            address: address,
+            lang: lang,
+            lat: lat,
+          )
         : AppBar(
             title: Text(title,
                 style: robotoMedium.copyWith(
@@ -74,7 +97,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                           )
                         : const SizedBox(),
                   ]
-                : [const SizedBox()],
+                : subscription == "2"
+                    ? [
+                        IconButton(
+                          icon: Icon(Icons.calendar_month),
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => UserSubscriptions(
+                                          latitude: lat,
+                                          longitude: lang,
+                                          zoneid: zoness,
+                                          initialTabIndex: 0,
+                                          token: '${token}',
+                                        )));
+                          },
+                        ),
+                      ]
+                    : [const SizedBox()],
           );
   }
 

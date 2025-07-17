@@ -142,10 +142,15 @@ class CustomTextFieldState extends State<CustomTextField> {
             obscureText: widget.isPassword ? _obscureText : false,
             inputFormatters: widget.inputType == TextInputType.phone
                 ? <TextInputFormatter>[
-                    FilteringTextInputFormatter.allow(RegExp('[0-9]'))
+                    FilteringTextInputFormatter.allow(RegExp('[0-9]')),
+                    LengthLimitingTextInputFormatter(10), // ✅ Max length 10
                   ]
                 : widget.isAmount
-                    ? [FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*'))]
+                    ? [
+                        FilteringTextInputFormatter.allow(
+                            RegExp(r'^\d*\.?\d*')),
+                        LengthLimitingTextInputFormatter(10), // ✅ Max length 10
+                      ]
                     : widget.isNumber
                         ? [FilteringTextInputFormatter.allow(RegExp(r'\d'))]
                         : null,

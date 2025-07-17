@@ -95,6 +95,7 @@ class OrderModel {
   List<String>? orderProofFullUrl;
   OfflinePayment? offlinePayment;
   double? flashAdminDiscountAmount;
+  int? subscriptionid;
   double? flashStoreDiscountAmount;
   double? extraPackagingAmount;
   double? referrerBonusAmount;
@@ -157,6 +158,7 @@ class OrderModel {
     this.orderProofFullUrl,
     this.offlinePayment,
     this.flashAdminDiscountAmount,
+    this.subscriptionid,
     this.flashStoreDiscountAmount,
     this.extraPackagingAmount,
     this.referrerBonusAmount,
@@ -251,6 +253,7 @@ class OrderModel {
         : null;
     flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble();
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
+    subscriptionid = json['subscription_id'];
     extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
     referrerBonusAmount = json['ref_bonus_amount']?.toDouble();
   }
@@ -328,6 +331,7 @@ class OrderModel {
     }
     data['offline_payment'] = offlinePayment;
     data['flash_admin_discount_amount'] = flashAdminDiscountAmount;
+    data['subscription_id'] = subscriptionid;
     data['flash_store_discount_amount'] = flashStoreDiscountAmount;
     data['extra_packaging_amount'] = extraPackagingAmount;
     data['ref_bonus_amount'] = referrerBonusAmount;

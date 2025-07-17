@@ -68,65 +68,71 @@ class PaymentFailedDialog extends StatelessWidget {
               GetBuilder<OrderController>(builder: (orderController) {
                 return !orderController.isLoading
                     ? Column(children: [
-                        isCashOnDelivery!
-                            ? CustomButton(
-                                buttonText: 'switch_to_cash_on_delivery'.tr,
-                                onPressed: () {
-                                  if ((((maxCodOrderAmount != null &&
-                                                  orderAmount! <
-                                                      maxCodOrderAmount!) ||
-                                              maxCodOrderAmount == null ||
-                                              maxCodOrderAmount == 0) &&
-                                          orderType != 'parcel') ||
-                                      orderType == 'parcel') {
-                                    orderController
-                                        .switchToCOD(orderID,
-                                            guestId: guestId.isNotEmpty
-                                                ? guestId
-                                                : null)
-                                        .then((success) {
-                                      if (success) {
-                                        double total = ((orderAmount! / 100) *
-                                            Get.find<SplashController>()
-                                                .configModel!
-                                                .loyaltyPointItemPurchasePoint!);
-                                        if (AuthHelper.isLoggedIn()) {
-                                          Get.find<AuthController>()
-                                              .saveEarningPoint(
-                                                  total.toStringAsFixed(0));
-                                        }
-                                      }
-                                    });
-                                  } else {
-                                    if (Get.isDialogOpen!) {
-                                      Get.back();
-                                    }
-                                    showCustomSnackBar(
-                                        '${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
-                                  }
-                                },
-                                radius: Dimensions.radiusSmall,
-                                height: 40,
-                              )
-                            : const SizedBox(),
-                        SizedBox(
-                            height: Get.find<SplashController>()
-                                    .configModel!
-                                    .cashOnDelivery!
-                                ? Dimensions.paddingSizeLarge
-                                : 0),
+                        // isCashOnDelivery!
+                        //     ? CustomButton(
+                        //         buttonText: 'switch_to_cash_on_delivery'.tr,
+                        //         onPressed: () {
+                        //           if ((((maxCodOrderAmount != null &&
+                        //                           orderAmount! <
+                        //                               maxCodOrderAmount!) ||
+                        //                       maxCodOrderAmount == null ||
+                        //                       maxCodOrderAmount == 0) &&
+                        //                   orderType != 'parcel') ||
+                        //               orderType == 'parcel') {
+                        //             orderController
+                        //                 .switchToCOD(orderID,
+                        //                     guestId: guestId.isNotEmpty
+                        //                         ? guestId
+                        //                         : null)
+                        //                 .then((success) {
+                        //               if (success) {
+                        //                 double total = ((orderAmount! / 100) *
+                        //                     Get.find<SplashController>()
+                        //                         .configModel!
+                        //                         .loyaltyPointItemPurchasePoint!);
+                        //                 if (AuthHelper.isLoggedIn()) {
+                        //                   Get.find<AuthController>()
+                        //                       .saveEarningPoint(
+                        //                           total.toStringAsFixed(0));
+                        //                 }
+                        //               }
+                        //             });
+                        //           } else {
+                        //             if (Get.isDialogOpen!) {
+                        //               Get.back();
+                        //             }
+                        //             showCustomSnackBar(
+                        //                 '${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
+                        //           }
+                        //         },
+                        //         radius: Dimensions.radiusSmall,
+                        //         height: 40,
+                        //       )
+                        //     : const SizedBox(),
+                        // SizedBox(
+                        //     height: Get.find<SplashController>()
+                        //             .configModel!
+                        //             .cashOnDelivery!
+                        //         ? Dimensions.paddingSizeLarge
+                        //         : 0),
                         TextButton(
                           onPressed: () {
-                            Get.find<OrderController>()
-                                .cancelOrder(int.parse(orderID!),
-                                    'Digital payment issue',
-                                    guestId:
-                                        guestId.isNotEmpty ? guestId : null)
-                                .then((success) {
-                              if (success) {
-                                Get.offAllNamed(RouteHelper.getInitialRoute());
-                              }
-                            });
+                            // Navigator.pop(context);
+                            // Navigator.pop(context);
+                            Navigator.pop(context);
+
+                            Get.offNamed(RouteHelper.getCheckoutRoute('cart'));
+
+                            // Get.find<OrderController>()
+                            //     .cancelOrder(int.parse(orderID!),
+                            //         'Digital payment issue',
+                            //         guestId:
+                            //             guestId.isNotEmpty ? guestId : null)
+                            //     .then((success) {
+                            //   if (success) {
+                            //     Get.offAllNamed(RouteHelper.getInitialRoute());
+                            //   }
+                            // });
                           },
                           style: TextButton.styleFrom(
                             backgroundColor: Theme.of(context)
@@ -138,7 +144,7 @@ class PaymentFailedDialog extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(
                                     Dimensions.radiusSmall)),
                           ),
-                          child: Text('cancel_order'.tr,
+                          child: Text('Yes, I Agree',
                               textAlign: TextAlign.center,
                               style: robotoBold.copyWith(
                                   color: Theme.of(context)

@@ -64,7 +64,7 @@ class ManualLoginWidget extends StatelessWidget {
           titleText: 'Phone',
           isAmount: true,
           controller: phoneController,
-          focusNode: phoneFocus,
+          // focusNode: phoneFocus,
           nextFocus: passwordFocus,
           inputType: TextInputType.emailAddress,
           prefixImage:
@@ -185,27 +185,27 @@ class ManualLoginWidget extends StatelessWidget {
         SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
         onOtpViewClick != null
             ? Column(children: [
-                Text('or'.tr,
-                    style: robotoRegular.copyWith(
-                        color: Theme.of(context).disabledColor)),
+                // Text('or'.tr,
+                //     style: robotoRegular.copyWith(
+                //         color: Theme.of(context).disabledColor)),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 Row(mainAxisSize: MainAxisSize.min, children: [
-                  Text('sign_in_with'.tr,
-                      style: robotoRegular.copyWith(
-                          color: Theme.of(context).disabledColor)),
+                  // Text('sign_in_with'.tr,
+                  //     style: robotoRegular.copyWith(
+                  //         color: Theme.of(context).disabledColor)),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  InkWell(
-                    onTap: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => Loginwithotpui()));
-                    },
-                    child: Text('otp'.tr,
-                        style: robotoRegular.copyWith(
-                            color: Theme.of(context).primaryColor,
-                            decoration: TextDecoration.underline)),
-                  ),
+                  // InkWell(
+                  //   onTap: () {
+                  //     Navigator.push(
+                  //         context,
+                  //         MaterialPageRoute(
+                  //             builder: (context) => Loginwithotpui()));
+                  //   },
+                  //   child: Text('otp'.tr,
+                  //       style: robotoRegular.copyWith(
+                  //           color: Theme.of(context).primaryColor,
+                  //           decoration: TextDecoration.underline)),
+                  // ),
                 ]),
               ])
             : const SizedBox(),
@@ -238,15 +238,16 @@ class ManualLoginWidget extends StatelessWidget {
               countryDialCode: authController.isNumberLogin
                   ? authController.countryDialCode
                   : null,
-              labelText: 'email_or_phone'.tr,
-              titleText: 'enter_email_or_phone'.tr,
+              labelText: "Enter Phone",
+              titleText: 'Enter Phone Number',
               controller: phoneController,
               focusNode: phoneFocus,
+              isNumber: true,
               nextFocus: passwordFocus,
               prefixImage: authController.isNumberLogin
                   ? null
                   : Images.emailWithPhoneIcon,
-              inputType: TextInputType.emailAddress,
+              inputType: TextInputType.phone,
               onChanged: (String text) {
                 final numberRegExp = RegExp(r'^[+]?[0-9]+$');
 
@@ -413,14 +414,14 @@ class ManualLoginWidget extends StatelessWidget {
                             width: 100,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text(
-                            'or_login_with'.tr,
-                            style: robotoMedium.copyWith(
-                                color: Theme.of(context).disabledColor),
-                          ),
-                        ),
+                        // Padding(
+                        //   padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                        //   child: Text(
+                        //     'or_login_with'.tr,
+                        //     style: robotoMedium.copyWith(
+                        //         color: Theme.of(context).disabledColor),
+                        //   ),
+                        // ),
                         SizedBox(
                           height: 1,
                           child: Container(
@@ -477,8 +478,8 @@ class ManualLoginWidget extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Image.asset(Images.otp,
-                                            height: 20, width: 20),
+                                        // Image.asset(Images.otp,
+                                        //     height: 20, width: 20),
                                         const SizedBox(
                                             width: Dimensions.paddingSizeSmall),
                                         Text('otp_sign_in'.tr,
@@ -489,7 +490,7 @@ class ManualLoginWidget extends StatelessWidget {
                             )
                           : const SizedBox(),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
-                      Row(
+                      Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text('do_not_have_account'.tr,

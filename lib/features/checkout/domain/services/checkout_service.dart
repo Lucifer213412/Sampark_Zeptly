@@ -39,61 +39,63 @@ class CheckoutService implements CheckoutServiceInterface {
     List<TimeSlotModel>? timeSlots = [];
     int minutes = 0;
     DateTime now = DateTime.now();
-    for (int index = 0; index < store.schedules!.length; index++) {
-      DateTime openTime = DateTime(
-        now.year,
-        now.month,
-        now.day,
-        DateConverter.convertStringTimeToDate(
-                store.schedules![index].openingTime!)
-            .hour,
-        DateConverter.convertStringTimeToDate(
-                store.schedules![index].openingTime!)
-            .minute,
-      );
-      DateTime closeTime = DateTime(
-        now.year,
-        now.month,
-        now.day,
-        DateConverter.convertStringTimeToDate(
-                store.schedules![index].closingTime!)
-            .hour,
-        DateConverter.convertStringTimeToDate(
-                store.schedules![index].closingTime!)
-            .minute,
-      );
-      if (closeTime.difference(openTime).isNegative) {
-        minutes = openTime.difference(closeTime).inMinutes;
-      } else {
-        minutes = closeTime.difference(openTime).inMinutes;
-      }
-      if (minutes > scheduleOrderSlotDuration!) {
-        DateTime time = openTime;
-        for (;;) {
-          if (time.isBefore(closeTime)) {
-            DateTime start = time;
-            DateTime end =
-                start.add(Duration(minutes: scheduleOrderSlotDuration));
-            if (end.isAfter(closeTime)) {
-              end = closeTime;
-            }
-            timeSlots.add(TimeSlotModel(
-                day: store.schedules![index].day,
-                startTime: start,
-                endTime: end));
-            time = time.add(Duration(minutes: scheduleOrderSlotDuration));
-          } else {
-            break;
-          }
+    if (store.schedules != null) {
+      for (int index = 0; index < store.schedules!.length; index++) {
+        DateTime openTime = DateTime(
+          now.year,
+          now.month,
+          now.day,
+          DateConverter.convertStringTimeToDate(
+                  store.schedules![index].openingTime!)
+              .hour,
+          DateConverter.convertStringTimeToDate(
+                  store.schedules![index].openingTime!)
+              .minute,
+        );
+        DateTime closeTime = DateTime(
+          now.year,
+          now.month,
+          now.day,
+          DateConverter.convertStringTimeToDate(
+                  store.schedules![index].closingTime!)
+              .hour,
+          DateConverter.convertStringTimeToDate(
+                  store.schedules![index].closingTime!)
+              .minute,
+        );
+        if (closeTime.difference(openTime).isNegative) {
+          minutes = openTime.difference(closeTime).inMinutes;
+        } else {
+          minutes = closeTime.difference(openTime).inMinutes;
         }
-      } else {
-        timeSlots.add(TimeSlotModel(
-            day: store.schedules![index].day,
-            startTime: openTime,
-            endTime: closeTime));
+        if (minutes > scheduleOrderSlotDuration!) {
+          DateTime time = openTime;
+          for (;;) {
+            if (time.isBefore(closeTime)) {
+              DateTime start = time;
+              DateTime end =
+                  start.add(Duration(minutes: scheduleOrderSlotDuration));
+              if (end.isAfter(closeTime)) {
+                end = closeTime;
+              }
+              timeSlots.add(TimeSlotModel(
+                  day: store.schedules![index].day,
+                  startTime: start,
+                  endTime: end));
+              time = time.add(Duration(minutes: scheduleOrderSlotDuration));
+            } else {
+              break;
+            }
+          }
+        } else {
+          timeSlots.add(TimeSlotModel(
+              day: store.schedules![index].day,
+              startTime: openTime,
+              endTime: closeTime));
+        }
       }
+      return timeSlots;
     }
-    return timeSlots;
   }
 
   @override

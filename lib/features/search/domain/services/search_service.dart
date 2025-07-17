@@ -12,14 +12,16 @@ class SearchService implements SearchServiceInterface {
   SearchService({required this.searchRepositoryInterface});
 
   @override
-  Future<Response> getSearchData(String? query, bool isStore) async {
+  Future<Response> getSearchData(String? query, bool isStore,
+      {var storeid}) async {
     return await searchRepositoryInterface.getList(
-        query: query, isStore: isStore);
+        query: query, isStore: isStore, storeid: storeid);
   }
 
   @override
   Future<List<Item>?> getSuggestedItems() async {
-    return await searchRepositoryInterface.getList(isSuggestedItems: true);
+    return await searchRepositoryInterface.getList(
+        isSuggestedItems: true, storeid: '1233');
   }
 
   @override
@@ -130,8 +132,10 @@ class SearchService implements SearchServiceInterface {
   }
 
   @override
-  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText) async {
-    return await searchRepositoryInterface.getSearchSuggestions(searchText);
+  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText,
+      {String? usenewapi, storeid}) async {
+    return await searchRepositoryInterface.getSearchSuggestions(searchText,
+        usenewapi: usenewapi, storeid: storeid);
   }
 
   @override

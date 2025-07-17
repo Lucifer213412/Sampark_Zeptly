@@ -15,7 +15,7 @@ class CustomImage extends StatelessWidget {
       required this.image,
       this.height,
       this.width,
-      this.fit = BoxFit.cover,
+      this.fit = BoxFit.fill,
       this.isNotification = false,
       this.placeholder = '',
       this.isHovered = false});
@@ -23,7 +23,7 @@ class CustomImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedScale(
-      scale: isHovered ? 1.1 : 1.0, // Scale to 1.2 when hovered
+      scale: isHovered ? 0.99 : 0.98, // Scale to 1.2 when hovered
       duration: const Duration(milliseconds: 300), // Animation duration
       curve: Curves.easeInOut,
       child: CachedNetworkImage(

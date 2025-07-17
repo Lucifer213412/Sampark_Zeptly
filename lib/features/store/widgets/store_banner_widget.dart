@@ -21,7 +21,9 @@ class StoreBannerWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
             child: CarouselSlider.builder(
               options: CarouselOptions(
-                autoPlay: true,
+                autoPlay: (storeController.storeBanners?.length ?? 0) > 1
+                    ? true
+                    : false,
                 enlargeCenterPage: true,
                 disableCenter: true,
                 viewportFraction: 1,

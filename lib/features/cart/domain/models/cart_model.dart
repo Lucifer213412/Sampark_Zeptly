@@ -11,6 +11,7 @@ class CartModel {
   List<AddOn>? _addOnIds;
   List<AddOns>? _addOns;
   bool? _isCampaign;
+
   int? _stock;
   Item? _item;
   int? _quantityLimit;
@@ -30,7 +31,8 @@ class CartModel {
       int? stock,
       Item? item,
       int? quantityLimit,
-      {bool isLoading = false}) {
+      {var taxAmount,
+      bool isLoading = false}) {
     _id = id;
     _price = price;
     _discountedPrice = discountedPrice;
@@ -70,6 +72,7 @@ class CartModel {
   CartModel.fromJson(Map<String, dynamic> json) {
     _id = json['cart_id'];
     _price = json['price'].toDouble();
+
     _discountedPrice = json['discounted_price']?.toDouble();
     if (json['variation'] != null) {
       _variation = [];

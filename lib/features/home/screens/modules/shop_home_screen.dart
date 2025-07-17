@@ -264,7 +264,7 @@ class _ShopHomeScreenState extends State<ShopHomeScreen> {
             )
           : SizedBox(),
 
-      isLoggedIn ? const VisitAgainView() : const SizedBox(),
+      // isLoggedIn ? const VisitAgainView() : const SizedBox(),
       const MostPopularItemView(isFood: false, isShop: true),
       const FlashSaleViewWidget(),
       const MiddleSectionBannerView(),
@@ -274,7 +274,7 @@ class _ShopHomeScreenState extends State<ShopHomeScreen> {
       const SpecialOfferView(isFood: false, isShop: true),
       const ProductWithCategoriesView(fromShop: true),
       const JustForYouView(),
-      const TopOffersNearMe(),
+      // const TopOffersNearMe(),
       const FeaturedCategoriesView(),
       // const StoreWiseBannerView(),
       const ItemThatYouLoveView(

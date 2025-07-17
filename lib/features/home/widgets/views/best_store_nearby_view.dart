@@ -71,51 +71,62 @@ class BestStoreNearbyView extends StatelessWidget {
                             )
                           : Padding(
                               padding: EdgeInsets.only(
-                                  top: Dimensions.paddingSizeDefault,
+                                  top: 0,
                                   left: ltr
                                       ? Dimensions.paddingSizeLarge
                                       : Dimensions.paddingSizeDefault,
                                   right: ltr
                                       ? Dimensions.paddingSizeDefault
                                       : Dimensions.paddingSizeLarge),
-                              child: FittedBox(
-                                child: Row(children: [
-                                  Container(
-                                    height: 2,
-                                    width: context.width * 0.75,
-                                    color: Theme.of(context)
-                                        .primaryColor
-                                        .withOpacity(0.2),
-                                  ),
-                                  Container(
-                                      transform:
-                                          Matrix4.translationValues(-5, 0, 0),
-                                      child: Icon(Icons.arrow_forward,
-                                          size: 18,
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.5))),
-                                  InkWell(
-                                    onTap: () => Get.toNamed(
-                                        RouteHelper.getAllStoreRoute('popular',
-                                            isNearbyStore: true)),
-                                    child: Padding(
-                                      padding: EdgeInsets.fromLTRB(
-                                          ltr ? 10 : 0, 5, ltr ? 0 : 10, 5),
-                                      child: Text(
-                                        'see_all'.tr,
-                                        style: robotoMedium.copyWith(
-                                            fontSize: Dimensions.fontSizeSmall,
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                            decoration:
-                                                TextDecoration.underline),
+                              child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Text('best_store_nearby'.tr,
+                                          style: robotoBold.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeLarge)),
+                                    ),
+                                    // Container(
+                                    //   height: 2,
+                                    //   width: context.width * 0.75,
+                                    //   color: Theme.of(context)
+                                    //       .primaryColor
+                                    //       .withOpacity(0.2),
+                                    // ),
+                                    // Container(
+                                    //     transform:
+                                    //         Matrix4.translationValues(-5, 0, 0),
+                                    //     child: Icon(Icons.arrow_forward,
+                                    //         size: 18,
+                                    //         color: Theme.of(context)
+                                    //             .primaryColor
+                                    //             .withOpacity(0.5))),
+                                    InkWell(
+                                      onTap: () => Get.toNamed(
+                                          RouteHelper.getAllStoreRoute(
+                                              'popular',
+                                              isNearbyStore: true)),
+                                      child: Padding(
+                                        padding: EdgeInsets.fromLTRB(
+                                            ltr ? 10 : 0, 5, ltr ? 0 : 10, 5),
+                                        child: Text(
+                                          'see_all'.tr,
+                                          style: robotoMedium.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeLarge,
+                                              color: Theme.of(context)
+                                                  .primaryColor,
+                                              decoration:
+                                                  TextDecoration.underline),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ]),
-                              ),
+                                  ]),
                             ),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
                       isPharmacy
                           ? SizedBox(
                               height: 130,
@@ -190,17 +201,8 @@ class BestStoreNearbyView extends StatelessWidget {
                               : SizedBox(
                                   height: 170,
                                   width: Get.width,
-                                  child: Row(
+                                  child: Column(
                                     children: [
-                                      const SizedBox(
-                                          width: Dimensions.paddingSizeDefault),
-                                      RotatedBox(
-                                        quarterTurns: 3,
-                                        child: Text('best_store_nearby'.tr,
-                                            style: robotoBold.copyWith(
-                                                fontSize:
-                                                    Dimensions.fontSizeLarge)),
-                                      ),
                                       Expanded(
                                         child: ListView.builder(
                                           scrollDirection: Axis.horizontal,

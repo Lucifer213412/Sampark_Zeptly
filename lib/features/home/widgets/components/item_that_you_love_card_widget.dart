@@ -35,7 +35,9 @@ class ItemThatYouLoveCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          color: Theme.of(context).cardColor,
+          // color: Theme.of(context).cardColor,
+          color: Colors.grey.shade100,
+          border: Border.all(width: 0.3, color: Colors.grey),
           boxShadow: ResponsiveHelper.isMobile(context)
               ? [
                   BoxShadow(
@@ -47,8 +49,8 @@ class ItemThatYouLoveCard extends StatelessWidget {
               : null,
         ),
         child: CustomInkWell(
-          onTap: () =>
-              Get.find<ItemController>().navigateToItemPage(item, context),
+          onTap: () => Get.find<ItemController>()
+              .navigateToItemPage(storename: item.storeName, item, context),
           radius: Dimensions.radiusDefault,
           child: TextHover(builder: (hovered) {
             return Column(children: [
@@ -60,12 +62,15 @@ class ItemThatYouLoveCard extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius:
                           BorderRadius.circular(Dimensions.radiusDefault),
-                      child: CustomImage(
-                        isHovered: hovered,
-                        image: '${item.imageFullUrl}',
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
+                      child: Padding(
+                        padding: const EdgeInsets.all(30.0),
+                        child: CustomImage(
+                          isHovered: hovered,
+                          image: '${item.imageFullUrl}',
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                        ),
                       ),
                     ),
                   ),
@@ -134,26 +139,49 @@ class ItemThatYouLoveCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(item.name ?? '', style: robotoBold),
+                        Text(
+                          item.name ?? '',
+                          overflow: TextOverflow.ellipsis,
+                          maxLines: 1,
+                          style: robotoBold,
+                        ),
+                        item.stock == 0
+                            ? Padding(
+                                padding: const EdgeInsets.all(0.0),
+                                child: Container(
+                                    decoration: BoxDecoration(
+                                        color: Colors.red.shade300,
+                                        borderRadius:
+                                            BorderRadius.circular(10)),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(2.0),
+                                      child: Text(
+                                        " Out of Stock ",
+                                        style: TextStyle(
+                                            color: Colors.white, fontSize: 12),
+                                      ),
+                                    )),
+                              )
+                            : SizedBox(),
                         if (item.ratingCount! > 0)
                           Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.star,
-                                    size: 15,
-                                    color: Theme.of(context).primaryColor),
-                                const SizedBox(
-                                    width: Dimensions.paddingSizeExtraSmall),
-                                Text(item.avgRating!.toStringAsFixed(1),
-                                    style: robotoRegular.copyWith(
-                                        fontSize: Dimensions.fontSizeSmall)),
-                                const SizedBox(
-                                    width: Dimensions.paddingSizeExtraSmall),
-                                Text("(${item.ratingCount})",
-                                    style: robotoRegular.copyWith(
-                                        fontSize: Dimensions.fontSizeExtraSmall,
-                                        color:
-                                            Theme.of(context).disabledColor)),
+                                // Icon(Icons.star,
+                                //     size: 13,
+                                //     color: Theme.of(context).primaryColor),
+                                // const SizedBox(
+                                //     width: Dimensions.paddingSizeExtraSmall),
+                                // Text(item.avgRating!.toStringAsFixed(1),
+                                //     style: robotoRegular.copyWith(
+                                //         fontSize: Dimensions.fontSizeSmall)),
+                                // const SizedBox(
+                                //     width: Dimensions.paddingSizeExtraSmall),
+                                // Text("(${item.ratingCount})",
+                                //     style: robotoRegular.copyWith(
+                                //         fontSize: Dimensions.fontSizeExtraSmall,
+                                //         color:
+                                //             Theme.of(context).disabledColor)),
                               ]),
                         (Get.find<SplashController>()
                                     .configModel!

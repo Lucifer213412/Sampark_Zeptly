@@ -293,7 +293,7 @@ class OnlineCart {
   String? _variant;
   List<Variation>? _variation;
   List<OrderVariation>? _variations;
-  int? _quantity;
+  var _quantity;
   List<int?>? _addOnIds;
   List<AddOns>? _addOns;
   List<int?>? _addOnQtys;
@@ -308,7 +308,7 @@ class OnlineCart {
       String variant,
       List<Variation>? variation,
       List<OrderVariation>? variations,
-      int? quantity,
+      var quantity,
       List<int?> addOnIds,
       List<AddOns>? addOns,
       List<int?> addOnQtys,

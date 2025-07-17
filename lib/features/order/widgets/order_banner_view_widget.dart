@@ -79,8 +79,9 @@ class OrderBannerViewWidget extends StatelessWidget {
                 ])
               : CustomImage(
                   image: '${order.store?.coverPhotoFullUrl}',
-                  height: 150,
+                  height: 142,
                   width: double.infinity,
+                  fit: BoxFit.fill,
                 )
           : const SizedBox(),
       parcel
@@ -90,7 +91,8 @@ class OrderBannerViewWidget extends StatelessWidget {
               : Center(
                   child: CustomImage(
                   image: '${order.parcelCategory?.imageFullUrl}',
-                  height: 160,
+                  height: 142,
+                  fit: BoxFit.fill,
                 ))
           : const SizedBox(),
       prescriptionOrder
@@ -107,7 +109,8 @@ class OrderBannerViewWidget extends StatelessWidget {
                   width: double.infinity)
               : CustomImage(
                   image: '${order.store?.coverPhotoFullUrl}',
-                  height: 160,
+                  height: 142,
+                  fit: BoxFit.fill,
                   width: double.infinity,
                 )
           : const SizedBox(),
@@ -119,7 +122,8 @@ class OrderBannerViewWidget extends StatelessWidget {
                   height: 160, width: double.infinity)
               : CustomImage(
                   image: '${order.store?.coverPhotoFullUrl}',
-                  height: 160,
+                  height: 142,
+                  fit: BoxFit.fill,
                   width: double.infinity,
                 )
           : const SizedBox(),
@@ -131,8 +135,9 @@ class OrderBannerViewWidget extends StatelessWidget {
                   height: 160, width: double.infinity)
               : CustomImage(
                   image: '${order.store?.coverPhotoFullUrl}',
-                  height: 160,
+                  height: 142,
                   width: double.infinity,
+                  fit: BoxFit.fill,
                 )
           : const SizedBox(),
       orderController.orderDetails!.isNotEmpty &&
@@ -143,7 +148,8 @@ class OrderBannerViewWidget extends StatelessWidget {
                   height: 160, width: double.infinity)
               : CustomImage(
                   image: '${order.store?.coverPhotoFullUrl}',
-                  height: 160,
+                  height: 142,
+                  fit: BoxFit.fill,
                   width: double.infinity,
                 )
           : const SizedBox(),

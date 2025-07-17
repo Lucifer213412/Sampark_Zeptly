@@ -13,6 +13,7 @@ class PaymentSection extends StatelessWidget {
   final bool isCashOnDeliveryActive;
   final bool isDigitalPaymentActive;
   final bool isWalletActive;
+  final bool? checkqrcode;
   final double total;
   final CheckoutController checkoutController;
   final bool isOfflinePaymentActive;
@@ -20,6 +21,7 @@ class PaymentSection extends StatelessWidget {
     super.key,
     this.storeId,
     required this.isCashOnDeliveryActive,
+    this.checkqrcode,
     required this.isDigitalPaymentActive,
     required this.isWalletActive,
     required this.total,
@@ -41,6 +43,7 @@ class PaymentSection extends StatelessWidget {
                       isCashOnDeliveryActive: isCashOnDeliveryActive,
                       isDigitalPaymentActive: isDigitalPaymentActive,
                       isWalletActive: isWalletActive,
+                      qrcode: checkqrcode,
                       storeId: storeId,
                       totalPrice: total,
                       isOfflinePaymentActive: isOfflinePaymentActive,
@@ -112,6 +115,7 @@ class PaymentSection extends StatelessWidget {
                           isDigitalPaymentActive: isDigitalPaymentActive,
                           isWalletActive: isWalletActive,
                           storeId: storeId,
+                          qrcode: checkqrcode,
                           totalPrice: total,
                           isOfflinePaymentActive: isOfflinePaymentActive,
                         )));
@@ -206,6 +210,7 @@ class PaymentSection extends StatelessWidget {
                                   isWalletActive: isWalletActive,
                                   storeId: storeId,
                                   totalPrice: total,
+                                  qrcode: checkqrcode,
                                   isOfflinePaymentActive:
                                       isOfflinePaymentActive,
                                 )));

@@ -66,7 +66,10 @@ class StoreCardWidget extends StatelessWidget {
                     }
                     Get.toNamed(
                       RouteHelper.getStoreRoute(id: store!.id, page: 'item'),
-                      arguments: StoreScreen(store: store, fromModule: false),
+                      arguments: StoreScreen(
+                          storename: store?.name ?? "",
+                          store: store,
+                          fromModule: false),
                     );
                   }
                 },

@@ -68,13 +68,13 @@ class MenuDrawerState extends State<MenuDrawer>
           Get.back();
           Get.toNamed(RouteHelper.getSupportRoute());
         }),
-    Menu(
-        icon: Images.chat,
-        title: 'live_chat'.tr,
-        onTap: () {
-          Get.back();
-          Get.toNamed(RouteHelper.getConversationRoute());
-        }),
+    // Menu(
+    //     icon: Images.chat,
+    //     title: 'live_chat'.tr,
+    //     onTap: () {
+    //       Get.back();
+    //       Get.toNamed(RouteHelper.getConversationRoute());
+    //     }),
   ];
 
   static const _initialDelayTime = Duration(milliseconds: 200);
@@ -153,29 +153,29 @@ class MenuDrawerState extends State<MenuDrawer>
           }));
     }
     if (Get.find<SplashController>().configModel!.toggleDmRegistration!) {
-      _menuList.add(Menu(
-          icon: Images.deliveryManJoin,
-          title: 'join_as_a_delivery_man'.tr,
-          onTap: () {
-            Get.back();
-            Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
-          }));
+      // _menuList.add(Menu(
+      //     icon: Images.deliveryManJoin,
+      //     title: 'join_as_a_delivery_man'.tr,
+      //     onTap: () {
+      //       Get.back();
+      //       Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+      //     }));
     }
     if (Get.find<SplashController>().configModel!.toggleStoreRegistration!) {
-      _menuList.add(Menu(
-        icon: Images.restaurantJoin,
-        title: Get.find<SplashController>()
-                .configModel!
-                .moduleConfig!
-                .module!
-                .showRestaurantText!
-            ? 'join_as_a_restaurant'.tr
-            : 'join_as_a_store'.tr,
-        onTap: () {
-          Get.back();
-          Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
-        },
-      ));
+      // _menuList.add(Menu(
+      //   icon: Images.restaurantJoin,
+      //   title: Get.find<SplashController>()
+      //           .configModel!
+      //           .moduleConfig!
+      //           .module!
+      //           .showRestaurantText!
+      //       ? 'join_as_a_restaurant'.tr
+      //       : 'join_as_a_store'.tr,
+      //   onTap: () {
+      //     Get.back();
+      //     Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
+      //   },
+      // ));
     }
     _menuList.add(Menu(
         icon: Images.logOut,

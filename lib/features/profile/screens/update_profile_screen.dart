@@ -1,7 +1,9 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_loader.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
@@ -16,6 +18,7 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/helper/custom_validator.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/validate_check.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -35,9 +38,14 @@ class UpdateProfileScreen extends StatefulWidget {
 
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final FocusNode _nameFocus = FocusNode();
+
+  final FocusNode _lastFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
+
   final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _lastnameController = TextEditingController();
+
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
   JustTheController toolController = JustTheController();
@@ -47,9 +55,122 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   String? _countryDialCode;
   bool _isPhoneLoading = true;
 
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchlatlong() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+    zoness = prefs?.getString('zoneid');
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var zoness;
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
   @override
   void initState() {
     super.initState();
+    fetchLatLng();
+    fetchlatlong();
+
     _initCall();
   }
 
@@ -95,11 +216,19 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
+      appBar: ResponsiveHelper.isDesktop(context)
+          ? WebMenuBar(
+              lang: longitude,
+              lat: latitude,
+              num: "1",
+              token: '${prefs?.getString(AppConstants.token)}',
+              zones: zoness,
+              address: prefs?.getString('name') ?? '',
+            )
+          : null,
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
       backgroundColor: Theme.of(context).colorScheme.surface,
-      // backgroundColor: Colors.red,
       body: GetBuilder<ProfileController>(builder: (profileController) {
         if (profileController.userInfoModel != null &&
             _phoneController.text.isEmpty &&
@@ -113,9 +242,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         if (profileController.userInfoModel != null &&
             _nameController.text.isEmpty) {
           _nameController.text =
-              '${profileController.userInfoModel?.fName ?? ''} ${profileController.userInfoModel?.lName ?? ''}';
+              '${profileController.userInfoModel?.fName ?? ''}';
         }
-
+        if (profileController.userInfoModel != null &&
+            _lastnameController.text.isEmpty) {
+          _lastnameController.text =
+              '${profileController.userInfoModel?.lName ?? ''}';
+        }
         if (profileController.userInfoModel != null &&
             _emailController.text.isEmpty) {
           _emailController.text = profileController.userInfoModel?.email ?? '';
@@ -201,18 +334,18 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                           SizedBox(
                                               height: 20, width: context.width),
                                           Text(
-                                            "  Name",
+                                            "  First Name",
                                             style: TextStyle(
                                                 color: Colors.grey.shade500),
                                           ),
                                           CustomTextField(
-                                            titleText: 'enter_name'.tr,
+                                            titleText: ' Name',
                                             controller: _nameController,
                                             capitalization:
                                                 TextCapitalization.words,
                                             inputType: TextInputType.name,
                                             focusNode: _nameFocus,
-                                            nextFocus: _emailFocus,
+                                            nextFocus: _lastFocus,
                                             prefixIcon: CupertinoIcons
                                                 .person_alt_circle_fill,
                                             // labelText: 'name'.tr,
@@ -222,6 +355,26 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                                     value,
                                                     "please_enter_first_name"
                                                         .tr),
+                                          ),
+                                          SizedBox(
+                                              height: 20, width: context.width),
+                                          Text(
+                                            "  Last Name",
+                                            style: TextStyle(
+                                                color: Colors.grey.shade500),
+                                          ),
+                                          CustomTextField(
+                                            titleText: ' Last Name',
+                                            controller: _lastnameController,
+                                            capitalization:
+                                                TextCapitalization.words,
+                                            inputType: TextInputType.name,
+                                            focusNode: _lastFocus,
+                                            nextFocus: _emailFocus,
+                                            prefixIcon: CupertinoIcons
+                                                .person_alt_circle_fill,
+                                            // labelText: 'name'.tr,
+                                            required: true,
                                           ),
                                           const SizedBox(
                                               height: Dimensions
@@ -513,13 +666,28 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                 ValidateCheck.validateEmptyText(
                                     value, "first_name_field_is_required".tr),
                           ),
-                          const SizedBox(
-                              height: Dimensions.paddingSizeExtraOverLarge),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
+                          CustomTextField(
+                            titleText: 'Last Name',
+                            controller: _lastnameController,
+                            capitalization: TextCapitalization.words,
+                            inputType: TextInputType.name,
+                            focusNode: _lastFocus,
+                            nextFocus: _emailFocus,
+                            prefixIcon: CupertinoIcons.person_alt_circle_fill,
+                            labelText: 'Last Name',
+                            required: true,
+                            // validator: (value) =>
+                            //     ValidateCheck.validateEmptyText(
+                            //         value, "first_name_field_is_required".tr),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
                           CustomTextField(
                             titleText: 'enter_email'.tr,
                             controller: _emailController,
                             focusNode: _emailFocus,
                             inputType: TextInputType.emailAddress,
+                            isEnabled: false,
                             prefixIcon: CupertinoIcons.mail_solid,
                             labelText: 'email'.tr,
                             required: true,
@@ -551,8 +719,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                               }
                             },
                           ),
-                          const SizedBox(
-                              height: Dimensions.paddingSizeExtraOverLarge),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
                           Stack(children: [
                             CustomTextField(
                               titleText: 'phone'.tr,
@@ -610,8 +777,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                                   : const SizedBox(),
                             ),
                           ]),
-                          const SizedBox(
-                              height: Dimensions.paddingSizeExtraOverLarge),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
                           CustomButton(
                             width: 500,
                             buttonText: 'update_profile'.tr,
@@ -642,6 +808,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       required bool fromButton,
       required bool fromPhone}) async {
     String name = _nameController.text.trim();
+    String lastname = _lastnameController.text.trim();
     String email = _emailController.text.trim();
     String phoneNumber = _phoneController.text.trim();
     String numberWithCountryCode = _countryDialCode! + phoneNumber;
@@ -666,6 +833,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           name: name,
           email: email,
           phone: numberWithCountryCode,
+          last_name: lastname,
           buttonType: fromButton
               ? ''
               : fromPhone

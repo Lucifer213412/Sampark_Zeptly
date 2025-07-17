@@ -1,11 +1,15 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/home/screens/subscritpion_daily.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
@@ -474,6 +478,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                         ]);
                                       }),
                                       const SizedBox(height: 30),
+                                      const SizedBox(height: 30),
                                       Row(children: [
                                         GetBuilder<CartController>(
                                             builder: (cartController) {
@@ -554,8 +559,8 @@ class DetailsWebViewWidget extends StatelessWidget {
                                         GetBuilder<CartController>(
                                             builder: (cartController) {
                                           return CustomButton(
-                                            width: 300,
-                                            isLoading: cartController.isLoading,
+                                            width: 150,
+                                            isLoading: false,
                                             buttonText: (Get.find<
                                                             SplashController>()
                                                         .configModel!
@@ -676,10 +681,141 @@ class DetailsWebViewWidget extends StatelessWidget {
                                                 : null,
                                           );
                                         }),
+                                        SizedBox(width: 30),
+                                        AuthHelper.isLoggedIn()
+                                            ? (Get.find<SplashController>()
+                                                        .configModel!
+                                                        .moduleConfig!
+                                                        .module!
+                                                        .stock! &&
+                                                    stock! <= 0)
+                                                ? SizedBox()
+                                                : Padding(
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            8.0),
+                                                    child: Column(
+                                                      children: [
+                                                        Align(
+                                                          alignment:
+                                                              Alignment.topLeft,
+                                                          child: CustomButton(
+                                                            width: 200,
+                                                            buttonText:
+                                                                "Subscription",
+                                                            onPressed:
+                                                                () async {
+                                                              log("item name ${itemController.item?.name ?? ""}");
+                                                              double?
+                                                                  startingPrice;
+                                                              double?
+                                                                  endingPrice;
+                                                              if (itemController
+                                                                  .item!
+                                                                  .variations!
+                                                                  .isNotEmpty) {
+                                                                List<double?>
+                                                                    priceList =
+                                                                    [];
+                                                                for (var variation
+                                                                    in itemController
+                                                                        .item!
+                                                                        .variations!) {
+                                                                  priceList.add(
+                                                                      variation
+                                                                          .price);
+                                                                }
+                                                                priceList.sort((a,
+                                                                        b) =>
+                                                                    a!.compareTo(
+                                                                        b!));
+                                                                startingPrice =
+                                                                    priceList[
+                                                                        0];
+                                                                if (priceList[
+                                                                        0]! <
+                                                                    priceList[
+                                                                        priceList.length -
+                                                                            1]!) {
+                                                                  endingPrice =
+                                                                      priceList[
+                                                                          priceList.length -
+                                                                              1];
+                                                                }
+                                                              } else {
+                                                                startingPrice =
+                                                                    itemController
+                                                                        .item!
+                                                                        .price;
+                                                              }
+
+                                                              double? discount = (Get.find<ItemController>()
+                                                                              .item!
+                                                                              .availableDateStarts !=
+                                                                          null ||
+                                                                      Get.find<ItemController>()
+                                                                              .item!
+                                                                              .storeDiscount ==
+                                                                          0)
+                                                                  ? Get.find<
+                                                                          ItemController>()
+                                                                      .item!
+                                                                      .discount
+                                                                  : Get.find<
+                                                                          ItemController>()
+                                                                      .item!
+                                                                      .storeDiscount;
+                                                              String? discountType = (Get.find<ItemController>()
+                                                                              .item!
+                                                                              .availableDateStarts !=
+                                                                          null ||
+                                                                      Get.find<ItemController>()
+                                                                              .item!
+                                                                              .storeDiscount ==
+                                                                          0)
+                                                                  ? Get.find<
+                                                                          ItemController>()
+                                                                      .item!
+                                                                      .discountType
+                                                                  : 'percent';
+                                                              log("item name 33 ${itemController.item?.name ?? ""}");
+                                                              log("item name 33 mmm ${itemController.item?.moduleId ?? ""}");
+                                                              log("item name 33 ccc ${itemController.item?.categoryId ?? ""}");
+                                                              var amount = PriceConverter.convertPrice(
+                                                                  startingPrice,
+                                                                  discount:
+                                                                      discount,
+                                                                  discountType:
+                                                                      discountType);
+                                                              log("the amount of the product ${amount}");
+                                                              Navigator.push(
+                                                                context,
+                                                                MaterialPageRoute(
+                                                                    builder:
+                                                                        (context) =>
+                                                                            Subscriptiondailyui(
+                                                                              singleprice: amount,
+                                                                              categoryid: itemController.item?.categoryId.toString() ?? "",
+                                                                              moduleid: itemController.item?.moduleId.toString(),
+                                                                              storename: itemController.item?.storeName ?? "",
+                                                                              itemid: itemController.item?.id.toString(),
+                                                                              quantity: cartModel?.quantity.toString(),
+                                                                              storeid: itemController.item?.storeId.toString(),
+                                                                              image: itemController.item?.imageFullUrl,
+                                                                              name: itemController.item?.name,
+                                                                              price: PriceConverter.convertPrice(itemController.cartIndex != -1 ? _getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex]) : priceWithAddOns),
+                                                                            )),
+                                                              );
+                                                            },
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
+                                            : const SizedBox(),
                                       ]),
                                       const SizedBox(
-                                          height: Dimensions
-                                              .paddingSizeExtremeLarge),
+                                          height: Dimensions.paddingSizeSmall),
                                     ]),
                               )),
                         ]))),
@@ -712,7 +848,7 @@ class DetailsWebViewWidget extends StatelessWidget {
       }
     } else {
       discountedPrice = (PriceConverter.convertWithDiscount(
-              cart.item!.price!, discount, discountType)! *
+              cart.price!, discount, discountType)! *
           cart.quantity!);
     }
 

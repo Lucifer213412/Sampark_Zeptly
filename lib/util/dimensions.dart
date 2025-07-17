@@ -14,6 +14,10 @@ class Dimensions {
   static const double paddingSizeDefault = 15.0;
   static const double paddingSizeLarge = 20.0;
   static const double paddingSizeExtraLarge = 25.0;
+  static const double paddingSizetooLarge = 100.0;
+  static const double paddingSizemeLarge = 40.0;
+  static const double paddingSizetoLarge = 90.0;
+
   static const double paddingSizeExtremeLarge = 30.0;
   static const double paddingSizeExtraOverLarge = 35.0;
 

@@ -61,7 +61,8 @@ class TopSection extends StatelessWidget {
   final String deliveryChargeForView;
   final double badWeatherCharge;
   final double extraChargeForToolTip;
-
+  final String? lati;
+  final String? longi;
   const TopSection({
     super.key,
     required this.deliveryCharge,
@@ -70,6 +71,8 @@ class TopSection extends StatelessWidget {
     required this.todayClosed,
     required this.price,
     required this.discount,
+    this.lati,
+    this.longi,
     required this.addOns,
     required this.addressList,
     required this.checkoutController,
@@ -450,6 +453,7 @@ class TopSection extends StatelessWidget {
                 storeId: storeId,
                 checkoutController: checkoutController,
                 total: total,
+                cartList: cartList,
                 price: price,
                 discount: discount,
                 addOns: addOns,
@@ -467,38 +471,6 @@ class TopSection extends StatelessWidget {
           storeId: storeId,
         ),
 
-        ///Payment..
-        Container(
-          decoration: isDesktop
-              ? const BoxDecoration()
-              : BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [
-                    BoxShadow(
-                        color: Theme.of(context).primaryColor.withOpacity(0.05),
-                        blurRadius: 10)
-                  ],
-                ),
-          padding: const EdgeInsets.symmetric(
-              vertical: Dimensions.paddingSizeLarge,
-              horizontal: Dimensions.paddingSizeLarge),
-          child: Column(children: [
-            PaymentSection(
-              storeId: storeId,
-              isCashOnDeliveryActive: isCashOnDeliveryActive,
-              isDigitalPaymentActive: isDigitalPaymentActive,
-              isWalletActive: isWalletActive,
-              total: total,
-              checkoutController: checkoutController,
-              isOfflinePaymentActive: isOfflinePaymentActive,
-            ),
-            SizedBox(height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
-            !isDesktop && !isGuestLoggedIn
-                ? PartialPayView(
-                    totalPrice: total, isPrescription: storeId != null)
-                : const SizedBox(),
-          ]),
-        ),
         SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
       ]),
     );

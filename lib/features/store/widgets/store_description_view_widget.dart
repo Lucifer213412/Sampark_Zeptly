@@ -1,9 +1,12 @@
+import 'package:url_launcher/url_launcher.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/screens/location_map.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/add_grocery_screen.dart';
+import 'package:zapitly_store_at_door/features/store/widgets/request_new_ui.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
@@ -36,6 +39,16 @@ class StoreDescriptionViewWidget extends StatelessWidget {
     //     }
     //   }
     // }
+    Future<void> openGoogleMaps(double latitude, double longitude) async {
+      final googleMapsUrl =
+          'https://www.google.com/maps/search/?api=1&query=$latitude,$longitude';
+      if (await canLaunch(googleMapsUrl)) {
+        await launch(googleMapsUrl);
+      } else {
+        throw 'Could not launch $googleMapsUrl';
+      }
+    }
+
     return Column(children: [
       ResponsiveHelper.isDesktop(context)
           ? Row(children: [
@@ -166,7 +179,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: robotoRegular.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).disabledColor),
+                              color: Colors.white),
                         ),
                       ),
                       AppConstants.webHostedUrl.isNotEmpty
@@ -198,7 +211,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                       Text('minimum_order_amount'.tr,
                           style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeExtraSmall,
-                            color: Theme.of(context).disabledColor,
+                            color: Colors.white,
                           )),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Expanded(
@@ -207,7 +220,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                         textDirection: TextDirection.ltr,
                         style: robotoMedium.copyWith(
                             fontSize: Dimensions.fontSizeExtraSmall,
-                            color: Theme.of(context).primaryColor),
+                            color: Colors.white),
                       )),
                     ]),
                   ])),
@@ -248,23 +261,39 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                 const VerticalDivider(color: Colors.white, thickness: 1),
                 const Expanded(child: SizedBox()),
                 InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getMapRoute(
-                    AddressModel(
-                      id: store!.id,
-                      address: store!.address,
-                      latitude: store!.latitude,
-                      longitude: store!.longitude,
-                      contactPersonNumber: '',
-                      contactPersonName: '',
-                      addressType: '',
-                    ),
-                    'store',
-                    Get.find<SplashController>()
-                        .getModuleConfig(
-                            Get.find<SplashController>().module!.moduleType!)
-                        .newVariation!,
-                    storeName: store!.name,
-                  )),
+                  onTap: () async {
+                    if (store?.latitude != null && store?.longitude != null) {
+                      final latitude =
+                          double.tryParse(store!.latitude.toString());
+                      final longitude =
+                          double.tryParse(store!.longitude.toString());
+
+                      if (latitude != null && longitude != null) {
+                        await openGoogleMaps(latitude, longitude);
+                      } else {
+                        print("Invalid latitude or longitude format");
+                      }
+                    } else {
+                      print("Latitude or longitude is null");
+                    }
+                    // Get.toNamed(RouteHelper.getMapRoute(
+                    //   AddressModel(
+                    //     id: store!.id,
+                    //     address: store!.address,
+                    //     latitude: store!.latitude,
+                    //     longitude: store!.longitude,
+                    //     contactPersonNumber: '',
+                    //     contactPersonName: '',
+                    //     addressType: '',
+                    //   ),
+                    //   'store',
+                    //   Get.find<SplashController>()
+                    //       .getModuleConfig(
+                    //           Get.find<SplashController>().module!.moduleType!)
+                    //       .newVariation!,
+                    //   storeName: store!.name,
+                    // ));
+                  },
                   child: Column(children: [
                     // Icon(Icons.location_on, color: Theme.of(context).primaryColor, size: 20),
                     Image.asset(Images.storeLocationIcon,
@@ -311,117 +340,232 @@ class StoreDescriptionViewWidget extends StatelessWidget {
                 const Expanded(child: SizedBox()),
               ]),
             )
-          : Row(children: [
-              const Expanded(child: SizedBox()),
-              InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(
-                    store!.id, store!.name, store!)),
-                child: Column(children: [
-                  Row(children: [
-                    Icon(Icons.star,
-                        color: Theme.of(context).primaryColor, size: 20),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                    Text(
-                      store!.avgRating!.toStringAsFixed(1),
-                      style: robotoMedium.copyWith(
-                          fontSize: Dimensions.fontSizeSmall, color: textColor),
-                    ),
-                  ]),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text(
-                    '${store!.ratingCount} + ${'ratings'.tr}',
-                    style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeSmall, color: textColor),
-                  ),
-                ]),
-              ),
-              const Expanded(child: SizedBox()),
-              InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getMapRoute(
-                  AddressModel(
-                    id: store!.id,
-                    address: store!.address,
-                    latitude: store!.latitude,
-                    longitude: store!.longitude,
-                    contactPersonNumber: '',
-                    contactPersonName: '',
-                    addressType: '',
-                  ),
-                  'store',
-                  Get.find<SplashController>()
-                      .getModuleConfig(
-                          Get.find<SplashController>().module!.moduleType!)
-                      .newVariation!,
-                  storeName: store!.name,
-                )),
-                child: Column(children: [
-                  Icon(Icons.location_on,
-                      color: Theme.of(context).primaryColor, size: 20),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text('location'.tr,
-                      style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeSmall,
-                          color: textColor)),
-                ]),
-              ),
-              const Expanded(child: SizedBox()),
-              Column(children: [
-                Row(children: [
-                  Icon(Icons.timer,
-                      color: Theme.of(context).primaryColor, size: 20),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text(
-                    store!.deliveryTime!,
-                    style: robotoMedium.copyWith(
-                        fontSize: Dimensions.fontSizeSmall, color: textColor),
-                  ),
-                ]),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Text('delivery_time'.tr,
-                    style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeSmall, color: textColor)),
-              ]),
-              (store!.delivery! && store!.freeDelivery!)
-                  ? const Expanded(child: SizedBox())
-                  : const SizedBox(),
-              (store!.delivery! && store!.freeDelivery!)
-                  ? Column(children: [
-                      Icon(Icons.money_off,
-                          color: Theme.of(context).primaryColor, size: 20),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                      Text('free_delivery'.tr,
+          : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                Expanded(
+                  child: InkWell(
+                    onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(
+                        store!.id, store!.name, store!)),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.star,
+                            color: Theme.of(context).primaryColor, size: 20),
+                        Text(
+                          store!.avgRating!.toStringAsFixed(1),
+                          style: robotoMedium.copyWith(
+                              fontSize: Dimensions.fontSizeSmall,
+                              color: textColor),
+                        ),
+                        Text(
+                          '${store!.ratingCount} + ${'ratings'.tr}',
                           style: robotoRegular.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
-                              color: textColor)),
-                    ])
-                  : const SizedBox(),
-              const SizedBox(width: Dimensions.paddingSizeExtraLarge),
-              // const sizedBox
-              AuthHelper.isLoggedIn()
-                  ? InkWell(
-                      onTap: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => GroceryOrderScreen(
-                                      storeId: store != null
-                                          ? store!.id.toString()
-                                          : "",
-                                    )));
-                      },
-                      child: Column(children: [
-                        Icon(Icons.list_alt_outlined,
+                              color: textColor),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: InkWell(
+                    onTap: () async {
+                      if (store?.latitude != null && store?.longitude != null) {
+                        final latitude =
+                            double.tryParse(store!.latitude.toString());
+                        final longitude =
+                            double.tryParse(store!.longitude.toString());
+
+                        if (latitude != null && longitude != null) {
+                          await openGoogleMaps(latitude, longitude);
+                        } else {
+                          print("Invalid latitude or longitude format");
+                        }
+                      } else {
+                        print("Latitude or longitude is null");
+                      }
+                    },
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.location_on,
                             color: Theme.of(context).primaryColor, size: 20),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Text('List',
+                        Text('location'.tr,
                             style: robotoRegular.copyWith(
                                 fontSize: Dimensions.fontSizeSmall,
                                 color: textColor)),
-                      ]),
-                    )
-                  : SizedBox(),
-              const Expanded(child: SizedBox()),
-            ]),
+                      ],
+                    ),
+                  ),
+                ),
+                if (AuthHelper.isLoggedIn())
+                  Expanded(
+                    child: InkWell(
+                      onTap: () {
+                        // GroceryOrderScreen
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => GroceryOrderScreen(
+                              storeId:
+                                  store != null ? store!.id.toString() : "",
+                            ),
+                          ),
+                        );
+                      },
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.list_alt_outlined,
+                              color: Theme.of(context).primaryColor, size: 20),
+                          Text('List',
+                              style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeSmall,
+                                  color: textColor)),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            )
     ]);
   }
 }
+// Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+//               InkWell(
+//                 onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(
+//                     store!.id, store!.name, store!)),
+//                 child: Column(children: [
+//                   Row(children: [
+//                     Icon(Icons.star,
+//                         color: Theme.of(context).primaryColor, size: 20),
+//                     Text(
+//                       store!.avgRating!.toStringAsFixed(1),
+//                       style: robotoMedium.copyWith(
+//                           fontSize: Dimensions.fontSizeSmall, color: textColor),
+//                     ),
+//                   ]),
+//                   Text(
+//                     '${store!.ratingCount} + ${'ratings'.tr}',
+//                     style: robotoRegular.copyWith(
+//                         fontSize: Dimensions.fontSizeSmall, color: textColor),
+//                   ),
+//                 ]),
+//               ),
+//               InkWell(
+//                 onTap: () async {
+//                   if (store?.latitude != null && store?.longitude != null) {
+//                     final latitude =
+//                         double.tryParse(store!.latitude.toString());
+//                     final longitude =
+//                         double.tryParse(store!.longitude.toString());
+
+//                     if (latitude != null && longitude != null) {
+//                       await openGoogleMaps(latitude, longitude);
+//                     } else {
+//                       print("Invalid latitude or longitude format");
+//                     }
+//                   } else {
+//                     print("Latitude or longitude is null");
+//                   }
+
+//                   // Navigator.push(
+//                   //   context,
+//                   //   MaterialPageRoute(
+//                   //     builder: (context) => OpenAppsScreen(
+//                   // latitude: store?.latitude != null
+//                   //     ? double.tryParse(store!.latitude.toString())
+//                   //     : null,
+//                   // longitude: store?.longitude != null
+//                   //     ? double.tryParse(store!.longitude.toString())
+//                   //     : null,
+//                   //         ),
+//                   //   ),
+//                   // );
+//                 }
+//                 // => Get.toNamed(RouteHelper.getMapRoute(
+//                 //   AddressModel(
+//                 //     id: store!.id,
+//                 //     address: store!.address,
+//                 //     latitude: store!.latitude,
+//                 //     longitude: store!.longitude,
+//                 //     contactPersonNumber: '',
+//                 //     contactPersonName: '',
+//                 //     addressType: '',
+//                 //   ),
+//                 //   'store',
+//                 //   Get.find<SplashController>()
+//                 //       .getModuleConfig(
+//                 //           Get.find<SplashController>().module!.moduleType!)
+//                 //       .newVariation!,
+//                 //   storeName: store!.name,
+//                 // )
+//                 ,
+//                 child: Column(children: [
+//                   Icon(Icons.location_on,
+//                       color: Theme.of(context).primaryColor, size: 20),
+//                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+//                   Text('location'.tr,
+//                       style: robotoRegular.copyWith(
+//                           fontSize: Dimensions.fontSizeSmall,
+//                           color: textColor)),
+//                 ]),
+//               ),
+
+//               // Column(children: [
+//               // Row(children: [
+//               // Icon(Icons.timer,
+//               //     color: Theme.of(context).primaryColor, size: 20),
+//               // const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+//               // Text(
+//               //   store!.deliveryTime!,
+//               //   style: robotoMedium.copyWith(
+//               //       fontSize: Dimensions.fontSizeSmall, color: textColor),
+//               // ),
+//               // ]),
+//               //   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+//               //   Text('delivery_time'.tr,
+//               //       style: robotoRegular.copyWith(
+//               //           fontSize: Dimensions.fontSizeSmall, color: textColor)),
+//               // ]),
+//               // (store!.delivery! && store!.freeDelivery!)
+//               //     ? const Expanded(child: SizedBox())
+//               //     : const SizedBox(),
+//               // (store!.delivery! && store!.freeDelivery!)
+//               //     ? Column(children: [
+//               //         Icon(Icons.money_off,
+//               //             color: Theme.of(context).primaryColor, size: 20),
+//               //         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+//               //         Text('free_delivery'.tr,
+//               //             style: robotoRegular.copyWith(
+//               //                 fontSize: Dimensions.fontSizeSmall,
+//               //                 color: textColor)),
+//               //       ])
+//               //     : const SizedBox(),
+//               // const sizedBox
+//               !AuthHelper.isLoggedIn()
+//                   ? InkWell(
+//                       onTap: () {
+//                         Navigator.push(
+//                             context,
+//                             MaterialPageRoute(
+//                                 builder: (context) => GroceryOrderScreen(
+//                                       storeId: store != null
+//                                           ? store!.id.toString()
+//                                           : "",
+//                                     )));
+//                       },
+//                       child: Column(children: [
+//                         Icon(Icons.list_alt_outlined,
+//                             color: Theme.of(context).primaryColor, size: 20),
+//                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+//                         Text('List',
+//                             style: robotoRegular.copyWith(
+//                                 fontSize: Dimensions.fontSizeSmall,
+//                                 color: textColor)),
+//                       ]),
+//                     )
+//                   : SizedBox(),
+//             ]),
+// correct this code space evenly not working

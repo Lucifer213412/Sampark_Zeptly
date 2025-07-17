@@ -19,6 +19,7 @@ class ConfigModel {
   bool? orderDeliveryVerification;
   bool? cashOnDelivery;
   bool? digitalPayment;
+  bool? qrscanner;
   double? perKmShippingCharge;
   double? minimumShippingCharge;
   double? freeDeliveryOver;
@@ -101,6 +102,7 @@ class ConfigModel {
     this.orderDeliveryVerification,
     this.cashOnDelivery,
     this.digitalPayment,
+    this.qrscanner,
     this.perKmShippingCharge,
     this.minimumShippingCharge,
     this.freeDeliveryOver,
@@ -185,6 +187,7 @@ class ConfigModel {
     orderDeliveryVerification = json['order_delivery_verification'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
+    qrscanner = json['qr_scanner'];
     perKmShippingCharge = json['per_km_shipping_charge']?.toDouble();
     minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
     freeDeliveryOver = json['free_delivery_over']?.toDouble();
@@ -312,6 +315,7 @@ class ConfigModel {
     data['order_delivery_verification'] = orderDeliveryVerification;
     data['cash_on_delivery'] = cashOnDelivery;
     data['digital_payment'] = digitalPayment;
+    data['qr_scanner'] = qrscanner;
     data['per_km_shipping_charge'] = perKmShippingCharge;
     data['minimum_shipping_charge'] = minimumShippingCharge;
     data['free_delivery_over'] = freeDeliveryOver;

@@ -214,34 +214,37 @@ class TrackDetailsViewWidget extends StatelessWidget {
                           BorderRadius.circular(Dimensions.radiusSmall),
                       color: Colors.green,
                     ),
-                    child: Text(
-                      'call'.tr,
-                      style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeExtraSmall,
-                          color: Theme.of(context).cardColor),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        'call'.tr,
+                        style: robotoRegular.copyWith(
+                            fontSize: Dimensions.fontSizeExtraSmall,
+                            color: Theme.of(context).cardColor),
+                      ),
                     ),
                   ),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
-                showChatPermission
-                    ? InkWell(
-                        onTap: callback as void Function()?,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                              vertical: Get.context!.width >= 1300
-                                  ? 7
-                                  : Dimensions.paddingSizeExtraSmall,
-                              horizontal: Dimensions.paddingSizeSmall),
-                          decoration: BoxDecoration(
-                            borderRadius:
-                                BorderRadius.circular(Dimensions.radiusSmall),
-                            color: Colors.green,
-                          ),
-                          child: Icon(Icons.chat,
-                              size: 12, color: Theme.of(context).cardColor),
-                        ),
-                      )
-                    : const SizedBox(),
+                //   showChatPermission
+                //       ? InkWell(
+                //           onTap: callback as void Function()?,
+                //           child: Container(
+                //             padding: EdgeInsets.symmetric(
+                //                 vertical: Get.context!.width >= 1300
+                //                     ? 7
+                //                     : Dimensions.paddingSizeExtraSmall,
+                //                 horizontal: Dimensions.paddingSizeSmall),
+                //             decoration: BoxDecoration(
+                //               borderRadius:
+                //                   BorderRadius.circular(Dimensions.radiusSmall),
+                //               color: Colors.green,
+                //             ),
+                //             child: Icon(Icons.chat,
+                //                 size: 12, color: Theme.of(context).cardColor),
+                //           ),
+                //         )
+                //       : const SizedBox(),
               ]),
             ]),
     );

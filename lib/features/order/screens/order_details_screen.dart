@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:photo_view/photo_view.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
@@ -80,10 +82,119 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     });
   }
 
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
-
+    fetchLatLng();
+    fetchLonglat();
     _loadData(context, false);
 
     _startApiCall();
@@ -109,6 +220,9 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
       },
       child: Scaffold(
         appBar: CustomAppBar(
+            lang: longitude,
+            lat: latitude,
+            address: prefs?.getString('name') ?? 'your_location',
             title: 'order_details'.tr,
             onBackPressed: () {
               if (widget.fromNotification || widget.fromOfflinePayment) {
@@ -417,38 +531,44 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ),
                         )
                       : const SizedBox(),
-                  (order.orderStatus == 'pending' &&
-                          order.paymentStatus == 'unpaid' &&
-                          order.paymentMethod == 'digital_payment' &&
-                          _isCashOnDeliveryActive!)
+                  (order.orderStatus == 'confirmed' ||
+                          order.orderStatus == 'accepted' ||
+                          order.orderStatus == 'confirmed' ||
+                          order.orderStatus == 'processing' ||
+                          order.orderStatus == 'handover' ||
+                          order.orderStatus == 'picked_up')
                       ? Expanded(
-                          child: CustomButton(
-                            buttonText: 'switch_to_cod'.tr,
-                            margin: const EdgeInsets.all(
-                                Dimensions.paddingSizeSmall),
-                            onPressed: () {
-                              Get.dialog(ConfirmationDialog(
-                                  icon: Images.warning,
-                                  description: 'are_you_sure_to_switch'.tr,
-                                  onYesPressed: () {
-                                    if ((((_maxCodOrderAmount != null &&
-                                                    totalPrice <
-                                                        _maxCodOrderAmount!) ||
-                                                _maxCodOrderAmount == null ||
-                                                _maxCodOrderAmount == 0) &&
-                                            !parcel) ||
-                                        parcel) {
-                                      orderController
-                                          .switchToCOD(order.id.toString());
-                                    } else {
-                                      if (Get.isDialogOpen!) {
-                                        Get.back();
-                                      }
-                                      showCustomSnackBar(
-                                          '${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(_maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
-                                    }
-                                  }));
-                            },
+                          child: Padding(
+                            padding: ResponsiveHelper.isDesktop(context)
+                                ? const EdgeInsets.all(
+                                    Dimensions.paddingSizeSmall)
+                                : const EdgeInsets.all(
+                                    Dimensions.paddingSizeSmall),
+                            child: TextButton(
+                              style: TextButton.styleFrom(
+                                  minimumSize: const Size(1, 50),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(
+                                        Dimensions.radiusDefault),
+                                    side: BorderSide(
+                                        width: 2,
+                                        color: Theme.of(context).disabledColor),
+                                  )),
+                              onPressed: () {
+                                orderController.setOrderCancelReason('');
+                                Get.dialog(CancellationDialogueWidget(
+                                    orderId: order.id,
+                                    contactNumber: widget.contactNumber));
+                              },
+                              child: Text(
+                                  parcel
+                                      ? 'cancel_delivery'.tr
+                                      : 'cancel_order'.tr,
+                                  style: robotoBold.copyWith(
+                                    color: Theme.of(context).disabledColor,
+                                    fontSize: Dimensions.fontSizeLarge,
+                                  )),
+                            ),
                           ),
                         )
                       : const SizedBox(),
@@ -558,30 +678,65 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           : const SizedBox(),
       (order.orderStatus == 'failed' &&
               Get.find<SplashController>().configModel!.cashOnDelivery!)
-          ? Center(
+          ? Padding(
+              padding: const EdgeInsets.all(8.0),
               child: Container(
                 width: Dimensions.webMaxWidth,
-                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                child: CustomButton(
-                  buttonText: 'switch_to_cash_on_delivery'.tr,
-                  onPressed: () {
-                    Get.dialog(ConfirmationDialog(
-                        icon: Images.warning,
-                        description: 'are_you_sure_to_switch'.tr,
-                        onYesPressed: () {
-                          orderController
-                              .switchToCOD(order.id.toString())
-                              .then((isSuccess) {
-                            Get.back();
-                            if (isSuccess) {
-                              Get.back();
-                            }
-                          });
-                        }));
-                  },
+                child: Padding(
+                  padding: ResponsiveHelper.isDesktop(context)
+                      ? EdgeInsets.zero
+                      : const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: TextButton(
+                    style: TextButton.styleFrom(
+                        minimumSize: const Size(1, 50),
+                        shape: RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.circular(Dimensions.radiusDefault),
+                          side: BorderSide(
+                              width: 2, color: Theme.of(context).disabledColor),
+                        )),
+                    onPressed: () {
+                      orderController.setOrderCancelReason('');
+                      Get.dialog(CancellationDialogueWidget(
+                          orderId: order.id,
+                          contactNumber: widget.contactNumber));
+                    },
+                    child:
+                        Text(parcel ? 'cancel_delivery'.tr : 'cancel_order'.tr,
+                            style: robotoBold.copyWith(
+                              color: Theme.of(context).disabledColor,
+                              fontSize: Dimensions.fontSizeLarge,
+                            )),
+                  ),
                 ),
               ),
             )
+
+          //  Center(
+          //     child: Container(
+          //       width: Dimensions.webMaxWidth,
+          //       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          //       child: CustomButton(
+          //         buttonText: 'switch_to_cash_on_delivery'.tr,
+          //         onPressed: () {
+          //           Get.dialog(ConfirmationDialog(
+          //               icon: Images.warning,
+          //               description: 'are_you_sure_to_switch'.tr,
+          //               onYesPressed: () {
+          //                 orderController
+          //                     .switchToCOD(order.id.toString())
+          //                     .then((isSuccess) {
+          //                   Get.back();
+          //                   if (isSuccess) {
+          //                     Get.back();
+          //                   }
+          //                 });
+          //               }));
+          //         },
+          //       ),
+          //     ),
+          //   )
+
           : const SizedBox(),
     ]);
   }

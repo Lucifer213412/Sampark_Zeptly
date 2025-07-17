@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +41,7 @@ class StoreRepository implements StoreRepositoryInterface {
       bool isTopOfferStoreList = false,
       DataSourceEnum? source}) async {
     if (isStoreList) {
+      log("print kro");
       return await _getStoreList(offset!, filterBy!, type!,
           source: source ?? DataSourceEnum.client);
     } else if (isPopularStoreList) {
@@ -73,11 +75,13 @@ class StoreRepository implements StoreRepositoryInterface {
     StoreModel? storeModel;
     String cacheId =
         '${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12-${Get.find<SplashController>().module!.id!}';
-
+    log("print kro page first page ${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12-${Get.find<SplashController>().module!.id!}");
     switch (source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(
             '${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12');
+        log("print kro page first Second page ${AppConstants.storeUri}/$filterBy?store_type=$storeType&offset=$offset&limit=12}");
+
         if (response.statusCode == 200) {
           storeModel = StoreModel.fromJson(response.body);
           LocalClient.organize(DataSourceEnum.client, cacheId,
@@ -194,7 +198,7 @@ class StoreRepository implements StoreRepositoryInterface {
             Get.find<SplashController>().configModel!.module == null)
         ? HeaderHelper.featuredHeader()
         : apiClient.getHeader();
-
+    log("the print kro is the ${source} featured ${apiClient.getHeader()} ");
     switch (source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(
@@ -204,6 +208,8 @@ class StoreRepository implements StoreRepositoryInterface {
               ? HeaderHelper.featuredHeader()
               : null,
         );
+        log("the response rrr ${(response.body)} ${HeaderHelper.featuredHeader()} print kr isko ${Get.find<SplashController>().module == null} two ${Get.find<SplashController>().configModel!.module == null}");
+
         if (response.statusCode == 200) {
           featuredStoreList = [];
           response.body['stores'].forEach(

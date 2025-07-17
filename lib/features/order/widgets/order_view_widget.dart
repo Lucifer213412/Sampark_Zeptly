@@ -401,22 +401,46 @@ class OrderViewWidget extends StatelessWidget {
                                                                   .withOpacity(
                                                                       0.1),
                                                             ),
-                                                            child: Text(
-                                                                paginatedOrderModel
-                                                                    .orders![
-                                                                        index]
-                                                                    .orderStatus!
-                                                                    .tr,
-                                                                style:
-                                                                    robotoMedium
+                                                            child: Column(
+                                                              mainAxisAlignment:
+                                                                  MainAxisAlignment
+                                                                      .start,
+                                                              crossAxisAlignment:
+                                                                  CrossAxisAlignment
+                                                                      .start,
+                                                              children: [
+                                                                Text(
+                                                                    paginatedOrderModel
+                                                                        .orders![
+                                                                            index]
+                                                                        .orderStatus!
+                                                                        .tr,
+                                                                    style: robotoMedium
                                                                         .copyWith(
-                                                                  fontSize:
-                                                                      Dimensions
-                                                                          .fontSizeExtraSmall,
-                                                                  color: Theme.of(
-                                                                          context)
-                                                                      .primaryColor,
-                                                                )),
+                                                                      fontSize:
+                                                                          Dimensions
+                                                                              .fontSizeExtraSmall,
+                                                                      color: Theme.of(
+                                                                              context)
+                                                                          .primaryColor,
+                                                                    )),
+                                                                paginatedOrderModel
+                                                                            .orders![
+                                                                                index]
+                                                                            .subscriptionid !=
+                                                                        null
+                                                                    ? Text(
+                                                                        "Subscription",
+                                                                        style: robotoMedium
+                                                                            .copyWith(
+                                                                          fontSize:
+                                                                              Dimensions.fontSizeExtraSmall,
+                                                                          color:
+                                                                              Colors.black,
+                                                                        ))
+                                                                    : const SizedBox(),
+                                                              ],
+                                                            ),
                                                           )
                                                         : const SizedBox(),
                                                     const SizedBox(

@@ -12,8 +12,14 @@ import 'package:get/get.dart';
 class SearchResultWidget extends StatefulWidget {
   final String searchText;
   final TabController? tabController;
-  const SearchResultWidget(
-      {super.key, required this.searchText, this.tabController});
+  final String? storename;
+  var storeid;
+  SearchResultWidget(
+      {super.key,
+      required this.searchText,
+      this.tabController,
+      this.storeid,
+      this.storename});
 
   @override
   SearchResultWidgetState createState() => SearchResultWidgetState();
@@ -59,20 +65,20 @@ class SearchResultWidgetState extends State<SearchResultWidget>
                       padding:
                           const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: Row(children: [
-                        Text(
-                          length.toString(),
-                          style: robotoBold.copyWith(
-                              color: Theme.of(context).primaryColor,
-                              fontSize: Dimensions.fontSizeSmall),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Expanded(
-                            child: Text(
-                          'results_found'.tr,
-                          style: robotoRegular.copyWith(
-                              color: Theme.of(context).disabledColor,
-                              fontSize: Dimensions.fontSizeSmall),
-                        )),
+                        // Text(
+                        //   length.toString(),
+                        //   style: robotoBold.copyWith(
+                        //       color: Theme.of(context).primaryColor,
+                        //       fontSize: Dimensions.fontSizeSmall),
+                        // ),
+                        // const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                        // Expanded(
+                        //     child: Text(
+                        //   'results_found'.tr,
+                        //   style: robotoRegular.copyWith(
+                        //       color: Theme.of(context).disabledColor,
+                        //       fontSize: Dimensions.fontSizeSmall),
+                        // )),
                         (ResponsiveHelper.isMobile(context) &&
                                 widget.searchText.isNotEmpty)
                             ? InkWell(
@@ -139,16 +145,19 @@ class SearchResultWidgetState extends State<SearchResultWidget>
           if (scrollNotification is ScrollEndNotification) {
             Get.find<search.SearchController>()
                 .setStore(_tabController!.index == 1);
-            Get.find<search.SearchController>()
-                .searchData(widget.searchText, false);
+            Get.find<search.SearchController>().searchData(
+              storeid: widget.storeid.toString(),
+              widget.searchText,
+              false,
+            );
           }
           return false;
         },
         child: TabBarView(
           controller: _tabController,
-          children: const [
-            ItemViewWidget(isItem: false),
-            ItemViewWidget(isItem: true),
+          children: [
+            ItemViewWidget(storename: widget.storename, isItem: false),
+            ItemViewWidget(storename: widget.storename, isItem: true),
           ],
         ),
       )),

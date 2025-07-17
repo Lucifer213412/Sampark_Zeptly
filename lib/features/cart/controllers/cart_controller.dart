@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
@@ -12,6 +14,7 @@ import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
+import 'package:http/http.dart' as http;
 
 class CartController extends GetxController implements GetxService {
   final CartServiceInterface cartServiceInterface;
@@ -26,6 +29,8 @@ class CartController extends GetxController implements GetxService {
 
   double _itemPrice = 0;
   double get itemPrice => _itemPrice;
+  double _tax = 0;
+  double get tax => _tax;
 
   double _itemDiscountPrice = 0;
   double get itemDiscountPrice => _itemDiscountPrice;
@@ -58,6 +63,8 @@ class CartController extends GetxController implements GetxService {
   int _currentIndex = 0;
   int get currentIndex => _currentIndex;
 
+  bool _showisLoading = false;
+  bool get showisLoading => _showisLoading;
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
@@ -72,6 +79,16 @@ class CartController extends GetxController implements GetxService {
 
   void setDirectlyAddToCartIndex(int? index) {
     _directAddCartItemIndex = index;
+  }
+
+  void triggerShowLoading() async {
+    _showisLoading = true;
+    update(); // notify listeners/UI
+
+    await Future.delayed(Duration(seconds: 2));
+
+    _showisLoading = false;
+    update(); // notify listeners/UI again
   }
 
   void toggleExtraPackage({bool willUpdate = true}) {
@@ -97,6 +114,8 @@ class CartController extends GetxController implements GetxService {
   }
 
   Future<void> forcefullySetModule(int moduleId) async {
+    _tax = taxCalc();
+
     ModuleModel? module = cartServiceInterface.forcefullySetModule(
         Get.find<SplashController>().module,
         Get.find<SplashController>().moduleList,
@@ -106,6 +125,59 @@ class CartController extends GetxController implements GetxService {
       HomeScreen.loadData(true);
     }
   }
+
+  double taxCalc() {
+    _tax = 0.0; // कुल टैक्स को रीसेट करें
+
+    for (var cartModel in cartList) {
+      if (cartModel.item != null && cartModel.item!.tax != null) {
+        double itemPrice = cartModel.item!.price ?? 0; // आइटम की बेस प्राइस
+        double itemTax = cartModel.item!.tax ?? 0; // टैक्स परसेंटेज
+        int quantity = cartModel.quantity ?? 1; // क्वांटिटी
+
+        double finalPrice = itemPrice; // Default price without discount
+
+        if (cartModel.item!.discount != null && cartModel.item!.discount! > 0) {
+          double discount = cartModel.item!.discount!;
+          String? discountType =
+              cartModel.item!.discountType; // "percent" या "amount"
+
+          if (discountType == "percent") {
+            finalPrice =
+                itemPrice - ((itemPrice * discount) / 100); // % का हिसाब
+          } else if (discountType == "amount") {
+            finalPrice = itemPrice - discount; // Direct amount minus
+          }
+        }
+
+        // टैक्स निकालना (क्वांटिटी के साथ)
+        double taxAmount = ((finalPrice * itemTax) / 100) * quantity;
+        _tax += taxAmount; // कुल टैक्स में जोड़ना
+      }
+    }
+
+    return _tax;
+  }
+
+  // double taxCalc() {
+  //   _tax = 0.0; // कुल टैक्स को रीसेट करें
+
+  //   for (var cartModel in cartList) {
+  //     if (cartModel.item != null && cartModel.item!.tax != null) {
+  //       double itemdiscountpercent = cartModel.item?.discount ?? 0.0;
+
+  //       double itemPrice = cartModel.item!.price ?? 0; // आइटम की बेस प्राइस
+  //       double itemTax = cartModel.item!.tax ?? 0; // टैक्स परसेंटेज
+  //       int quantity = cartModel.quantity ?? 1; // क्वांटिटी
+
+  //       // टैक्स निकालना (क्वांटिटी के साथ)
+  //       double taxAmount = ((itemPrice * itemTax) / 100) * quantity;
+  //       _tax += taxAmount; // कुल टैक्स में जोड़ना
+  //     }
+  //   }
+
+  //   return _tax; // कुल टैक्स रिटर्न करना
+  // }
 
   double calculationCart() {
     _addOnsList = [];
@@ -223,6 +295,7 @@ class CartController extends GetxController implements GetxService {
 
     await updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice,
         _cartList[cartIndex].quantity!);
+    _tax = taxCalc();
   }
 
   Future<void> removeFromCart(int index, {Item? item}) async {
@@ -230,6 +303,8 @@ class CartController extends GetxController implements GetxService {
     _cartList.removeAt(index);
     update();
     Get.find<ItemController>().cartIndexSet();
+    _tax = taxCalc();
+
     await removeCartItemOnline(cartId, item: item);
     if (Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();
@@ -265,6 +340,7 @@ class CartController extends GetxController implements GetxService {
   }
 
   Future<bool> addToCartOnline(OnlineCart cart) async {
+    log("chora ahir ka chora aahire ka xxxxxxxx");
     _isLoading = true;
     bool success = false;
     update();
@@ -318,15 +394,22 @@ class CartController extends GetxController implements GetxService {
   }
 
   Future<void> getCartDataOnline() async {
+    log("Ahirs one is the top 1111");
     if (ModuleHelper.getModule() != null ||
         ModuleHelper.getCacheModule() != null) {
+      log("Ahirs one is the top 2222");
+
       _isLoading = true;
       List<OnlineCartModel>? onlineCartList =
           await cartServiceInterface.getCartDataOnline();
       if (onlineCartList != null) {
+        log("Ahirs one is the top 3333");
+
         _cartList = [];
         _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(
             onlineCartModel: onlineCartList));
+        log("Ahirs one is the top 4444");
+
         calculationCart();
       }
       _isLoading = false;

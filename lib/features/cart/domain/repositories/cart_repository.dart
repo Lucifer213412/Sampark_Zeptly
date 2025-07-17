@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:get/get_connect.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -62,14 +63,19 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
 
   @override
   Future<bool> delete(int? id, {bool isRemoveAll = false}) async {
+    log("ahirs");
     if (isRemoveAll) {
       return await _clearCartOnline();
     } else {
+      log("ahirs 33333");
+
       return await _removeCartItemOnline(id!);
     }
   }
 
   Future<bool> _removeCartItemOnline(int cartId) async {
+    log("ahirs 2222");
+
     Response response = await apiClient.deleteData(
         '${AppConstants.removeItemCartUri}?cart_id=$cartId${!AuthHelper.isLoggedIn() ? '&guest_id=${AuthHelper.getGuestId()}' : ''}');
     return (response.statusCode == 200);
@@ -92,6 +98,7 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
   }
 
   Future<List<OnlineCartModel>?> _getCartDataOnline() async {
+    log("numberdaar hai bro");
     List<OnlineCartModel>? onlineCartList;
     Map<String, String>? header = {
       'Content-Type': 'application/json; charset=UTF-8',
@@ -106,10 +113,12 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
       headers: ModuleHelper.getModule()?.id == null ? header : null,
     );
     if (response.statusCode == 200) {
+      log("showing the cart item  ${response} ---------------------${header} ----${!AuthHelper.isLoggedIn()}----- ${AuthHelper.getGuestId()}");
       onlineCartList = [];
       response.body.forEach(
           (cart) => onlineCartList!.add(OnlineCartModel.fromJson(cart)));
     }
+    // log("the cart details are ${onlineCartList?.length} and the api is ${onlineCartList?[0].item?.name ?? ""} the ${AppConstants.getCartListUri}");
     return onlineCartList;
   }
 
@@ -117,8 +126,11 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
   Future update(Map<String, dynamic> body, int? id,
       {double? price, int? quantity, bool isUpdateQty = false}) async {
     if (isUpdateQty) {
+      log("the funcation one is running 111111");
       return await _updateCartQuantityOnline(id!, price!, quantity!);
     } else {
+      log("the funcation one is running 222222");
+
       return await _updateCartOnline(body);
     }
   }
@@ -147,6 +159,7 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
     Response response = await apiClient.postData(
         '${AppConstants.updateCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}',
         data);
+
     return (response.statusCode == 200);
   }
 }

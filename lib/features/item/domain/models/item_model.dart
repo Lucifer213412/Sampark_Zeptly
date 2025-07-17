@@ -75,6 +75,8 @@ class Item {
   String? description;
   String? imageFullUrl;
   List<String>? imagesFullUrl;
+  List<String>? availableUnit;
+
   int? categoryId;
   List<CategoryIds>? categoryIds;
   List<Variation>? variations;
@@ -84,6 +86,7 @@ class Item {
   double? price;
   double? tax;
   double? discount;
+  var weightz;
   String? discountType;
   String? availableTimeStarts;
   String? availableTimeEnds;
@@ -113,9 +116,11 @@ class Item {
   Item({
     this.id,
     this.name,
+    this.weightz,
     this.description,
     this.imageFullUrl,
     this.imagesFullUrl,
+    this.availableUnit,
     this.categoryId,
     this.categoryIds,
     this.variations,
@@ -154,6 +159,7 @@ class Item {
   Item.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
+    weightz = json['weight'];
     description = json['description'];
     imageFullUrl = json['image_full_url'];
     if (json['images_full_url'] != null) {
@@ -163,6 +169,9 @@ class Item {
           imagesFullUrl!.add(v.toString());
         }
       });
+    }
+    if (json['available_unit'] != null) {
+      availableUnit = List<String>.from(json['available_unit']);
     }
     categoryId = json['category_id'];
     if (json['category_ids'] != null) {
@@ -235,6 +244,7 @@ class Item {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['id'] = id;
     data['name'] = name;
+    data['weight'] = weightz;
     data['description'] = description;
     data['image_full_url'] = imageFullUrl;
     data['images_full_url'] = imagesFullUrl;
@@ -262,6 +272,8 @@ class Item {
     data['available_time_ends'] = availableTimeEnds;
     data['store_id'] = storeId;
     data['store_name'] = storeName;
+    data["available_unit"] = availableUnit;
+
     data['zone_id'] = zoneId;
     data['store_discount'] = storeDiscount;
     data['schedule_order'] = scheduleOrder;

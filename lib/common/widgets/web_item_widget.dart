@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_favourite_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
@@ -29,6 +31,7 @@ class WebItemWidget extends StatelessWidget {
   final Store? store;
   final bool isStore;
   final int index;
+  final String? storename;
   final int? length;
   final bool inStore;
   final bool isCampaign;
@@ -41,6 +44,7 @@ class WebItemWidget extends StatelessWidget {
       required this.store,
       required this.index,
       required this.length,
+      this.storename,
       this.inStore = false,
       this.isCampaign = false,
       this.isFeatured = false,
@@ -77,249 +81,293 @@ class WebItemWidget extends StatelessWidget {
           item!.availableTimeStarts, item!.availableTimeEnds);
     }
 
-    return TextHover(builder: (hovered) {
-      return InkWell(
-        onTap: () {
-          if (isStore) {
-            if (store != null) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: TextHover(builder: (hovered) {
+        return InkWell(
+          onTap: () {
+            if (isStore) {
+              if (store != null) {
+                if (isFeatured &&
+                    Get.find<SplashController>().moduleList != null) {
+                  for (ModuleModel module
+                      in Get.find<SplashController>().moduleList!) {
+                    if (module.id == store!.moduleId) {
+                      Get.find<SplashController>().setModule(module);
+                      break;
+                    }
+                  }
+                }
+                Get.toNamed(
+                  RouteHelper.getStoreRoute(
+                      id: store!.id, page: isFeatured ? 'module' : 'item'),
+                  arguments: StoreScreen(store: store, fromModule: isFeatured),
+                );
+              }
+            } else {
               if (isFeatured &&
                   Get.find<SplashController>().moduleList != null) {
                 for (ModuleModel module
                     in Get.find<SplashController>().moduleList!) {
-                  if (module.id == store!.moduleId) {
+                  if (module.id == item!.moduleId) {
                     Get.find<SplashController>().setModule(module);
                     break;
                   }
                 }
               }
-              Get.toNamed(
-                RouteHelper.getStoreRoute(
-                    id: store!.id, page: isFeatured ? 'module' : 'item'),
-                arguments: StoreScreen(store: store, fromModule: isFeatured),
-              );
+              Get.find<ItemController>().navigateToItemPage(item, context,
+                  storename: storename,
+                  inStore: inStore,
+                  isCampaign: isCampaign);
             }
-          } else {
-            if (isFeatured && Get.find<SplashController>().moduleList != null) {
-              for (ModuleModel module
-                  in Get.find<SplashController>().moduleList!) {
-                if (module.id == item!.moduleId) {
-                  Get.find<SplashController>().setModule(module);
-                  break;
-                }
-              }
-            }
-            Get.find<ItemController>().navigateToItemPage(item, context,
-                inStore: inStore, isCampaign: isCampaign);
-          }
-        },
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        child: OnHover(
-          isItem: true,
-          child: Stack(
-            children: [
-              Container(
-                margin: ResponsiveHelper.isDesktop(context)
-                    ? null
-                    : const EdgeInsets.only(
-                        bottom: Dimensions.paddingSizeSmall),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  color: Theme.of(context).cardColor,
-                  border: Border.all(
-                      color: Theme.of(context).disabledColor.withOpacity(0.1)),
-                ),
-                padding: const EdgeInsets.all(1),
-                child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                          child: Column(children: [
-                        Stack(children: [
-                          ClipRRect(
-                            borderRadius: const BorderRadius.only(
-                                topLeft:
-                                    Radius.circular(Dimensions.radiusSmall),
-                                topRight:
-                                    Radius.circular(Dimensions.radiusSmall)),
-                            child: CustomImage(
-                              isHovered: hovered,
-                              image:
-                                  '${isStore ? store != null ? store!.logoFullUrl : '' : item!.imageFullUrl}',
-                              height: desktop
-                                  ? 140
-                                  : length == null
-                                      ? 100
-                                      : 65,
-                              width: desktop
-                                  ? isStore
-                                      ? 275
-                                      : 300
-                                  : 80,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          DiscountTag(
-                            discount: discount,
-                            discountType: discountType,
-                            freeDelivery: isStore ? store!.freeDelivery : false,
-                          ),
-                          !isStore
-                              ? OrganicTag(
-                                  item: item!,
-                                  placeInImage: false,
-                                  placeTop: false)
-                              : const SizedBox(),
-                          isStore
-                              ? const SizedBox()
-                              : Positioned(
-                                  bottom: 10,
-                                  right: 10,
-                                  child: CartCountView(
-                                    item: item!,
-                                    index: index,
-                                  ),
-                                ),
-                          isAvailable
-                              ? const SizedBox()
-                              : NotAvailableWidget(isStore: isStore),
-                        ]),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+          },
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          child: OnHover(
+            isItem: true,
+            child: Stack(
+              children: [
+                Container(
+                  margin: ResponsiveHelper.isDesktop(context)
+                      ? null
+                      : const EdgeInsets.only(
+                          bottom: Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    color: Theme.of(context).cardColor,
+                    border: Border.all(
+                        color:
+                            Theme.of(context).disabledColor.withOpacity(0.1)),
+                  ),
+                  padding: const EdgeInsets.all(1),
+                  child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
                         Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.all(
-                                Dimensions.paddingSizeExtraSmall),
-                            child: SizedBox(
-                              width: desktop
-                                  ? isStore
-                                      ? 275
-                                      : 219
-                                  : 80,
-                              child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisSize: MainAxisSize.max,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Wrap(
-                                        crossAxisAlignment:
-                                            WrapCrossAlignment.center,
-                                        children: [
-                                          Text(
-                                            isStore
-                                                ? store!.name!
-                                                : item!.name!,
-                                            style: robotoMedium.copyWith(
-                                                fontSize: Dimensions
-                                                    .fontSizeExtraSmall),
-                                            maxLines: desktop ? 1 : 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          const SizedBox(
-                                              width: Dimensions
-                                                  .paddingSizeExtraSmall),
-                                          (Get.find<SplashController>()
-                                                      .configModel!
-                                                      .moduleConfig!
-                                                      .module!
-                                                      .vegNonVeg! &&
-                                                  Get.find<SplashController>()
-                                                      .configModel!
-                                                      .toggleVegNonVeg!)
-                                              ? Image.asset(
-                                                  item != null && item!.veg == 0
-                                                      ? Images.nonVegImage
-                                                      : Images.vegImage,
-                                                  height: 10,
-                                                  width: 10,
-                                                  fit: BoxFit.contain)
-                                              : const SizedBox(),
-                                        ]),
-                                    SizedBox(
-                                        height: isStore
-                                            ? Dimensions.paddingSizeExtraSmall
-                                            : 0),
-                                    (genericName.isNotEmpty)
-                                        ? Padding(
-                                            padding: const EdgeInsets.only(
-                                                bottom: 5.0),
-                                            child: Text(
-                                              genericName,
+                            child: Column(children: [
+                          Stack(children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(
+                                  Dimensions.paddingSizeLarge,
+                                  Dimensions.paddingSizeLarge,
+                                  Dimensions.paddingSizeLarge,
+                                  0),
+                              child: ClipRRect(
+                                borderRadius: const BorderRadius.only(
+                                    topLeft:
+                                        Radius.circular(Dimensions.radiusSmall),
+                                    topRight: Radius.circular(
+                                        Dimensions.radiusSmall)),
+                                child: CustomImage(
+                                  isHovered: hovered,
+                                  image:
+                                      '${isStore ? store != null ? store!.logoFullUrl : '' : item!.imageFullUrl}',
+                                  height: desktop
+                                      ? 120
+                                      : length == null
+                                          ? 100
+                                          : 65,
+                                  width: desktop
+                                      ? isStore
+                                          ? 275
+                                          : 300
+                                      : 80,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                            DiscountTag(
+                              discount: discount,
+                              discountType: discountType,
+                              freeDelivery:
+                                  isStore ? store!.freeDelivery : false,
+                            ),
+                            !isStore
+                                ? OrganicTag(
+                                    item: item!,
+                                    placeInImage: false,
+                                    placeTop: false)
+                                : const SizedBox(),
+                            isAvailable
+                                ? const SizedBox()
+                                : NotAvailableWidget(isStore: isStore),
+                          ]),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.all(
+                                  Dimensions.paddingSizeExtraSmall),
+                              child: SizedBox(
+                                width: desktop
+                                    ? isStore
+                                        ? 275
+                                        : 219
+                                    : 80,
+                                child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Wrap(
+                                          crossAxisAlignment:
+                                              WrapCrossAlignment.center,
+                                          children: [
+                                            Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment
+                                                      .spaceBetween,
+                                              children: [
+                                                Expanded(
+                                                  child: Text(
+                                                    isStore
+                                                        ? store!.name!
+                                                        : item!.name!,
+                                                    style: robotoMedium.copyWith(
+                                                        fontSize: Dimensions
+                                                            .fontSizeExtraSmall),
+                                                    maxLines: desktop ? 1 : 1,
+                                                    overflow:
+                                                        TextOverflow.ellipsis,
+                                                  ),
+                                                ),
+                                                item!.stock == 0
+                                                    ? Container(
+                                                        decoration: BoxDecoration(
+                                                            color: const Color
+                                                                .fromRGBO(229,
+                                                                115, 115, 1),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        10)),
+                                                        child: const Padding(
+                                                          padding:
+                                                              EdgeInsets.all(
+                                                                  2.0),
+                                                          child: Text(
+                                                            "Out of Stock",
+                                                            style: TextStyle(
+                                                                color: Colors
+                                                                    .white,
+                                                                fontSize: 12),
+                                                          ),
+                                                        ))
+                                                    : const SizedBox(),
+                                              ],
+                                            ),
+                                            const SizedBox(
+                                                width: Dimensions
+                                                    .paddingSizeExtraSmall),
+                                            (Get.find<SplashController>()
+                                                        .configModel!
+                                                        .moduleConfig!
+                                                        .module!
+                                                        .vegNonVeg! &&
+                                                    Get.find<SplashController>()
+                                                        .configModel!
+                                                        .toggleVegNonVeg!)
+                                                ? Image.asset(
+                                                    item != null &&
+                                                            item!.veg == 0
+                                                        ? Images.nonVegImage
+                                                        : Images.vegImage,
+                                                    height: 10,
+                                                    width: 10,
+                                                    fit: BoxFit.contain)
+                                                : const SizedBox(),
+                                          ]),
+                                      SizedBox(
+                                          height: isStore
+                                              ? Dimensions.paddingSizeExtraSmall
+                                              : 0),
+                                      (genericName.isNotEmpty)
+                                          ? Padding(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 5.0),
+                                              child: Text(
+                                                genericName,
+                                                style: robotoRegular.copyWith(
+                                                  fontSize: Dimensions
+                                                      .fontSizeOverSmall,
+                                                  color: Theme.of(context)
+                                                      .disabledColor,
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            )
+                                          : const SizedBox(),
+                                      (isStore
+                                              ? store!.address != null
+                                              : item!.storeName != null)
+                                          ? Text(
+                                              isStore
+                                                  ? store!.address ?? ''
+                                                  : item!.storeName ?? '',
                                               style: robotoRegular.copyWith(
+                                                fontWeight: FontWeight.w300,
                                                 fontSize: Dimensions
                                                     .fontSizeOverSmall,
-                                                color: Theme.of(context)
-                                                    .disabledColor,
+                                                color: isStore
+                                                    ? Theme.of(context)
+                                                        .disabledColor
+                                                    : Theme.of(context)
+                                                        .primaryColor,
                                               ),
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                            ),
-                                          )
-                                        : const SizedBox(),
-                                    (isStore
-                                            ? store!.address != null
-                                            : item!.storeName != null)
-                                        ? Text(
-                                            isStore
-                                                ? store!.address ?? ''
-                                                : item!.storeName ?? '',
-                                            style: robotoRegular.copyWith(
-                                              fontWeight: FontWeight.w300,
-                                              fontSize:
-                                                  Dimensions.fontSizeOverSmall,
-                                              color: isStore
-                                                  ? Theme.of(context)
-                                                      .disabledColor
-                                                  : Theme.of(context)
-                                                      .primaryColor,
-                                            ),
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          )
-                                        : const SizedBox(),
-                                    SizedBox(
-                                        height: ((desktop || isStore) &&
-                                                (isStore
-                                                    ? store!.address != null
-                                                    : item!.storeName != null))
-                                            ? 5
-                                            : 0),
-                                    isStore
-                                        ? RatingBar(
-                                            rating: isStore
-                                                ? store!.avgRating
-                                                : item!.avgRating,
-                                            size: desktop ? 15 : 12,
-                                            ratingCount: isStore
-                                                ? store!.ratingCount
-                                                : item!.ratingCount,
-                                          )
-                                        : Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
+                                            )
+                                          : const SizedBox(),
+                                      SizedBox(
+                                          height: ((desktop || isStore) &&
+                                                  (isStore
+                                                      ? store!.address != null
+                                                      : item!.storeName !=
+                                                          null))
+                                              ? 5
+                                              : 0),
+                                      isStore
+                                          ? RatingBar(
+                                              rating: isStore
+                                                  ? store!.avgRating
+                                                  : item!.avgRating,
+                                              size: desktop ? 15 : 12,
+                                              ratingCount: isStore
+                                                  ? store!.ratingCount
+                                                  : item!.ratingCount,
+                                            )
+                                          : Row(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.center,
+                                              children: [
+                                                // Price and Discount Section
                                                 Row(
-                                                  mainAxisSize:
-                                                      MainAxisSize.min,
                                                   children: [
                                                     Text(
                                                       PriceConverter
                                                           .convertPrice(
-                                                              item!.price,
-                                                              discount:
-                                                                  discount,
-                                                              discountType:
-                                                                  discountType),
-                                                      style: robotoMedium.copyWith(
-                                                          fontSize: Dimensions
-                                                              .fontSizeExtraSmall),
+                                                        item!.price,
+                                                        discount: discount,
+                                                        discountType:
+                                                            discountType,
+                                                      ),
+                                                      style:
+                                                          robotoMedium.copyWith(
+                                                        fontSize: Dimensions
+                                                            .fontSizeExtraSmall,
+                                                      ),
                                                       textDirection:
                                                           TextDirection.ltr,
                                                     ),
                                                     SizedBox(
-                                                        width: discount! > 0
-                                                            ? Dimensions
-                                                                .paddingSizeExtraSmall
-                                                            : 0),
+                                                      width: discount! > 0
+                                                          ? Dimensions
+                                                              .paddingSizeExtraSmall
+                                                          : 0,
+                                                    ),
                                                     discount > 0
                                                         ? Text(
                                                             PriceConverter
@@ -344,76 +392,94 @@ class WebItemWidget extends StatelessWidget {
                                                         : const SizedBox(),
                                                   ],
                                                 ),
+                                                const SizedBox(
+                                                    width:
+                                                        10), // Spacer between sections
+
+                                                // Rating Section
                                                 Container(
+                                                  width: 30,
                                                   padding: const EdgeInsets
                                                       .symmetric(
-                                                      vertical: 3,
-                                                      horizontal: Dimensions
-                                                          .paddingSizeSmall),
+                                                    vertical: 3,
+                                                    horizontal: 3,
+                                                  ),
                                                   decoration: BoxDecoration(
-                                                      color: Theme.of(context)
-                                                          .primaryColor
-                                                          .withOpacity(0.10),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              50)),
+                                                    color: Theme.of(context)
+                                                        .primaryColor
+                                                        .withOpacity(0.10),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            50),
+                                                  ),
                                                   child: Row(
                                                     mainAxisAlignment:
-                                                        MainAxisAlignment
-                                                            .center,
+                                                        MainAxisAlignment.start,
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment
-                                                            .center,
+                                                            .start,
                                                     children: [
-                                                      Icon(Icons.star,
-                                                          color:
-                                                              Theme.of(context)
-                                                                  .primaryColor,
-                                                          size: 12),
-                                                      const SizedBox(
-                                                          width: Dimensions
-                                                              .paddingSizeExtraSmall),
+                                                      Icon(
+                                                        Icons.star,
+                                                        color: Theme.of(context)
+                                                            .primaryColor,
+                                                        size: 12,
+                                                      ),
+                                                      // const SizedBox(
+                                                      //     width: Dimensions
+                                                      //         .paddingSizeExtraSmall),
                                                       Text(
                                                         item!.ratingCount
                                                             .toString(),
-                                                        style: robotoRegular.copyWith(
-                                                            fontSize: Dimensions
-                                                                .fontSizeOverSmall,
-                                                            color: Theme.of(
-                                                                    context)
-                                                                .primaryColor),
+                                                        style: robotoRegular
+                                                            .copyWith(
+                                                          fontSize: Dimensions
+                                                              .fontSizeOverSmall,
+                                                          color:
+                                                              Theme.of(context)
+                                                                  .primaryColor,
+                                                        ),
                                                       ),
                                                     ],
                                                   ),
-                                                )
-                                              ]),
-                                  ]),
+                                                ),
+                                                Spacer(),
+                                                // Cart View Section
+                                                CartCountView(
+                                                  item: item!,
+                                                  index: index,
+                                                ),
+                                              ],
+                                            )
+                                    ]),
+                              ),
                             ),
                           ),
-                        ),
-                      ])),
-                    ]),
-              ),
-              Positioned(
-                top: 10,
-                right: 10,
-                child: GetBuilder<FavouriteController>(
-                    builder: (favouriteController) {
-                  bool isWished = isStore
-                      ? favouriteController.wishStoreIdList.contains(store!.id)
-                      : favouriteController.wishItemIdList.contains(item!.id);
-                  return CustomFavouriteWidget(
-                    isWished: isWished,
-                    isStore: isStore,
-                    store: store,
-                    item: item,
-                  );
-                }),
-              ),
-            ],
+                        ])),
+                      ]),
+                ),
+                Positioned(
+                  top: 10,
+                  right: 10,
+                  child: GetBuilder<FavouriteController>(
+                      builder: (favouriteController) {
+                    bool isWished = isStore
+                        ? favouriteController.wishStoreIdList
+                            .contains(store!.id)
+                        : favouriteController.wishItemIdList.contains(item!.id);
+                    return CustomFavouriteWidget(
+                      isWished: isWished,
+                      isStore: isStore,
+                      store: store,
+                      item: item,
+                    );
+                  }),
+                ),
+              ],
+            ),
           ),
-        ),
-      );
-    });
+        );
+      }),
+    );
   }
 }

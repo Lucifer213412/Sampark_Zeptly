@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -22,6 +24,7 @@ class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isWalletActive;
   final int? storeId;
   final double totalPrice;
+  final bool? qrcode;
   const PaymentMethodBottomSheet(
       {super.key,
       required this.isCashOnDeliveryActive,
@@ -29,6 +32,7 @@ class PaymentMethodBottomSheet extends StatefulWidget {
       required this.isWalletActive,
       required this.storeId,
       required this.totalPrice,
+      this.qrcode,
       required this.isOfflinePaymentActive});
 
   @override
@@ -41,6 +45,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   bool notHideCod = true;
   bool notHideWallet = true;
   bool notHideDigital = true;
+  var checkvalue = false;
   final JustTheController tooltipController = JustTheController();
 
   @override
@@ -48,7 +53,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
     super.initState();
 
     print(
-        '=====digital payments : ${Get.find<SplashController>().configModel!.activePaymentMethodList!}');
+        '=====digital payments : ${Get.find<SplashController>().configModel!.activePaymentMethodList?[0].getWayTitle}');
 
     if (!AuthHelper.isGuestLoggedIn()) {
       double walletBalance =
@@ -288,12 +293,15 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                                         checkoutController.digitalPaymentName;
                                 return InkWell(
                                   onTap: () {
-                                    checkoutController.setPaymentMethod(2);
-                                    checkoutController.changeDigitalPaymentName(
-                                        Get.find<SplashController>()
-                                            .configModel!
-                                            .activePaymentMethodList![index]
-                                            .getWay!);
+                                    if (checkvalue == false) {
+                                      checkoutController.setPaymentMethod(2);
+                                      checkoutController
+                                          .changeDigitalPaymentName(Get.find<
+                                                  SplashController>()
+                                              .configModel!
+                                              .activePaymentMethodList![index]
+                                              .getWay!);
+                                    }
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

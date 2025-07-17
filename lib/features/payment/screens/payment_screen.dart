@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
 import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
@@ -45,21 +47,153 @@ class PaymentScreen extends StatefulWidget {
 class PaymentScreenState extends State<PaymentScreen> {
   late String selectedUrl;
   double value = 0.0;
-  final bool _isLoading = true;
+  bool? _isLoading = true;
   PullToRefreshController? pullToRefreshController;
   late MyInAppBrowser browser;
   double? _maximumCodOrderAmount;
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd $id $name $latitude");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: $namez ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll $latitude $longitude");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  final RouteObserver<PageRoute> routeObserver = RouteObserver<PageRoute>();
+
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: $namez ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll $latitude $longitude");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  void _startLoading() {
+    _isLoading = true;
+    Future.delayed(const Duration(seconds: 5), () {
+      if (mounted) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    });
+  }
 
   @override
   void initState() {
     super.initState();
+    log("the payment method dekh konsa hai ${widget.paymentMethod}");
+    _startLoading();
 
+    fetchLatLng();
+    fetchLonglat();
     if (widget.addFundUrl == '' &&
         widget.addFundUrl!.isEmpty &&
         widget.subscriptionUrl == '' &&
         widget.subscriptionUrl!.isEmpty) {
-      selectedUrl =
-          '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.createAccount ? widget.createUserId : widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+      if (widget.paymentMethod.toString() == 'qr_scanner') {
+        for (int i = 0; i < 3; i++) {
+          log("mera naam rahul yadav hai");
+        }
+        selectedUrl =
+            '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.createAccount ? widget.createUserId : widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+      } else {
+        selectedUrl =
+            '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.createAccount ? widget.createUserId : widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+      }
     } else if (widget.subscriptionUrl != '' &&
         widget.subscriptionUrl!.isNotEmpty) {
       selectedUrl = widget.subscriptionUrl!;
@@ -139,6 +273,11 @@ class PaymentScreenState extends State<PaymentScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _startLoading();
+  }
+
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,
@@ -146,25 +285,39 @@ class PaymentScreenState extends State<PaymentScreen> {
         _exitApp().then((value) => value!);
       },
       child: Scaffold(
-        backgroundColor: Theme.of(context).primaryColor,
-        appBar:
-            CustomAppBar(title: 'payment'.tr, onBackPressed: () => _exitApp()),
-        body: Center(
-          child: SizedBox(
-            width: Dimensions.webMaxWidth,
-            child: Stack(
-              children: [
-                _isLoading
-                    ? Center(
-                        child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                                Theme.of(context).primaryColor)),
-                      )
-                    : const SizedBox.shrink(),
-              ],
-            ),
-          ),
-        ),
+        // backgroundColor: Theme.of(context).primaryColor,
+        backgroundColor: Colors.white,
+        appBar: CustomAppBar(
+            lang: longitude,
+            lat: latitude,
+            address: prefs?.getString('name') ?? 'your_location',
+            title: 'payment'.tr,
+            onBackPressed: () => _exitApp()),
+        body: _isLoading == true
+            ? const Center(
+                child: CircularProgressIndicator()) // Show loading spinner
+            : const Center(
+                child: SizedBox(
+                  width: Dimensions.webMaxWidth,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      // Icon(Icons.payment),
+                      Center(
+                          child: Text(
+                        "You have cancel the payment",
+                        style: TextStyle(fontSize: 16),
+                      )),
+                      Center(
+                          child: Text(
+                        "Please press back button for going back",
+                        style: TextStyle(fontSize: 16),
+                      ))
+                    ],
+                  ),
+                ),
+              ),
       ),
     );
   }
@@ -172,6 +325,7 @@ class PaymentScreenState extends State<PaymentScreen> {
   Future<bool?> _exitApp() async {
     if ((widget.addFundUrl == null || widget.addFundUrl!.isEmpty) &&
         (widget.subscriptionUrl == '' && widget.subscriptionUrl!.isEmpty)) {
+      log("the answer is the back");
       return Get.dialog(PaymentFailedDialog(
         orderID: widget.orderModel.id.toString(),
         orderAmount: widget.orderModel.orderAmount,
@@ -183,6 +337,8 @@ class PaymentScreenState extends State<PaymentScreen> {
             : widget.guestId,
       ));
     } else {
+      log("the answer is the two two two");
+
       return Get.dialog(FundPaymentDialogWidget(
           isSubscription: widget.subscriptionUrl != null &&
               widget.subscriptionUrl!.isNotEmpty));

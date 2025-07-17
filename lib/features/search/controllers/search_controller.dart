@@ -219,7 +219,7 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void searchData(String? query, bool fromHome) async {
+  void searchData(String? query, bool fromHome, {var storeid}) async {
     if ((_isStore && query!.isNotEmpty && query != _storeResultText) ||
         (!_isStore &&
             query!.isNotEmpty &&
@@ -246,8 +246,8 @@ class SearchController extends GetxController implements GetxService {
         update();
       }
 
-      Response response =
-          await searchServiceInterface.getSearchData(query, _isStore);
+      Response response = await searchServiceInterface
+          .getSearchData(query, _isStore, storeid: storeid);
       if (response.statusCode == 200) {
         if (query.isEmpty) {
           if (_isStore) {
@@ -342,15 +342,18 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  Future<List<String>> getSearchSuggestions(String searchText) async {
+  Future<List<String>> getSearchSuggestions(String searchText,
+      {String? usenewapi, storeid}) async {
     List<String> items = <String>[];
-    _searchSuggestionModel =
-        await searchServiceInterface.getSearchSuggestions(searchText);
+    _searchSuggestionModel = await searchServiceInterface.getSearchSuggestions(
+        searchText,
+        usenewapi: usenewapi,
+        storeid: storeid);
     if (_searchSuggestionModel != null) {
       for (var item in _searchSuggestionModel!.items!) {
         items.add(item.name!);
       }
-      for (var store in _searchSuggestionModel!.stores!) {
+      for (var store in _searchSuggestionModel?.stores ?? []) {
         items.add(store.name!);
       }
     }

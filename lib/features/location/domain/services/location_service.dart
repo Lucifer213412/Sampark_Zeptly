@@ -1,9 +1,12 @@
 import 'dart:convert';
+import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
 import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
@@ -129,6 +132,40 @@ class LocationService implements LocationServiceInterface {
       Get.offAllNamed(RouteHelper.getInitialRoute());
     }
   }
+  // void handleRoute(bool fromSignUp, String? route, bool canRoute) async {
+  //   SharedPreferences prefs = await SharedPreferences.getInstance();
+  //   String? routeName =
+  //       prefs.getString('routesnamesvariable'); // ← Get the saved value
+  //   print('Route name from SharedPreferences: $routeName');
+
+  //   if (route != null && canRoute) {
+  //     Get.offAllNamed(route);
+  //     prefs.remove('routesnamesvariable'); // Clear the saved route
+  //   } else if (routeName == 'favouritescreen') {
+  //     Get.to(() => const DashboardScreen(
+  //           pageIndex: 1,
+  //         ));
+  //     prefs.remove('routesnamesvariable'); // Clear the saved route
+  //     routeName =
+  //         prefs.getString('routesnamesvariable'); // ← Get the saved value
+  //     print('Route name from SharedPreferences 222222222: $routeName');
+  //   } else if (routeName == 'cart') {
+  //     Get.offAll(() => const DashboardScreen(
+  //           pageIndex: 2,
+  //         ));
+  //     prefs.remove('routesnamesvariable'); // Clear the saved route
+  //     routeName =
+  //         prefs.getString('routesnamesvariable'); // ← Get the saved value
+  //     print('Route name from SharedPreferences 222222222: $routeName');
+  //   } else {
+  //     // Get.toNamed(RouteHelper.getFavouriteScreen());
+  //     // Get.to(() => DashboardScreen(
+  //     //       pageIndex: 4,
+  //     //     ));
+
+  //     Get.offAllNamed(RouteHelper.getInitialRoute());
+  //   }
+  // }
 
   @override
   Future<LatLng> getLatLng(String? id) async {

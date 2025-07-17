@@ -25,6 +25,7 @@ import 'package:zapitly_store_at_door/features/home/widgets/views/special_offer_
 import 'package:zapitly_store_at_door/features/home/widgets/views/promotional_banner_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/top_offers_near_me.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/web/web_visit_again_view_widget.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:http/http.dart' as http;
@@ -54,10 +55,16 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
       log("the %%%%%%% ${widget.lat} and ${widget.long}");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${widget.lat.toString()}&lng=${widget.long.toString()}&type_of_place=2"));
+      log("the %%%%%%% ${response.statusCode} and ${widget.long}");
+
       if (response.statusCode == 200) {
+        log("the %%%%%%% ${response.body}");
+
         var jsondecodes = jsonDecode(response.body);
         notres = false;
-        // log("---------------${jsondecodes['name']}");
+        log("---------------${jsondecodes['name']}");
+        log("---------------${jsondecodes}");
+
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
@@ -147,11 +154,23 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
         child: const Column(
           children: [
             BadWeatherWidget(),
-            // BannerView(isFeatured: false),
+            BannerView(isFeatured: false),
             SizedBox(height: 12),
           ],
         ),
       ),
+      // InkWell(
+      //   onTap: () {
+      //     Navigator.push(
+      //         context,
+      //         MaterialPageRoute(
+      //             builder: (context) => WebVisitAgainView(
+      //                   fromFood: true,
+      //                 )));
+      //   },
+      //   child: Container(
+      //       color: Colors.red, height: 100, width: 200, child: Text("hello")),
+      // ),
       const CategoryView(),
       Padding(
           padding: const EdgeInsets.all(8.0),
@@ -412,7 +431,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
                             })),
                   ],
                 ),
-      isLoggedIn ? const VisitAgainView() : const SizedBox(),
+      // isLoggedIn ? const VisitAgainView() : const SizedBox(),
       const SpecialOfferView(isFood: false, isShop: false),
       const HighlightWidget(),
       const FlashSaleViewWidget(),
@@ -421,11 +440,16 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
       const MiddleSectionBannerView(),
       const BestReviewItemView(),
       const JustForYouView(),
-      const TopOffersNearMe(),
-      const ItemThatYouLoveView(forShop: false),
-      isLoggedIn ? const PromoCodeBannerView() : const SizedBox(),
-      const NewOnMartView(isPharmacy: false, isShop: false),
-      const PromotionalBannerView(),
+      // const TopOffersNearMe(),
+      const SizedBox(
+        height: 10,
+      ),
+      Container(
+          color: Colors.grey.shade200,
+          child: const ItemThatYouLoveView(forShop: false)),
+      // isLoggedIn ? const PromoCodeBannerView() : const SizedBox(),
+      // const NewOnMartView(isPharmacy: false, isShop: false),
+      // const PromotionalBannerView(),
     ]);
   }
 }

@@ -946,8 +946,28 @@ class OrderInfoWidget extends StatelessWidget {
                             from: true, address: order.store!.address),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
                         DeliveryDetailsWidget(
-                            from: false,
-                            address: order.deliveryAddress?.address),
+                          from: false,
+                          comefrom: 'showadd',
+                          address: [
+                            order.deliveryAddress?.house != null &&
+                                    order.deliveryAddress!.house!.isNotEmpty
+                                ? "House no.- ${order.deliveryAddress!.house}"
+                                : null,
+                            order.deliveryAddress?.floor != null &&
+                                    order.deliveryAddress!.floor!.isNotEmpty
+                                ? "Floor- ${order.deliveryAddress!.floor}"
+                                : null,
+                            order.deliveryAddress?.streetNumber != null &&
+                                    order.deliveryAddress!.streetNumber!
+                                        .isNotEmpty
+                                ? "Street- ${order.deliveryAddress!.streetNumber}"
+                                : null,
+                            order.deliveryAddress?.address != null &&
+                                    order.deliveryAddress!.address!.isNotEmpty
+                                ? "${order.deliveryAddress!.address}"
+                                : null,
+                          ].where((element) => element != null).join(', '),
+                        ),
                       ]),
                 )
               : const SizedBox(),

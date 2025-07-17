@@ -3,6 +3,7 @@ import 'package:zapitly_store_at_door/features/location/domain/models/zone_respo
 class AddressModel {
   int? id;
   String? addressType;
+  var pincode;
   String? contactPersonNumber;
   String? address;
   String? additionalAddress;
@@ -20,6 +21,7 @@ class AddressModel {
   String? email;
 
   AddressModel({
+    this.pincode,
     this.id,
     this.addressType,
     this.contactPersonNumber,
@@ -41,6 +43,7 @@ class AddressModel {
 
   AddressModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
+    pincode = json['pincode'];
     addressType = json['address_type'];
     contactPersonNumber = json['contact_person_number'].toString();
     address = json['address'];
@@ -74,6 +77,7 @@ class AddressModel {
     data['address_type'] = addressType;
     data['contact_person_number'] = contactPersonNumber;
     data['address'] = address;
+    data['pincode'] = pincode;
     data['additional_address'] = additionalAddress;
     data['latitude'] = latitude;
     data['longitude'] = longitude;

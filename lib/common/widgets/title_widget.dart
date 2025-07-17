@@ -37,7 +37,7 @@ class TitleWidget extends StatelessWidget {
                 child: Text(
                   'see_all'.tr,
                   style: robotoMedium.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
+                      fontSize: Dimensions.fontSizeLarge,
                       color: Theme.of(context).primaryColor,
                       decoration: TextDecoration.underline),
                 ),

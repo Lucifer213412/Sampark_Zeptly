@@ -98,7 +98,7 @@ class CategoryRepository implements CategoryRepositoryInterface {
       String? categoryID, int offset, String type) async {
     ItemModel? categoryItem;
     Response response = await apiClient.getData(
-        '${AppConstants.categoryItemUri}$categoryID?limit=10&offset=$offset&type=$type');
+        '${AppConstants.categoryItemUri}$categoryID?limit=15&offset=$offset&type=$type');
     if (response.statusCode == 200) {
       categoryItem = ItemModel.fromJson(response.body);
     }

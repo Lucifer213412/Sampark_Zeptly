@@ -26,46 +26,49 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
 
       return reviewItemList != null
           ? reviewItemList.isNotEmpty
-              ? Column(children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        vertical: Dimensions.paddingSizeSmall,
-                        horizontal: Dimensions.paddingSizeDefault),
-                    child: TitleWidget(
-                      title: 'best_reviewed_item'.tr,
-                      onTap: () => Get.toNamed(
-                          RouteHelper.getPopularItemRoute(false, false)),
+              ? Container(
+                  color: Colors.grey.shade200,
+                  child: Column(children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          vertical: Dimensions.paddingSizeSmall,
+                          horizontal: Dimensions.paddingSizeDefault),
+                      child: TitleWidget(
+                        title: 'best_reviewed_item'.tr,
+                        onTap: () => Get.toNamed(
+                            RouteHelper.getPopularItemRoute(false, false)),
+                      ),
                     ),
-                  ),
-                  SizedBox(
-                    height: 285,
-                    width: Get.width,
-                    child: ListView.builder(
-                      controller: scrollController,
-                      scrollDirection: Axis.horizontal,
-                      physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.only(
-                          left: Dimensions.paddingSizeDefault),
-                      itemCount: reviewItemList.length,
-                      itemBuilder: (context, index) {
-                        return Padding(
-                          padding: const EdgeInsets.only(
-                              bottom: Dimensions.paddingSizeDefault,
-                              right: Dimensions.paddingSizeDefault,
-                              top: Dimensions.paddingSizeDefault),
-                          child: CustomInkWell(
-                            onTap: () => Get.find<ItemController>()
-                                .navigateToItemPage(
-                                    reviewItemList[index], context),
-                            child: ReviewItemCard(
-                              item: itemController.reviewedItemList![index],
+                    SizedBox(
+                      height: 285,
+                      width: Get.width,
+                      child: ListView.builder(
+                        controller: scrollController,
+                        scrollDirection: Axis.horizontal,
+                        physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.only(
+                            left: Dimensions.paddingSizeDefault),
+                        itemCount: reviewItemList.length,
+                        itemBuilder: (context, index) {
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                                bottom: Dimensions.paddingSizeDefault,
+                                right: Dimensions.paddingSizeDefault,
+                                top: Dimensions.paddingSizeDefault),
+                            child: CustomInkWell(
+                              onTap: () => Get.find<ItemController>()
+                                  .navigateToItemPage(
+                                      reviewItemList[index], context),
+                              child: ReviewItemCard(
+                                item: itemController.reviewedItemList![index],
+                              ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ])
+                  ]),
+                )
               : const SizedBox()
           : const BestReviewItemShimmer();
     });

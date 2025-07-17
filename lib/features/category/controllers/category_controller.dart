@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
 import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
@@ -65,6 +67,7 @@ class CategoryController extends GetxController implements GetxService {
       {bool allCategory = false,
       DataSourceEnum dataSource = DataSourceEnum.local,
       bool fromRecall = false}) async {
+    log("the answers chala   hhhhh");
     if (_categoryList == null || reload || fromRecall) {
       if (reload) {
         _categoryList = null;

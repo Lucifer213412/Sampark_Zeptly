@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/api/api_client.dart';
@@ -48,28 +50,35 @@ class SearchRepository implements SearchRepositoryInterface {
       {int? offset,
       String? query,
       bool? isStore,
+      var storeid,
       bool isSuggestedItems = false}) async {
     if (isSuggestedItems) {
       return await _getSuggestedItems();
     } else {
-      return await _getSearchData(query, isStore!);
+      log("the store id of this is the  qqq ${storeid}");
+      return await _getSearchData(query, isStore!, storeid: storeid);
     }
   }
 
   Future<List<Item>?> _getSuggestedItems() async {
     List<Item>? suggestedItemList;
-    Response response = await apiClient.getData(AppConstants.suggestedItemUri);
-    if (response.statusCode == 200) {
-      suggestedItemList = [];
-      response.body.forEach((suggestedItem) =>
-          suggestedItemList!.add(Item.fromJson(suggestedItem)));
-    }
+    // Response response = await apiClient.getData(AppConstants.suggestedItemUri);
+    // if (response.statusCode == 200) {
+    //   suggestedItemList = [];
+    //   response.body.forEach((suggestedItem) =>
+    //       suggestedItemList!.add(Item.fromJson(suggestedItem)));
+    // }
     return suggestedItemList;
   }
 
-  Future<Response> _getSearchData(String? query, bool isStore) async {
+  Future<Response> _getSearchData(
+    String? query,
+    bool isStore, {
+    var storeid, // add this
+  }) async {
+    log("the store id of this is the ${storeid}");
     return await apiClient.getData(
-        '${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
+        '${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=0&limit=15&store_id=${storeid}');
   }
 
   @override
@@ -78,10 +87,18 @@ class SearchRepository implements SearchRepositoryInterface {
   }
 
   @override
-  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText) async {
+  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText,
+      {String? usenewapi, storeid}) async {
     SearchSuggestionModel? searchSuggestionModel;
-    Response response = await apiClient
-        .getData('${AppConstants.searchSuggestionsUri}?name=$searchText');
+    Response response;
+    if (usenewapi == 'newapi') {
+      log("the news api 00000000 ${usenewapi}");
+      response = await apiClient.getData(
+          '${AppConstants.storesearchapi}?store_id=${storeid}&limit=15&offset=0&name=$searchText');
+    } else {
+      response = await apiClient
+          .getData('${AppConstants.searchSuggestionsUri}?name=$searchText');
+    }
     if (response.statusCode == 200) {
       searchSuggestionModel = SearchSuggestionModel.fromJson(response.body);
     }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -23,6 +24,8 @@ class HeaderHelper {
             .id;
       } catch (_) {}
     }
+    log("the sssssssssssss ${addressModel?.latitude}  ${jsonEncode(addressModel?.longitude)}  ${addressModel?.longitude.toString()}");
+
     return {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.zoneId: addressModel?.zoneIds != null
@@ -32,12 +35,18 @@ class HeaderHelper {
       AppConstants.localizationKey:
           sharedPreferences.getString(AppConstants.languageCode) ??
               AppConstants.languages[0].languageCode!,
-      AppConstants.latitude: addressModel?.latitude != null
-          ? jsonEncode(addressModel?.latitude)
-          : '',
-      AppConstants.longitude: addressModel?.longitude != null
-          ? jsonEncode(addressModel?.longitude)
-          : '',
+      AppConstants.latitude:
+          // '28.433241',
+          addressModel?.latitude.toString() ?? "",
+      //!= null
+      //     ? jsonEncode(addressModel?.latitude)
+      //     : '',
+      AppConstants.longitude:
+          // '77.107511',
+          addressModel?.longitude.toString() ?? ""
+      // != null
+      //     ? jsonEncode(addressModel?.longitude)
+      //     : '',
       // 'Authorization': 'Bearer $token'
     };
   }

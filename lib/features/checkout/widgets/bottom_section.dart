@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
+import 'package:zapitly_store_at_door/features/checkout/widgets/payment_section.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/prescription_image_picker_widget.dart';
 import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
@@ -17,8 +21,9 @@ import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_section.d
 import 'package:zapitly_store_at_door/features/checkout/widgets/note_prescription_section.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/partial_pay_view.dart';
 
-class BottomSection extends StatelessWidget {
+class BottomSection extends StatefulWidget {
   final CheckoutController checkoutController;
+  var gstamount;
   final double total;
   final Module module;
   final double subTotal;
@@ -30,45 +35,66 @@ class BottomSection extends StatelessWidget {
   final bool todayClosed;
   final bool tomorrowClosed;
   final double orderAmount;
+  final List<CartModel?>? cartList;
+
   final double? maxCodOrderAmount;
   final int? storeId;
   final double? taxPercent;
+  final double? discounttype;
   final double price;
   final double addOns;
   final Widget? checkoutButton;
   final bool isPrescriptionRequired;
   final double referralDiscount;
   final double variationPrice;
+  final bool isCashOnDeliveryActive;
+  final bool isDigitalPaymentActive;
+  final bool isWalletActive;
+  final bool isOfflinePaymentActive;
 
-  const BottomSection(
-      {super.key,
-      required this.checkoutController,
-      required this.total,
-      required this.module,
-      required this.subTotal,
-      required this.discount,
-      required this.couponController,
-      required this.taxIncluded,
-      required this.tax,
-      required this.deliveryCharge,
-      required this.todayClosed,
-      required this.tomorrowClosed,
-      required this.orderAmount,
-      this.maxCodOrderAmount,
-      this.storeId,
-      this.taxPercent,
-      required this.price,
-      required this.addOns,
-      this.checkoutButton,
-      required this.isPrescriptionRequired,
-      required this.referralDiscount,
-      required this.variationPrice});
+  BottomSection({
+    super.key,
+    required this.checkoutController,
+    required this.total,
+    required this.module,
+    required this.subTotal,
+    required this.discount,
+    required this.couponController,
+    required this.taxIncluded,
+    required this.tax,
+    this.discounttype,
+    required this.deliveryCharge,
+    required this.todayClosed,
+    required this.tomorrowClosed,
+    required this.orderAmount,
+    this.maxCodOrderAmount,
+    this.cartList,
+    this.storeId,
+    this.gstamount,
+    this.taxPercent,
+    required this.price,
+    required this.addOns,
+    this.checkoutButton,
+    required this.isPrescriptionRequired,
+    required this.referralDiscount,
+    required this.variationPrice,
+    required this.isCashOnDeliveryActive,
+    required this.isDigitalPaymentActive,
+    required this.isWalletActive,
+    required this.isOfflinePaymentActive,
+  });
 
   @override
+  State<BottomSection> createState() => _BottomSectionState();
+}
+
+class _BottomSectionState extends State<BottomSection> {
+  @override
   Widget build(BuildContext context) {
-    bool takeAway = checkoutController.orderType == 'take_away';
+    bool takeAway = widget.checkoutController.orderType == 'take_away';
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
+    log("Rao sabh check your tax please ${widget.checkoutController}");
     return Container(
       decoration: ResponsiveHelper.isDesktop(context)
           ? BoxDecoration(
@@ -91,14 +117,15 @@ class BottomSection extends StatelessWidget {
         /// Coupon
         isDesktop && !isGuestLoggedIn
             ? CouponSection(
-                storeId: storeId,
-                checkoutController: checkoutController,
-                total: total,
-                price: price,
-                discount: discount,
-                addOns: addOns,
-                deliveryCharge: deliveryCharge,
-                variationPrice: variationPrice,
+                storeId: widget.storeId,
+                checkoutController: widget.checkoutController,
+                total: widget.total,
+                price: widget.price,
+                discount: widget.discount,
+                cartList: widget.cartList,
+                addOns: widget.addOns,
+                deliveryCharge: widget.deliveryCharge,
+                variationPrice: widget.variationPrice,
               )
             : const SizedBox(),
 
@@ -116,13 +143,49 @@ class BottomSection extends StatelessWidget {
               horizontal: Dimensions.paddingSizeLarge),
           child:
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            ///Payment..
+            Container(
+              decoration: isDesktop
+                  ? const BoxDecoration()
+                  : BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      boxShadow: [
+                        BoxShadow(
+                            color: Theme.of(context)
+                                .primaryColor
+                                .withOpacity(0.05),
+                            blurRadius: 10)
+                      ],
+                    ),
+              child: Column(children: [
+                PaymentSection(
+                  storeId: widget.storeId,
+                  isCashOnDeliveryActive: widget.isCashOnDeliveryActive,
+                  isDigitalPaymentActive: widget.isDigitalPaymentActive,
+                  isWalletActive: widget.isWalletActive,
+                  total: widget.total,
+                  checkoutController: widget.checkoutController,
+                  isOfflinePaymentActive: widget.isOfflinePaymentActive,
+                ),
+                SizedBox(
+                    height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
+                !isDesktop && !isGuestLoggedIn
+                    ? PartialPayView(
+                        totalPrice: widget.total,
+                        isPrescription: widget.storeId != null)
+                    : const SizedBox(),
+              ]),
+            ),
+
             ///Additional Note & prescription..
             NoteAndPrescriptionSection(
-                checkoutController: checkoutController, storeId: storeId),
+                checkoutController: widget.checkoutController,
+                storeId: widget.storeId),
 
             isDesktop && !isGuestLoggedIn
                 ? PartialPayView(
-                    totalPrice: total, isPrescription: storeId != null)
+                    totalPrice: widget.total,
+                    isPrescription: widget.storeId != null)
                 : const SizedBox(),
 
             !isDesktop
@@ -132,9 +195,9 @@ class BottomSection extends StatelessWidget {
 
             ///ToDo : Prescription Image Picker
             PrescriptionImagePickerWidget(
-                checkoutController: checkoutController,
-                storeId: storeId,
-                isPrescriptionRequired: isPrescriptionRequired),
+                checkoutController: widget.checkoutController,
+                storeId: widget.storeId,
+                isPrescriptionRequired: widget.isPrescriptionRequired),
 
             const CheckoutCondition(),
 
@@ -153,7 +216,7 @@ class BottomSection extends StatelessWidget {
                                     style: robotoMedium.copyWith(
                                         fontSize: Dimensions.fontSizeLarge,
                                         color: Theme.of(context).primaryColor)),
-                                storeId == null
+                                widget.storeId == null
                                     ? const SizedBox()
                                     : Text(
                                         'Once_your_order_is_confirmed_you_will_receive'
@@ -167,7 +230,7 @@ class BottomSection extends StatelessWidget {
                                       ),
                               ],
                             ),
-                            storeId == null
+                            widget.storeId == null
                                 ? const SizedBox()
                                 : Text(
                                     'a_notification_with_your_bill_total'.tr,
@@ -179,10 +242,10 @@ class BottomSection extends StatelessWidget {
                           ],
                         ),
                         PriceConverter.convertAnimationPrice(
-                          checkoutController.viewTotalPrice,
+                          widget.checkoutController.viewTotalPrice,
                           textStyle: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeLarge,
-                              color: checkoutController.isPartialPay
+                              color: widget.checkoutController.isPartialPay
                                   ? Theme.of(context)
                                       .textTheme
                                       .bodyMedium!
@@ -198,7 +261,7 @@ class BottomSection extends StatelessWidget {
             ? Padding(
                 padding:
                     const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-                child: checkoutButton,
+                child: widget.checkoutButton,
               )
             : const SizedBox(),
       ]),
@@ -227,37 +290,44 @@ class BottomSection extends StatelessWidget {
                 : 0),
         child: Column(
           children: [
-            storeId == null
+            widget.storeId == null
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                        Text(module.addOn! ? 'subtotal'.tr : 'item_price'.tr,
+                        Text(
+                            widget.module.addOn!
+                                ? 'subtotal'.tr
+                                : 'item_price'.tr,
                             style: robotoMedium),
-                        Text(PriceConverter.convertPrice(subTotal),
+                        Text(PriceConverter.convertPrice(widget.subTotal),
                             style: robotoMedium,
                             textDirection: TextDirection.ltr),
                       ])
                 : const SizedBox(),
-            SizedBox(height: storeId == null ? Dimensions.paddingSizeSmall : 0),
-            storeId == null
+            SizedBox(
+                height:
+                    widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+            widget.storeId == null
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                         Text('discount'.tr, style: robotoRegular),
-                        Text('(-) ${PriceConverter.convertPrice(discount)}',
+                        Text(
+                            '(-) ${PriceConverter.convertPrice(widget.discount)}',
                             style: robotoRegular,
                             textDirection: TextDirection.ltr),
                       ])
                 : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeSmall),
-            (couponController.discount! > 0 || couponController.freeDelivery)
+            (widget.couponController.discount! > 0 ||
+                    widget.couponController.freeDelivery)
                 ? Column(children: [
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('coupon_discount'.tr, style: robotoRegular),
-                          (couponController.coupon != null &&
-                                  couponController.coupon!.couponType ==
+                          (widget.couponController.coupon != null &&
+                                  widget.couponController.coupon!.couponType ==
                                       'free_delivery')
                               ? Text(
                                   'free_delivery'.tr,
@@ -265,7 +335,7 @@ class BottomSection extends StatelessWidget {
                                       color: Theme.of(context).primaryColor),
                                 )
                               : Text(
-                                  '(-) ${PriceConverter.convertPrice(couponController.discount)}',
+                                  '(-) ${PriceConverter.convertPrice(widget.couponController.discount)}',
                                   style: robotoRegular,
                                   textDirection: TextDirection.ltr,
                                 ),
@@ -273,14 +343,14 @@ class BottomSection extends StatelessWidget {
                     const SizedBox(height: Dimensions.paddingSizeSmall),
                   ])
                 : const SizedBox(),
-            referralDiscount > 0
+            widget.referralDiscount > 0
                 ? Column(children: [
                     Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text('referral_discount'.tr, style: robotoRegular),
                           Text(
-                            '(-) ${PriceConverter.convertPrice(referralDiscount)}',
+                            '(-) ${PriceConverter.convertPrice(widget.referralDiscount)}',
                             style: robotoRegular,
                             textDirection: TextDirection.ltr,
                           ),
@@ -288,21 +358,24 @@ class BottomSection extends StatelessWidget {
                     const SizedBox(height: Dimensions.paddingSizeSmall),
                   ])
                 : const SizedBox(),
-            storeId == null
+            widget.storeId == null
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                         Text(
-                            '${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} ($taxPercent%)',
+                            '${'vat_tax'.tr} ${widget.taxIncluded ? 'tax_included'.tr : ''}',
                             style: robotoRegular),
                         Text(
-                            (taxIncluded ? '' : '(+) ') +
-                                PriceConverter.convertPrice(tax),
+                            (widget.taxIncluded ? '' : '(+) ') +
+                                widget.gstamount.toString(),
+                            // PriceConverter.convertPrice(widget.tax),
                             style: robotoRegular,
                             textDirection: TextDirection.ltr),
                       ])
                 : const SizedBox(),
-            SizedBox(height: storeId == null ? Dimensions.paddingSizeSmall : 0),
+            SizedBox(
+                height:
+                    widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
             (!takeAway &&
                     Get.find<SplashController>().configModel!.dmTipsStatus == 1)
                 ? Row(
@@ -310,7 +383,7 @@ class BottomSection extends StatelessWidget {
                     children: [
                       Text('delivery_man_tips'.tr, style: robotoRegular),
                       Text(
-                          '(+) ${PriceConverter.convertPrice(checkoutController.tips)}',
+                          '(+) ${PriceConverter.convertPrice(widget.checkoutController.tips)}',
                           style: robotoRegular,
                           textDirection: TextDirection.ltr),
                     ],
@@ -324,40 +397,42 @@ class BottomSection extends StatelessWidget {
                             1
                     ? Dimensions.paddingSizeSmall
                     : 0.0),
-            (checkoutController.store!.extraPackagingStatus! &&
+            (widget.checkoutController.store!.extraPackagingStatus! &&
                     Get.find<CartController>().needExtraPackage)
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('extra_packaging'.tr, style: robotoRegular),
                       Text(
-                          '(+) ${PriceConverter.convertPrice(checkoutController.store!.extraPackagingAmount!)}',
+                          '(+) ${PriceConverter.convertPrice(widget.checkoutController.store!.extraPackagingAmount!)}',
                           style: robotoRegular,
                           textDirection: TextDirection.ltr),
                     ],
                   )
                 : const SizedBox.shrink(),
             SizedBox(
-                height: checkoutController.store!.extraPackagingStatus! &&
-                        Get.find<CartController>().needExtraPackage
-                    ? Dimensions.paddingSizeSmall
-                    : 0.0),
+                height:
+                    widget.checkoutController.store!.extraPackagingStatus! &&
+                            Get.find<CartController>().needExtraPackage
+                        ? Dimensions.paddingSizeSmall
+                        : 0.0),
             (AuthHelper.isGuestLoggedIn() &&
-                    checkoutController.guestAddress == null)
+                    widget.checkoutController.guestAddress == null)
                 ? const SizedBox()
                 : Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                         Text('delivery_fee'.tr, style: robotoRegular),
-                        checkoutController.distance == -1
+                        widget.checkoutController.distance == -1
                             ? Text(
                                 'calculating'.tr,
                                 style:
                                     robotoRegular.copyWith(color: Colors.red),
                               )
-                            : (deliveryCharge == 0 ||
-                                    (couponController.coupon != null &&
-                                        couponController.coupon!.couponType ==
+                            : (widget.deliveryCharge == 0 ||
+                                    (widget.couponController.coupon != null &&
+                                        widget.couponController.coupon!
+                                                .couponType ==
                                             'free_delivery'))
                                 ? Text(
                                     'free'.tr,
@@ -365,7 +440,7 @@ class BottomSection extends StatelessWidget {
                                         color: Theme.of(context).primaryColor),
                                   )
                                 : Text(
-                                    '(+) ${PriceConverter.convertPrice(deliveryCharge)}',
+                                    '(+) ${PriceConverter.convertPrice(widget.deliveryCharge)}',
                                     style: robotoRegular,
                                     textDirection: TextDirection.ltr,
                                   ),
@@ -375,7 +450,7 @@ class BottomSection extends StatelessWidget {
                             .configModel!
                             .additionalChargeStatus! &&
                         !(AuthHelper.isGuestLoggedIn() &&
-                            checkoutController.guestAddress == null)
+                            widget.checkoutController.guestAddress == null)
                     ? Dimensions.paddingSizeSmall
                     : 0),
             Get.find<SplashController>().configModel!.additionalChargeStatus!
@@ -395,10 +470,10 @@ class BottomSection extends StatelessWidget {
                       ])
                 : const SizedBox(),
             SizedBox(
-                height: checkoutController.isPartialPay
+                height: widget.checkoutController.isPartialPay
                     ? Dimensions.paddingSizeSmall
                     : 0),
-            checkoutController.isPartialPay
+            widget.checkoutController.isPartialPay
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -410,10 +485,10 @@ class BottomSection extends StatelessWidget {
                       ])
                 : const SizedBox(),
             SizedBox(
-                height: checkoutController.isPartialPay
+                height: widget.checkoutController.isPartialPay
                     ? Dimensions.paddingSizeSmall
                     : 0),
-            checkoutController.isPartialPay
+            widget.checkoutController.isPartialPay
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -429,7 +504,7 @@ class BottomSection extends StatelessWidget {
                                   : Theme.of(context).primaryColor),
                         ),
                         PriceConverter.convertAnimationPrice(
-                          checkoutController.viewTotalPrice,
+                          widget.checkoutController.viewTotalPrice,
                           textStyle: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeLarge,
                               color: !ResponsiveHelper.isDesktop(context)

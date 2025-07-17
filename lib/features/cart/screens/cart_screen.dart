@@ -1,20 +1,29 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zapitly_store_at_door/api/api_client.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
+import 'package:zapitly_store_at_door/features/cart/domain/models/online_cart_model.dart';
 import 'package:zapitly_store_at_door/features/cart/widgets/extra_packaging_widget.dart';
 import 'package:zapitly_store_at_door/features/cart/widgets/not_available_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
+import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
 import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -34,6 +43,7 @@ import 'package:zapitly_store_at_door/features/cart/widgets/web_cart_items_widge
 import 'package:zapitly_store_at_door/features/cart/widgets/web_suggested_item_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
+import 'package:http/http.dart' as http;
 
 class CartScreen extends StatefulWidget {
   final bool fromNav;
@@ -49,23 +59,138 @@ class _CartScreenState extends State<CartScreen> {
 
   final GlobalKey _widgetKey = GlobalKey();
   double _height = 0;
+  SharedPreferences? prefs;
+  String? zoness;
+
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    zoness = prefs?.getString('zoneid');
+
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
-
+    fetchLatLng();
+    fetchLonglat();
     initCall();
   }
 
+  ApiClient? apiClient;
+  var loading = true;
+  SharedPreferences? sharedPreferences;
   Future<void> initCall() async {
-    _initialBottomSheetShowHide();
     if (Get.find<CartController>().cartList.isEmpty) {
       await Get.find<CartController>().getCartDataOnline();
     }
     if (Get.find<CartController>().cartList.isNotEmpty) {
       if (kDebugMode) {
-        print(
-            '----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
+        for (int i = 0; i < Get.find<CartController>().cartList.length; i++) {
+          log('----cart item : ${Get.find<CartController>().cartList[i].toJson()}');
+        }
       }
 
       if (Get.find<CartController>().addCutlery) {
@@ -84,6 +209,7 @@ class _CartScreenState extends State<CartScreen> {
           false,
           fromCart: true);
       Get.find<CartController>().calculationCart();
+      Get.find<CartController>().taxCalc();
       showReferAndEarnSnackBar();
     }
   }
@@ -114,10 +240,21 @@ class _CartScreenState extends State<CartScreen> {
     bool isDesktop = ResponsiveHelper.isDesktop(context);
 
     return Scaffold(
-      appBar: CustomAppBar(
-          title: 'my_cart'.tr,
-          backButton: (ResponsiveHelper.isDesktop(context) || !widget.fromNav)),
-      endDrawer: const MenuDrawer(),
+      appBar: AppBar(
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const DashboardScreen(pageIndex: 0),
+              ),
+            );
+          },
+        ),
+        title: Text('Cart Screen'),
+      ),
+      // endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CartController>(builder: (cartController) {
@@ -216,6 +353,7 @@ class _CartScreenState extends State<CartScreen> {
                                                               itemBuilder:
                                                                   (context,
                                                                       index) {
+                                                                log("the tax of the each item is the ${cartController.cartList[index].item?.name ?? ""}  ${cartController.cartList[index].item?.tax} ssss ${cartController.cartList[index].item?.discount}");
                                                                 return CartItemWidget(
                                                                     cart: cartController
                                                                             .cartList[
@@ -760,7 +898,7 @@ class _CartScreenState extends State<CartScreen> {
                               fontSize: Dimensions.fontSizeDefault)),
                     ),
                     SizedBox(
-                      height: ResponsiveHelper.isDesktop(context) ? 160 : 130,
+                      height: ResponsiveHelper.isDesktop(context) ? 160 : 148,
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
                         itemCount: suggestedItems.length,
@@ -1030,28 +1168,39 @@ class CheckoutButton extends StatelessWidget {
                   onPressed: () {
                     if (!cartController.cartList.first.item!.scheduleOrder! &&
                         availableList.contains(false)) {
+                      log("yha se phela block run kiya 1111");
                       showCustomSnackBar('one_or_more_product_unavailable'.tr);
                     } /*else if(AuthHelper.isGuestLoggedIn() && !Get.find<SplashController>().configModel!.guestCheckoutStatus!) {
                     showCustomSnackBar('currently_your_zone_have_no_permission_to_place_any_order'.tr);
                   }*/
                     else {
+                      log("yha se second block run kiya 2222");
+
                       if (Get.find<SplashController>().module == null) {
                         int i = 0;
                         for (i = 0;
                             i < Get.find<SplashController>().moduleList!.length;
                             i++) {
+                          log("yha se third block run kiya 3333");
+
                           if (cartController.cartList[0].item!.moduleId ==
                               Get.find<SplashController>().moduleList![i].id) {
+                            log("yha se fourth block run kiya 4444");
+
                             break;
                           }
                         }
                         Get.find<SplashController>().setModule(
                             Get.find<SplashController>().moduleList![i]);
+                        log("yha se five block run kiya 5555");
+
                         HomeScreen.loadData(true);
                       }
                       Get.find<CouponController>().removeCouponData(false);
+                      log("yha se sixth block run kiya 6666");
 
                       Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
+                      log("yha se seventh block run kiya 7777");
                     }
                   }),
             ),

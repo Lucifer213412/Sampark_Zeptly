@@ -57,21 +57,31 @@ class ModuleWidget extends StatelessWidget {
                         preferBelow: false,
                         verticalOffset: 20,
                         child: InkWell(
-                          onTap: () =>
-                              splashController.switchModule(index, false),
+                          onTap: ()
+                              // index != 0
+                              //     ? () {}
+                              //     : () =>
+                              {
+                            splashController.switchModule(index, false);
+                          },
                           child: Container(
                             decoration: BoxDecoration(
                               borderRadius:
                                   BorderRadius.circular(Dimensions.radiusLarge),
-                              color: (splashController.module != null &&
-                                      splashController.moduleList![index].id ==
-                                          splashController.module!.id)
+                              color: index != 0
                                   ? Theme.of(context)
-                                      .primaryColor
-                                      .withOpacity(0.2)
-                                  : Theme.of(context)
                                       .disabledColor
-                                      .withOpacity(0.2),
+                                      .withOpacity(0.2)
+                                  : (splashController.module != null &&
+                                          splashController
+                                                  .moduleList![index].id ==
+                                              splashController.module!.id)
+                                      ? Theme.of(context)
+                                          .primaryColor
+                                          .withOpacity(0.2)
+                                      : Theme.of(context)
+                                          .disabledColor
+                                          .withOpacity(0.2),
                               border: (splashController.module != null &&
                                       splashController.moduleList![index].id ==
                                           splashController.module!.id)

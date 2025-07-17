@@ -1,4 +1,10 @@
+import 'dart:convert';
+import 'dart:developer';
+
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
+
 import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
 import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
@@ -63,6 +69,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   bool _isOfflinePaymentActive = false;
   List<CartModel?>? _cartList;
   bool _isWalletActive = false;
+  bool checkqrcode = false;
   String _deliveryChargeForView = '';
 
   List<AddressModel> address = [];
@@ -86,10 +93,149 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final FocusNode guestConfirmPasswordNode = FocusNode();
 
   bool _firstTimeCheckPayment = false;
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  void sys() async {
+    try {
+      String token = "your_bearer_token_here"; // Replace with actual token
+      double latitude = 28.7041; // Replace with actual latitude
+      double longitude = 77.1025; // Replace with actual longitude
+
+      var url = Uri.parse(
+          "${AppConstants.baseUrl}/api/v1/customer/address/list?lat=$latitude&lng=$longitude");
+
+      var response = await http.get(
+        url,
+        headers: {
+          "Authorization": "Bearer $token",
+          "Content-Type": "application/json",
+        },
+      );
+
+      if (response.statusCode == 200) {
+        var data = jsonDecode(response.body);
+        print("Response Data: $data");
+      } else {
+        print("Error: ${response.statusCode}, ${response.body}");
+      }
+    } catch (e) {
+      print("Exception: $e");
+    }
+  }
+
+  bool isLoadingAddress = false;
 
   @override
   void initState() {
     super.initState();
+    fetchLatLng();
+    fetchLonglat();
 
     initCall();
   }
@@ -136,6 +282,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       if (GetPlatform.isWeb) {
         await Get.find<CartController>().getCartDataOnline();
       }
+      // else {
+      //   await Get.find<CartController>().getCartDataOnline();
+      // }
       widget.fromCart
           ? _cartList!.addAll(Get.find<CartController>().cartList)
           : _cartList!.addAll(widget.cartList!);
@@ -150,6 +299,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     }
     Get.find<CheckoutController>()
         .pickPrescriptionImage(isRemove: true, isCamera: false);
+    checkqrcode = Get.find<SplashController>().configModel!.qrscanner ?? false;
     _isWalletActive =
         Get.find<SplashController>().configModel!.customerWalletStatus == 1;
     Get.find<CheckoutController>().updateTips(
@@ -162,6 +312,61 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<CheckoutController>().selectedTips != -1
             ? AppConstants.tips[Get.find<CheckoutController>().selectedTips]
             : '';
+  }
+
+  int? roundedTotalTaxAmount = 0;
+  void Taxssss() {
+    var cartController = Get.find<CartController>();
+
+    if (cartController.cartList.isNotEmpty) {
+      double totalTaxAmount = 0.0; // Variable to store total tax for all items
+
+      for (var cartItem in cartController.cartList) {
+        var item = cartItem.item;
+
+        if (item != null) {
+          double price = item.price ?? 0.0;
+          int quantity = cartItem.quantity ?? 1;
+          double discountPercentage = item.discount ?? 0.0;
+          double taxPercentage = item.tax ?? 0.0;
+
+          double effectivePrice; // Price on which tax will be calculated
+
+          if (discountPercentage > 0) {
+            // Apply discount if discountPercentage > 0
+            effectivePrice = price - (price * discountPercentage / 100);
+          } else {
+            // No discount, use original price
+            effectivePrice = price;
+          }
+
+          // Calculate total price after discount (if any)
+          double totalPrice = effectivePrice * quantity;
+          // Calculate tax for this item based on effective price
+          double taxAmount = (totalPrice * taxPercentage) / 100;
+          int roundedTaxAmount =
+              taxAmount.round(); // Round tax amount to nearest integer
+
+          // Add this item's tax to total tax amount
+          totalTaxAmount += roundedTaxAmount;
+
+          // log(" Numberdaar Item Price: ${price.toStringAsFixed(2)}");
+          // log("Numberdaar Quantity: $quantity");
+          // log("Numberdaar Discount Percentage: ${discountPercentage.toStringAsFixed(2)}%");
+          // log("Effective Price per Item: ${effectivePrice.toStringAsFixed(2)}");
+          // log("Total Price after Discount (if any): ${totalPrice.toStringAsFixed(2)}");
+          log("Rounded Tax Amount for this item: $roundedTaxAmount\n");
+        } else {
+          log("Item not found in cart.");
+        }
+      }
+
+      // Round the total tax amount before printing
+      roundedTotalTaxAmount = totalTaxAmount.round();
+      print("Total Tax for Cart (Rounded): $roundedTotalTaxAmount");
+    } else {
+      print("Cart is empty.");
+    }
   }
 
   void _setSinglePaymentActive() {
@@ -205,7 +410,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     bool isLoggedIn = AuthHelper.isLoggedIn();
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'checkout'.tr),
+      appBar: CustomAppBar(
+          lang: longitude,
+          lat: latitude,
+          address: prefs?.getString('name') ?? 'your_location',
+          title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),
       endDrawerEnableOpenDragGesture: false,
       body: guestCheckoutPermission || AuthHelper.isLoggedIn()
@@ -293,6 +502,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   orderAmount: orderAmount,
                   taxPercent: _taxPercent,
                 );
+                tax = 0;
 
                 double additionalCharge = Get.find<SplashController>()
                         .configModel!
@@ -349,12 +559,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 if (widget.storeId != null) {
                   checkoutController.setPaymentMethod(0, isUpdate: false);
                 }
-                checkoutController.setTotalAmount(total -
-                    (checkoutController.isPartialPay
-                        ? Get.find<ProfileController>()
-                            .userInfoModel!
-                            .walletBalance!
-                        : 0));
+                checkoutController.setTotalAmount(
+                    total -
+                        (checkoutController.isPartialPay
+                            ? Get.find<ProfileController>()
+                                .userInfoModel!
+                                .walletBalance!
+                            : 0),
+                    roundedTotalTaxAmount);
 
                 if (_payableAmount != checkoutController.viewTotalPrice &&
                     checkoutController.distance != null &&
@@ -364,6 +576,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 }
 
                 _setSinglePaymentActive();
+                Taxssss();
+                // log("the cart list is the  ${Get.find<CartController>().cartList[0].item?.discount ?? ""} ");
 
                 return (checkoutController.distance != null &&
                         checkoutController.store != null)
@@ -398,6 +612,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                             Expanded(
                                                 flex: 6,
                                                 child: TopSection(
+                                                  lati: AddressHelper
+                                                          .getUserAddressFromSharedPref()!
+                                                      .latitude,
+                                                  longi: AddressHelper
+                                                          .getUserAddressFromSharedPref()!
+                                                      .longitude,
                                                   checkoutController:
                                                       checkoutController,
                                                   charge: originalCharge,
@@ -467,6 +687,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                   checkoutController:
                                                       checkoutController,
                                                   total: total,
+                                                  cartList: _cartList,
+                                                  gstamount:
+                                                      roundedTotalTaxAmount,
                                                   module: module!,
                                                   subTotal: subTotal,
                                                   discount: discount,
@@ -507,6 +730,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                       isPassedVariationPrice
                                                           ? variations
                                                           : 0,
+                                                  isCashOnDeliveryActive:
+                                                      _isCashOnDeliveryActive!,
+                                                  isDigitalPaymentActive:
+                                                      _isDigitalPaymentActive!,
+                                                  isWalletActive:
+                                                      _isWalletActive,
+                                                  isOfflinePaymentActive:
+                                                      _isOfflinePaymentActive,
                                                 )),
                                           ]),
                                     )
@@ -515,6 +746,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                           CrossAxisAlignment.start,
                                       children: [
                                           TopSection(
+                                            lati: AddressHelper
+                                                    .getUserAddressFromSharedPref()!
+                                                .latitude,
+                                            longi: AddressHelper
+                                                    .getUserAddressFromSharedPref()!
+                                                .longitude,
                                             checkoutController:
                                                 checkoutController,
                                             charge: originalCharge,
@@ -576,6 +813,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                             total: total,
                                             module: module!,
                                             subTotal: subTotal,
+                                            cartList: _cartList,
+                                            gstamount: roundedTotalTaxAmount,
                                             discount: discount,
                                             couponController: couponController,
                                             taxIncluded: taxIncluded,
@@ -609,6 +848,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                 isPassedVariationPrice
                                                     ? variations
                                                     : 0,
+                                            isCashOnDeliveryActive:
+                                                _isCashOnDeliveryActive!,
+                                            isDigitalPaymentActive:
+                                                _isDigitalPaymentActive!,
+                                            isWalletActive: _isWalletActive,
+                                            isOfflinePaymentActive:
+                                                _isOfflinePaymentActive,
                                           )
                                         ]),
                             )),
@@ -661,6 +907,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                               ),
                                             ]),
                                       ),
+                                      // checkoutController.streetNumberController
+                                      //         .text.isNotEmpty
+                                      //     ?
                                       _orderPlaceButton(
                                         checkoutController,
                                         todayClosed,
@@ -672,7 +921,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                         total,
                                         maxCodOrderAmount,
                                         isPrescriptionRequired,
-                                      ),
+                                      )
                                     ],
                                   ),
                                 ),
@@ -681,10 +930,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     : const CheckoutScreenShimmerView();
               });
             })
-          : NotLoggedInScreen(callBack: (value) {
-              initCall();
-              setState(() {});
-            }),
+          : NotLoggedInScreen(
+              routesall: 'cart',
+              callBack: (value) {
+                initCall();
+                setState(() {});
+              }),
     );
   }
 
@@ -805,23 +1056,31 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               isDigitalPaymentActive: _isDigitalPaymentActive!,
                               isWalletActive: _isWalletActive,
                               storeId: widget.storeId,
+                              qrcode: checkqrcode,
                               totalPrice: total,
                               isOfflinePaymentActive: _isOfflinePaymentActive,
                             )));
                       } else {
-                        showModalBottomSheet(
-                          context: context,
-                          isScrollControlled: true,
-                          backgroundColor: Colors.transparent,
-                          builder: (con) => PaymentMethodBottomSheet(
-                            isCashOnDeliveryActive: _isCashOnDeliveryActive!,
-                            isDigitalPaymentActive: _isDigitalPaymentActive!,
-                            isWalletActive: _isWalletActive,
-                            storeId: widget.storeId,
-                            totalPrice: total,
-                            isOfflinePaymentActive: _isOfflinePaymentActive,
-                          ),
-                        );
+                        log("ahir ahir");
+                        if (checkoutController
+                            .streetNumberController.text.isEmpty) {
+                          showCustomSnackBar('Please Select Address');
+                        } else {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (con) => PaymentMethodBottomSheet(
+                              isCashOnDeliveryActive: _isCashOnDeliveryActive!,
+                              isDigitalPaymentActive: _isDigitalPaymentActive!,
+                              isWalletActive: _isWalletActive,
+                              storeId: widget.storeId,
+                              qrcode: checkqrcode,
+                              totalPrice: total,
+                              isOfflinePaymentActive: _isOfflinePaymentActive,
+                            ),
+                          );
+                        }
                       }
                     } else if (orderAmount <
                             checkoutController.store!.minimumOrder! &&
@@ -886,6 +1145,20 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       showCustomSnackBar(
                           'please_accept_privacy_policy_trams_conditions_refund_policy_first'
                               .tr);
+                    } else if (checkoutController.orderType != 'take_away' &&
+                        checkoutController.houseController.text.isEmpty) {
+                      if (checkoutController.houseController.text.isEmpty) {
+                        showCustomSnackBar('Enter house Number/flat');
+                      } else if (checkoutController.orderType != 'take_away' &&
+                          checkoutController
+                              .streetNumberController.text.isEmpty) {
+                        log("Ahirs 2222222222222222222222 ahirs");
+
+                        if (checkoutController
+                            .streetNumberController.text.isEmpty) {
+                          showCustomSnackBar('Enter Street Number');
+                        }
+                      }
                     } else {
                       AddressModel? finalAddress = isGuestLogIn
                           ? checkoutController.guestAddress
@@ -1084,6 +1357,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         );
 
                         if (checkoutController.paymentMethodIndex == 3) {
+                          log("check the loop konsa chala hai ${checkoutController.paymentMethodIndex}");
                           Get.toNamed(RouteHelper.getOfflinePaymentScreen(
                             placeOrderBody: placeOrderBody,
                             zoneId: checkoutController.store!.zoneId!,
@@ -1094,6 +1368,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             forParcel: false,
                           ));
                         } else {
+                          log("check the loop konsa yha second loop chala hai ${checkoutController.paymentMethodIndex}");
+
                           checkoutController.placeOrder(
                               placeOrderBody,
                               checkoutController.store!.zoneId,
@@ -1104,6 +1380,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               checkoutController.pickedPrescriptions);
                         }
                       } else {
+                        log("check the loop konsa yha third loop chala hai ${checkoutController.paymentMethodIndex}");
+
                         checkoutController.placePrescriptionOrder(
                             widget.storeId,
                             checkoutController.store!.zoneId,
@@ -1134,42 +1412,39 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  List<DropdownItem<int>> _getDropdownAddressList(
-      {required BuildContext context,
-      required List<AddressModel>? addressList,
-      required Store? store}) {
+  List<DropdownItem<int>> _getDropdownAddressList({
+    required BuildContext context,
+    required List<AddressModel>? addressList,
+    required Store? store,
+  }) {
     List<DropdownItem<int>> dropDownAddressList = [];
-
-    dropDownAddressList.add(DropdownItem<int>(
-        value: 0,
-        child: SizedBox(
-          width: context.width > Dimensions.webMaxWidth
-              ? Dimensions.webMaxWidth - 50
-              : context.width - 50,
-          child: AddressWidget(
-            address: AddressHelper.getUserAddressFromSharedPref(),
-            fromAddress: false,
-            fromCheckout: true,
-          ),
-        )));
 
     if (addressList != null && store != null) {
       for (int index = 0; index < addressList.length; index++) {
+        // 👈 Start from 0
         if (addressList[index].zoneIds!.contains(store.zoneId)) {
           dropDownAddressList.add(DropdownItem<int>(
-              value: index + 1,
-              child: SizedBox(
-                width: context.width > Dimensions.webMaxWidth
-                    ? Dimensions.webMaxWidth - 50
-                    : context.width - 50,
-                child: AddressWidget(
-                  address: addressList[index],
-                  fromAddress: false,
-                  fromCheckout: true,
-                ),
-              )));
+            value: index + 1, // 👈 Indexing starts from 1
+            child: SizedBox(
+              width: context.width > Dimensions.webMaxWidth
+                  ? Dimensions.webMaxWidth - 50
+                  : context.width - 50,
+              child: AddressWidget(
+                address:
+                    addressList[index], // 👈 Skipping manually added 0th index
+                fromAddress: false,
+                fromCheckout: true,
+              ),
+            ),
+          ));
         }
       }
+    }
+    for (int i = 0; i < address.length; i++) {
+      log("Ahir ahir ${i} ${address?[i].address}");
+      log("Ahir ahir Rao Sabh ${i} ${address?[i].streetNumber}");
+      log("Ahir ahir Rao Sabh ${i} ${address?[i].floor}");
+      log("Ahir ahir Rao Sabh ${i} ${address?[i].house}");
     }
     return dropDownAddressList;
   }
@@ -1482,10 +1757,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return PriceConverter.toFixed(orderAmount);
   }
 
-  double _calculateTax(
-      {required bool taxIncluded,
-      required double orderAmount,
-      required double? taxPercent}) {
+  double _calculateTax({
+    required bool taxIncluded,
+    required double orderAmount,
+    required double? taxPercent,
+  }) {
     double tax = 0;
     if (taxIncluded) {
       tax = orderAmount * taxPercent! / (100 + taxPercent);
@@ -1673,6 +1949,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double _calculateExtraPackagingCharge(CheckoutController checkoutController) {
     if ((checkoutController.store?.extraPackagingStatus ?? true) &&
         (Get.find<CartController>().needExtraPackage)) {
+      log("the cart list is the ${Get.find<CartController>().needExtraPackage} ");
+
       return checkoutController.store?.extraPackagingAmount ?? 0;
     }
     return 0;

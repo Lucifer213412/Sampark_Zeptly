@@ -15,6 +15,7 @@ class ResponsiveHelper {
   }
 
   static bool isMobile(context) {
+    // static bool isDesktop(context) {
     final size = MediaQuery.of(context).size.width;
     if (size < 650 || !kIsWeb) {
       return true;
@@ -33,6 +34,7 @@ class ResponsiveHelper {
   }
 
   static bool isDesktop(context) {
+    // static bool isMobile(context) {
     final size = MediaQuery.of(context).size.width;
     if (size >= 1300) {
       return true;

@@ -78,12 +78,14 @@ class _WebBestReviewItemViewWidgetState
           ? reviewItemList.isNotEmpty
               ? Stack(children: [
                   Container(
+                    color: Colors.grey.shade200,
                     margin:
                         const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                     child: Column(children: [
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                            vertical: Dimensions.paddingSizeSmall),
+                            horizontal: Dimensions.paddingSizeExtraLarge,
+                            vertical: Dimensions.paddingSizeExtraSmall),
                         child: TitleWidget(
                           title: isShop
                               ? 'best_reviewed_products'.tr
@@ -103,20 +105,23 @@ class _WebBestReviewItemViewWidgetState
                           itemBuilder: (context, index) {
                             return Padding(
                               padding: EdgeInsets.only(
+                                // horizontal: Dimensions.paddingSizeExtraLarge,
+                                // vertical: Dimensions.paddingSizeExtraSmall,
                                 bottom: Dimensions.paddingSizeDefault,
                                 top: Dimensions.paddingSizeDefault,
-                                left: Get.find<LocalizationController>().isLtr
-                                    ? 0
-                                    : Dimensions.paddingSizeDefault,
-                                right: Get.find<LocalizationController>().isLtr
-                                    ? Dimensions.paddingSizeDefault
-                                    : 0,
+                                left: Dimensions.paddingSizeExtraLarge,
+                                // right: Get.find<LocalizationController>().isLtr
+                                //     ? Dimensions.paddingSizeDefault
+                                //     : 0,
                               ),
                               child: InkWell(
                                 hoverColor: Colors.transparent,
                                 onTap: () => Get.find<ItemController>()
                                     .navigateToItemPage(
-                                        reviewItemList![index], context),
+                                        storename:
+                                            reviewItemList![index].storeName,
+                                        reviewItemList![index],
+                                        context),
                                 child: ReviewItemCard(
                                   item: itemController.reviewedItemList![index],
                                 ),

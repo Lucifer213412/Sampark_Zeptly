@@ -121,9 +121,9 @@ class _WebCategoryViewWidgetState extends State<WebCategoryViewWidget> {
                                           decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(
                                                 Dimensions.radiusSmall),
-                                            color: Theme.of(context)
-                                                .disabledColor
-                                                .withOpacity(0.3),
+                                            // color: Theme.of(context)
+                                            //     .disabledColor
+                                            //     .withOpacity(0.3),
                                             border: Border.all(
                                                 color: hovered
                                                     ? Theme.of(context)

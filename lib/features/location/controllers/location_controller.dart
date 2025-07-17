@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -497,12 +499,15 @@ class LocationController extends GetxController implements GetxService {
       {bool offNamed = false, bool offAll = false}) async {
     bool fromSignup = page == RouteHelper.signUp;
     bool fromHome = page == 'home';
-
+    log("the page is the ${page}");
     if (!fromHome && AddressHelper.getUserAddressFromSharedPref() != null) {
+      log("rao sabh qqq 1111");
       Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
       autoNavigate(AddressHelper.getUserAddressFromSharedPref(), fromSignup,
           null, false, ResponsiveHelper.isDesktop(Get.context));
     } else if (AuthHelper.isLoggedIn()) {
+      log("rao sabh qqq 2222");
+
       Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);
       await Get.find<AddressController>().getAddressList();
       Get.back();
@@ -510,8 +515,12 @@ class LocationController extends GetxController implements GetxService {
           page, Get.find<AddressController>().addressList, mapController,
           offNamed: offNamed, offAll: offAll);
     } else {
+      log("rao sabh qqq 3333");
+
       // locationServiceInterface.defaultNavigation(page, mapController);
       if (ResponsiveHelper.isDesktop(Get.context)) {
+        log("rao sabh qqq 4444");
+
         showGeneralDialog(
             context: Get.context!,
             pageBuilder: (_, __, ___) {
@@ -528,6 +537,8 @@ class LocationController extends GetxController implements GetxService {
               );
             });
       } else {
+        log("rao sabh qqq 5555");
+
         _checkPermission(page);
       }
     }

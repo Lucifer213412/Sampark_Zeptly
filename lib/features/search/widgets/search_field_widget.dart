@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 class SearchFieldWidget extends StatefulWidget {
   final TextEditingController controller;
+  final bool? showfocus;
   final String hint;
   final IconData? suffixIcon;
   final IconData? prefixIcon;
@@ -21,6 +22,7 @@ class SearchFieldWidget extends StatefulWidget {
     required this.suffixIcon,
     required this.iconPressed,
     this.filledColor,
+    this.showfocus,
     this.onSubmit,
     this.onChanged,
     this.iconColor,
@@ -38,7 +40,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
     return TextField(
       controller: widget.controller,
       textInputAction: TextInputAction.search,
-      autofocus: true,
+      autofocus: widget.showfocus ?? true,
       inputFormatters: [
         FilteringTextInputFormatter.deny(
             RegExp(r'[!@#$%^&*(),.?":{}|<>_+-/~`•√π÷×§∆£¢€¥°=©®™✓;]')),
@@ -53,7 +55,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
                 BorderRadius.circular(widget.radius ?? Dimensions.radiusSmall),
             borderSide: BorderSide.none),
         filled: true,
-        fillColor: widget.filledColor ?? Theme.of(context).cardColor,
+        fillColor: widget.filledColor,
         isDense: true,
         suffixIcon: widget.suffixIcon != null
             ? IconButton(
@@ -67,6 +69,7 @@ class _SearchFieldWidgetState extends State<SearchFieldWidget> {
             ? Icon(widget.prefixIcon,
                 size: 24, color: Theme.of(context).disabledColor)
             : null,
+        hoverColor: Colors.white, // Ensures no hover effect
       ),
       onSubmitted: widget.onSubmit as void Function(String)?,
       onChanged: widget.onChanged as void Function(String)?,

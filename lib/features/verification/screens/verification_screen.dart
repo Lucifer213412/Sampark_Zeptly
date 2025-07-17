@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/models/response_model.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
 import 'package:zapitly_store_at_door/features/auth/domain/enum/centralize_login_enum.dart';
+import 'package:zapitly_store_at_door/features/auth/domain/models/signup_body_model.dart';
 import 'package:zapitly_store_at_door/features/auth/screens/new_user_setup_screen.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/existing_user_bottom_sheet.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
 import 'package:zapitly_store_at_door/features/profile/domain/models/update_user_model.dart';
@@ -70,11 +73,179 @@ class VerificationScreenState extends State<VerificationScreen> {
   Timer? _timer;
   int _seconds = 0;
   final ScrollController _scrollController = ScrollController();
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void _register(AuthController authController, String countryCode) async {
+    SignUpBodyModel? signUpModel = await _prepareSignUpBody(countryCode);
+
+    if (signUpModel == null) {
+      return;
+    } else {
+      authController.registration(signUpModel).then((status) async {
+        _handleResponse(status, countryCode);
+      });
+    }
+  }
+
+  void _handleResponse(ResponseModel status, String countryCode) {
+    if (status.isSuccess) {
+      log("dart maths one");
+      if (ResponsiveHelper.isDesktop(context)) {
+        Get.find<CartController>().getCartDataOnline();
+      }
+      if (status.authResponseModel != null &&
+          !status.authResponseModel!.isPhoneVerified!) {
+        log("dart maths two");
+
+        List<int> encoded = utf8.encode(widget.password.toString());
+        String data = base64Encode(encoded);
+        if (Get.find<SplashController>()
+            .configModel!
+            .firebaseOtpVerification!) {
+        } else {
+          if (ResponsiveHelper.isDesktop(context)) {
+          } else {}
+        }
+      } else if (status.authResponseModel != null &&
+          !status.authResponseModel!.isEmailVerified!) {
+        log("dart maths six");
+
+        List<int> encoded = utf8.encode(widget.password.toString());
+        String data = base64Encode(encoded);
+        if (ResponsiveHelper.isDesktop(context)) {
+        } else {
+          log("dart maths seven");
+        }
+      } else {
+        log("dart maths eight");
+      }
+    } else {
+      log("dart maths ten");
+    }
+  }
+
+  Future<SignUpBodyModel?> _prepareSignUpBody(String countryCode) async {
+    SignUpBodyModel signUpBody = SignUpBodyModel(
+      name: widget.name.toString(),
+      email: widget.email.toString(),
+      phone: "+${widget.number.toString().trim()}",
+      password: widget.password,
+      refCode: widget.referalcode,
+    );
+    return signUpBody;
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
-
+    fetchLatLng();
+    fetchLonglat();
     log("email ######-----------${widget.email}");
     log("country #### ${widget.countrycode}");
     log("name  #### ${widget.name}");
@@ -120,7 +291,7 @@ class VerificationScreenState extends State<VerificationScreen> {
   //   // Send the HTTP POST request
   //   var response = await http.post(
   //     Uri.parse(
-  //         "https://demo.aidigitalmart.com/grocery/api/v1/auth/send-otp-login"),
+  //         "${AppConstants.baseUrl}/api/v1/auth/send-otp-login"),
   //     headers: {"Content-Type": "application/json"}, // Set content type to JSON
   //     body: jsonBody, // Send the encoded body as JSON
   //   );
@@ -164,6 +335,64 @@ class VerificationScreenState extends State<VerificationScreen> {
   //   }
   //   setState(() {});
   // }
+  void _onPressedForgetPass({String? countryCode, var phoneno}) async {
+    String phone = phoneno.toString().trim();
+    String email = '';
+
+    // String numberWithCountryCode = countryCode + phone;
+    // PhoneValid phoneValid =
+    //     await CustomValidator.isPhoneValid(numberWithCountryCode);
+    // numberWithCountryCode = phoneValid.phone;
+
+    // if (_formKeyLogin!.currentState!.validate()) {
+    if (phone.length < 10) {
+      showCustomSnackBar('invalid_phone_number'.tr);
+    } else {
+      Get.find<VerificationController>()
+          .forgetPassword(phone)
+          .then((status) async {
+        log("Ahirs number one one");
+
+        if (status.isSuccess) {
+          log("Ahirs number two two");
+
+          if (Get.find<SplashController>()
+              .configModel!
+              .firebaseOtpVerification!) {
+            log("Ahirs number three three");
+
+            Get.find<AuthController>().firebaseVerifyPhoneNumber(
+                phone, status.message, '',
+                fromSignUp: false);
+          } else {
+            log("Ahirs number four four");
+
+            if (ResponsiveHelper.isDesktop(Get.context)) {
+              log("Ahirs number five five");
+
+              Get.dialog(VerificationScreen(
+                number: phone,
+                email: email,
+                token: '',
+                fromSignUp: false,
+                fromForgetPassword: true,
+                loginType: '',
+                password: '',
+              ));
+            } else {
+              log("Ahirs number six six");
+              Get.toNamed(RouteHelper.getVerificationRoute(
+                  phone, email, '', RouteHelper.forgotPassword, '', ''));
+            }
+          }
+        } else {
+          showCustomSnackBar(status.message);
+        }
+      });
+    }
+    // }
+  }
+
   void sendotp({var number}) async {
     // Pass the phone number dynamically to the function
     var body = {
@@ -177,8 +406,7 @@ class VerificationScreenState extends State<VerificationScreen> {
 
     // Send the HTTP POST request
     var response = await http.post(
-      Uri.parse(
-          "https://demo.aidigitalmart.com/grocery/api/v1/auth/send-otp-login"),
+      Uri.parse("${AppConstants.baseUrl}/api/v1/auth/send-otp-login"),
       headers: {"Content-Type": "application/json"}, // Set content type to JSON
       body: jsonBody, // Send the encoded body as JSON
     );
@@ -186,7 +414,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     // Decode the response body for debugging
     var responseBody = jsonDecode(response.body);
 
-    log("The response otp: $responseBody");
+    log("The response otp verification screen: $responseBody");
 
     if (response.statusCode == 200) {
       // If the request was successful, navigate to Otpcheckui
@@ -238,6 +466,9 @@ class VerificationScreenState extends State<VerificationScreen> {
       appBar: isDesktop
           ? null
           : CustomAppBar(
+              lang: longitude,
+              lat: latitude,
+              address: prefs?.getString('name') ?? 'your_location',
               title: _email != null
                   ? 'email_verification'.tr
                   : 'phone_verification'.tr),
@@ -362,93 +593,94 @@ class VerificationScreenState extends State<VerificationScreen> {
                   child: CustomButton(
                     radius: Dimensions.radiusDefault,
                     buttonText: 'verify'.tr,
-                    isLoading: verificationController.isLoading ||
-                        profileController.isLoading,
-                    onPressed: verificationController.verificationCode.length <
-                            6
-                        ? null
-                        : () {
-                            if (widget.firebaseSession != null &&
-                                widget.userModel == null) {
-                              verificationController
-                                  .verifyFirebaseOtp(
-                                phoneNumber: _number!,
-                                session: widget.firebaseSession!,
-                                loginType: widget.loginType,
-                                otp: verificationController.verificationCode,
-                                token: widget.token,
-                                isForgetPassPage: widget.fromForgetPassword,
-                                isSignUpPage: widget.loginType ==
-                                        CentralizeLoginType.otp.name
-                                    ? false
-                                    : true,
-                              )
-                                  .then((value) {
-                                if (value.isSuccess) {
-                                  _handleVerifyResponse(value, _number, _email);
-                                } else {
-                                  showCustomSnackBar(value.message);
-                                }
-                              });
-                            } else if (widget.userModel != null) {
-                              widget.userModel!.otp =
-                                  verificationController.verificationCode;
-                              Get.find<ProfileController>().updateUserInfo(
-                                  widget.userModel!,
-                                  Get.find<AuthController>().getUserToken(),
-                                  fromButton: true);
-                            } else if (widget.fromSignUp) {
-                              verificationController
-                                  .verifyPhone(
-                                      data: VerificationDataModel(
-                                phone: _number,
-                                email: _email,
-                                verificationType: _number != null
-                                    ? VerificationTypeEnum.phone.name
-                                    : VerificationTypeEnum.email.name,
-                                otp: verificationController.verificationCode,
-                                loginType: widget.loginType,
-                                guestId: AuthHelper.getGuestId(),
-                              ))
-                                  .then((value) {
-                                if (value.isSuccess) {
-                                  _handleVerifyResponse(value, _number, _email);
-                                } else {
-                                  showCustomSnackBar(value.message);
-                                }
-                              });
+                    color: Theme.of(context).primaryColor,
+                    isLoading: verificationController.isLoading &&
+                            verificationController.verificationCode.length >
+                                5 ||
+                        profileController.isLoading &&
+                            verificationController.verificationCode.length > 5,
+                    onPressed: () {
+                      if (widget.firebaseSession != null &&
+                          widget.userModel == null) {
+                        verificationController
+                            .verifyFirebaseOtp(
+                          phoneNumber: _number!,
+                          session: widget.firebaseSession!,
+                          loginType: widget.loginType,
+                          otp: verificationController.verificationCode,
+                          token: widget.token,
+                          isForgetPassPage: widget.fromForgetPassword,
+                          isSignUpPage:
+                              widget.loginType == CentralizeLoginType.otp.name
+                                  ? false
+                                  : true,
+                        )
+                            .then((value) {
+                          if (value.isSuccess) {
+                            _handleVerifyResponse(value, _number, _email);
+                          } else {
+                            showCustomSnackBar(value.message);
+                          }
+                        });
+                      } else if (widget.userModel != null) {
+                        widget.userModel!.otp =
+                            verificationController.verificationCode;
+                        Get.find<ProfileController>().updateUserInfo(
+                            widget.userModel!,
+                            Get.find<AuthController>().getUserToken(),
+                            fromButton: true);
+                      } else if (widget.fromSignUp) {
+                        verificationController
+                            .verifyPhone(
+                                data: VerificationDataModel(
+                          phone: _number,
+                          email: _email,
+                          verificationType: _number != null
+                              ? VerificationTypeEnum.phone.name
+                              : VerificationTypeEnum.email.name,
+                          otp: verificationController.verificationCode,
+                          loginType: widget.loginType,
+                          guestId: AuthHelper.getGuestId(),
+                        ))
+                            .then((value) {
+                          if (value.isSuccess) {
+                            _handleVerifyResponse(value, _number, _email);
+                          } else {
+                            showCustomSnackBar(value.message);
+                          }
+                        });
+                      } else {
+                        verificationController
+                            .verifyToken(_number)
+                            .then((value) {
+                          log("ahirsss waar 11111111");
+                          if (value.isSuccess) {
+                            if (ResponsiveHelper.isDesktop(Get.context!)) {
+                              Get.dialog(Center(
+                                  child: NewPassScreen(
+                                      resetToken: verificationController
+                                          .verificationCode,
+                                      number: _number,
+                                      fromPasswordChange: false,
+                                      fromDialog: true)));
                             } else {
-                              verificationController
-                                  .verifyToken(_number)
-                                  .then((value) {
-                                if (value.isSuccess) {
-                                  if (ResponsiveHelper.isDesktop(
-                                      Get.context!)) {
-                                    Get.dialog(Center(
-                                        child: NewPassScreen(
-                                            resetToken: verificationController
-                                                .verificationCode,
-                                            number: _number,
-                                            fromPasswordChange: false,
-                                            fromDialog: true)));
-                                  } else {
-                                    Get.toNamed(
-                                        RouteHelper.getResetPasswordRoute(
-                                            _number,
-                                            verificationController
-                                                .verificationCode,
-                                            'reset-password'));
-                                  }
-                                } else {
-                                  showCustomSnackBar(value.message);
-                                }
-                              });
+                              Get.toNamed(RouteHelper.getResetPasswordRoute(
+                                  _number,
+                                  verificationController.verificationCode,
+                                  'reset-password'));
                             }
-                          },
+                          } else {
+                            showCustomSnackBar(value.message);
+                          }
+                        });
+                      }
+                    },
                   ),
                 );
               }),
               const SizedBox(height: Dimensions.paddingSizeDefault),
+              // _email == null
+              // ?
               Padding(
                 padding: EdgeInsets.symmetric(
                     horizontal: isDesktop ? 29 : Dimensions.paddingSizeDefault),
@@ -472,9 +704,26 @@ class VerificationScreenState extends State<VerificationScreen> {
                                           canRoute: false);
                                   _startTimer();
                                 } else {
-                                  log("ahirs one two 22222222");
-
-                                  sendotp(number: '+${widget.number?.trim()}');
+                                  if (isDesktop) {
+                                    log("the destop ${isDesktop}");
+                                    _onPressedForgetPass(
+                                        phoneno: '${widget.number?.trim()}');
+                                  } else {
+                                    log("ahirs one two 22222222");
+                                    if (widget.number!.startsWith('+')) {
+                                      log("funcation chala");
+                                      sendotp(
+                                          number: '${widget.number?.trim()}');
+                                    } else if (_email != null) {
+                                      log("login check krle bhai ustaad");
+                                      _register(
+                                          Get.find<AuthController>(), '+91');
+                                    } else {
+                                      log("funcation two");
+                                      _onPressedForgetPass(
+                                          phoneno: '+${widget.number?.trim()}');
+                                    }
+                                  }
                                 }
                               }
                             : null,
@@ -486,6 +735,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                       ),
                     ]),
               ),
+              // : const SizedBox(),
               const SizedBox(height: Dimensions.paddingSizeLarge),
             ]);
           }),
@@ -521,12 +771,20 @@ class VerificationScreenState extends State<VerificationScreen> {
     } else if (response.authResponseModel != null &&
         !response.authResponseModel!.isPersonalInfo!) {
       if (ResponsiveHelper.isDesktop(context)) {
-        Get.back();
-        Get.dialog(NewUserSetupScreen(
-            name: '',
-            loginType: widget.loginType,
-            phone: number,
-            email: email));
+        // Get.back();
+        // Get.dialog(NewUserSetupScreen(
+        //     name: '',
+        //     loginType: widget.loginType,
+        //     phone: number,
+        //     email: email));
+
+        log("email ######-----------${widget.email}");
+        log("number ######----${widget.number}");
+        log("login type ###### ${widget.loginType}");
+        log("email ###### ${widget.loginType}");
+        log("message  #### ${widget.referalcode}");
+        // _updatePersonalInfo('+91');
+        _updatePersonalInfo('91');
       } else {
         log("email ######-----------${widget.email}");
         log("number ######----${widget.number}");

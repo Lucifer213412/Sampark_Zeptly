@@ -23,7 +23,7 @@ class LocationRepository implements LocationRepositoryInterface {
     } else {
       showCustomSnackBar(response.body['error_message'] ?? response.bodyString);
     }
-    return address;
+    return " ";
   }
 
   @override

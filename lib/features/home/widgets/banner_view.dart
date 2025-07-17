@@ -49,10 +49,11 @@ class BannerView extends StatelessWidget {
                         Expanded(
                           child: CarouselSlider.builder(
                             options: CarouselOptions(
-                              autoPlay: true,
+                              autoPlay: bannerList.length > 1,
                               enlargeCenterPage: true,
                               disableCenter: true,
-                              viewportFraction: 0.6,
+                              viewportFraction:
+                                  bannerList.length > 1 ? 0.6 : 0.95,
                               autoPlayInterval: const Duration(seconds: 7),
                               onPageChanged: (index, reason) {
                                 bannerController.setCurrentIndex(index, true);
@@ -172,18 +173,18 @@ class BannerView extends StatelessWidget {
                                   const EdgeInsets.symmetric(horizontal: 3),
                               child: index == bannerController.currentIndex
                                   ? Container(
-                                      decoration: BoxDecoration(
-                                          color: Theme.of(context).primaryColor,
-                                          borderRadius: BorderRadius.circular(
-                                              Dimensions.radiusDefault)),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4, vertical: 1),
-                                      child: Text('${(index) + 1}/$totalBanner',
-                                          style: robotoRegular.copyWith(
-                                              color:
-                                                  Theme.of(context).cardColor,
-                                              fontSize: 12)),
-                                    )
+                                      // decoration: BoxDecoration(
+                                      //     color: Theme.of(context).primaryColor,
+                                      //     borderRadius: BorderRadius.circular(
+                                      //         Dimensions.radiusDefault)),
+                                      // padding: const EdgeInsets.symmetric(
+                                      //     horizontal: 4, vertical: 1),
+                                      // child: Text('${(index) + 1}/$totalBanner',
+                                      //     style: robotoRegular.copyWith(
+                                      //         color:
+                                      //             Theme.of(context).cardColor,
+                                      //         fontSize: 12)),
+                                      )
                                   : Container(
                                       height: 5,
                                       width: 6,

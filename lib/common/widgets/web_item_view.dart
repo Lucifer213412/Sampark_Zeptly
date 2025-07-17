@@ -1,24 +1,45 @@
+import 'package:zapitly_store_at_door/common/models/module_model.dart';
+import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_favourite_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
+import 'package:zapitly_store_at_door/common/widgets/not_available_widget.dart';
+import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
+import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
+import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
+import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_store_shimmer_widget.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/helper/date_converter.dart';
+import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 import 'package:zapitly_store_at_door/common/widgets/item_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/common/widgets/web_item_widget.dart';
+import 'package:zapitly_store_at_door/util/images.dart';
+import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebItemsView extends StatefulWidget {
   final List<Item?>? items;
   final List<Store?>? stores;
+  final String? storenamenew;
   final bool isStore;
   final bool fromStore;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
   final int shimmerLength;
   final String? noDataText;
+  final String? storenameweb;
+
   final bool isCampaign;
   final bool inStorePage;
   final bool isFeatured;
@@ -26,7 +47,9 @@ class WebItemsView extends StatefulWidget {
       {super.key,
       required this.stores,
       required this.items,
+      this.storenamenew,
       required this.isStore,
+      this.storenameweb,
       this.isScrollable = false,
       this.shimmerLength = 20,
       this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -87,6 +110,7 @@ class _WebItemsViewState extends State<WebItemsView> {
                   itemBuilder: (context, index) {
                     return WebItemWidget(
                       isStore: widget.isStore,
+                      storename: widget.storenameweb,
                       item: widget.isStore ? null : widget.items![index],
                       isFeatured: widget.isFeatured,
                       store: widget.isStore ? widget.stores![index] : null,

@@ -10,7 +10,8 @@ import 'package:zapitly_store_at_door/common/widgets/web_item_view.dart';
 
 class ItemViewWidget extends StatelessWidget {
   final bool isItem;
-  const ItemViewWidget({super.key, required this.isItem});
+  final String? storename;
+  const ItemViewWidget({super.key, required this.isItem, this.storename});
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +23,14 @@ class ItemViewWidget extends StatelessWidget {
               width: Dimensions.webMaxWidth,
               child: ResponsiveHelper.isDesktop(context)
                   ? WebItemsView(
+                      storenamenew: storename,
                       isStore: isItem,
                       items: searchController.searchItemList,
                       stores: searchController.searchStoreList,
                     )
                   : ItemsView(
                       isStore: isItem,
+                      storenamenew: storename,
                       items: searchController.searchItemList,
                       stores: searchController.searchStoreList,
                     ),

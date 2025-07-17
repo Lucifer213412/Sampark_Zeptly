@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
@@ -31,6 +33,76 @@ class CartItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void showDeleteDialog(BuildContext context) {
+      showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return Dialog(
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12)), // Rounded corners
+            child: Container(
+              width: ResponsiveHelper.isDesktop(context)
+                  ? MediaQuery.of(context).size.width * 0.46
+                  : 0,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(Icons.warning_amber_rounded,
+                        color: Colors.red, size: 50), // Warning icon
+                    SizedBox(height: 10),
+                    Text(
+                      "Delete Item?",
+                      style:
+                          TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 8),
+                    Text(
+                      "Are you sure you want to remove this item from your cart?",
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16, color: Colors.grey[700]),
+                    ),
+                    SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor:
+                                Colors.grey[300], // Light color for cancel
+                            foregroundColor: Colors.black, // Text color
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: Text("Cancel"),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            Get.find<CartController>()
+                                .removeFromCart(cartIndex, item: cart.item);
+                            Navigator.of(context).pop();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.red, // Red for delete
+                            foregroundColor: Colors.white, // White text
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(8)),
+                          ),
+                          child: Text("Delete"),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      );
+    }
+
     double? startingPrice = _calculatePriceWithVariation(item: cart.item);
     double? endingPrice =
         _calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
@@ -53,6 +125,7 @@ class CartItemWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
       child: Slidable(
+        enabled: false,
         key: UniqueKey(),
         endActionPane: ActionPane(
           motion: const ScrollMotion(),
@@ -91,318 +164,312 @@ class CartItemWidget extends StatelessWidget {
                     )
                   ],
           ),
-          child: CustomInkWell(
-            onTap: () {
-              ResponsiveHelper.isMobile(context)
-                  ? showModalBottomSheet(
-                      context: context,
-                      isScrollControlled: true,
-                      backgroundColor: Colors.transparent,
-                      builder: (con) => ItemBottomSheet(
-                          item: cart.item, cartIndex: cartIndex, cart: cart),
-                    )
-                  : showDialog(
-                      context: context,
-                      builder: (con) => Dialog(
-                            child: ItemBottomSheet(
-                                item: cart.item,
-                                cartIndex: cartIndex,
-                                cart: cart),
-                          ));
-            },
-            radius: Dimensions.radiusDefault,
-            padding: const EdgeInsets.symmetric(
-                vertical: Dimensions.paddingSizeExtraSmall,
-                horizontal: Dimensions.paddingSizeExtraSmall),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(Dimensions.radiusDefault),
-                        child: CustomImage(
-                          image: '${cart.item!.imageFullUrl}',
-                          height: ResponsiveHelper.isDesktop(context) ? 90 : 60,
-                          width: ResponsiveHelper.isDesktop(context) ? 90 : 60,
-                          fit: BoxFit.cover,
-                        ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Stack(
+                  children: [
+                    ClipRRect(
+                      borderRadius:
+                          BorderRadius.circular(Dimensions.radiusDefault),
+                      child: CustomImage(
+                        image: '${cart.item!.imageFullUrl}',
+                        height: ResponsiveHelper.isDesktop(context) ? 90 : 80,
+                        width: ResponsiveHelper.isDesktop(context) ? 90 : 80,
+                        fit: BoxFit.cover,
                       ),
-                      isAvailable
-                          ? const SizedBox()
-                          : Positioned(
-                              top: 0,
-                              left: 0,
-                              bottom: 0,
-                              right: 0,
-                              child: Container(
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(
-                                        Dimensions.radiusSmall),
-                                    color: Colors.black.withOpacity(0.6)),
-                                child: Text('not_available_now_break'.tr,
-                                    textAlign: TextAlign.center,
-                                    style: robotoRegular.copyWith(
-                                      color: Colors.white,
-                                      fontSize: 8,
-                                    )),
-                              ),
+                    ),
+                    isAvailable
+                        ? const SizedBox()
+                        : Positioned(
+                            top: 0,
+                            left: 0,
+                            bottom: 0,
+                            right: 0,
+                            child: Container(
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(
+                                      Dimensions.radiusSmall),
+                                  color: Colors.black.withOpacity(0.6)),
+                              child: Text('not_available_now_break'.tr,
+                                  textAlign: TextAlign.center,
+                                  style: robotoRegular.copyWith(
+                                    color: Colors.white,
+                                    fontSize: 8,
+                                  )),
                             ),
-                    ],
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
-                  Expanded(
-                    child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Row(children: [
-                            Flexible(
-                              child: Text(
-                                cart.item!.name!,
-                                style: robotoMedium.copyWith(
-                                    fontSize: Dimensions.fontSizeSmall),
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
+                          ),
+                  ],
+                ),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+                Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Row(children: [
+                          Flexible(
+                            child: Text(
+                              cart.item!.name!,
+                              style: robotoMedium.copyWith(
+                                  fontSize: Dimensions.fontSizeLarge),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            const SizedBox(
-                                width: Dimensions.paddingSizeExtraSmall),
-                            ((Get.find<SplashController>()
-                                            .configModel!
-                                            .moduleConfig!
-                                            .module!
-                                            .unit! &&
-                                        cart.item!.unitType != null &&
-                                        !Get.find<SplashController>()
-                                            .getModuleConfig(
-                                                cart.item!.moduleType)
-                                            .newVariation!) ||
-                                    (Get.find<SplashController>()
-                                            .configModel!
-                                            .moduleConfig!
-                                            .module!
-                                            .vegNonVeg! &&
-                                        Get.find<SplashController>()
-                                            .configModel!
-                                            .toggleVegNonVeg!))
-                                ? !Get.find<SplashController>()
-                                        .configModel!
-                                        .moduleConfig!
-                                        .module!
-                                        .unit!
-                                    ? CustomAssetImageWidget(
-                                        cart.item!.veg == 0
-                                            ? Images.nonVegImage
-                                            : Images.vegImage,
-                                        height: 11,
-                                        width: 11,
-                                      )
-                                    : Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: Dimensions
-                                                .paddingSizeExtraSmall,
-                                            horizontal:
-                                                Dimensions.paddingSizeSmall),
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                              Dimensions.radiusSmall),
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.1),
-                                        ),
-                                        child: Text(
-                                          cart.item!.unitType ?? '',
-                                          style: robotoMedium.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeExtraSmall,
-                                              color: Theme.of(context)
-                                                  .primaryColor),
-                                        ),
-                                      )
-                                : const SizedBox(),
-                            SizedBox(
-                                width: cart.item!.isStoreHalalActive! &&
-                                        cart.item!.isHalalItem!
-                                    ? Dimensions.paddingSizeExtraSmall
-                                    : 0),
-                            cart.item!.isStoreHalalActive! &&
-                                    cart.item!.isHalalItem!
-                                ? const CustomAssetImageWidget(Images.halalTag,
-                                    height: 13, width: 13)
-                                : const SizedBox(),
-                          ]),
-                          (genericName.isNotEmpty)
-                              ? Padding(
-                                  padding: const EdgeInsets.only(top: 2.0),
-                                  child: Row(children: [
-                                    Flexible(
-                                      child: Text(
-                                        genericName,
-                                        style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeSmall,
-                                          color:
-                                              Theme.of(context).disabledColor,
-                                        ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                    ),
-                                  ]),
-                                )
+                          ),
+                          const SizedBox(
+                              width: Dimensions.paddingSizeExtraSmall),
+                          ((Get.find<SplashController>()
+                                          .configModel!
+                                          .moduleConfig!
+                                          .module!
+                                          .unit! &&
+                                      cart.item!.unitType != null &&
+                                      !Get.find<SplashController>()
+                                          .getModuleConfig(
+                                              cart.item!.moduleType)
+                                          .newVariation!) ||
+                                  (Get.find<SplashController>()
+                                          .configModel!
+                                          .moduleConfig!
+                                          .module!
+                                          .vegNonVeg! &&
+                                      Get.find<SplashController>()
+                                          .configModel!
+                                          .toggleVegNonVeg!))
+                              ? !Get.find<SplashController>()
+                                      .configModel!
+                                      .moduleConfig!
+                                      .module!
+                                      .unit!
+                                  ? CustomAssetImageWidget(
+                                      cart.item!.veg == 0
+                                          ? Images.nonVegImage
+                                          : Images.vegImage,
+                                      height: 11,
+                                      width: 11,
+                                    )
+                                  : SizedBox()
                               : const SizedBox(),
-                          const SizedBox(height: 2),
-                          Wrap(children: [
-                            Text(
-                              '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
-                              '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
-                              style: robotoBold.copyWith(
-                                  fontSize: Dimensions.fontSizeSmall),
-                              textDirection: TextDirection.ltr,
-                            ),
-                            SizedBox(
-                                width: discount! > 0
-                                    ? Dimensions.paddingSizeExtraSmall
-                                    : 0),
-                            discount > 0
-                                ? Text(
-                                    '${PriceConverter.convertPrice(startingPrice)}'
-                                    '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
-                                    textDirection: TextDirection.ltr,
-                                    style: robotoRegular.copyWith(
-                                      color: Theme.of(context).disabledColor,
-                                      decoration: TextDecoration.lineThrough,
-                                      fontSize: Dimensions.fontSizeExtraSmall,
+                          SizedBox(
+                              width: cart.item!.isStoreHalalActive! &&
+                                      cart.item!.isHalalItem!
+                                  ? Dimensions.paddingSizeExtraSmall
+                                  : 0),
+                          cart.item!.isStoreHalalActive! &&
+                                  cart.item!.isHalalItem!
+                              ? const CustomAssetImageWidget(Images.halalTag,
+                                  height: 13, width: 13)
+                              : const SizedBox(),
+                        ]),
+                        (genericName.isNotEmpty)
+                            ? Padding(
+                                padding: const EdgeInsets.only(top: 2.0),
+                                child: Row(children: [
+                                  Flexible(
+                                    child: Text(
+                                      genericName,
+                                      style: robotoMedium.copyWith(
+                                        fontSize: Dimensions.fontSizeSmall,
+                                        color: Theme.of(context).disabledColor,
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
-                                  )
-                                : const SizedBox(),
-                          ]),
-                          cart.item!.isPrescriptionRequired!
-                              ? Padding(
-                                  padding: EdgeInsets.symmetric(
-                                      vertical:
-                                          ResponsiveHelper.isDesktop(context)
-                                              ? Dimensions.paddingSizeExtraSmall
-                                              : 2),
-                                  child: Text(
-                                    '* ${'prescription_required'.tr}',
-                                    style: robotoRegular.copyWith(
-                                        fontSize: Dimensions.fontSizeExtraSmall,
-                                        color: Theme.of(context)
-                                            .colorScheme
-                                            .error),
+                                  ),
+                                ]),
+                              )
+                            : const SizedBox(),
+                        const SizedBox(height: 2),
+                        Wrap(children: [
+                          Text(
+                            '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
+                            '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
+                            style: robotoBold.copyWith(
+                                fontSize: Dimensions.fontSizeDefault),
+                            textDirection: TextDirection.ltr,
+                          ),
+                          SizedBox(
+                              width: discount! > 0
+                                  ? Dimensions.paddingSizeExtraSmall
+                                  : 0),
+                          discount > 0
+                              ? Text(
+                                  '${PriceConverter.convertPrice(startingPrice)}'
+                                  '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
+                                  textDirection: TextDirection.ltr,
+                                  style: robotoRegular.copyWith(
+                                    color: Theme.of(context).disabledColor,
+                                    decoration: TextDecoration.lineThrough,
+                                    fontSize: Dimensions.fontSizeSmall,
                                   ),
                                 )
                               : const SizedBox(),
-                          addOnText.isNotEmpty
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: Dimensions.paddingSizeExtraSmall),
-                                  child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text('${'addons'.tr}: ',
-                                            style: robotoMedium.copyWith(
-                                                fontSize:
-                                                    Dimensions.fontSizeSmall)),
-                                        Flexible(
-                                            child: Text(
-                                          addOnText,
-                                          style: robotoRegular.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall,
-                                              color: Theme.of(context)
-                                                  .disabledColor),
-                                        )),
-                                      ]),
+                          cart.item?.weightz != null
+                              ? Text(
+                                  " (${cart.item?.weightz ?? ""} ${cart.item!.unitType ?? ''})",
+                                  style: robotoMedium.copyWith(
+                                      fontSize: 13,
+                                      color: Theme.of(context).primaryColor),
                                 )
-                              : const SizedBox(),
-                          variationText!.isNotEmpty
-                              ? Padding(
-                                  padding: const EdgeInsets.only(
-                                      top: Dimensions.paddingSizeExtraSmall),
-                                  child: Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text('${'variations'.tr}: ',
-                                            style: robotoMedium.copyWith(
-                                                fontSize:
-                                                    Dimensions.fontSizeSmall)),
-                                        Flexible(
-                                            child: Text(
-                                          variationText,
-                                          style: robotoRegular.copyWith(
-                                              fontSize:
-                                                  Dimensions.fontSizeSmall,
-                                              color: Theme.of(context)
-                                                  .disabledColor),
-                                        )),
-                                      ]),
-                                )
-                              : const SizedBox(),
+                              : SizedBox()
                         ]),
-                  ),
-                  GetBuilder<CartController>(builder: (cartController) {
-                    return Padding(
-                      padding: const EdgeInsets.only(
-                          top: Dimensions.paddingSizeDefault + 2),
-                      child: Row(children: [
-                        QuantityButton(
-                          onTap: cartController.isLoading
-                              ? null
-                              : () {
-                                  if (cart.quantity! > 1) {
-                                    Get.find<CartController>().setQuantity(
-                                        false,
-                                        cartIndex,
-                                        cart.stock,
-                                        cart.quantityLimit);
-                                  } else {
-                                    Get.find<CartController>().removeFromCart(
-                                        cartIndex,
-                                        item: cart.item);
-                                  }
-                                },
-                          isIncrement: false,
-                          showRemoveIcon: cart.quantity! == 1,
-                        ),
-                        Text(
-                          cart.quantity.toString(),
-                          style: robotoMedium.copyWith(
-                              fontSize: Dimensions.fontSizeExtraLarge),
-                        ),
-                        QuantityButton(
-                          onTap: cartController.isLoading
-                              ? null
-                              : () {
-                                  Get.find<CartController>()
-                                      .forcefullySetModule(
-                                          Get.find<CartController>()
-                                              .cartList[0]
-                                              .item!
-                                              .moduleId!);
-                                  Get.find<CartController>().setQuantity(
-                                      true,
-                                      cartIndex,
-                                      cart.stock,
-                                      cart.quantityLimit);
-                                },
-                          isIncrement: true,
-                          color: cartController.isLoading
-                              ? Theme.of(context).disabledColor
-                              : null,
-                        ),
+                        cart.item!.isPrescriptionRequired!
+                            ? Padding(
+                                padding: EdgeInsets.symmetric(
+                                    vertical:
+                                        ResponsiveHelper.isDesktop(context)
+                                            ? Dimensions.paddingSizeExtraSmall
+                                            : 2),
+                                child: Text(
+                                  '* ${'prescription_required'.tr}',
+                                  style: robotoRegular.copyWith(
+                                      fontSize: Dimensions.fontSizeExtraSmall,
+                                      color:
+                                          Theme.of(context).colorScheme.error),
+                                ),
+                              )
+                            : const SizedBox(),
+                        addOnText.isNotEmpty
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                    top: Dimensions.paddingSizeExtraSmall),
+                                child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text('${'addons'.tr}: ',
+                                          style: robotoMedium.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeSmall)),
+                                      Flexible(
+                                          child: Text(
+                                        addOnText,
+                                        style: robotoRegular.copyWith(
+                                            fontSize: Dimensions.fontSizeSmall,
+                                            color: Theme.of(context)
+                                                .disabledColor),
+                                      )),
+                                    ]),
+                              )
+                            : const SizedBox(),
+                        variationText!.isNotEmpty
+                            ? Padding(
+                                padding: const EdgeInsets.only(
+                                    top: Dimensions.paddingSizeExtraSmall),
+                                child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text('${'variations'.tr}: ',
+                                          style: robotoMedium.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeSmall)),
+                                      Flexible(
+                                          child: Text(
+                                        variationText,
+                                        style: robotoRegular.copyWith(
+                                            fontSize: Dimensions.fontSizeSmall,
+                                            color: Theme.of(context)
+                                                .disabledColor),
+                                      )),
+                                    ]),
+                              )
+                            : const SizedBox(),
                       ]),
-                    );
-                  }),
-                ]),
-              ],
-            ),
+                ),
+                Container(
+                  child: Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child:
+                        GetBuilder<CartController>(builder: (cartController) {
+                      return Padding(
+                        padding: const EdgeInsets.only(
+                            top: Dimensions.paddingSizeExtraSmall),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(children: [
+                              QuantityButton(
+                                onTap: cartController.isLoading
+                                    ? null
+                                    : () {
+                                        if (cart.quantity! > 1) {
+                                          Get.find<CartController>()
+                                              .setQuantity(
+                                                  false,
+                                                  cartIndex,
+                                                  cart.stock,
+                                                  cart.quantityLimit);
+                                        } else {
+                                          Get.find<CartController>()
+                                              .removeFromCart(cartIndex,
+                                                  item: cart.item);
+                                        }
+                                      },
+                                isIncrement: false,
+                                color: Colors.green,
+                                showRemoveIcon: cart.quantity! == 1,
+                              ),
+                              Text(
+                                cart.quantity.toString(),
+                                style: robotoMedium.copyWith(
+                                    fontSize: Dimensions.fontSizeExtraLarge),
+                              ),
+                              QuantityButton(
+                                  onTap: cartController.isLoading
+                                      ? null
+                                      : () {
+                                          Get.find<CartController>()
+                                              .forcefullySetModule(
+                                                  Get.find<CartController>()
+                                                      .cartList[0]
+                                                      .item!
+                                                      .moduleId!);
+                                          Get.find<CartController>()
+                                              .setQuantity(
+                                                  true,
+                                                  cartIndex,
+                                                  cart.stock,
+                                                  cart.quantityLimit);
+                                        },
+                                  isIncrement: true,
+                                  color: Colors.green
+                                  //  cartController.isLoading
+                                  //     ? Theme.of(context).disabledColor
+                                  //     : null,
+                                  )
+                            ]),
+                            cart.quantity! > 1
+                                ? const SizedBox(
+                                    height: 10,
+                                  )
+                                : const SizedBox(
+                                    height: 0,
+                                  ),
+                            cart.quantity! > 1
+                                ? QuantityButton(
+                                    onTap: cartController.isLoading
+                                        ? null
+                                        : () {
+                                            showDeleteDialog(context);
+                                          },
+                                    isIncrement: false,
+                                    color: Colors.green,
+                                    showRemoveIcon: true,
+                                  )
+                                : const SizedBox(),
+                          ],
+                        ),
+                      );
+                    }),
+                  ),
+                ),
+              ]),
+            ],
           ),
         ),
       ),

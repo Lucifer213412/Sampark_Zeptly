@@ -7,6 +7,7 @@ import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:http/http.dart' as http;
@@ -24,11 +25,17 @@ class _OtpcheckuiState extends State<Otpcheckui> {
   var loading = false;
 
   void _updatePersonalInfo(String numberWithCountryCode,
-      {var name, var phone, var logintype, var email, var refcode}) {
+      {var name,
+      var phone,
+      var logintype,
+      var email,
+      var refcode,
+      var lastname}) {
     AuthController authController = Get.find<AuthController>();
 
     authController
         .updatePersonalInfo(
+      lastname: lastname,
       name: name ?? "",
       phone: phone,
       loginType: logintype,
@@ -59,8 +66,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
     setState(() {});
     // Send the HTTP POST request
     var response = await http.post(
-      Uri.parse(
-          "https://demo.aidigitalmart.com/grocery/api/v1/auth/verify-otp-login"),
+      Uri.parse("${AppConstants.baseUrl}/api/v1/auth/verify-otp-login"),
       headers: {"Content-Type": "application/json"}, // Set content type to JSON
       body: jsonBody, // Send the encoded body as JSON
     );
@@ -68,7 +74,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
     // Decode the response body for debugging
     var responseBody = jsonDecode(response.body);
 
-    log("The response otp: $responseBody");
+    log("The response otp otp check ui: $responseBody");
 
     if (response.statusCode == 200) {
       // If the request was successful, navigate to Otpcheckui
@@ -83,6 +89,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
         '91',
         email: responseBody['data']['email'],
         name: responseBody['data']['f_name'],
+        lastname: responseBody['data']['l_name'],
         phone: responseBody['data']['phone'],
         logintype: 'otp',
         refcode: responseBody['data']['ref_by'],

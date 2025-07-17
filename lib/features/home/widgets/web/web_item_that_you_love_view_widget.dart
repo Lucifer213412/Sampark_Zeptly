@@ -50,27 +50,50 @@ class _WebItemThatYouLoveViewWidgetState
                               fontSize: Dimensions.fontSizeLarge)),
                     ),
                     !isShop
-                        ? CarouselSlider.builder(
-                            itemCount: recommendItems.length,
-                            carouselController: carouselController,
-                            options: CarouselOptions(
-                              height: 400,
-                              enlargeCenterPage: true,
-                              disableCenter: true,
-                              viewportFraction: .25,
-                              enlargeFactor: 0.2,
-                              onPageChanged: (index, reason) {},
+                        ? SizedBox(
+                            height: 350, // Same height as the carousel
+                            child: ListView.builder(
+                              scrollDirection:
+                                  Axis.horizontal, // Horizontal scrolling
+                              itemCount: recommendItems.length,
+                              itemBuilder: (context, index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: Dimensions.paddingSizeDefault,
+                                      top: Dimensions.paddingSizeDefault,
+                                      bottom: Dimensions.paddingSizeDefault),
+                                  child: SizedBox(
+                                    width: 250,
+                                    // height: 50,
+                                    // Mimics viewportFraction
+                                    child: ItemThatYouLoveCard(
+                                        item: recommendItems[index]),
+                                  ),
+                                );
+                              },
                             ),
-                            itemBuilder: (BuildContext context, int index,
-                                int realIndex) {
-                              return Padding(
-                                padding: const EdgeInsets.only(
-                                    bottom: Dimensions.paddingSizeDefault),
-                                child: ItemThatYouLoveCard(
-                                    item: recommendItems[index]),
-                              );
-                            },
                           )
+                        // ? CarouselSlider.builder(
+                        //     itemCount: recommendItems.length,
+                        //     carouselController: carouselController,
+                        //     options: CarouselOptions(
+                        //       height: 400,
+                        //       enlargeCenterPage: true,
+                        //       disableCenter: true,
+                        //       viewportFraction: .25,
+                        //       enlargeFactor: 0.2,
+                        //       onPageChanged: (index, reason) {},
+                        //     ),
+                        //     itemBuilder: (BuildContext context, int index,
+                        //         int realIndex) {
+                        //       return Padding(
+                        //         padding: const EdgeInsets.only(
+                        //             bottom: Dimensions.paddingSizeDefault),
+                        //         child: ItemThatYouLoveCard(
+                        //             item: recommendItems[index]),
+                        //       );
+                        //     },
+                        // )
                         : SizedBox(
                             height: 285,
                             child: ListView.builder(
@@ -93,7 +116,10 @@ class _WebItemThatYouLoveViewWidgetState
                                         hoverColor: Colors.transparent,
                                         onTap: () => Get.find<ItemController>()
                                             .navigateToItemPage(
-                                                recommendItems[index], context),
+                                                storename: recommendItems[index]
+                                                    .storeName,
+                                                recommendItems[index],
+                                                context),
                                         child: Container(
                                           width: 210,
                                           height: 285,
@@ -304,21 +330,21 @@ class _WebItemThatYouLoveViewWidgetState
                             ),
                           ),
                   ]),
-                  Positioned(
-                    top: 220,
-                    right: 0,
-                    child: ArrowIconButton(
-                      onTap: () => carouselController.nextPage(),
-                    ),
-                  ),
-                  Positioned(
-                    top: 220,
-                    left: 0,
-                    child: ArrowIconButton(
-                      onTap: () => carouselController.previousPage(),
-                      isRight: false,
-                    ),
-                  ),
+                  // Positioned(
+                  //   top: 220,
+                  //   right: 0,
+                  //   child: ArrowIconButton(
+                  //     onTap: () => carouselController.nextPage(),
+                  //   ),
+                  // ),
+                  // Positioned(
+                  //   top: 220,
+                  //   left: 0,
+                  //   child: ArrowIconButton(
+                  //     onTap: () => carouselController.previousPage(),
+                  //     isRight: false,
+                  //   ),
+                  // ),
                 ])
               : const SizedBox()
           : WebItemThatYouLoveShimmerView(itemController: itemController);
@@ -413,7 +439,10 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
                                 return InkWell(
                                   onTap: () => Get.find<ItemController>()
                                       .navigateToItemPage(
-                                          recommendItems[index], context),
+                                          storename:
+                                              recommendItems[index].storeName,
+                                          recommendItems[index],
+                                          context),
                                   child: Container(
                                     width: 210,
                                     height: 285,

@@ -3,9 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:zapitly_store_at_door/common/widgets/card_design/visit_again_card.dart';
+import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/views/new_visit.dart';
+import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/components/custom_triangle_shape.dart';
+import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
+import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -35,97 +40,105 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
       }
       return stores != null
           ? stores.isNotEmpty
-              ? Padding(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: Dimensions.paddingSizeDefault),
-                  child: Stack(clipBehavior: Clip.none, children: [
-                    Container(
-                      height: 150,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius:
-                              BorderRadius.circular(Dimensions.radiusSmall)),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          top: Dimensions.paddingSizeSmall),
-                      child: Column(children: [
-                        Text(
-                          storeController.visitAgainStoreList != null &&
-                                  storeController.visitAgainStoreList!.length >
-                                      3
-                              ? "visit_again".tr
-                              : '${"whats_new_on".tr} ${AppConstants.appName}',
-                          style: robotoBold.copyWith(
-                              color: Theme.of(context).cardColor),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-                        storeController.visitAgainStoreList != null &&
-                                storeController.visitAgainStoreList!.length > 3
-                            ? Text(
-                                'get_your_recent_purchase_from_the_shop_you_recently_visited'
-                                    .tr,
-                                style: robotoRegular.copyWith(
-                                    color: Theme.of(context).cardColor,
-                                    fontSize: Dimensions.fontSizeSmall),
-                              )
-                            : const SizedBox(),
-                        SizedBox(
-                            height:
-                                storeController.visitAgainStoreList != null &&
-                                        storeController
-                                                .visitAgainStoreList!.length >
-                                            3
-                                    ? Dimensions.paddingSizeSmall
-                                    : 0),
-                        CarouselSlider.builder(
-                          carouselController: carouselController,
-                          itemCount: stores.length,
-                          options: CarouselOptions(
-                            aspectRatio: 6,
-                            enlargeCenterPage: true,
-                            disableCenter: true,
-                            viewportFraction: .25,
-                            enlargeFactor: 0.2,
-                            onPageChanged: (index, reason) {},
-                          ),
-                          itemBuilder:
-                              (BuildContext context, int index, int realIndex) {
-                            return VisitAgainCard(
-                                store: stores![index],
-                                fromFood: widget.fromFood);
-                          },
-                        ),
-                      ]),
-                    ),
-                    const Positioned(
-                      top: 20,
-                      left: 172,
-                      child: TriangleWidget(),
-                    ),
-                    const Positioned(
-                      top: 10,
-                      right: 116,
-                      child: TriangleWidget(),
-                    ),
-                    Positioned(
-                      top: 130,
-                      right: 0,
-                      child: ArrowIconButton(
-                        onTap: () => carouselController.nextPage(),
-                      ),
-                    ),
-                    Positioned(
-                      top: 130,
-                      left: 0,
-                      child: ArrowIconButton(
-                        onTap: () => carouselController.previousPage(),
-                        isRight: false,
-                      ),
-                    ),
-                  ]),
-                )
+              ? Container()
+              // Padding(
+              //     padding: const EdgeInsets.symmetric(
+              //         vertical: Dimensions.paddingSizeDefault),
+              //     child: Stack(clipBehavior: Clip.none, children: [
+              //       Container(
+              //         height: 150,
+              //         width: double.infinity,
+              //         decoration: BoxDecoration(
+              //             color: Theme.of(context).primaryColor,
+              //             borderRadius:
+              //                 BorderRadius.circular(Dimensions.radiusSmall)),
+              //       ),
+              //       Padding(
+              //         padding: const EdgeInsets.only(
+              //             top: Dimensions.paddingSizeSmall),
+              //         child: Column(children: [
+              //           Text(
+              //             storeController.visitAgainStoreList != null &&
+              //                     storeController.visitAgainStoreList!.length >
+              //                         3
+              //                 ? "visit_again".tr
+              //                 : '${"whats_new_on".tr} ${AppConstants.appName}',
+              //             style: robotoBold.copyWith(
+              //                 color: Theme.of(context).cardColor),
+              //           ),
+              //           const SizedBox(height: Dimensions.paddingSizeSmall),
+              //           // storeController.visitAgainStoreList != null &&
+              //           //         storeController.visitAgainStoreList!.length > 3
+              //           //     ? Text(
+              //           //         'get_your_recent_purchase_from_the_shop_you_recently_visited'
+              //           //             .tr,
+              //           //         style: robotoRegular.copyWith(
+              //           //             color: Theme.of(context).cardColor,
+              //           //             fontSize: Dimensions.fontSizeSmall),
+              //           //       )
+              //           //     : const SizedBox(),
+              //           // SizedBox(
+              //           //     height:
+              //           //         storeController.visitAgainStoreList != null &&
+              //           //                 storeController
+              //           //                         .visitAgainStoreList!.length >
+              //           //                     3
+              //           //             ? Dimensions.paddingSizeSmall
+              //           //             : 0),
+              //           // CarouselSlider.builder(
+              //           //   carouselController: carouselController,
+              //           //   itemCount: stores.length,
+              //           //   options: CarouselOptions(
+              //           //     aspectRatio: 6,
+              //           //     enlargeCenterPage: true,
+              //           //     disableCenter: true,
+              //           //     viewportFraction: .25,
+              //           //     enlargeFactor: 0.2,
+              //           //     onPageChanged: (index, reason) {},
+              //           //   ),
+              //           //   itemBuilder:
+              //           //       (BuildContext context, int index, int realIndex) {
+              //           //     return
+              //           //         // VisitAgainCard(
+              //           //         //     store: stores![index],
+              //           //         //     fromFood: widget.fromFood);
+              //           //         Newvisit(
+              //           //             // store: stores![index],
+              //           //             fromFood: widget.fromFood);
+              //           //   },
+              //           // ),
+
+              //           // Newvisit(store: stores[0], fromFood: widget.fromFood)
+              //         ]),
+              //       ),
+              //       const Positioned(
+              //         top: 20,
+              //         left: 172,
+              //         child: TriangleWidget(),
+              //       ),
+              //       const Positioned(
+              //         top: 10,
+              //         right: 116,
+              //         child: TriangleWidget(),
+              //       ),
+              //       Positioned(
+              //         top: 130,
+              //         right: 0,
+              //         child: ArrowIconButton(
+              //           onTap: () => carouselController.nextPage(),
+              //         ),
+              //       ),
+              //       Positioned(
+              //         top: 130,
+              //         left: 0,
+              //         child: ArrowIconButton(
+              //           onTap: () => carouselController.previousPage(),
+              //           isRight: false,
+              //         ),
+              //       ),
+              //     ]),
+              //   )
+
               : const SizedBox()
           : WebVisitAgainShimmerView(storeController: storeController);
     });

@@ -124,11 +124,12 @@ class AuthRepository implements AuthRepositoryInterface {
       {required String name,
       required String? phone,
       required String loginType,
+      String? lastname,
       required String? email,
       required String? referCode}) async {
     Map<String, String> data = {
       "login_type": loginType,
-      "name": name,
+      "name": "$name $lastname", // <-- space added between
       "ref_code": referCode ?? '',
     };
     if (phone != null && phone.isNotEmpty) {
@@ -137,7 +138,7 @@ class AuthRepository implements AuthRepositoryInterface {
     if (email != null && email.isNotEmpty) {
       data.addAll({"email": email});
     }
-    log("the data ${data}");
+    log("the data is the api ${data}");
     return await apiClient.postData(AppConstants.personalInformationUri, data,
         handleError: false);
   }

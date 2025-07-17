@@ -22,6 +22,7 @@ abstract class AuthRepositoryInterface extends RepositoryInterface {
       {required String name,
       required String? phone,
       required String loginType,
+      String? lastname,
       required String? email,
       required String? referCode});
   //Future<bool> saveUserToken(String token);

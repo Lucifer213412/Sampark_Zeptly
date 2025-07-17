@@ -5,7 +5,7 @@ import 'package:zapitly_store_at_door/features/search/domain/models/search_sugge
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 
 abstract class SearchServiceInterface {
-  Future<Response> getSearchData(String? query, bool isStore);
+  Future<Response> getSearchData(String? query, bool isStore, {var storeid});
   Future<List<Item>?> getSuggestedItems();
   Future<bool> saveSearchHistory(List<String> searchHistories);
   List<String> getSearchAddress();
@@ -28,6 +28,7 @@ abstract class SearchServiceInterface {
       bool isAvailableStore,
       bool isDiscountedStore,
       int storeSortIndex);
-  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText);
+  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText,
+      {String? usenewapi, storeid});
   Future<List<PopularCategoryModel?>?> getPopularCategories();
 }

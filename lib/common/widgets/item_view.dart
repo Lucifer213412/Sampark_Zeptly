@@ -15,6 +15,7 @@ class ItemsView extends StatefulWidget {
   final List<Item?>? items;
   final List<Store?>? stores;
   final bool isStore;
+  final String? storenamenew;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
   final int shimmerLength;
@@ -26,6 +27,7 @@ class ItemsView extends StatefulWidget {
   const ItemsView(
       {super.key,
       required this.stores,
+      this.storenamenew,
       required this.items,
       required this.isStore,
       this.isScrollable = false,
@@ -101,7 +103,9 @@ class _ItemsViewState extends State<ItemsView> {
                   itemBuilder: (context, index) {
                     return widget.stores != null && widget.isStore
                         ? widget.isFoodOrGrocery! && widget.isStore
-                            ? StoreCardWidget(store: widget.stores![index])
+                            ?
+                            // yeh mera store show krta hai
+                            StoreCardWidget(store: widget.stores![index])
                             : StoreCardWithDistance(
                                 store: widget.stores![index]!,
                                 fromAllStore: true)

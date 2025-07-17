@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:zapitly_store_at_door/common/models/config_model.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/otp_check_ui.dart';
+import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:http/http.dart' as http;
@@ -31,8 +33,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
 
     // Send the HTTP POST request
     var response = await http.post(
-      Uri.parse(
-          "https://demo.aidigitalmart.com/grocery/api/v1/auth/send-otp-login"),
+      Uri.parse("${AppConstants.baseUrl}/api/v1/auth/send-otp-login"),
       headers: {"Content-Type": "application/json"}, // Set content type to JSON
       body: jsonBody, // Send the encoded body as JSON
     );
@@ -40,7 +41,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
     // Decode the response body for debugging
     var responseBody = jsonDecode(response.body);
 
-    log("The response otp: $responseBody");
+    log("The response otp login otp: $responseBody");
 
     if (response.statusCode == 200) {
       // If the request was successful, navigate to Otpcheckui
@@ -87,25 +88,32 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
                 children: [
           Center(child: Image.asset(Images.logo, width: 125)),
           // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
-            child: TextFormField(
-              keyboardType: TextInputType.number,
-              controller: controller,
-              decoration: const InputDecoration(
-                labelText: 'Phone',
-                hintText: 'Phone',
-                hintStyle: TextStyle(color: Colors.grey), // Reduced intensity
-                // Green border color when not focused
-                enabledBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.green, width: 1.0),
+          SizedBox(
+            width: ResponsiveHelper.isDesktop(context) ? 360 : 350,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(0, 0, 0, 8),
+              child: TextFormField(
+                keyboardType: TextInputType.number,
+                controller: controller,
+                inputFormatters: [
+                  FilteringTextInputFormatter.digitsOnly, // ✅ Sirf digits (0-9)
+                  LengthLimitingTextInputFormatter(10), // ✅ Max 10 digits
+                ],
+                decoration: const InputDecoration(
+                  labelText: 'Phone',
+                  hintText: 'Phone',
+                  hintStyle: TextStyle(color: Colors.grey), // Reduced intensity
+                  // Green border color when not focused
+                  enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.green, width: 1.0),
+                  ),
+                  // Green border color when focused
+                  focusedBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: Colors.green, width: 1.0),
+                  ),
+                  // Green color for the label and hint text
+                  labelStyle: TextStyle(color: Colors.grey),
                 ),
-                // Green border color when focused
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: Colors.green, width: 1.0),
-                ),
-                // Green color for the label and hint text
-                labelStyle: TextStyle(color: Colors.grey),
               ),
             ),
           ),

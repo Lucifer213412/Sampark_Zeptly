@@ -11,7 +11,10 @@ abstract class SearchRepositoryInterface extends RepositoryInterface {
       {int? offset,
       String? query,
       bool? isStore,
+      var storeid, // 👈 add this line
+
       bool isSuggestedItems = false});
-  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText);
+  Future<SearchSuggestionModel?> getSearchSuggestions(String searchText,
+      {String? usenewapi, storeid});
   Future<List<PopularCategoryModel?>?> getPopularCategories();
 }

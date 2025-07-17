@@ -1,5 +1,8 @@
 import 'dart:async';
+import 'dart:developer';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
@@ -9,6 +12,7 @@ import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -39,10 +43,122 @@ class OrderSuccessfulScreen extends StatefulWidget {
 class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
   bool? _isCashOnDeliveryActive = false;
   String? orderId;
+  SharedPreferences? prefs;
+  Future<Map<String, String?>> fetchFullLocation() async {
+    // Get the SharedPreferences instance
+    prefs = await SharedPreferences.getInstance();
+
+    // Retrieve the values stored in SharedPreferences
+    String? id = prefs?.getString('id');
+    String? name = prefs?.getString('name');
+    String? latitude = prefs?.getString('latitude');
+    String? zoneid = prefs?.getString('zoneid');
+    String? country = prefs?.getString('country');
+    String? state = prefs?.getString('state');
+    String? city = prefs?.getString('city');
+    String? pincode = prefs?.getString('pincode');
+    String? address = prefs?.getString('address');
+    String? createdat = prefs?.getString('createdat');
+    String? updatedAt = prefs?.getString('updatedAt');
+    String? distance = prefs?.getString('distance');
+    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    // Return the values as a map
+    return {
+      'id': id,
+      'name': name,
+      'latitude': latitude,
+      'zoneid': zoneid,
+      'country': country,
+      'state': state,
+      'city': city,
+      'pincode': pincode,
+      'address': address,
+      'createdat': createdat,
+      'updatedAt': updatedAt,
+      'distance': distance,
+    };
+  }
+
+  void fetchLatLng() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null ||
+        prefs.getString('name') == null ||
+        prefs.getString('id') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
+
+  var idz;
+  var namez;
+  var latitude;
+  var longitude;
+  var notres = false;
+  var store;
+  var zoness;
+  void fetchLonglat() async {
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    Map<String, String?> locationData = await fetchFullLocation();
+
+    log("IDz: ${locationData['id']}");
+    log("Namez: ${namez} ${locationData['name']}");
+
+    log("Latitudez: ${locationData['latitude']}");
+    log("Zone IDz: ${locationData['zoneid']}");
+    log("Countryz: ${locationData['country']}");
+    namez = locationData['name'];
+    idz = locationData['id'];
+    // Fetch the saved latitude and longitude
+    latitude = prefs.getString('latitude');
+    longitude = prefs.getString('longitude');
+    zoness = prefs?.getString('zoneid');
+
+    log("tttttttttttttttttttttttttt ${latitude}");
+    log("tttttttttttttttttttttttttt ${longitude}");
+
+    if (latitude != null && longitude != null) {
+      // locationchecksss(latitude, longitude);
+
+      // await homelocationmarket(lat: latitude, long: longitude);
+    }
+    log("the lll ${latitude} ${longitude}");
+    if (prefs.getString('latitude') == null ||
+        prefs.getString('longitude') == null) {
+      // getUserCurrentLocation();
+    }
+    setState(() {});
+  }
 
   @override
   void initState() {
     super.initState();
+    fetchLatLng();
+    fetchLonglat();
 
     orderId = widget.orderID!;
     if (widget.orderID != null) {
@@ -66,13 +182,23 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
       },
       child: Scaffold(
         backgroundColor: Theme.of(context).cardColor,
-        appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
+        appBar: ResponsiveHelper.isDesktop(context)
+            ? WebMenuBar(
+                num: "1",
+                token: '${prefs?.getString(AppConstants.token)}',
+                zones: zoness,
+                lang: longitude,
+                lat: latitude,
+                address: prefs?.getString('name') ?? '',
+              )
+            : null,
         endDrawer: const MenuDrawer(),
         endDrawerEnableOpenDragGesture: false,
         body: GetBuilder<OrderController>(builder: (orderController) {
           double total = 0;
           bool success = true;
           bool parcel = false;
+
           double? maximumCodOrderAmount;
           if (orderController.trackModel != null) {
             total = ((orderController.trackModel!.orderAmount! / 100) *
@@ -104,7 +230,9 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 Get.currentRoute.startsWith(RouteHelper.orderSuccess)) {
               Future.delayed(const Duration(seconds: 1), () {
                 Get.dialog(
-                    PaymentFailedDialog(
+                  WillPopScope(
+                    onWillPop: () async => false, // Disable back button
+                    child: PaymentFailedDialog(
                       orderID: orderId,
                       isCashOnDelivery: _isCashOnDeliveryActive,
                       orderAmount: total,
@@ -112,7 +240,9 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                       orderType: parcel ? 'parcel' : 'delivery',
                       guestId: widget.guestId,
                     ),
-                    barrierDismissible: false);
+                  ),
+                  barrierDismissible: false, // Disable tap outside to close
+                );
               });
             }
           }
@@ -132,17 +262,20 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                       height: 100),
                                   const SizedBox(
                                       height: Dimensions.paddingSizeLarge),
-                                  Text(
-                                    success
-                                        ? parcel
-                                            ? 'you_placed_the_parcel_request_successfully'
-                                                .tr
-                                            : 'you_placed_the_order_successfully'
-                                                .tr
-                                        : 'your_order_is_failed_to_place'.tr,
-                                    style: robotoMedium.copyWith(
-                                        fontSize: Dimensions.fontSizeLarge),
-                                  ),
+                                  success
+                                      ? Text(
+                                          success
+                                              ? parcel
+                                                  ? 'you_placed_the_parcel_request_successfully'
+                                                      .tr
+                                                  : 'you_placed_the_order_successfully'
+                                                      .tr
+                                              : ''.tr,
+                                          style: robotoMedium.copyWith(
+                                              fontSize:
+                                                  Dimensions.fontSizeLarge),
+                                        )
+                                      : CircularProgressIndicator(),
                                   const SizedBox(
                                       height: Dimensions.paddingSizeSmall),
                                   widget.createAccount!
@@ -206,21 +339,24 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: Dimensions.paddingSizeLarge,
                                         vertical: Dimensions.paddingSizeSmall),
-                                    child: Text(
-                                      success
-                                          ? parcel
-                                              ? 'your_parcel_request_is_placed_successfully'
-                                                  .tr
-                                              : 'your_order_is_placed_successfully'
-                                                  .tr
-                                          : 'your_order_is_failed_to_place_because'
-                                              .tr,
-                                      style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeSmall,
-                                          color:
-                                              Theme.of(context).disabledColor),
-                                      textAlign: TextAlign.center,
-                                    ),
+                                    child: success
+                                        ? Text(
+                                            success
+                                                ? parcel
+                                                    ? 'your_parcel_request_is_placed_successfully'
+                                                        .tr
+                                                    : 'your_order_is_placed_successfully'
+                                                        .tr
+                                                : 'your_order_is_failed_to_place_because'
+                                                    .tr,
+                                            style: robotoMedium.copyWith(
+                                                fontSize:
+                                                    Dimensions.fontSizeSmall,
+                                                color: Theme.of(context)
+                                                    .disabledColor),
+                                            textAlign: TextAlign.center,
+                                          )
+                                        : SizedBox(),
                                   ),
                                   ResponsiveHelper.isDesktop(context) &&
                                           (success &&
@@ -265,21 +401,43 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                   Padding(
                                     padding: const EdgeInsets.all(
                                         Dimensions.paddingSizeSmall),
-                                    child: CustomButton(
-                                        width:
-                                            ResponsiveHelper.isDesktop(context)
+                                    child: success
+                                        ? CustomButton(
+                                            width: ResponsiveHelper.isDesktop(
+                                                    context)
                                                 ? 300
                                                 : double.infinity,
-                                        buttonText: 'back_to_home'.tr,
-                                        onPressed: () {
-                                          if (AuthHelper.isLoggedIn()) {
-                                            Get.find<AuthController>()
-                                                .saveEarningPoint(
-                                                    total.toStringAsFixed(0));
-                                          }
-                                          Get.offAllNamed(
-                                              RouteHelper.getInitialRoute());
-                                        }),
+                                            buttonText: 'back_to_home'.tr,
+                                            onPressed: () {
+                                              log("the order type is the ${orderController.trackModel!.paymentStatus}");
+                                              log("the order type  payment is the  ${orderController.trackModel!.paymentMethod}");
+                                              if (success) {
+                                                log("the payment is the rao sabh is the ${success} and the parcel is the ${parcel}");
+
+                                                // if (parcel) {
+                                                log("the payment is the rao sabh is the ${success} and the parcel is the ${parcel}");
+                                                Get.find<CartController>()
+                                                    .clearCartList();
+                                                // }
+                                              }
+                                              if (orderController.trackModel!
+                                                          .paymentStatus ==
+                                                      'paid' &&
+                                                  orderController.trackModel!
+                                                          .paymentMethod ==
+                                                      "razor_pay") {
+                                                Get.find<CartController>()
+                                                    .clearCartList();
+                                              }
+                                              if (AuthHelper.isLoggedIn()) {
+                                                Get.find<AuthController>()
+                                                    .saveEarningPoint(total
+                                                        .toStringAsFixed(0));
+                                              }
+                                              Get.offAllNamed(RouteHelper
+                                                  .getInitialRoute());
+                                            })
+                                        : SizedBox(),
                                   ),
                                 ]))),
                   ),

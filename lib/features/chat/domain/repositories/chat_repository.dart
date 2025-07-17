@@ -39,7 +39,7 @@ class ChatRepository implements ChatRepositoryInterface {
   Future<ConversationsModel?> _searchConversationList(String name) async {
     ConversationsModel? searchConversationModel;
     Response response = await apiClient.getData(
-        '${AppConstants.searchConversationListUri}?name=$name&limit=20&offset=1');
+        '${AppConstants.searchConversationListUri}?name=$name&limit=20&offset=0');
     if (response.statusCode == 200) {
       searchConversationModel = ConversationsModel.fromJson(response.body);
     }
