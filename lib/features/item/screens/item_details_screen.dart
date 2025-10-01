@@ -79,7 +79,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -105,7 +105,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -115,15 +115,15 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -145,7 +145,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -155,15 +155,15 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -213,6 +213,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     Get.find<ItemController>().getProductDetails(widget.item!);
     Get.find<ItemController>().setSelect(0, false);
     ahirsvariable();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      Get.find<ItemController>().initializeInStockVariationIndex(widget.item!);
+    });
   }
 
   @override
@@ -254,24 +257,200 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 price = v.price;
                 variation = v;
                 stock = v.stock;
+
                 break;
               }
             }
+            double? discount = 0.0;
+            if (variation != null) {
+              log("the discount isss $discount and the type is ");
 
-            double? discount =
-                (itemController.item!.availableDateStarts != null ||
-                        itemController.item!.storeDiscount == 0)
-                    ? itemController.item!.discount
-                    : itemController.item!.storeDiscount;
+              discount = 0.0;
+            } else {
+              discount = (itemController.item!.availableDateStarts != null ||
+                      itemController.item!.storeDiscount == 0)
+                  ? itemController.item!.discount
+                  : itemController.item!.storeDiscount;
+              log("the discount isss $discount and the type is");
+            }
+
             String? discountType =
                 (itemController.item!.availableDateStarts != null ||
                         itemController.item!.storeDiscount == 0)
                     ? itemController.item!.discountType
                     : 'percent';
+            log("the discount isss $discount and the type is $discountType");
             double priceWithDiscount = PriceConverter.convertWithDiscount(
                 price, discount, discountType)!;
-            double priceWithQuantity =
-                priceWithDiscount * itemController.quantity!;
+            double priceWithQuantity = 0;
+            List<Variation> variations = itemController.item?.variations ?? [];
+            int qty = itemController.quantity ?? 0;
+            if (variations.isEmpty) {
+              // ✅ Jab variations nahi hain
+
+              priceWithQuantity = priceWithDiscount * qty;
+            } else {
+              if (itemController.item!.unitType == 'kg' ||
+                  itemController.item!.unitType == 'gm' ||
+                  itemController.item!.unitType == 'ml' ||
+                  itemController.item!.unitType == 'ltr') {
+                List<Variation> variations =
+                    itemController.item?.variations ?? [];
+                int qty = itemController.quantity ?? 0;
+
+                /// Convert all packs into grams (base unit)
+                double _getPackSizeInGram(String? type) {
+                  if (type == null) return 0;
+                  String cleaned = type.toLowerCase().trim();
+
+                  if (cleaned.contains("kg")) {
+                    return (double.tryParse(
+                                cleaned.replaceAll("kg", "").trim()) ??
+                            0) *
+                        1000;
+                  } else if (cleaned.contains("gm")) {
+                    return double.tryParse(
+                            cleaned.replaceAll("gm", "").trim()) ??
+                        0;
+                  } else if (cleaned.contains("ltr")) {
+                    return (double.tryParse(
+                                cleaned.replaceAll("ltr", "").trim()) ??
+                            0) *
+                        1000;
+                  } else if (cleaned.contains("ml")) {
+                    return double.tryParse(
+                            cleaned.replaceAll("ml", "").trim()) ??
+                        0;
+                  }
+                  return 0;
+                }
+
+                // Sort variations by grams (smallest → largest)
+                variations.sort(
+                  (a, b) => _getPackSizeInGram(a.type)
+                      .compareTo(_getPackSizeInGram(b.type)),
+                );
+
+                // Selected pack size (in grams)
+                double selectedPackSize = _getPackSizeInGram(variationType);
+
+                // Total ordered size in grams
+                double totalSize = qty * selectedPackSize;
+
+                priceWithQuantity = 0;
+
+                if (totalSize == 0) {
+                  priceWithQuantity = 0;
+                } else {
+                  // 1️⃣ Exact match check
+                  Variation? exactMatch;
+                  for (var pack in variations) {
+                    double packSize = _getPackSizeInGram(pack.type);
+                    if ((packSize - totalSize).abs() < 0.001) {
+                      exactMatch = pack;
+                      break;
+                    }
+                  }
+
+                  if (exactMatch != null) {
+                    // Direct pack price
+                    priceWithQuantity =
+                        exactMatch.afterdiscountpackprize?.toDouble() ?? 0;
+                  } else {
+                    // 2️⃣ Best slab (largest pack <= totalSize)
+                    Variation? bestSlab;
+                    for (var pack in variations) {
+                      double packSize = _getPackSizeInGram(pack.type);
+                      if (totalSize >= packSize) {
+                        bestSlab = pack;
+                      }
+                    }
+
+                    if (bestSlab != null) {
+                      double packSize = _getPackSizeInGram(bestSlab.type);
+                      double packPrice =
+                          bestSlab.afterdiscountpackprize?.toDouble() ?? 0;
+                      double perGramRate = packPrice / packSize;
+
+                      priceWithQuantity = totalSize * perGramRate;
+                    } else {
+                      // Agar smallest pack bhi bada hai → smallest pack rate se calc
+                      var smallest = variations.first;
+                      double packSize = _getPackSizeInGram(smallest.type);
+                      double packPrice =
+                          smallest.afterdiscountpackprize?.toDouble() ?? 0;
+                      double perGramRate = packPrice / packSize;
+
+                      priceWithQuantity = totalSize * perGramRate;
+                    }
+                  }
+                }
+
+                log("✅ Final Price: ₹$priceWithQuantity");
+              } else {
+                log("the pack price is the $priceWithQuantity");
+
+                priceWithQuantity = 0;
+                int quantity = itemController.quantity ?? 0;
+                List<Variation> variations =
+                    itemController.item?.variations ?? [];
+
+// Sort packs largest to smallest
+                variations.sort((b, a) => (a.qty ?? 0).compareTo(b.qty ?? 0));
+
+// Selected pack size from type
+                int packSize = (variations
+                        .firstWhere(
+                          (v) => v.type == variationType,
+                          orElse: () => Variation(),
+                        )
+                        .qty) ??
+                    1;
+
+// Total pieces to calculate price for
+                int totalPieces = quantity * packSize;
+
+// Check for exact match
+                Variation? exactMatch = variations.firstWhere(
+                  (v) => v.qty == totalPieces,
+                  orElse: () => Variation(),
+                );
+
+                if (exactMatch.qty != null && exactMatch.qty != 0) {
+                  priceWithQuantity =
+                      exactMatch.afterdiscountpackprize?.toDouble() ?? 0;
+                } else {
+                  int remaining = totalPieces;
+
+                  for (var pack in variations) {
+                    int pQty = pack.qty ?? 0;
+                    if (pQty <= 0) continue;
+
+                    // Kitne full packs fit ho sakte hain
+                    int packCount = remaining ~/ pQty;
+                    if (packCount > 0) {
+                      double packPrice =
+                          pack.afterdiscountpackprize?.toDouble() ??
+                              (pack.afterdiscountprice?.toDouble() ?? 0) * pQty;
+
+                      priceWithQuantity += packCount * packPrice;
+                      remaining -= packCount * pQty;
+
+                      // Agar leftover bacha hai toh uska price isi pack ke per piece rate se
+                      if (remaining > 0) {
+                        double perPieceRate = packPrice / pQty;
+                        priceWithQuantity += remaining * perPieceRate;
+                        remaining = 0; // sab cover ho gaya
+                      }
+                    }
+
+                    if (remaining == 0) break;
+                  }
+                }
+
+                print("Total Price: ₹$priceWithQuantity");
+              }
+            }
             double addonsCost = 0;
             List<AddOn> addOnIdList = [];
             List<AddOns> addOnsList = [];
@@ -288,12 +467,24 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 addOnsList.add(itemController.item!.addOns![index]);
               }
             }
-
+            Variation manualVar = Variation(
+              type: variationType,
+              price: (priceWithQuantity / (itemController.quantity ?? 1)),
+              stock: stock ?? 0,
+              qty: itemController.quantity ?? 1,
+              discount: 0,
+              discountamount: 0,
+              afterdiscountprice:
+                  (priceWithQuantity / (itemController.quantity ?? 1)),
+              packprice: (priceWithQuantity / (itemController.quantity ?? 1)),
+              afterdiscountpackprize:
+                  (priceWithQuantity / (itemController.quantity ?? 1)),
+            );
             cartModel = CartModel(
                 null,
                 price,
                 priceWithDiscount,
-                variation != null ? [variation] : [],
+                variation != null ? [manualVar] : [],
                 [],
                 (price! -
                     PriceConverter.convertWithDiscount(
@@ -310,14 +501,30 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 _getSelectedAddonIds(addOnIdList: addOnIdList);
             List<int?> listOfAddOnQty =
                 _getSelectedAddonQtnList(addOnIdList: addOnIdList);
-
+            // Variation manualVar = Variation(
+            //   type: variationType,
+            //   price: (priceWithQuantity / (itemController.quantity ?? 1)),
+            //   stock: stock ?? 0,
+            //   qty: itemController.quantity ?? 1,
+            //   discount: 0,
+            //   discountamount: 0,
+            //   afterdiscountprice:
+            //       (priceWithQuantity / (itemController.quantity ?? 1)),
+            //   packprice: (priceWithQuantity / (itemController.quantity ?? 1)),
+            //   afterdiscountpackprize:
+            //       (priceWithQuantity / (itemController.quantity ?? 1)),
+            // );
             cart = OnlineCart(
                 cartId,
                 widget.item!.id,
                 null,
-                priceWithDiscount.toString(),
+                (itemController.quantity ?? 0) > 0
+                    ? (priceWithQuantity / (itemController.quantity ?? 1))
+                        .toString()
+                    : priceWithDiscount.toString(),
                 '',
-                variation != null ? [variation] : [],
+                // variation != null ? [variation] : [],
+                variation != null ? [manualVar] : [],
                 null,
                 itemController.cartIndex != -1
                     ? cartController.cartList[itemController.cartIndex].quantity
@@ -689,6 +896,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                                   .cartIndex !=
                                                               -1
                                                           ? _getItemDetailsDiscountPrice(
+                                                              price:
+                                                                  priceWithAddons,
                                                               cart: Get.find<
                                                                           CartController>()
                                                                       .cartList[
@@ -906,8 +1115,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                             in itemController
                                                                 .item!
                                                                 .variations!) {
-                                                          priceList.add(
-                                                              variation.price);
+                                                          priceList.add(variation
+                                                              .afterdiscountpackprize
+                                                              .toDouble());
                                                         }
                                                         priceList.sort((a, b) =>
                                                             a!.compareTo(b!));
@@ -970,7 +1180,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                                   discount,
                                                               discountType:
                                                                   discountType);
-                                                      log("the amount of the product ${amount}");
+                                                      log("the amount of the product $amount");
                                                       Navigator.push(
                                                         context,
                                                         MaterialPageRoute(
@@ -1008,6 +1218,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                                               .cartIndex !=
                                                                           -1
                                                                       ? _getItemDetailsDiscountPrice(
+                                                                          price:
+                                                                              priceWithAddons,
                                                                           cart:
                                                                               Get.find<CartController>().cartList[itemController.cartIndex])
                                                                       : priceWithAddons),
@@ -1210,7 +1422,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             unSelectedIcon: Images.homeUnselect,
                             isSelected: _pageIndex == 0,
                             onTap: () {
-                              log("the rahul rahul ${_pageIndex}");
+                              log("the rahul rahul $_pageIndex");
                               _setPage(0);
                             },
                           ),
@@ -1346,24 +1558,30 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
     return listOfAddOnQty;
   }
 
-  double _getItemDetailsDiscountPrice({required CartModel cart}) {
+  double _getItemDetailsDiscountPrice({required CartModel cart, var price}) {
     double discountedPrice = 0;
-
-    double? discount = cart.item!.storeDiscount == 0
-        ? cart.item!.discount!
-        : cart.item!.storeDiscount!;
+    double? discount = 0.0;
+    if ((cart.item?.variations?.length ?? 0) > 0 &&
+        cart.item!.variations!.isNotEmpty) {
+      discount = 0.0;
+    } else {
+      discount = cart.item!.storeDiscount == 0
+          ? cart.item!.discount!
+          : cart.item!.storeDiscount!;
+    }
     String? discountType =
         (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
     String variationType = cart.variation != null && cart.variation!.isNotEmpty
         ? cart.variation![0].type!
         : '';
 
-    if (cart.variation != null && cart.variation!.isNotEmpty) {
+    if ((cart.item?.variations?.length ?? 0) > 0 &&
+        cart.item!.variations!.isNotEmpty) {
       for (Variation variation in cart.item!.variations!) {
         if (variation.type == variationType) {
-          discountedPrice = (PriceConverter.convertWithDiscount(
-                  variation.price!, discount, discountType)! *
-              cart.quantity!);
+          discountedPrice = price;
+          log("Discounted Price 222: $discountedPrice");
+
           break;
         }
       }
@@ -1371,6 +1589,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
       discountedPrice = (PriceConverter.convertWithDiscount(
               cart.item!.price!, discount, discountType)! *
           cart.quantity!);
+      log("Discounted Price: $discountedPrice");
     }
 
     return discountedPrice;

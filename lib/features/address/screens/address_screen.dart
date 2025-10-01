@@ -356,6 +356,8 @@ class _AddressScreenState extends State<AddressScreen> {
                                                             Get.back();
                                                           }
                                                           Get.dialog(
+                                                            barrierDismissible:
+                                                                false,
                                                             AddressConfirmDialogue(
                                                                 icon: Images
                                                                     .locationConfirm,

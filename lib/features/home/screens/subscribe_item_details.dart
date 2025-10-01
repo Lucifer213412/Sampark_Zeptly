@@ -44,7 +44,7 @@ class _SubscriptionitemdetailsuiState extends State<Subscriptionitemdetailsui> {
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers $id ${headers}");
+      log("the headers ${{AppConstants.subscriptions}} $id ${headers}");
       var response = await http.get(
           Uri.parse(
               "${AppConstants.baseUrl}${AppConstants.subscriptions}/${id}"),

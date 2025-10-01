@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
+import 'package:zapitly_store_at_door/features/profile/screens/account_setup.dart';
 import 'package:zapitly_store_at_door/features/profile/widgets/notification_status_change_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
@@ -450,14 +451,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                         : const SizedBox(),
                                     const SizedBox(
                                         height: Dimensions.paddingSizeDefault),
-                                    ProfileButtonWidget(
-                                        icon: Icons.tonality_outlined,
-                                        title: 'dark_mode'.tr,
-                                        isButtonActive: Get.isDarkMode,
-                                        onTap: () {
-                                          Get.find<ThemeController>()
-                                              .toggleTheme();
-                                        }),
+                                    // ProfileButtonWidget(
+                                    //     icon: Icons.tonality_outlined,
+                                    //     title: 'dark_mode'.tr,
+                                    //     isButtonActive: Get.isDarkMode,
+                                    //     onTap: () {
+                                    //       Get.find<ThemeController>()
+                                    //           .toggleTheme();
+                                    //     }),
                                     const SizedBox(
                                         height: Dimensions.paddingSizeSmall),
                                     isLoggedIn
@@ -530,27 +531,40 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                           )
                                         : const SizedBox(),
                                     SizedBox(
+                                        height: isLoggedIn &&
+                                                Get.find<SplashController>()
+                                                    .configModel!
+                                                    .centralizeLoginSetup!
+                                                    .manualLoginStatus!
+                                            ? Dimensions.paddingSizeSmall
+                                            : 0),
+                                    ProfileButtonWidget(
+                                        icon: Icons.person,
+                                        title: 'Account Setup',
+                                        onTap: () {
+                                          if (isLoggedIn) {
+                                            Navigator.push(
+                                                context,
+                                                MaterialPageRoute(
+                                                    builder: (context) =>
+                                                        AccountSetup(
+                                                          userid: profileController
+                                                                  .userInfoModel
+                                                                  ?.id
+                                                                  .toString() ??
+                                                              '',
+                                                        )));
+                                          } else {
+                                            Get.toNamed(
+                                                RouteHelper.getSignInRoute(
+                                                    Get.currentRoute));
+                                          }
+                                        }),
+
+                                    SizedBox(
                                         height: isLoggedIn
                                             ? Dimensions.paddingSizeLarge
                                             : 0),
-                                    Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text('${'version'.tr}:',
-                                              style: robotoRegular.copyWith(
-                                                  fontSize: Dimensions
-                                                      .fontSizeExtraSmall)),
-                                          const SizedBox(
-                                              width: Dimensions
-                                                  .paddingSizeExtraSmall),
-                                          Text(
-                                              AppConstants.appVersion
-                                                  .toStringAsFixed(2),
-                                              style: robotoMedium.copyWith(
-                                                  fontSize: Dimensions
-                                                      .fontSizeExtraSmall)),
-                                        ]),
                                   ]),
                                 ),
                               )

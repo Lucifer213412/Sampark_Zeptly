@@ -121,7 +121,7 @@ class PaymentFailedDialog extends StatelessWidget {
                             // Navigator.pop(context);
                             Navigator.pop(context);
 
-                            Get.offNamed(RouteHelper.getCheckoutRoute('cart'));
+                            Get.offNamed(RouteHelper.cart);
 
                             // Get.find<OrderController>()
                             //     .cancelOrder(int.parse(orderID!),

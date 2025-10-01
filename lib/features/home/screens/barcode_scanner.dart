@@ -92,7 +92,9 @@ class _BarcodeuiState extends State<Barcodeui> {
               for (Variation variation in cart.item!.variations!) {
                 if (variation.type == variationType) {
                   discountedPrice = (PriceConverter.convertWithDiscount(
-                          variation.price!, discount, discountType)! *
+                          variation.afterdiscountpackprize.toDouble()!!,
+                          discount,
+                          discountType)! *
                       cart.quantity!);
                   break;
                 }

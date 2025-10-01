@@ -128,7 +128,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers ${headers}");
+      log("the headers ${headers}  ${AppConstants.subscriptioncart}");
       var response = await http.get(
           Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptioncart}"),
           headers: headers);

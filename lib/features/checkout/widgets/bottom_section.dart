@@ -94,7 +94,7 @@ class _BottomSectionState extends State<BottomSection> {
     bool takeAway = widget.checkoutController.orderType == 'take_away';
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
-    log("Rao sabh check your tax please ${widget.checkoutController}");
+    log("Rao sabh check your tax please ${widget.discounttype}");
     return Container(
       decoration: ResponsiveHelper.isDesktop(context)
           ? BoxDecoration(
@@ -299,23 +299,23 @@ class _BottomSectionState extends State<BottomSection> {
                                 ? 'subtotal'.tr
                                 : 'item_price'.tr,
                             style: robotoMedium),
-                        Text(PriceConverter.convertPrice(widget.subTotal),
+                        Text(widget.subTotal.toString(),
                             style: robotoMedium,
                             textDirection: TextDirection.ltr),
                       ])
                 : const SizedBox(),
-            SizedBox(
-                height:
-                    widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+            // SizedBox(
+            //     height:
+            //         widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
             widget.storeId == null
                 ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                        Text('discount'.tr, style: robotoRegular),
-                        Text(
-                            '(-) ${PriceConverter.convertPrice(widget.discount)}',
-                            style: robotoRegular,
-                            textDirection: TextDirection.ltr),
+                        // Text('discount'.tr, style: robotoRegular),
+                        // Text(
+                        //     '(-) ${PriceConverter.convertPrice(widget.discount)}',
+                        //     style: robotoRegular,
+                        //     textDirection: TextDirection.ltr),
                       ])
                 : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeSmall),

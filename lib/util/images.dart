@@ -1,5 +1,5 @@
 class Images {
-  static const String logo = 'assets/image/192-transparent.png';
+  static const String logo = 'assets/image/Frame 427321896 (1).png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String notificationPlaceholder =
       'assets/image/notification_placeholder.jpg';

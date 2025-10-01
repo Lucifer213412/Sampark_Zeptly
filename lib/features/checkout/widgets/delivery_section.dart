@@ -65,7 +65,7 @@ class _DeliverySectionState extends State<DeliverySection> {
       showing = true;
     });
     final Uri url = Uri.parse(
-      'https://demo.aidigitalmart.com/grocery/api/v1/customer/order/select-address?lat=$latitude&lng=$longitude&store_id=$storeId',
+      'https://qa.shigmo.com/shigmo-backend/api/v1/customer/order/select-address?lat=$latitude&lng=$longitude&store_id=$storeId',
     );
 
     try {

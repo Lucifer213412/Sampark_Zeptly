@@ -12,10 +12,12 @@ import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_c
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -54,6 +56,41 @@ class ItemWidget extends StatelessWidget {
       this.imageHeight,
       this.imageWidth,
       this.isCornerTag = false});
+  void _updateItemSEO(Item item) {
+    // Debug log
+    print('🔍 SEO: Updating meta tags for item: ${item.name}');
+
+    // Create a dynamic description
+    String description =
+        'Buy ${item.name ?? 'this product'} online and get it delivered fast. ';
+
+    // Add item description if available
+    if (item.description != null && item.description!.isNotEmpty) {
+      description += '${item.description}. ';
+    }
+
+    // Add rating if available
+    if (item.avgRating != null && item.avgRating! > 0) {
+      description += 'Rated ${item.avgRating!.toStringAsFixed(1)} stars. ';
+    }
+
+    // Generate item URL
+    String itemUrl = '${AppConstants.webHostedUrl}/item/${item.id}';
+
+    // Update SEO meta tags
+    // SEOHelper.updateProductPageSEO(
+    //   productName: item.name ?? 'Product',
+    //   productDescription: description,
+    //   productImage: item.imageFullUrl ?? '',
+    //   productUrl: itemUrl,
+    //   price: item.price?.toDouble(),
+    //   currency: 'USD', // You can make this dynamic based on your app settings
+    //   rating: item.avgRating?.toDouble(),
+    // );
+
+    // Debug log
+    print('✅ SEO: Meta tags updated for ${item.name}');
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,14 +109,22 @@ class ItemWidget extends StatelessWidget {
       }
     }
     if (isStore) {
-      discount = store!.discount != null ? store!.discount!.discount : 0;
+      if (item?.variations != null && item!.variations!.isNotEmpty) {
+        discount = 0.0;
+      } else {
+        discount = store!.discount != null ? store!.discount!.discount : 0;
+      }
       discountType =
           store!.discount != null ? store!.discount!.discountType : 'percent';
       isAvailable = store!.open == 1 && store!.active!;
     } else {
-      discount = (item!.storeDiscount == 0 || isCampaign)
-          ? item!.discount
-          : item!.storeDiscount;
+      if (item?.variations != null && item!.variations!.isNotEmpty) {
+        discount = 0.0;
+      } else {
+        discount = (item!.storeDiscount == 0 || isCampaign)
+            ? item!.discount
+            : item!.storeDiscount;
+      }
       discountType = (item!.storeDiscount == 0 || isCampaign)
           ? item!.discountType
           : 'percent';
@@ -122,6 +167,10 @@ class ItemWidget extends StatelessWidget {
                   );
                 }
               } else {
+                if (item != null) {
+                  // Update SEO for item page before navigation
+                  _updateItemSEO(item!);
+                }
                 if (isFeatured &&
                     Get.find<SplashController>().moduleList != null) {
                   for (ModuleModel module

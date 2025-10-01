@@ -474,7 +474,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                                   const EdgeInsets.all(8.0),
                                               child: Column(
                                                 children: [
-                                                  Align(
+                                                  const Align(
                                                     alignment:
                                                         Alignment.topLeft,
                                                     child: Text(
@@ -489,8 +489,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                                     alignment:
                                                         Alignment.topLeft,
                                                     child: Text(
-                                                      "${widget.address?.address ?? ""}",
-                                                      style: TextStyle(
+                                                      widget.address?.address ??
+                                                          "",
+                                                      style: const TextStyle(
                                                           color: Colors.black,
                                                           fontWeight: FontWeight
                                                               .normal),
@@ -500,7 +501,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                               ),
                                             ),
                                           )
-                                        : SizedBox(),
+                                        : const SizedBox(),
 
                                     const SizedBox(
                                         height:
@@ -647,7 +648,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                             ? Dimensions.paddingSizeExtremeLarge
                                             : 0),
                                     CustomTextField(
-                                      labelText: '${'house/Flat'}',
+                                      labelText: 'house/Flat',
                                       titleText: 'write_house_number'.tr,
                                       inputType: TextInputType.text,
                                       focusNode: _houseNode,
@@ -660,7 +661,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     Row(children: [
                                       Expanded(
                                           child: CustomTextField(
-                                        labelText: '${'street_number'.tr}',
+                                        labelText: 'street_number'.tr,
                                         titleText: 'write_street_number'.tr,
                                         inputType: TextInputType.streetAddress,
                                         focusNode: _streetNode,
@@ -672,7 +673,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                               .paddingSizeExtremeLarge),
                                       Expanded(
                                         child: CustomTextField(
-                                          labelText: "${'floor'.tr}",
+                                          labelText: 'floor'.tr,
                                           titleText: 'write_floor_number'.tr,
                                           inputType: TextInputType.text,
                                           focusNode: _floorNode,
@@ -701,14 +702,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         enabledBorder: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(12.0),
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                               color: Colors
                                                   .blue), // Enabled border styling
                                         ),
                                         focusedBorder: OutlineInputBorder(
                                           borderRadius:
                                               BorderRadius.circular(12.0),
-                                          borderSide: BorderSide(
+                                          borderSide: const BorderSide(
                                               color: Colors.green,
                                               width: 2.0), // Focused border
                                         ),

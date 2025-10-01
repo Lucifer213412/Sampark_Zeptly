@@ -7,8 +7,10 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upgrader/upgrader.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/cart_widget.dart';
@@ -54,6 +56,7 @@ import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_c
 import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_model.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
@@ -588,12 +591,92 @@ class _StoreScreenState extends State<StoreScreen> {
     setState(() {});
   }
 
+  Future<void> checkForceUpdate(BuildContext context) async {
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    String currentVersion = packageInfo.version; // e.g. "1.0.0"
+    String latestVersion = "2.0.0"; // Hardcoded latest version
+
+    if (_isNewVersionAvailable(currentVersion, latestVersion)) {
+      _showForceUpdateDialog(context);
+    }
+  }
+
+  bool _isNewVersionAvailable(String current, String latest) {
+    List<int> currentParts = current.split('.').map(int.parse).toList();
+    List<int> latestParts = latest.split('.').map(int.parse).toList();
+
+    for (int i = 0; i < latestParts.length; i++) {
+      if (currentParts[i] < latestParts[i]) return true;
+      if (currentParts[i] > latestParts[i]) return false;
+    }
+    return false;
+  }
+
+  void _showForceUpdateDialog(BuildContext context) {
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (_) => WillPopScope(
+        onWillPop: () async => false,
+        child: AlertDialog(
+          title: const Text('Update Required'),
+          content: const Text(
+              'A new version of the app is available. Please update to continue.'),
+          actions: [
+            TextButton(
+              onPressed: () async {
+                const url =
+                    'https://play.google.com/store/apps/details?id=com.radieux.shigmo'; // 🔁 Replace with your app URL
+                if (await canLaunchUrl(Uri.parse(url))) {
+                  await launchUrl(Uri.parse(url),
+                      mode: LaunchMode.externalApplication);
+                }
+              },
+              child: const Text('Update Now'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  // void injectProductsMetaTags(List<Item?> items,
+  //     {required String prefix, String? storeName}) {
+  //   for (var i = 0; i < items.length; i++) {
+  //     final item = items[i];
+  //     if (item == null) continue;
+
+  //     final productUrl =
+  //         '${AppConstants.webHostedUrl}/product/${item.id}-${(item.name ?? '').replaceAll(' ', '-')}';
+
+  //     SEOHelper.addCustomMetaTag('title', item.name ?? 'Product');
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'description',
+  //       item.description ??
+  //           'Buy ${item.name ?? 'product'} online from ${storeName ?? 'store'}',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'keywords',
+  //       '${item.name}, buy online, grocery, delivery',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag('url', productUrl);
+
+  //     if (item.imageFullUrl != null) {
+  //       SEOHelper.addCustomMetaTag('image', item.imageFullUrl!);
+  //     }
+  //   }
+  // }
+
   @override
   void initState() {
     log("rinnnnnnnnn");
     // log("the answers is the widget.comefrom ${widget.store.id}");
     super.initState();
     getUserAddressFromSharedPref();
+    // checkForceUpdate(context);
 
     setBoolTrueThenFalse('checkkroloader');
     log("the store screen is the ${widget.storename}");
@@ -709,7 +792,6 @@ class _StoreScreenState extends State<StoreScreen> {
   @override
   void dispose() {
     super.dispose();
-
     scrollController.dispose();
   }
 
@@ -785,6 +867,11 @@ class _StoreScreenState extends State<StoreScreen> {
           endDrawerEnableOpenDragGesture: false,
           backgroundColor: Theme.of(context).colorScheme.surface,
           body: UpgradeAlert(
+            showIgnore: false, // 🔒 no "Ignore" button
+            showLater: false, // 🔒 no "Later" button
+            shouldPopScope: () => false, // 🔒 disables back button
+            barrierDismissible: false, // 🔒 cannot dismiss by tapping outside
+            dialogStyle: UpgradeDialogStyle.material,
             child: SafeArea(
               child: Column(
                 children: [
@@ -927,11 +1014,6 @@ class _StoreScreenState extends State<StoreScreen> {
                                           ? SliverToBoxAdapter(
                                               child: Container(
                                                 color: const Color(0xFF4EA24E),
-
-                                                // color: Theme.of(context)
-                                                //     .primaryColor
-                                                //     .withOpacity(0.3),
-
                                                 padding: const EdgeInsets.all(
                                                     Dimensions
                                                         .paddingSizeExtraSmall),
@@ -1389,58 +1471,77 @@ class _StoreScreenState extends State<StoreScreen> {
                                                                 .paddingSizeExtraSmall),
                                                         SizedBox(
                                                           height: 250,
-                                                          child:
-                                                              ListView.builder(
-                                                            shrinkWrap: true,
-                                                            scrollDirection:
-                                                                Axis.horizontal,
-                                                            itemCount:
+                                                          child: Builder(
+                                                              builder:
+                                                                  (context) {
+                                                            final items =
                                                                 storeController
-                                                                    .recommendedItemModel!
-                                                                    .items!
-                                                                    .length,
-                                                            physics:
-                                                                const BouncingScrollPhysics(),
-                                                            padding: const EdgeInsets
-                                                                .symmetric(
-                                                                vertical: Dimensions
-                                                                    .paddingSizeExtraSmall),
-                                                            itemBuilder:
-                                                                (context,
-                                                                    index) {
-                                                              return Container(
-                                                                width: 225,
-                                                                padding: const EdgeInsets
-                                                                    .only(
-                                                                    right: Dimensions
-                                                                        .paddingSizeSmall,
-                                                                    left: Dimensions
-                                                                        .paddingSizeExtraSmall),
-                                                                margin: const EdgeInsets
-                                                                    .only(
-                                                                    right: Dimensions
-                                                                        .paddingSizeSmall),
-                                                                child:
-                                                                    WebItemWidget(
-                                                                  isStore:
-                                                                      false,
-                                                                  item: storeController
+                                                                        .recommendedItemModel
+                                                                        ?.items ??
+                                                                    [];
+                                                            // injectProductsMetaTags(
+                                                            //     items,
+                                                            //     prefix:
+                                                            //         "recommended",
+                                                            //     storeName: store
+                                                            //         ?.name);
+                                                            return ListView
+                                                                .builder(
+                                                              shrinkWrap: true,
+                                                              scrollDirection:
+                                                                  Axis.horizontal,
+                                                              itemCount:
+                                                                  storeController
                                                                       .recommendedItemModel!
-                                                                      .items![index],
-                                                                  store: null,
-                                                                  storename:
-                                                                      store?.name ??
-                                                                          "",
-                                                                  index: index,
-                                                                  length: null,
-                                                                  isCampaign:
-                                                                      false,
-                                                                  inStore: true,
-                                                                ),
-                                                              );
-                                                              // );
-                                                            },
-                                                          ),
+                                                                      .items!
+                                                                      .length,
+                                                              physics:
+                                                                  const BouncingScrollPhysics(),
+                                                              padding: const EdgeInsets
+                                                                  .symmetric(
+                                                                  vertical:
+                                                                      Dimensions
+                                                                          .paddingSizeExtraSmall),
+                                                              itemBuilder:
+                                                                  (context,
+                                                                      index) {
+                                                                return Container(
+                                                                  width: 225,
+                                                                  padding: const EdgeInsets
+                                                                      .only(
+                                                                      right: Dimensions
+                                                                          .paddingSizeSmall,
+                                                                      left: Dimensions
+                                                                          .paddingSizeExtraSmall),
+                                                                  margin: const EdgeInsets
+                                                                      .only(
+                                                                      right: Dimensions
+                                                                          .paddingSizeSmall),
+                                                                  child:
+                                                                      WebItemWidget(
+                                                                    isStore:
+                                                                        false,
+                                                                    item: storeController
+                                                                        .recommendedItemModel!
+                                                                        .items![index],
+                                                                    store: null,
+                                                                    storename:
+                                                                        store?.name ??
+                                                                            "",
+                                                                    index:
+                                                                        index,
+                                                                    length:
+                                                                        null,
+                                                                    isCampaign:
+                                                                        false,
+                                                                    inStore:
+                                                                        true,
+                                                                  ),
+                                                                );
+                                                                // );
+                                                              },
+                                                            );
+                                                          }),
                                                         ),
                                                       ],
                                                     ),
@@ -1742,46 +1843,69 @@ class _StoreScreenState extends State<StoreScreen> {
                                                                     : storeController
                                                                         .storeItemModel
                                                                         ?.offset,
-                                                                itemView:
-                                                                    Padding(
-                                                                  padding:
-                                                                      const EdgeInsets
-                                                                          .all(
-                                                                          2.0),
-                                                                  child:
-                                                                      WebItemsView(
-                                                                    storenameweb:
-                                                                        widget
-                                                                            .storename,
-                                                                    isStore:
-                                                                        false,
-                                                                    stores:
-                                                                        null,
-                                                                    fromStore:
-                                                                        true,
-                                                                    items: storeController
-                                                                            .isSearching
-                                                                        ? storeController
-                                                                            .storeSearchItemModel
-                                                                            ?.items
-                                                                        : (storeController.categoryList!.isNotEmpty &&
-                                                                                storeController.storeItemModel != null)
-                                                                            ? storeController.storeItemModel!.items
-                                                                            : null,
-                                                                    inStorePage:
-                                                                        true,
+                                                                itemView: Builder(
+                                                                    builder:
+                                                                        (context) {
+                                                                  final List<
+                                                                      Item?> items = storeController
+                                                                          .isSearching
+                                                                      ? (storeController.storeSearchItemModel?.items ??
+                                                                              [])
+                                                                          .cast<
+                                                                              Item?>()
+                                                                      : (storeController.categoryList!.isNotEmpty &&
+                                                                              storeController.storeItemModel !=
+                                                                                  null)
+                                                                          ? (storeController.storeItemModel!.items ?? [])
+                                                                              .cast<Item?>()
+                                                                          : <Item?>[];
+
+                                                                  // ✅ Inject JSON-LD instead of multiple meta tags
+
+                                                                  // injectProductsMetaTags(
+                                                                  //     items,
+                                                                  //     prefix:
+                                                                  //         "store",
+                                                                  //     storeName:
+                                                                  //         widget
+                                                                  //             .storename);
+                                                                  return Padding(
                                                                     padding:
                                                                         const EdgeInsets
-                                                                            .symmetric(
-                                                                      horizontal:
-                                                                          Dimensions
-                                                                              .paddingSizeSmall,
-                                                                      vertical:
-                                                                          Dimensions
-                                                                              .paddingSizeSmall,
+                                                                            .all(
+                                                                            2.0),
+                                                                    child:
+                                                                        WebItemsView(
+                                                                      storenameweb:
+                                                                          widget
+                                                                              .storename,
+                                                                      isStore:
+                                                                          false,
+                                                                      stores:
+                                                                          null,
+                                                                      fromStore:
+                                                                          true,
+                                                                      items: storeController
+                                                                              .isSearching
+                                                                          ? storeController
+                                                                              .storeSearchItemModel
+                                                                              ?.items
+                                                                          : (storeController.categoryList!.isNotEmpty && storeController.storeItemModel != null)
+                                                                              ? storeController.storeItemModel!.items
+                                                                              : null,
+                                                                      inStorePage:
+                                                                          true,
+                                                                      padding:
+                                                                          const EdgeInsets
+                                                                              .symmetric(
+                                                                        horizontal:
+                                                                            Dimensions.paddingSizeSmall,
+                                                                        vertical:
+                                                                            Dimensions.paddingSizeSmall,
+                                                                      ),
                                                                     ),
-                                                                  ),
-                                                                ),
+                                                                  );
+                                                                }),
                                                               ),
                                                             ],
                                                           ),

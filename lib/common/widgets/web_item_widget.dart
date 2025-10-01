@@ -10,10 +10,12 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -58,6 +60,72 @@ class WebItemWidget extends StatelessWidget {
     bool isAvailable;
     String genericName = '';
 
+    // Helper method to update SEO for store navigation
+    void _updateStoreSEO(Store store) {
+      String description =
+          'Order from ${store.name ?? 'this store'} and get fast delivery to your door. ';
+
+      if (store.address != null && store.address!.isNotEmpty) {
+        description += 'Located at ${store.address}. ';
+      }
+
+      if (store.delivery == true) {
+        description += 'Delivery available. ';
+      }
+      if (store.takeAway == true) {
+        description += 'Takeaway available. ';
+      }
+
+      if (store.avgRating != null && store.avgRating! > 0) {
+        description += 'Rated ${store.avgRating!.toStringAsFixed(1)} stars. ';
+      }
+
+      String storeUrl = '${AppConstants.webHostedUrl}/store/${store.id}';
+
+      // SEOHelper.updateStorePageSEO(
+      //   storeName: store.name ?? 'Store',
+      //   storeDescription: description,
+      //   storeImage: store.logoFullUrl,
+      //   storeUrl: storeUrl,
+      //   rating: store.avgRating?.toDouble(),
+      //   address: store.address,
+      // );
+
+      log('SEO updated for store: ${store.name}');
+    }
+
+    // Helper method to update SEO for item navigation
+    void _updateItemSEO(Item item) {
+      String description =
+          'Buy ${item.name ?? 'this product'} online and get it delivered fast. ';
+
+      if (item.description != null && item.description!.isNotEmpty) {
+        description += '${item.description} ';
+      }
+
+      if (item.storeName != null && item.storeName!.isNotEmpty) {
+        description += 'Available at ${item.storeName}. ';
+      }
+
+      if (item.avgRating != null && item.avgRating! > 0) {
+        description += 'Rated ${item.avgRating!.toStringAsFixed(1)} stars. ';
+      }
+
+      String itemUrl = '${AppConstants.webHostedUrl}/item/${item.id}';
+
+      // SEOHelper.updateProductPageSEO(
+      //   productName: item.name ?? 'Product',
+      //   productDescription: description,
+      //   productImage: item.imageFullUrl,
+      //   productUrl: itemUrl,
+      //   price: item.price?.toDouble(),
+      //   currency: 'USD', // You can modify this based on your app's currency
+      //   rating: item.avgRating?.toDouble(),
+      // );
+
+      log('SEO updated for item: ${item.name}');
+    }
+
     if (!isStore &&
         item!.genericName != null &&
         item!.genericName!.isNotEmpty) {
@@ -66,14 +134,22 @@ class WebItemWidget extends StatelessWidget {
       }
     }
     if (isStore) {
-      discount = store!.discount != null ? store!.discount!.discount : 0;
+      if (item?.variations != null && item!.variations!.isNotEmpty) {
+        discount = 0.0;
+      } else {
+        discount = store!.discount != null ? store!.discount!.discount : 0;
+      }
       discountType =
           store!.discount != null ? store!.discount!.discountType : 'percent';
       isAvailable = store!.open == 1 && store!.active!;
     } else {
-      discount = (item!.storeDiscount == 0 || isCampaign)
-          ? item!.discount
-          : item!.storeDiscount;
+      if (item?.variations != null && item!.variations!.isNotEmpty) {
+        discount = 0.0;
+      } else {
+        discount = (item!.storeDiscount == 0 || isCampaign)
+            ? item!.discount
+            : item!.storeDiscount;
+      }
       discountType = (item!.storeDiscount == 0 || isCampaign)
           ? item!.discountType
           : 'percent';
@@ -88,6 +164,9 @@ class WebItemWidget extends StatelessWidget {
           onTap: () {
             if (isStore) {
               if (store != null) {
+                // Update SEO for store page
+                _updateStoreSEO(store!);
+
                 if (isFeatured &&
                     Get.find<SplashController>().moduleList != null) {
                   for (ModuleModel module
@@ -105,6 +184,11 @@ class WebItemWidget extends StatelessWidget {
                 );
               }
             } else {
+              if (item != null) {
+                // Update SEO for item page
+                _updateItemSEO(item!);
+              }
+
               if (isFeatured &&
                   Get.find<SplashController>().moduleList != null) {
                 for (ModuleModel module
@@ -231,7 +315,17 @@ class WebItemWidget extends StatelessWidget {
                                                         TextOverflow.ellipsis,
                                                   ),
                                                 ),
-                                                item!.stock == 0
+                                                // item!.stock == 0
+                                                ((item!.stock ==
+                                                            0) &&
+                                                        (item!.variations ==
+                                                                null ||
+                                                            item!.variations!
+                                                                .isEmpty ||
+                                                            item!.variations!
+                                                                .every((v) =>
+                                                                    v.stock ==
+                                                                    0)))
                                                     ? Container(
                                                         decoration: BoxDecoration(
                                                             color: const Color
@@ -388,6 +482,28 @@ class WebItemWidget extends StatelessWidget {
                                                             textDirection:
                                                                 TextDirection
                                                                     .ltr,
+                                                          )
+                                                        : const SizedBox(),
+                                                    (Get.find<SplashController>()
+                                                                .configModel!
+                                                                .moduleConfig!
+                                                                .module!
+                                                                .unit! &&
+                                                            item != null &&
+                                                            item!.unitType !=
+                                                                null)
+                                                        ? Text(
+                                                            ' (${item?.weightz ?? ""} ${item!.unitType ?? ''})',
+                                                            style: robotoRegular
+                                                                .copyWith(
+                                                              fontSize: Dimensions
+                                                                  .fontSizeExtraSmall,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold,
+                                                              color: Colors
+                                                                  .green, // Set card color to green
+                                                            ),
                                                           )
                                                         : const SizedBox(),
                                                   ],

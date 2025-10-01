@@ -7,6 +7,7 @@ import 'package:zapitly_store_at_door/features/item/controllers/item_controller.
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/components/item_that_you_love_card_widget.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -29,6 +30,35 @@ class _WebItemThatYouLoveViewWidgetState
     extends State<WebItemThatYouLoveViewWidget> {
   final CarouselSliderController carouselController =
       CarouselSliderController();
+  // void injectProductsMetaTags(List<Item?> items,
+  //     {required String prefix, String? storeName}) {
+  //   for (var i = 0; i < items.length; i++) {
+  //     final item = items[i];
+  //     if (item == null) continue;
+
+  //     final productUrl =
+  //         '${AppConstants.webHostedUrl}/product/${item.id}-${(item.name ?? '').replaceAll(' ', '-')}';
+
+  //     SEOHelper.addCustomMetaTag('title', item.name ?? 'Product');
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'description',
+  //       item.description ??
+  //           'Buy ${item.name ?? 'product'} online from ${items[i]?.storeName ?? 'store'}',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'keywords',
+  //       '${item.name}, buy online, grocery, delivery',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag('url', productUrl);
+
+  //     if (item.imageFullUrl != null) {
+  //       SEOHelper.addCustomMetaTag('image', item.imageFullUrl!);
+  //     }
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -52,26 +82,32 @@ class _WebItemThatYouLoveViewWidgetState
                     !isShop
                         ? SizedBox(
                             height: 350, // Same height as the carousel
-                            child: ListView.builder(
-                              scrollDirection:
-                                  Axis.horizontal, // Horizontal scrolling
-                              itemCount: recommendItems.length,
-                              itemBuilder: (context, index) {
-                                return Padding(
-                                  padding: const EdgeInsets.only(
-                                      left: Dimensions.paddingSizeDefault,
-                                      top: Dimensions.paddingSizeDefault,
-                                      bottom: Dimensions.paddingSizeDefault),
-                                  child: SizedBox(
-                                    width: 250,
-                                    // height: 50,
-                                    // Mimics viewportFraction
-                                    child: ItemThatYouLoveCard(
-                                        item: recommendItems[index]),
-                                  ),
-                                );
-                              },
-                            ),
+                            child: Builder(builder: (context) {
+                              // injectProductsMetaTags(
+                              //   recommendItems,
+                              //   prefix: "item you will love",
+                              // );
+                              return ListView.builder(
+                                scrollDirection:
+                                    Axis.horizontal, // Horizontal scrolling
+                                itemCount: recommendItems.length,
+                                itemBuilder: (context, index) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: Dimensions.paddingSizeDefault,
+                                        top: Dimensions.paddingSizeDefault,
+                                        bottom: Dimensions.paddingSizeDefault),
+                                    child: SizedBox(
+                                      width: 250,
+                                      // height: 50,
+                                      // Mimics viewportFraction
+                                      child: ItemThatYouLoveCard(
+                                          item: recommendItems[index]),
+                                    ),
+                                  );
+                                },
+                              );
+                            }),
                           )
                         // ? CarouselSlider.builder(
                         //     itemCount: recommendItems.length,

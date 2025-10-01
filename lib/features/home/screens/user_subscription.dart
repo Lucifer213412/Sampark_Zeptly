@@ -547,7 +547,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers $id ${headers}");
+      log("the headers wwww $id ${headers} ${{AppConstants.subscriptions}}");
       var response = await http.get(
           Uri.parse(
               "${AppConstants.baseUrl}${AppConstants.subscriptions}/${id}"),

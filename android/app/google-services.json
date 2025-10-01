@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:952969874275:android:c271fab105b1f28206e156",
         "android_client_info": {
-          "package_name": "com.zapitly.user_app"
+          "package_name": "com.radieux.shigmo"
         }
       },
       "oauth_client": [
@@ -18,7 +18,7 @@
           "client_id": "952969874275-59a0f3bt2mh3lacnui55edcv49bt5mku.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
-            "package_name": "com.zapitly.user_app",
+            "package_name": "com.radieux.shigmo",
             "certificate_hash": "e38092a04f46d84806afac2c1e5159480b02f3e1"
           }
         },

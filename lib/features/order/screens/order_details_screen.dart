@@ -33,11 +33,12 @@ import 'package:get/get.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderModel? orderModel;
+  // var orderModel;
   final int? orderId;
   final bool fromNotification;
   final bool fromOfflinePayment;
   final String? contactNumber;
-  const OrderDetailsScreen(
+  OrderDetailsScreen(
       {super.key,
       required this.orderModel,
       required this.orderId,

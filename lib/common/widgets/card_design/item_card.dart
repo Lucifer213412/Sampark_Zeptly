@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
-import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
@@ -14,7 +13,6 @@ import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
-import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
 import 'package:zapitly_store_at_door/common/widgets/not_available_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
 

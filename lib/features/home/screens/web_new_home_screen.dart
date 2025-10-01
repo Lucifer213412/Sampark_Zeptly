@@ -360,7 +360,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
 
   Future<void> fetchAndStoreAPIData({var latitude, var longitude}) async {
     final url = Uri.parse(
-      'https://demo.aidigitalmart.com/grocery/api/v1/stores/get-stores/all?offset=0&limit=1',
+      'https://qa.shigmo.com/shigmo-backend/api/v1/stores/get-stores/all?offset=0&limit=1',
     );
 
     try {

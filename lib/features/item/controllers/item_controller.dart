@@ -497,6 +497,43 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
+  void initializeInStockVariationIndex(Item item) {
+    List<int> selectedIndexes = [];
+
+    for (int i = 0; i < item.choiceOptions!.length; i++) {
+      bool foundInStock = false;
+
+      for (int j = 0; j < item.choiceOptions![i].options!.length; j++) {
+        String variationType = '';
+        for (int k = 0; k < item.choiceOptions!.length; k++) {
+          String option = (k == i)
+              ? item.choiceOptions![k].options![j]
+              : item.choiceOptions![k].options![0];
+          variationType +=
+              (variationType.isEmpty ? '' : '-') + option.replaceAll(' ', '');
+        }
+
+        Variation? variation = item.variations!.firstWhere(
+          (v) => v.type == variationType,
+          orElse: () => Variation(type: '', price: 0, stock: 0),
+        );
+
+        if (variation.stock != null && variation.stock! > 0) {
+          selectedIndexes.add(j);
+          foundInStock = true;
+          break;
+        }
+      }
+
+      if (!foundInStock) {
+        selectedIndexes.add(0); // fallback if all are out of stock
+      }
+    }
+
+    _variationIndex = selectedIndexes;
+    update(); // Don't forget to call update so UI rebuilds
+  }
+
   void setCartVariationIndex(int index, int i, Item? item) {
     _variationIndex![index] = i;
     _quantity = 1;
@@ -740,7 +777,6 @@ class ItemController extends GetxController implements GetxService {
     }
     ahirss = false;
     raosabh = false;
-
     update();
   }
 }

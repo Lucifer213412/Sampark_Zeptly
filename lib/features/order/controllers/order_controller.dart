@@ -121,7 +121,11 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getRunningOrders(int offset,
-      {bool isUpdate = false, bool fromDashboard = false}) async {
+      {bool isUpdate = false,
+      bool fromDashboard = false,
+      bool? usefilter,
+      var formdate,
+      var todate}) async {
     if (offset == 1) {
       _runningOrderModel = null;
       if (isUpdate) {
@@ -129,7 +133,8 @@ class OrderController extends GetxController implements GetxService {
       }
     }
     PaginatedOrderModel? orderModel =
-        await orderServiceInterface.getRunningOrderList(offset, fromDashboard);
+        await orderServiceInterface.getRunningOrderList(offset, fromDashboard,
+            formdate: formdate, usefilter: usefilter, todate: todate);
     if (orderModel != null) {
       if (offset == 1) {
         _runningOrderModel = orderModel;
@@ -142,7 +147,11 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getHistoryOrders(int offset, {bool isUpdate = false}) async {
+  Future<void> getHistoryOrders(int offset,
+      {bool isUpdate = false,
+      bool? usefilter,
+      var formdate,
+      var todate}) async {
     if (offset == 1) {
       _historyOrderModel = null;
       if (isUpdate) {
@@ -150,7 +159,8 @@ class OrderController extends GetxController implements GetxService {
       }
     }
     PaginatedOrderModel? orderModel =
-        await orderServiceInterface.getHistoryOrderList(offset);
+        await orderServiceInterface.getHistoryOrderList(offset,
+            formdate: formdate, todate: todate, usefilter: usefilter);
     if (orderModel != null) {
       if (offset == 1) {
         _historyOrderModel = orderModel;

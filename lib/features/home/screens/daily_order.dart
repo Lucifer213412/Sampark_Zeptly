@@ -982,7 +982,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
       final token = prefs.getString(AppConstants.token);
 
       final uri = Uri.parse(
-          'https://demo.aidigitalmart.com/grocery/api/v1/customer/subscriptions-slots?store_id=${widget.storeid}');
+          'https://qa.shigmo.com/shigmo-backend/api/v1/customer/subscriptions-slots?store_id=${widget.storeid}');
 
       final response = await http.get(
         uri,

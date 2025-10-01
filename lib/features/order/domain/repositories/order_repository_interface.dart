@@ -13,6 +13,9 @@ abstract class OrderRepositoryInterface extends RepositoryInterface {
       bool isCancelReasons = false,
       bool isRefundReasons = false,
       bool fromDashboard,
+      bool? usefilter,
+      var formdate,
+      var todate,
       bool isSupportReasons = false});
   Future<Response> submitRefundRequest(Map<String, String> body, XFile? data);
   Future<Response> trackOrder(String? orderID, String? guestId,

@@ -16,16 +16,16 @@ class AppConstants {
   static const bool useReactWebsite = false;
 
   //qa urls
-  static const String webHostedUrl = 'https://demo.aidigitalmart.com/grocery';
-  static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
+  static const String webHostedUrl = 'https://qa.shigmo.com/shigmo-backend';
+  static const String baseUrl = 'https://qa.shigmo.com/shigmo-backend';
 
   // static const String webHostedUrl =
-  //     'https://demo.aidigitalmart.com/grocery-multi';
-  // static const String baseUrl = 'https://demo.aidigitalmart.com/grocery-multi';
+  // 'https://qa.shigmo.com/shigmo-backend-multi';
+  // static const String baseUrl = 'https://qa.shigmo.com/shigmo-backend-multi';
   //production urls
 
-  // static const String webHostedUrl = 'https://demo.aidigitalmart.com/grocery';
-  // static const String baseUrl = 'https://demo.aidigitalmart.com/grocery';
+  // static const String webHostedUrl = 'https://qa.shigmo.com/shigmo-backend';
+  // static const String baseUrl = 'https://qa.shigmo.com/shigmo-backend';
   static const String categoryUri = '/api/v1/categories';
   static const String checkadress = '/api/v1/customer/order/select-address';
   static const String bannerUri = '/api/v1/banners';
@@ -271,7 +271,7 @@ class AppConstants {
   ///Refer & Earn work flow list..
   static final dataList = [
     'invite_your_friends_and_business'.tr,
-    '${'they_register'.tr} ${AppConstants.appName} ${'with_special_offer'.tr}',
+    '${'they_register'.tr} Shigmo ${'with_special_offer'.tr}',
     'you_made_your_earning'.tr,
   ];
 

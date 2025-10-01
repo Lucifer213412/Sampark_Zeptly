@@ -49,7 +49,7 @@ class CartItemWidget extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.warning_amber_rounded,
+                    const Icon(Icons.warning_amber_rounded,
                         color: Colors.red, size: 50), // Warning icon
                     SizedBox(height: 10),
                     Text(
@@ -108,10 +108,18 @@ class CartItemWidget extends StatelessWidget {
         _calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
     String? variationText = _setupVariationText(cart: cart);
     String addOnText = _setupAddonsText(cart: cart) ?? '';
+    double? discount = 0;
+    if ((cart.item?.variations?.length ?? 0) > 0 &&
+        cart.item!.variations!.isNotEmpty) {
+      log("check kr variations ${cart.item?.variations}");
+      discount = 0.0;
+    } else {
+      log("check kr variations ------------ ${cart.item?.variations}");
 
-    double? discount = cart.item!.storeDiscount == 0
-        ? cart.item!.discount
-        : cart.item!.storeDiscount;
+      discount = cart.item!.storeDiscount == 0
+          ? cart.item!.discount
+          : cart.item!.storeDiscount;
+    }
     String? discountType =
         cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
     String genericName = '';
@@ -209,61 +217,66 @@ class CartItemWidget extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Row(children: [
-                          Flexible(
-                            child: Text(
-                              cart.item!.name!,
-                              style: robotoMedium.copyWith(
-                                  fontSize: Dimensions.fontSizeLarge),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          const SizedBox(
-                              width: Dimensions.paddingSizeExtraSmall),
-                          ((Get.find<SplashController>()
+                        Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  cart.item!.name!,
+                                  style: robotoMedium.copyWith(
+                                      fontSize: Dimensions.fontSizeLarge),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                              const SizedBox(
+                                  width: Dimensions.paddingSizeExtraSmall),
+                              ((Get.find<SplashController>()
+                                              .configModel!
+                                              .moduleConfig!
+                                              .module!
+                                              .unit! &&
+                                          cart.item!.unitType != null &&
+                                          !Get.find<SplashController>()
+                                              .getModuleConfig(
+                                                  cart.item!.moduleType)
+                                              .newVariation!) ||
+                                      (Get.find<SplashController>()
+                                              .configModel!
+                                              .moduleConfig!
+                                              .module!
+                                              .vegNonVeg! &&
+                                          Get.find<SplashController>()
+                                              .configModel!
+                                              .toggleVegNonVeg!))
+                                  ? !Get.find<SplashController>()
                                           .configModel!
                                           .moduleConfig!
                                           .module!
-                                          .unit! &&
-                                      cart.item!.unitType != null &&
-                                      !Get.find<SplashController>()
-                                          .getModuleConfig(
-                                              cart.item!.moduleType)
-                                          .newVariation!) ||
-                                  (Get.find<SplashController>()
-                                          .configModel!
-                                          .moduleConfig!
-                                          .module!
-                                          .vegNonVeg! &&
-                                      Get.find<SplashController>()
-                                          .configModel!
-                                          .toggleVegNonVeg!))
-                              ? !Get.find<SplashController>()
-                                      .configModel!
-                                      .moduleConfig!
-                                      .module!
-                                      .unit!
-                                  ? CustomAssetImageWidget(
-                                      cart.item!.veg == 0
-                                          ? Images.nonVegImage
-                                          : Images.vegImage,
-                                      height: 11,
-                                      width: 11,
-                                    )
-                                  : SizedBox()
-                              : const SizedBox(),
-                          SizedBox(
-                              width: cart.item!.isStoreHalalActive! &&
+                                          .unit!
+                                      ? CustomAssetImageWidget(
+                                          cart.item!.veg == 0
+                                              ? Images.nonVegImage
+                                              : Images.vegImage,
+                                          height: 11,
+                                          width: 11,
+                                        )
+                                      : SizedBox()
+                                  : const SizedBox(),
+                              SizedBox(
+                                  width: cart.item!.isStoreHalalActive! &&
+                                          cart.item!.isHalalItem!
+                                      ? Dimensions.paddingSizeExtraSmall
+                                      : 0),
+                              cart.item!.isStoreHalalActive! &&
                                       cart.item!.isHalalItem!
-                                  ? Dimensions.paddingSizeExtraSmall
-                                  : 0),
-                          cart.item!.isStoreHalalActive! &&
-                                  cart.item!.isHalalItem!
-                              ? const CustomAssetImageWidget(Images.halalTag,
-                                  height: 13, width: 13)
-                              : const SizedBox(),
-                        ]),
+                                  ? const CustomAssetImageWidget(
+                                      Images.halalTag,
+                                      height: 13,
+                                      width: 13)
+                                  : const SizedBox(),
+                            ]),
                         (genericName.isNotEmpty)
                             ? Padding(
                                 padding: const EdgeInsets.only(top: 2.0),
@@ -488,7 +501,7 @@ class CartItemWidget extends StatelessWidget {
     if (item.variations!.isNotEmpty && !newVariation) {
       List<double?> priceList = [];
       for (var variation in item.variations!) {
-        priceList.add(variation.price);
+        priceList.add(variation.afterdiscountpackprize.toDouble()!);
       }
       priceList.sort((a, b) => a!.compareTo(b!));
       startingPrice = priceList[0];

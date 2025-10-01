@@ -6,8 +6,10 @@ import 'package:zapitly_store_at_door/features/order/domain/models/order_model.d
 
 abstract class OrderServiceInterface {
   Future<PaginatedOrderModel?> getRunningOrderList(
-      int offset, bool fromDashboard);
-  Future<PaginatedOrderModel?> getHistoryOrderList(int offset);
+      int offset, bool fromDashboard,
+      {bool? usefilter, var formdate, var todate});
+  Future<PaginatedOrderModel?> getHistoryOrderList(int offset,
+      {bool? usefilter, var formdate, var todate});
   Future<List<String?>?> getSupportReasonsList();
   Future<List<OrderDetailsModel>?> getOrderDetails(
       String orderID, String? guestId);

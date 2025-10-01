@@ -15,8 +15,10 @@ import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
+import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
@@ -39,6 +41,36 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
   bool showBackButton = false;
   bool showForwardButton = false;
   bool isFirstTime = true;
+
+  // void injectProductsMetaTags(List<Item?> items,
+  //     {required String prefix, String? storeName}) {
+  //   for (var i = 0; i < items.length; i++) {
+  //     final item = items[i];
+  //     if (item == null) continue;
+
+  //     final productUrl =
+  //         '${AppConstants.webHostedUrl}/product/${item.id}-${(item.name ?? '').replaceAll(' ', '-')}';
+
+  //     SEOHelper.addCustomMetaTag('title', item.name ?? 'Product');
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'description',
+  //       item.description ??
+  //           'Buy ${item.name ?? 'product'} online from ${items[i]?.storeName ?? 'store'}',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag(
+  //       'keywords',
+  //       '${item.name}, buy online, grocery, delivery',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag('url', productUrl);
+
+  //     if (item.imageFullUrl != null) {
+  //       SEOHelper.addCustomMetaTag('image', item.imageFullUrl!);
+  //     }
+  //   }
+  // }
 
   @override
   void initState() {
@@ -109,243 +141,261 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                         SizedBox(
                           height: 285,
                           width: Get.width,
-                          child: ListView.builder(
-                            controller: scrollController,
+                          child: Builder(builder: (context) {
+                            // injectProductsMetaTags(
+                            //   discountedItemList,
+                            //   prefix: "Special offer",
+                            // );
+                            return ListView.builder(
+                              controller: scrollController,
 
-                            // physics: NeverScrollableScrollPhysics(),
-                            scrollDirection: Axis.horizontal,
-                            physics: const BouncingScrollPhysics(),
-                            padding: const EdgeInsets.only(
-                                left: Dimensions.paddingSizeExtraLarge),
-                            itemCount: discountedItemList.length,
-                            itemBuilder: (context, index) {
-                              return OnHover(
-                                isItem: true,
-                                child: TextHover(builder: (hovered) {
-                                  return InkWell(
-                                    onTap: () => Get.find<ItemController>()
-                                        .navigateToItemPage(
-                                            storename: discountedItemList[index]
-                                                .storeName,
-                                            discountedItemList[index],
-                                            context),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Container(
-                                        width: 210,
-                                        height: 285,
-                                        decoration: BoxDecoration(
-                                          border: Border.all(
-                                              color: Colors.grey, width: 0.3),
-                                          borderRadius: BorderRadius.circular(
-                                              Dimensions.radiusSmall),
-                                          color: Theme.of(context).cardColor,
-                                        ),
-                                        child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Expanded(
-                                                child: Stack(children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets
-                                                        .fromLTRB(
-                                                        Dimensions
-                                                            .paddingSizeExtraLarge,
-                                                        Dimensions
-                                                            .paddingSizeExtraLarge,
-                                                        Dimensions
-                                                            .paddingSizeExtraLarge,
-                                                        Dimensions
-                                                            .paddingSizetooLarge),
-                                                    child: ClipRRect(
-                                                      borderRadius:
-                                                          const BorderRadius
-                                                              .all(
-                                                              Radius.circular(
-                                                                  Dimensions
-                                                                      .radiusSmall)),
-                                                      child: CustomImage(
-                                                        isHovered: hovered,
-                                                        image:
-                                                            '${discountedItemList[index].imageFullUrl}',
-                                                        fit: BoxFit.cover,
-                                                        width: double.infinity,
-                                                        height: double.infinity,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  AddFavouriteView(
-                                                    top: 10,
-                                                    right: 10,
-                                                    item: Item(
-                                                        id: discountedItemList[
-                                                                index]
-                                                            .id),
-                                                  ),
-                                                  DiscountTag(
-                                                    discount: Get.find<
-                                                            ItemController>()
-                                                        .getDiscount(
-                                                            discountedItemList[
-                                                                index]),
-                                                    discountType: Get.find<
-                                                            ItemController>()
-                                                        .getDiscountType(
-                                                            discountedItemList[
-                                                                index]),
-                                                  ),
-                                                  Positioned(
-                                                    bottom: 0,
-                                                    left: 0,
-                                                    right: 0,
-                                                    child: Padding(
+                              // physics: NeverScrollableScrollPhysics(),
+                              scrollDirection: Axis.horizontal,
+                              physics: const BouncingScrollPhysics(),
+                              padding: const EdgeInsets.only(
+                                  left: Dimensions.paddingSizeExtraLarge),
+                              itemCount: discountedItemList.length,
+                              itemBuilder: (context, index) {
+                                return OnHover(
+                                  isItem: true,
+                                  child: TextHover(builder: (hovered) {
+                                    return InkWell(
+                                      onTap: () => Get.find<ItemController>()
+                                          .navigateToItemPage(
+                                              storename:
+                                                  discountedItemList[index]
+                                                      .storeName,
+                                              discountedItemList[index],
+                                              context),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Container(
+                                          width: 210,
+                                          height: 285,
+                                          decoration: BoxDecoration(
+                                            border: Border.all(
+                                                color: Colors.grey, width: 0.3),
+                                            borderRadius: BorderRadius.circular(
+                                                Dimensions.radiusSmall),
+                                            color: Theme.of(context).cardColor,
+                                          ),
+                                          child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Expanded(
+                                                  child: Stack(children: [
+                                                    Padding(
                                                       padding: const EdgeInsets
-                                                          .symmetric(
-                                                          horizontal: Dimensions
-                                                              .paddingSizeDefault),
-                                                      child: Stack(
-                                                        clipBehavior: Clip.none,
-                                                        children: [
-                                                          Container(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .all(
+                                                          .fromLTRB(
+                                                          Dimensions
+                                                              .paddingSizeExtraLarge,
+                                                          Dimensions
+                                                              .paddingSizeExtraLarge,
+                                                          Dimensions
+                                                              .paddingSizeExtraLarge,
+                                                          Dimensions
+                                                              .paddingSizetooLarge),
+                                                      child: ClipRRect(
+                                                        borderRadius:
+                                                            const BorderRadius
+                                                                .all(
+                                                                Radius.circular(
                                                                     Dimensions
-                                                                        .paddingSizeSmall),
-                                                            decoration:
-                                                                BoxDecoration(
-                                                              borderRadius: const BorderRadius
-                                                                  .only(
-                                                                  topLeft: Radius
-                                                                      .circular(
-                                                                          Dimensions
-                                                                              .radiusDefault),
-                                                                  topRight: Radius
-                                                                      .circular(
-                                                                          Dimensions
-                                                                              .radiusDefault)),
-                                                              color: Theme.of(
-                                                                      context)
-                                                                  .cardColor,
-                                                              boxShadow: [
-                                                                BoxShadow(
-                                                                    color: Colors
-                                                                        .grey
-                                                                        .withOpacity(
-                                                                            0.2),
-                                                                    spreadRadius:
-                                                                        1,
-                                                                    blurRadius:
-                                                                        5,
-                                                                    offset:
-                                                                        const Offset(
-                                                                            0,
-                                                                            1.2))
-                                                              ],
-                                                            ),
-                                                            child: Column(
-                                                              crossAxisAlignment:
-                                                                  CrossAxisAlignment
-                                                                      .center,
-                                                              mainAxisAlignment:
-                                                                  MainAxisAlignment
-                                                                      .spaceBetween,
-                                                              children: [
-                                                                Text(
-                                                                    discountedItemList[
-                                                                            index]
-                                                                        .name!,
-                                                                    style:
-                                                                        robotoBold,
-                                                                    maxLines: 1,
-                                                                    overflow:
-                                                                        TextOverflow
-                                                                            .ellipsis),
-                                                                Row(
-                                                                    mainAxisAlignment:
-                                                                        MainAxisAlignment
-                                                                            .center,
-                                                                    children: [
-                                                                      Icon(
-                                                                          Icons
-                                                                              .star,
-                                                                          size:
-                                                                              15,
-                                                                          color:
-                                                                              Theme.of(context).primaryColor),
-                                                                      const SizedBox(
-                                                                          width:
-                                                                              Dimensions.paddingSizeExtraSmall),
-                                                                      Text(
-                                                                          discountedItemList[index].avgRating!.toStringAsFixed(
-                                                                              1),
-                                                                          style:
-                                                                              robotoRegular),
-                                                                      const SizedBox(
-                                                                          width:
-                                                                              Dimensions.paddingSizeExtraSmall),
-                                                                      Text(
-                                                                          "(${discountedItemList[index].ratingCount})",
-                                                                          style: robotoRegular.copyWith(
-                                                                              fontSize: Dimensions.fontSizeSmall,
-                                                                              color: Theme.of(context).disabledColor)),
-                                                                    ]),
-                                                                Row(
-                                                                    mainAxisAlignment:
-                                                                        MainAxisAlignment
-                                                                            .center,
-                                                                    children: [
-                                                                      discountedItemList[index].discount! >
-                                                                              0
-                                                                          ? Flexible(
-                                                                              child: Text(
-                                                                                  PriceConverter.convertPrice(
-                                                                                    Get.find<ItemController>().getStartingPrice(discountedItemList[index]),
-                                                                                  ),
-                                                                                  style: robotoRegular.copyWith(
-                                                                                    fontSize: Dimensions.fontSizeExtraSmall,
-                                                                                    color: Theme.of(context).disabledColor,
-                                                                                    decoration: TextDecoration.lineThrough,
-                                                                                  )))
-                                                                          : const SizedBox(),
-                                                                      SizedBox(
-                                                                          width: discountedItemList[index].discount! > 0
-                                                                              ? Dimensions.paddingSizeExtraSmall
-                                                                              : 0),
-                                                                      Text(
-                                                                        PriceConverter
-                                                                            .convertPrice(
-                                                                          Get.find<ItemController>()
-                                                                              .getStartingPrice(discountedItemList[index]),
-                                                                          discount:
-                                                                              discountedItemList[index].discount,
-                                                                          discountType:
-                                                                              discountedItemList[index].discountType,
-                                                                        ),
-                                                                        style:
-                                                                            robotoMedium,
-                                                                        textDirection:
-                                                                            TextDirection.ltr,
-                                                                      ),
-                                                                    ]),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ],
+                                                                        .radiusSmall)),
+                                                        child: CustomImage(
+                                                          isHovered: hovered,
+                                                          image:
+                                                              '${discountedItemList[index].imageFullUrl}',
+                                                          fit: BoxFit.cover,
+                                                          width:
+                                                              double.infinity,
+                                                          height:
+                                                              double.infinity,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                ]),
-                                              ),
-                                            ]),
+                                                    AddFavouriteView(
+                                                      top: 10,
+                                                      right: 10,
+                                                      item: Item(
+                                                          id: discountedItemList[
+                                                                  index]
+                                                              .id),
+                                                    ),
+                                                    DiscountTag(
+                                                      discount: Get.find<
+                                                              ItemController>()
+                                                          .getDiscount(
+                                                              discountedItemList[
+                                                                  index]),
+                                                      discountType: Get.find<
+                                                              ItemController>()
+                                                          .getDiscountType(
+                                                              discountedItemList[
+                                                                  index]),
+                                                    ),
+                                                    Positioned(
+                                                      bottom: 0,
+                                                      left: 0,
+                                                      right: 0,
+                                                      child: Padding(
+                                                        padding: const EdgeInsets
+                                                            .symmetric(
+                                                            horizontal: Dimensions
+                                                                .paddingSizeDefault),
+                                                        child: Stack(
+                                                          clipBehavior:
+                                                              Clip.none,
+                                                          children: [
+                                                            Container(
+                                                              padding:
+                                                                  const EdgeInsets
+                                                                      .all(
+                                                                      Dimensions
+                                                                          .paddingSizeSmall),
+                                                              decoration:
+                                                                  BoxDecoration(
+                                                                borderRadius: const BorderRadius
+                                                                    .only(
+                                                                    topLeft: Radius.circular(
+                                                                        Dimensions
+                                                                            .radiusDefault),
+                                                                    topRight: Radius.circular(
+                                                                        Dimensions
+                                                                            .radiusDefault)),
+                                                                color: Theme.of(
+                                                                        context)
+                                                                    .cardColor,
+                                                                boxShadow: [
+                                                                  BoxShadow(
+                                                                      color: Colors
+                                                                          .grey
+                                                                          .withOpacity(
+                                                                              0.2),
+                                                                      spreadRadius:
+                                                                          1,
+                                                                      blurRadius:
+                                                                          5,
+                                                                      offset:
+                                                                          const Offset(
+                                                                              0,
+                                                                              1.2))
+                                                                ],
+                                                              ),
+                                                              child: Column(
+                                                                crossAxisAlignment:
+                                                                    CrossAxisAlignment
+                                                                        .center,
+                                                                mainAxisAlignment:
+                                                                    MainAxisAlignment
+                                                                        .spaceBetween,
+                                                                children: [
+                                                                  Text(
+                                                                      discountedItemList[
+                                                                              index]
+                                                                          .name!,
+                                                                      style:
+                                                                          robotoBold,
+                                                                      maxLines:
+                                                                          1,
+                                                                      overflow:
+                                                                          TextOverflow
+                                                                              .ellipsis),
+                                                                  Row(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .center,
+                                                                      children: [
+                                                                        Icon(
+                                                                            Icons
+                                                                                .star,
+                                                                            size:
+                                                                                15,
+                                                                            color:
+                                                                                Theme.of(context).primaryColor),
+                                                                        const SizedBox(
+                                                                            width:
+                                                                                Dimensions.paddingSizeExtraSmall),
+                                                                        Text(
+                                                                            discountedItemList[index].avgRating!.toStringAsFixed(
+                                                                                1),
+                                                                            style:
+                                                                                robotoRegular),
+                                                                        const SizedBox(
+                                                                            width:
+                                                                                Dimensions.paddingSizeExtraSmall),
+                                                                        Text(
+                                                                            "(${discountedItemList[index].ratingCount})",
+                                                                            style:
+                                                                                robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                                                      ]),
+                                                                  Row(
+                                                                      mainAxisAlignment:
+                                                                          MainAxisAlignment
+                                                                              .center,
+                                                                      children: [
+                                                                        discountedItemList[index].discount! >
+                                                                                0
+                                                                            ? Flexible(
+                                                                                child: Text(
+                                                                                    PriceConverter.convertPrice(
+                                                                                      Get.find<ItemController>().getStartingPrice(discountedItemList[index]),
+                                                                                    ),
+                                                                                    style: robotoRegular.copyWith(
+                                                                                      fontSize: Dimensions.fontSizeExtraSmall,
+                                                                                      color: Theme.of(context).disabledColor,
+                                                                                      decoration: TextDecoration.lineThrough,
+                                                                                    )))
+                                                                            : const SizedBox(),
+                                                                        SizedBox(
+                                                                            width: discountedItemList[index].discount! > 0
+                                                                                ? Dimensions.paddingSizeExtraSmall
+                                                                                : 0),
+                                                                        Text(
+                                                                          PriceConverter
+                                                                              .convertPrice(
+                                                                            Get.find<ItemController>().getStartingPrice(discountedItemList[index]),
+                                                                            discount:
+                                                                                discountedItemList[index].discount,
+                                                                            discountType:
+                                                                                discountedItemList[index].discountType,
+                                                                          ),
+                                                                          style:
+                                                                              robotoMedium,
+                                                                          textDirection:
+                                                                              TextDirection.ltr,
+                                                                        ),
+                                                                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! &&
+                                                                                discountedItemList[index].unitType != null)
+                                                                            ? Text(
+                                                                                ' (${discountedItemList[index].weightz ?? ""} ${discountedItemList[index].unitType ?? ''})',
+                                                                                style: robotoRegular.copyWith(
+                                                                                  fontSize: Dimensions.fontSizeExtraSmall,
+                                                                                  fontWeight: FontWeight.bold,
+                                                                                  color: Colors.green, // Set card color to green
+                                                                                ),
+                                                                              )
+                                                                            : const SizedBox(),
+                                                                      ]),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ]),
+                                                ),
+                                              ]),
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                }),
-                              );
-                            },
-                          ),
+                                    );
+                                  }),
+                                );
+                              },
+                            );
+                          }),
                         ),
                       ]),
                     ),

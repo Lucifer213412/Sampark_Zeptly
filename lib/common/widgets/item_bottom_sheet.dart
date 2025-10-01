@@ -85,7 +85,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
             !_newVariation) {
           List<double?> priceList = [];
           for (var variation in widget.item!.variations!) {
-            priceList.add(variation.price);
+            priceList.add(variation.afterdiscountpackprize.toDouble()!);
           }
           priceList.sort((a, b) => a!.compareTo(b!));
           startingPrice = priceList[0];

@@ -132,7 +132,9 @@ class CartService implements CartServiceInterface {
       for (item_variation.Variation variation in cartModel.item!.variations!) {
         if (variation.type == variationType) {
           price = (PriceConverter.convertWithDiscount(
-                  variation.price!, discount, discountType)! *
+                  variation.afterdiscountpackprize.toDouble()!!,
+                  discount,
+                  discountType)! *
               cartModel.quantity!);
           break;
         }
@@ -146,18 +148,21 @@ class CartService implements CartServiceInterface {
       CartModel cartModel, double variationWithoutDiscount) {
     double variationWithoutDiscountPrice = variationWithoutDiscount;
     if (!isFoodVariation) {
+      log("the item price Rao sabh this start");
       String variationType = '';
       for (int i = 0; i < cartModel.variation!.length; i++) {
         variationType = cartModel.variation![i].type!;
       }
       for (item_variation.Variation variation in cartModel.item!.variations!) {
         if (variation.type == variationType) {
+          log("the item price qqqqqqqqqqq ${cartModel.variation?[0].price ?? 0}");
           variationWithoutDiscountPrice =
-              (variation.price! * cartModel.quantity!);
+              ((cartModel.variation?[0].price ?? 0) * cartModel.quantity!);
           break;
         }
       }
     } else {
+      log("the item price Rao sabh else  else");
       for (int index = 0;
           index < cartModel.item!.foodVariations!.length;
           index++) {
@@ -329,7 +334,9 @@ class CartService implements CartServiceInterface {
         for (item_variation.Variation variation in cart.item!.variations!) {
           if (variation.type == variationType) {
             discountedPrice = (PriceConverter.convertWithDiscount(
-                    variation.price!, discount, discountType)! *
+                    variation.afterdiscountpackprize.toDouble()!!,
+                    discount,
+                    discountType)! *
                 cart.quantity!);
             break;
           }

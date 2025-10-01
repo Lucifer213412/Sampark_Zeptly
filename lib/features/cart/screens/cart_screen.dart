@@ -1199,8 +1199,9 @@ class CheckoutButton extends StatelessWidget {
                       Get.find<CouponController>().removeCouponData(false);
                       log("yha se sixth block run kiya 6666");
 
-                      Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
-                      log("yha se seventh block run kiya 7777");
+                      Get.toNamed(RouteHelper.getCheckoutRoute('cart',
+                          subtotal: cartController.subTotal));
+                      log("yha se seventh block run kiya ${cartController.subTotal}");
                     }
                   }),
             ),

@@ -462,6 +462,8 @@ class DetailsWebViewWidget extends StatelessWidget {
                                               PriceConverter.convertPrice(
                                                   itemController.cartIndex != -1
                                                       ? _getItemDetailsDiscountPrice(
+                                                          price:
+                                                              priceWithAddOns,
                                                           cart: Get.find<
                                                                       CartController>()
                                                                   .cartList[
@@ -825,7 +827,7 @@ class DetailsWebViewWidget extends StatelessWidget {
     });
   }
 
-  double _getItemDetailsDiscountPrice({required CartModel cart}) {
+  double _getItemDetailsDiscountPrice({required CartModel cart, var price}) {
     double discountedPrice = 0;
 
     double? discount = cart.item!.storeDiscount == 0
@@ -840,9 +842,12 @@ class DetailsWebViewWidget extends StatelessWidget {
     if (cart.variation != null && cart.variation!.isNotEmpty) {
       for (Variation variation in cart.item!.variations!) {
         if (variation.type == variationType) {
-          discountedPrice = (PriceConverter.convertWithDiscount(
-                  variation.price!, discount, discountType)! *
-              cart.quantity!);
+          discountedPrice = price;
+          // discountedPrice = (PriceConverter.convertWithDiscount(
+          //         variation.afterdiscountpackprize.toDouble()!!,
+          //         discount,
+          //         discountType)! *
+          //     cart.quantity!);
           break;
         }
       }

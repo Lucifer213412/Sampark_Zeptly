@@ -41,7 +41,7 @@ class ItemTitleViewWidget extends StatelessWidget {
     if (item!.variations!.isNotEmpty) {
       List<double?> priceList = [];
       for (var variation in item!.variations!) {
-        priceList.add(variation.price);
+        priceList.add(variation.afterdiscountpackprize?.toDouble() ?? 0.0);
       }
       priceList.sort((a, b) => a!.compareTo(b!));
       startingPrice = priceList[0];
@@ -52,11 +52,17 @@ class ItemTitleViewWidget extends StatelessWidget {
       startingPrice = item!.price;
     }
 
-    double? discount =
-        (Get.find<ItemController>().item!.availableDateStarts != null ||
-                Get.find<ItemController>().item!.storeDiscount == 0)
-            ? Get.find<ItemController>().item!.discount
-            : Get.find<ItemController>().item!.storeDiscount;
+    double? discount = 0.0;
+    if (Get.find<ItemController>().item!.variations != null &&
+        Get.find<ItemController>().item!.variations!.isNotEmpty) {
+      discount = 0.0;
+    } else {
+      discount =
+          (Get.find<ItemController>().item!.availableDateStarts != null ||
+                  Get.find<ItemController>().item!.storeDiscount == 0)
+              ? Get.find<ItemController>().item!.discount
+              : Get.find<ItemController>().item!.storeDiscount;
+    }
     String? discountType =
         (Get.find<ItemController>().item!.availableDateStarts != null ||
                 Get.find<ItemController>().item!.storeDiscount == 0)

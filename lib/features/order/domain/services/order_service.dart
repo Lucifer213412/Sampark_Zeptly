@@ -17,15 +17,26 @@ class OrderService implements OrderServiceInterface {
 
   @override
   Future<PaginatedOrderModel?> getRunningOrderList(
-      int offset, bool fromDashboard) async {
+      int offset, bool fromDashboard,
+      {bool? usefilter, var formdate, var todate}) async {
     return await orderRepositoryInterface.getList(
-        isRunningOrder: true, offset: offset, fromDashboard: fromDashboard);
+        formdate: formdate,
+        todate: todate,
+        usefilter: usefilter,
+        isRunningOrder: true,
+        offset: offset,
+        fromDashboard: fromDashboard);
   }
 
   @override
-  Future<PaginatedOrderModel?> getHistoryOrderList(int offset) async {
+  Future<PaginatedOrderModel?> getHistoryOrderList(int offset,
+      {bool? usefilter, var formdate, var todate}) async {
     return await orderRepositoryInterface.getList(
-        isHistoryOrder: true, offset: offset);
+        isHistoryOrder: true,
+        offset: offset,
+        formdate: formdate,
+        todate: todate,
+        usefilter: usefilter);
   }
 
   @override

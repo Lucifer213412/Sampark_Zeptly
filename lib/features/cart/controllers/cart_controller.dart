@@ -131,7 +131,14 @@ class CartController extends GetxController implements GetxService {
 
     for (var cartModel in cartList) {
       if (cartModel.item != null && cartModel.item!.tax != null) {
-        double itemPrice = cartModel.item!.price ?? 0; // आइटम की बेस प्राइस
+        double itemPrice = 0.0;
+        if (cartModel.item!.variations?.isNotEmpty ?? true) {
+          itemPrice = cartModel.variation?[0].price ?? 0;
+          log("the item price @@@@ $itemPrice ");
+        } else {
+          itemPrice = cartModel.item!.price ?? 0; // आइटम की बेस प्राइस
+          log("the item price #### $itemPrice");
+        }
         double itemTax = cartModel.item!.tax ?? 0; // टैक्स परसेंटेज
         int quantity = cartModel.quantity ?? 1; // क्वांटिटी
 
@@ -215,27 +222,41 @@ class CartController extends GetxController implements GetxService {
       variationWithoutDiscountPrice =
           cartServiceInterface.calculateVariationWithoutDiscountPrice(
               isFoodVariation, cartModel, variationWithoutDiscountPrice);
+      log("the item price vvvvvv $variationWithoutDiscountPrice");
+
       haveVariation =
           cartServiceInterface.checkVariation(isFoodVariation, cartModel);
-
       double price = haveVariation
           ? variationWithoutDiscountPrice
           : (cartModel.item!.price! * cartModel.quantity!);
+      log("the item price %%%%%%% $variationWithoutDiscountPrice");
+
       double discountPrice = haveVariation
           ? (variationWithoutDiscountPrice - _variationPrice)
           : (price -
               (PriceConverter.convertWithDiscount(
                       cartModel.item!.price!, discount, discountType)! *
                   cartModel.quantity!));
+      log("the item price lllllllll $_itemPrice   $discountPrice");
 
       _itemPrice = _itemPrice + price;
+      log("the item price ---- $price");
+      log("the item price !!!! $_itemPrice");
+
       _itemDiscountPrice = _itemDiscountPrice + discountPrice;
+      if (haveVariation) {
+        _itemDiscountPrice = 0.0;
+      }
+      // ignore: unnecessary_brace_in_string_interps
+      log("the discounted item price ${_itemDiscountPrice}");
 
       haveVariation = false;
     }
     if (isFoodVariation) {
       _itemDiscountPrice = _itemDiscountPrice +
           (variationWithoutDiscountPrice - _variationPrice);
+      log("the discounted item price  sssss ${_itemDiscountPrice}");
+
       _variationPrice = variationWithoutDiscountPrice;
       _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
     } else {

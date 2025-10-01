@@ -47,10 +47,12 @@ class CheckoutScreen extends StatefulWidget {
   final List<CartModel?>? cartList;
   final bool fromCart;
   final int? storeId;
-  const CheckoutScreen(
+  var varsubTotal;
+  CheckoutScreen(
       {super.key,
       required this.fromCart,
       required this.cartList,
+      this.varsubTotal,
       required this.storeId});
 
   @override
@@ -111,7 +113,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -135,7 +137,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -145,15 +147,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -175,7 +177,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -185,48 +187,20 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
     }
     setState(() {});
-  }
-
-  void sys() async {
-    try {
-      String token = "your_bearer_token_here"; // Replace with actual token
-      double latitude = 28.7041; // Replace with actual latitude
-      double longitude = 77.1025; // Replace with actual longitude
-
-      var url = Uri.parse(
-          "${AppConstants.baseUrl}/api/v1/customer/address/list?lat=$latitude&lng=$longitude");
-
-      var response = await http.get(
-        url,
-        headers: {
-          "Authorization": "Bearer $token",
-          "Content-Type": "application/json",
-        },
-      );
-
-      if (response.statusCode == 200) {
-        var data = jsonDecode(response.body);
-        print("Response Data: $data");
-      } else {
-        print("Error: ${response.statusCode}, ${response.body}");
-      }
-    } catch (e) {
-      print("Exception: $e");
-    }
   }
 
   bool isLoadingAddress = false;
@@ -483,7 +457,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     addOns: addOns,
                     variations: variations,
                     cartList: _cartList);
-
+                log("the subtotal is the ${_cartList?.length} $subTotal  $price");
                 double referralDiscount = _calculateReferralDiscount(
                     subTotal, discount, couponDiscount);
 
@@ -540,7 +514,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     _calculateExtraPackagingCharge(checkoutController);
 
                 double total = _calculateTotal(
-                  subTotal: subTotal,
+                  // subTotal: subTotal,
+                  subTotal: widget.varsubTotal,
                   deliveryCharge: deliveryCharge,
                   discount: discount,
                   couponDiscount: couponDiscount,
@@ -691,7 +666,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                   gstamount:
                                                       roundedTotalTaxAmount,
                                                   module: module!,
-                                                  subTotal: subTotal,
+                                                  // subTotal: subTotal,
+                                                  subTotal: widget.varsubTotal,
                                                   discount: discount,
                                                   couponController:
                                                       couponController,
@@ -812,7 +788,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                 checkoutController,
                                             total: total,
                                             module: module!,
-                                            subTotal: subTotal,
+                                            subTotal: widget.varsubTotal,
                                             cartList: _cartList,
                                             gstamount: roundedTotalTaxAmount,
                                             discount: discount,
@@ -896,8 +872,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                               ),
                                               PriceConverter
                                                   .convertAnimationPrice(
-                                                checkoutController
-                                                    .viewTotalPrice,
+                                                widget.varsubTotal,
                                                 textStyle:
                                                     robotoMedium.copyWith(
                                                         fontSize: Dimensions
@@ -1236,7 +1211,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             cart.id,
                             cart.item!.id,
                             cart.isCampaign! ? cart.item!.id : null,
-                            cart.discountedPrice.toString(),
+                            // cart.discountedPrice.toString(),
+                            widget.varsubTotal.toString(),
                             '',
                             Get.find<SplashController>()
                                     .getModuleConfig(cart.item!.moduleType)
@@ -1272,7 +1248,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                   ? null
                                   : DateConverter.dateToDateAndTime(
                                       scheduleEndDate),
-                          orderAmount: total,
+                          // orderAmount: total,
+                          orderAmount: widget.varsubTotal,
                           orderNote: checkoutController.noteController.text,
                           orderType: checkoutController.orderType,
                           paymentMethod: checkoutController
@@ -1441,10 +1418,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
     }
     for (int i = 0; i < address.length; i++) {
-      log("Ahir ahir ${i} ${address?[i].address}");
-      log("Ahir ahir Rao Sabh ${i} ${address?[i].streetNumber}");
-      log("Ahir ahir Rao Sabh ${i} ${address?[i].floor}");
-      log("Ahir ahir Rao Sabh ${i} ${address?[i].house}");
+      log("Ahir ahir $i ${address?[i].address}");
+      log("Ahir ahir Rao Sabh $i ${address?[i].streetNumber}");
+      log("Ahir ahir Rao Sabh $i ${address?[i].floor}");
+      log("Ahir ahir Rao Sabh $i ${address?[i].house}");
     }
     return dropDownAddressList;
   }
@@ -1518,7 +1495,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         if (Get.find<SplashController>()
             .getModuleConfig(cartModel!.item!.moduleType)
             .newVariation!) {
-          price = price + (cartModel.item!.price! * cartModel.quantity!);
+          if (cartModel.variation != null) {
+            price = price + (cartModel.price! * cartModel.quantity!);
+          } else {
+            price = price + (cartModel.item!.price! * cartModel.quantity!);
+          }
         } else {
           price = _calculateVariationPrice(store: store, cartList: cartList);
         }
@@ -1562,6 +1543,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         double? discount = cartModel!.item!.storeDiscount == 0
             ? cartModel.item!.discount
             : cartModel.item!.storeDiscount;
+        log("the discount price is the elifelif $discount");
         String? discountType = cartModel.item!.storeDiscount == 0
             ? cartModel.item!.discountType
             : 'percent';
@@ -1601,7 +1583,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           if (cartModel.item!.variations!.isNotEmpty) {
             for (Variation variation in cartModel.item!.variations!) {
               if (variation.type == variationType) {
-                variationPrice += (variation.price! * cartModel.quantity!);
+                variationPrice +=
+                    (variation.afterdiscountpackprize.toDouble()!! *
+                        cartModel.quantity!);
+                variationPrice = widget.varsubTotal;
+                log("the variation price is the elifelifvariation $variationPrice");
                 break;
               }
             }
@@ -1666,15 +1652,21 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             for (Variation variation in cartModel.item!.variations!) {
               if (variation.type == variationType) {
                 variationPrice += (PriceConverter.convertWithDiscount(
-                        variation.price!, dis, disType)! *
+                        variation.afterdiscountpackprize.toDouble()!!,
+                        0,
+                        disType)! *
                     cartModel.quantity!);
                 variationWithoutDiscountPrice +=
-                    (variation.price! * cartModel.quantity!);
+                    (variation.afterdiscountpackprize.toDouble()!! *
+                        cartModel.quantity!);
+                // variationPrice = 0;
+
                 break;
               }
             }
             discount =
                 discount + (variationWithoutDiscountPrice - variationPrice);
+            // discount = 0.0;
           } else {
             double d = ((cartModel.item!.price! -
                     PriceConverter.convertWithDiscount(
@@ -1784,6 +1776,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           .getModuleConfig(cartList[0]!.item!.moduleType)
           .newVariation!;
     }
+
     if (isFoodVariation) {
       subTotal = price + addOns + variations;
     } else {

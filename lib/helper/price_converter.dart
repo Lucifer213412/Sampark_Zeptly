@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:animated_flip_counter/animated_flip_counter.dart';
 import 'package:flutter/material.dart';
-import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -33,7 +32,6 @@ class PriceConverter {
       String? discountType,
       bool forDM = false,
       TextStyle? textStyle}) {
-    log("the item price is the ${price}");
     if (discount != null && discountType != null) {
       if (discountType == 'amount') {
         price = price! - discount;
@@ -92,7 +90,7 @@ class PriceConverter {
 
   static double calculateTax(double? price, double? taxPercent,
       {double? discount, String? discountType, int quantity = 1}) {
-    log("the price of the ${taxPercent} calculation $price");
+    log("the price of the $taxPercent calculation $price");
     if (price == null || taxPercent == null) {
       return 0.0; // अगर क़ीमत या टैक्स परसेंट नहीं है, तो 0 रिटर्न करें
     }
@@ -109,7 +107,7 @@ class PriceConverter {
 
     // ✅ अब टैक्स निकालें (quantity के साथ)
     double taxAmount = ((finalPrice * taxPercent) / 100) * quantity;
-    log("the price of the tax tax ${taxAmount}");
+    log("the price of the tax tax $taxAmount");
     return toFixed(taxAmount); // Decimal Point Handling
   }
 

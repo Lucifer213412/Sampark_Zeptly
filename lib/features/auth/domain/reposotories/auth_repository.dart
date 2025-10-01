@@ -38,7 +38,7 @@ class AuthRepository implements AuthRepositoryInterface {
 
   @override
   Future<Response> registration(SignUpBodyModel signUpBody) async {
-    log("the body ${signUpBody}");
+    log("the body $signUpBody");
     return await apiClient.postData(
         AppConstants.registerUri, signUpBody.toJson(),
         handleError: false);

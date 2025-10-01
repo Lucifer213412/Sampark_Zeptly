@@ -321,12 +321,33 @@ class Variation {
   String? type;
   double? price;
   int? stock;
+  var qty;
+  var discount;
+  var discountamount;
+  var afterdiscountprice;
+  var packprice;
+  var afterdiscountpackprize;
 
-  Variation({this.type, this.price, this.stock});
+  Variation(
+      {this.type,
+      this.price,
+      this.stock,
+      this.qty,
+      this.discount,
+      this.discountamount,
+      this.afterdiscountprice,
+      this.packprice,
+      this.afterdiscountpackprize});
 
   Variation.fromJson(Map<String, dynamic> json) {
     type = json['type'];
     price = json['price']?.toDouble();
+    qty = json['qty'] ?? 0;
+    discount = json['discount'];
+    discountamount = json['discount_amount'];
+    afterdiscountprice = json['after_discount_price'];
+    packprice = json['pack_price'];
+    afterdiscountpackprize = json['after_discount_pack_price'];
     stock = int.parse(json['stock'] != null ? json['stock'].toString() : '0');
   }
 
@@ -335,6 +356,12 @@ class Variation {
     data['type'] = type;
     data['price'] = price;
     data['stock'] = stock;
+    data['qty'] = qty;
+    data['discount'] = discount;
+    data['discount_amount'] = discountamount;
+    data['after_discount_price'] = afterdiscountprice;
+    data['pack_price'] = packprice;
+    data['after_discount_pack_price'] = afterdiscountpackprize;
     return data;
   }
 }

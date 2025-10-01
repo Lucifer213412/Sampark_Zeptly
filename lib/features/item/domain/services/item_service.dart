@@ -304,7 +304,7 @@ class ItemService implements ItemServiceInterface {
     if (item.choiceOptions != null && item.choiceOptions!.isNotEmpty) {
       List<double?> priceList = [];
       for (var variation in item.variations!) {
-        priceList.add(variation.price);
+        priceList.add(variation.afterdiscountpackprize.toDouble()!);
       }
       priceList.sort((a, b) => a!.compareTo(b!));
       startingPrice = priceList[0];

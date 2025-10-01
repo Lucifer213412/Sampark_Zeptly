@@ -492,7 +492,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
     final String baseUrl =
-        'https://demo.aidigitalmart.com/grocery/api/v1/customer/cart/list';
+        'https://qa.shigmo.com/shigmo-backend/api/v1/customer/cart/list';
 
     String guestIdParam = '';
     if (!AuthHelper.isLoggedIn()) {
@@ -548,7 +548,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> fetchAndStoreAPIData({var latitude, var longitude}) async {
     final url = Uri.parse(
-      'https://demo.aidigitalmart.com/grocery/api/v1/stores/get-stores/all?offset=0&limit=1',
+      'https://qa.shigmo.com/shigmo-backend/api/v1/stores/get-stores/all?offset=0&limit=1',
     );
     fetchLatLng(latitudesss: latitude, longitudesss: longitude);
 

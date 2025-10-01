@@ -7,6 +7,7 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/components/review_item_card_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
+import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -26,6 +27,35 @@ class _WebBestReviewItemViewWidgetState
   bool showBackButton = false;
   bool showForwardButton = false;
   bool isFirstTime = true;
+  // void injectProductsMetaTags(List<Item?> items,
+  //     {required String prefix, String? storeName}) {
+  //   for (var i = 0; i < items.length; i++) {
+  //     final item = items[i];
+  //     if (item == null) continue;
+
+  //     final productUrl =
+  //         '${AppConstants.webHostedUrl}/product/${item.id}-${(item.name ?? '').replaceAll(' ', '-')}';
+
+  //     SEOHelper.addCustomMetaTag('$prefix-$i-title', item.name ?? 'Product');
+
+  //     SEOHelper.addCustomMetaTag(
+  //       '$prefix-$i-description',
+  //       item.description ??
+  //           'Buy ${item.name ?? 'product'} online from ${items[i]?.storeName ?? 'store'}',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag(
+  //       '$prefix-$i-keywords',
+  //       '${item.name}, buy online, grocery, delivery',
+  //     );
+
+  //     SEOHelper.addCustomMetaTag('$prefix-$i-url', productUrl);
+
+  //     if (item.imageFullUrl != null) {
+  //       SEOHelper.addCustomMetaTag('$prefix-$i-image', item.imageFullUrl!);
+  //     }
+  //   }
+  // }
 
   @override
   void initState() {
@@ -97,38 +127,45 @@ class _WebBestReviewItemViewWidgetState
                       SizedBox(
                         height: 285,
                         width: Get.width,
-                        child: ListView.builder(
-                          controller: scrollController,
-                          scrollDirection: Axis.horizontal,
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: reviewItemList.length,
-                          itemBuilder: (context, index) {
-                            return Padding(
-                              padding: EdgeInsets.only(
-                                // horizontal: Dimensions.paddingSizeExtraLarge,
-                                // vertical: Dimensions.paddingSizeExtraSmall,
-                                bottom: Dimensions.paddingSizeDefault,
-                                top: Dimensions.paddingSizeDefault,
-                                left: Dimensions.paddingSizeExtraLarge,
-                                // right: Get.find<LocalizationController>().isLtr
-                                //     ? Dimensions.paddingSizeDefault
-                                //     : 0,
-                              ),
-                              child: InkWell(
-                                hoverColor: Colors.transparent,
-                                onTap: () => Get.find<ItemController>()
-                                    .navigateToItemPage(
-                                        storename:
-                                            reviewItemList![index].storeName,
-                                        reviewItemList![index],
-                                        context),
-                                child: ReviewItemCard(
-                                  item: itemController.reviewedItemList![index],
+                        child: Builder(builder: (context) {
+                          // injectProductsMetaTags(
+                          //   reviewItemList ?? [],
+                          //   prefix: "best reviewed",
+                          // );
+                          return ListView.builder(
+                            controller: scrollController,
+                            scrollDirection: Axis.horizontal,
+                            physics: const BouncingScrollPhysics(),
+                            itemCount: reviewItemList?.length,
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(
+                                  // horizontal: Dimensions.paddingSizeExtraLarge,
+                                  // vertical: Dimensions.paddingSizeExtraSmall,
+                                  bottom: Dimensions.paddingSizeDefault,
+                                  top: Dimensions.paddingSizeDefault,
+                                  left: Dimensions.paddingSizeExtraLarge,
+                                  // right: Get.find<LocalizationController>().isLtr
+                                  //     ? Dimensions.paddingSizeDefault
+                                  //     : 0,
                                 ),
-                              ),
-                            );
-                          },
-                        ),
+                                child: InkWell(
+                                  hoverColor: Colors.transparent,
+                                  onTap: () => Get.find<ItemController>()
+                                      .navigateToItemPage(
+                                          storename:
+                                              reviewItemList![index].storeName,
+                                          reviewItemList![index],
+                                          context),
+                                  child: ReviewItemCard(
+                                    item:
+                                        itemController.reviewedItemList![index],
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+                        }),
                       ),
                     ]),
                   ),

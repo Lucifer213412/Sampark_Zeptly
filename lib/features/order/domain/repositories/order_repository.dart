@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:get/get_connect/connect.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:zapitly_store_at_door/api/api_client.dart';
@@ -97,11 +99,24 @@ class OrderRepository implements OrderRepositoryInterface {
       bool isCancelReasons = false,
       bool isRefundReasons = false,
       bool fromDashboard = false,
+      bool? usefilter,
+      var formdate,
+      var todate,
       bool isSupportReasons = false}) async {
     if (isRunningOrder) {
-      return await _getRunningOrderList(offset!, fromDashboard);
+      return await _getRunningOrderList(
+          formdate: formdate,
+          todate: todate,
+          usefilter: usefilter,
+          offset!,
+          fromDashboard);
     } else if (isHistoryOrder) {
-      return await _getHistoryOrderList(offset!);
+      return await _getHistoryOrderList(
+        offset!,
+        formdate: formdate,
+        todate: todate,
+        usefilter: usefilter,
+      );
     } else if (isCancelReasons) {
       return await _getCancelReasons();
     } else if (isRefundReasons) {
@@ -112,20 +127,36 @@ class OrderRepository implements OrderRepositoryInterface {
   }
 
   Future<PaginatedOrderModel?> _getRunningOrderList(
-      int offset, bool fromDashboard) async {
+      int offset, bool fromDashboard,
+      {bool? usefilter, var formdate, var todate}) async {
     PaginatedOrderModel? runningOrderModel;
-    Response response = await apiClient.getData(
-        '${AppConstants.runningOrderListUri}?offset=$offset&limit=${fromDashboard ? 50 : 10}');
+    log("bhai check krle ladar ${usefilter} ${formdate} ${todate}");
+    Response? response;
+    if (usefilter == true) {
+      response = await apiClient.getData(
+          '${AppConstants.runningOrderListUri}?offset=$offset&filter=custom&from=$formdate&to=$todate&limit=${fromDashboard ? 50 : 10}');
+    } else {
+      response = await apiClient.getData(
+          '${AppConstants.runningOrderListUri}?offset=$offset&limit=${fromDashboard ? 50 : 10}');
+    }
     if (response.statusCode == 200) {
       runningOrderModel = PaginatedOrderModel.fromJson(response.body);
     }
     return runningOrderModel;
   }
 
-  Future<PaginatedOrderModel?> _getHistoryOrderList(int offset) async {
+  Future<PaginatedOrderModel?> _getHistoryOrderList(int offset,
+      {bool? usefilter, var formdate, var todate}) async {
+    log("bhai check krle ladar history ->>${usefilter} ${formdate} ${todate}");
     PaginatedOrderModel? historyOrderModel;
-    Response response = await apiClient
-        .getData('${AppConstants.historyOrderListUri}?offset=$offset&limit=10');
+    Response? response;
+    if (usefilter == true) {
+      response = await apiClient.getData(
+          '${AppConstants.historyOrderListUri}?offset=$offset&limit=10&filter=custom&from=${formdate}&to=${todate}');
+    } else {
+      response = await apiClient.getData(
+          '${AppConstants.historyOrderListUri}?offset=$offset&limit=10');
+    }
     if (response.statusCode == 200) {
       historyOrderModel = PaginatedOrderModel.fromJson(response.body);
     }

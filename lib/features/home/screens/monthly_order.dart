@@ -79,7 +79,7 @@ class _MonthlyuiState extends State<Monthlyui> {
   late DateTime _focusedDay;
   final List<DateTime> _selectedDates = []; // List to hold selected dates
   final DateTime _today =
-      DateTime.now().add(Duration(days: 1)); // Initially set to today
+      DateTime.now().add(const Duration(days: 1)); // Initially set to today
   List<Subscouponmodel>? allcouponlist;
   String formatDate(String date) {
     DateTime parsedDate = DateTime.parse(date);
@@ -163,14 +163,14 @@ class _MonthlyuiState extends State<Monthlyui> {
               context: context,
               builder: (BuildContext context) {
                 return AlertDialog(
-                  title: Text('Error'),
-                  content: Text('Coupon not found!'),
+                  title: const Text('Error'),
+                  content: const Text('Coupon not found!'),
                   actions: [
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child: Text('OK'),
+                      child: const Text('OK'),
                     ),
                   ],
                 );
@@ -194,7 +194,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                         Align(
                           alignment: Alignment.topRight,
                           child: IconButton(
-                            icon: Icon(Icons.close),
+                            icon: const Icon(Icons.close),
                             onPressed: () {
                               Navigator.pop(context);
                             },
@@ -224,7 +224,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8.0),
                                     boxShadow: [
-                                      BoxShadow(
+                                      const BoxShadow(
                                         color: Colors.black12,
                                         blurRadius: 5,
                                         spreadRadius: 2,
@@ -288,7 +288,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                             children: [
                                               Text(
                                                 "${coupon.title}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                 ),
@@ -296,7 +296,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "${formatDate(coupon.startDate.toString() ?? "")} to ${formatDate(coupon.expireDate.toString() ?? "")} ",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -305,7 +305,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "*Min Purchase of ${coupon.discount}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -330,7 +330,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                               onPressed: () {
                                 Navigator.pop(context);
                               },
-                              child: Text("Close"),
+                              child: const Text("Close"),
                             ),
                           ),
                         ),
@@ -349,7 +349,7 @@ class _MonthlyuiState extends State<Monthlyui> {
           log("the filter length ${filteredCoupons.length}");
           if (filteredCoupons.length == 0) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
+              const SnackBar(
                 content: Text(
                   'Coupon not found!',
                   style: TextStyle(color: Colors.white),
@@ -361,7 +361,7 @@ class _MonthlyuiState extends State<Monthlyui> {
           } else {
             showModalBottomSheet(
               context: context,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               builder: (context) {
@@ -462,7 +462,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                             children: [
                                               Text(
                                                 coupon.title ?? "",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                 ),
@@ -470,7 +470,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "${formatDate(coupon.startDate.toString())} to ${formatDate(coupon.expireDate.toString())}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -479,7 +479,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "*Min Purchase of ${coupon.minPurchase}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -553,7 +553,7 @@ class _MonthlyuiState extends State<Monthlyui> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               backgroundColor: Colors.red,
-              duration: Duration(seconds: 1), // Snackbar duration
+              duration: const Duration(seconds: 1), // Snackbar duration
 
               content: Text(
                   'Coupon Not Applicable Minimum purchase required is $minPurchase'),
@@ -583,7 +583,7 @@ class _MonthlyuiState extends State<Monthlyui> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: Colors.green,
-            duration: Duration(seconds: 1), // Snackbar duration
+            duration: const Duration(seconds: 1), // Snackbar duration
 
             content:
                 Text('Coupon Applied, Discount of $finalDiscount applied!'),
@@ -700,8 +700,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                     style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
-                Text("Congratulations your subscribtion has been done"),
-                SizedBox(
+                const Text("Congratulations your subscribtion has been done"),
+                const SizedBox(
                   height: 20,
                 ),
                 InkWell(
@@ -713,8 +713,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                     // height: 100,
                     width: double.infinity,
                     color: Colors.green,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                    child: const Padding(
+                      padding: EdgeInsets.all(8.0),
                       child: Center(
                         child: Text(
                           "Ok",
@@ -837,7 +837,7 @@ class _MonthlyuiState extends State<Monthlyui> {
           SnackBar(
             backgroundColor: Colors.red,
             content: Text("${mes['message']}"),
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
           ),
         );
         // Get.back(); // Navigate back after success
@@ -848,7 +848,7 @@ class _MonthlyuiState extends State<Monthlyui> {
         SnackBar(
           backgroundColor: Colors.red,
           content: Text("${e}"),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         ),
       );
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -992,7 +992,7 @@ class _MonthlyuiState extends State<Monthlyui> {
       final token = prefs.getString(AppConstants.token);
 
       final uri = Uri.parse(
-          'https://demo.aidigitalmart.com/grocery/api/v1/customer/subscriptions-slots?store_id=${widget.storeid}');
+          'https://qa.shigmo.com/shigmo-backend/api/v1/customer/subscriptions-slots?store_id=${widget.storeid}');
 
       final response = await http.get(
         uri,
@@ -1263,7 +1263,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                         width: 0.5),
                                                   ),
                                                 ),
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                     decoration: TextDecoration
                                                         .none, // Removes underline
 
@@ -1337,7 +1337,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                 },
                                                 items: addresses.isEmpty
                                                     ? [
-                                                        DropdownMenuItem<int>(
+                                                        const DropdownMenuItem<
+                                                            int>(
                                                           value: null,
                                                           child: Text(
                                                             "Please add your address",
@@ -1495,7 +1496,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   TableCalendar(
                                     firstDay: DateTime.utc(2020, 1,
                                         1), // First day of calendar range
-                                    lastDay: DateTime.now().add(Duration(
+                                    lastDay: DateTime.now().add(const Duration(
                                         days:
                                             365)), // Last day is 1 year from now
                                     focusedDay:
@@ -1529,9 +1530,10 @@ class _MonthlyuiState extends State<Monthlyui> {
                                       });
                                     },
                                     enabledDayPredicate: (day) {
-                                      return day.isAfter(_today.subtract(Duration(
-                                          days:
-                                              1))); // Allow only future dates including today
+                                      return day.isAfter(_today.subtract(
+                                          const Duration(
+                                              days:
+                                                  1))); // Allow only future dates including today
                                     },
                                     calendarBuilders: CalendarBuilders(
                                       selectedBuilder: (context, date, _) {
@@ -1545,18 +1547,18 @@ class _MonthlyuiState extends State<Monthlyui> {
                                           ),
                                           child: Text(
                                             '${date.day}',
-                                            style:
-                                                TextStyle(color: Colors.white),
+                                            style: const TextStyle(
+                                                color: Colors.white),
                                           ),
                                         );
                                       },
                                     ),
                                   ),
-                                  SizedBox(height: 20),
+                                  const SizedBox(height: 20),
                                   _selectedDates.isNotEmpty
                                       ? ListView.builder(
                                           physics:
-                                              NeverScrollableScrollPhysics(),
+                                              const NeverScrollableScrollPhysics(),
                                           itemCount: _selectedDates.length,
                                           shrinkWrap: true,
                                           itemBuilder: (context, index) {
@@ -1605,10 +1607,9 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                                 color: Colors
                                                                     .grey),
                                                           ),
-                                                          child: Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .fromLTRB(
+                                                          child: const Padding(
+                                                            padding: EdgeInsets
+                                                                .fromLTRB(
                                                                     3, 0, 3, 8),
                                                             child: Center(
                                                               child: Icon(Icons
@@ -1617,10 +1618,10 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                           ),
                                                         ),
                                                       ),
-                                                      SizedBox(width: 5),
+                                                      const SizedBox(width: 5),
                                                       Text(
                                                           "${_quantities[index]}"), // Display quantity for the current index
-                                                      SizedBox(width: 5),
+                                                      const SizedBox(width: 5),
                                                       InkWell(
                                                         onTap: () {
                                                           setState(() {
@@ -1640,10 +1641,9 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                                 color: Colors
                                                                     .grey),
                                                           ),
-                                                          child: Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .fromLTRB(
+                                                          child: const Padding(
+                                                            padding: EdgeInsets
+                                                                .fromLTRB(
                                                                     3, 3, 3, 3),
                                                             child: Center(
                                                               child: Icon(
@@ -1659,7 +1659,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                             );
                                           },
                                         )
-                                      : SizedBox(),
+                                      : const SizedBox(),
                                   Center(
                                     child: Padding(
                                       padding: const EdgeInsets.all(8.0),
@@ -1726,7 +1726,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                               1) {
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(
-                                              SnackBar(
+                                              const SnackBar(
                                                 backgroundColor: Colors.red,
                                                 content:
                                                     Text("Please choose date"),
@@ -1826,7 +1826,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                               width: 315,
                             ),
                           ),
-                          SizedBox(
+                          const SizedBox(
                             height: 30,
                           ),
                           Padding(
@@ -1876,7 +1876,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                             isExpanded: true,
                             // 🔽 Popup ki styling
                             dropdownStyleData: DropdownStyleData(
-                              maxHeight: 250,
+                              maxHeight: 0,
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
@@ -1970,7 +1970,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   underline: Container(color: Colors.red),
                                   isExpanded: true,
                                   dropdownStyleData: DropdownStyleData(
-                                    maxHeight: 250, // Dropdown ki max height
+                                    maxHeight: 300, // Dropdown ki max height
                                     decoration: BoxDecoration(
                                       color: Colors
                                           .white, // Background color of dropdown
@@ -1980,11 +1980,14 @@ class _MonthlyuiState extends State<Monthlyui> {
                                           color: Colors.black, width: 0.5),
                                     ),
                                   ),
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       decoration: TextDecoration
                                           .none, // Removes underline
 
                                       color: Colors.black),
+                                  menuItemStyleData: const MenuItemStyleData(
+                                    height: 60, // 👈 text cut issue solve
+                                  ),
                                   value: selectedAddressId,
                                   hint: const Text(
                                     "Choose Address",
@@ -2035,7 +2038,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   },
                                   items: addresses.isEmpty
                                       ? [
-                                          DropdownMenuItem<int>(
+                                          const DropdownMenuItem<int>(
                                             value: null,
                                             child: Text(
                                               "Please add your address",
@@ -2054,13 +2057,14 @@ class _MonthlyuiState extends State<Monthlyui> {
                                           var address = entry.value;
                                           return DropdownMenuItem<int>(
                                             value: address["id"],
+                                            enabled: true, // safe side
                                             child: Text(
                                               "house no-${address["house"]}, street-${address["road"]}, "
                                               "${address["floor"] != null ? "Floor-${address["floor"]}, " : ""}"
                                               "${address["address"]}",
                                               maxLines: 3,
                                               overflow: TextOverflow.ellipsis,
-                                              style: TextStyle(
+                                              style: const TextStyle(
                                                   fontSize: 13.5,
                                                   fontWeight:
                                                       FontWeight.normal),
@@ -2090,7 +2094,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                     ),
                     _selectedDates.isNotEmpty
                         ? ListView.builder(
-                            physics: NeverScrollableScrollPhysics(),
+                            physics: const NeverScrollableScrollPhysics(),
                             itemCount: _selectedDates.length,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
@@ -2128,10 +2132,9 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                   width: 0.5,
                                                   color: Colors.grey),
                                             ),
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.fromLTRB(
-                                                      3, 0, 3, 8),
+                                            child: const Padding(
+                                              padding: EdgeInsets.fromLTRB(
+                                                  3, 0, 3, 8),
                                               child: Center(
                                                 child: Icon(
                                                     Icons.minimize_rounded),
@@ -2139,10 +2142,10 @@ class _MonthlyuiState extends State<Monthlyui> {
                                             ),
                                           ),
                                         ),
-                                        SizedBox(width: 5),
+                                        const SizedBox(width: 5),
                                         Text(
                                             "${_quantities[index]}"), // Display quantity for the current index
-                                        SizedBox(width: 5),
+                                        const SizedBox(width: 5),
                                         InkWell(
                                           onTap: () {
                                             setState(() {
@@ -2157,10 +2160,9 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                   width: 0.5,
                                                   color: Colors.grey),
                                             ),
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.fromLTRB(
-                                                      3, 3, 3, 3),
+                                            child: const Padding(
+                                              padding: EdgeInsets.fromLTRB(
+                                                  3, 3, 3, 3),
                                               child: Center(
                                                 child: Icon(Icons.add),
                                               ),
@@ -2174,7 +2176,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                               );
                             },
                           )
-                        : SizedBox(),
+                        : const SizedBox(),
                     Row(
                       children: [
                         Expanded(
@@ -2279,8 +2281,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                     TableCalendar(
                       firstDay: DateTime.utc(
                           2020, 1, 1), // First day of calendar range
-                      lastDay: DateTime.now().add(
-                          Duration(days: 365)), // Last day is 1 year from now
+                      lastDay: DateTime.now().add(const Duration(
+                          days: 365)), // Last day is 1 year from now
                       focusedDay:
                           _focusedDay, // Focused day to open the calendar
                       selectedDayPredicate: (day) {
@@ -2309,7 +2311,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                         });
                       },
                       enabledDayPredicate: (day) {
-                        return day.isAfter(_today.subtract(Duration(
+                        return day.isAfter(_today.subtract(const Duration(
                             days:
                                 1))); // Allow only future dates including today
                       },
@@ -2328,7 +2330,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                             ),
                             child: Text(
                               '${date.day}',
-                              style: TextStyle(color: Colors.white),
+                              style: const TextStyle(color: Colors.white),
                             ),
                           );
                         },
@@ -2338,7 +2340,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                 ),
               ),
         bottomNavigationBar: ResponsiveHelper.isDesktop(context)
-            ? SizedBox()
+            ? const SizedBox()
             : Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: InkWell(
@@ -2379,7 +2381,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                       );
                     } else if (_selectedDates.length < 1) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
+                        const SnackBar(
                           backgroundColor: Colors.red,
                           content: Text("Please choose date"),
                           duration: Duration(

@@ -72,7 +72,6 @@ import 'package:zapitly_store_at_door/features/parcel/screens/parcel_request_scr
 import 'package:zapitly_store_at_door/features/profile/screens/profile_screen.dart';
 import 'package:zapitly_store_at_door/features/profile/screens/update_profile_screen.dart';
 import 'package:zapitly_store_at_door/features/store/screens/all_store_screen.dart';
-import 'package:zapitly_store_at_door/features/store/screens/store_item_search_screen.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/features/review/screens/review_screen.dart';
 import 'package:zapitly_store_at_door/features/search/screens/search_screen.dart';
@@ -181,16 +180,16 @@ class RouteHelper {
       UpdateUserModel? updateUserModel,
       String? name,
       String? referalcode}) {
-    log("verification email ${name}");
+    log("verification email $name");
     String? authSession;
     String? userModel;
     if (session != null) {
-      log("verification email 111 ${email}");
+      log("verification email 111 $email");
 
       authSession = base64Url.encode(utf8.encode(session));
     }
     if (updateUserModel != null) {
-      log("verification email 2222 ${email}");
+      log("verification email 2222 $email");
 
       List<int> encoded = utf8.encode(jsonEncode(updateUserModel.toJson()));
       userModel = base64Encode(encoded);
@@ -269,8 +268,8 @@ class RouteHelper {
           bool? createAccount,
           int? createUserId}) =>
       '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber&subscription-url=$subscriptionUrl&store_id=$storeId&create_account=$createAccount&create_user_id=$createUserId';
-  static String getCheckoutRoute(String page, {int? storeId}) =>
-      '$checkout?page=$page&store-id=$storeId';
+  static String getCheckoutRoute(String page, {int? storeId, var subtotal}) =>
+      '$checkout?page=$page&store-id=$storeId&subtotal=$subtotal';
   static String getOrderTrackingRoute(int? id, String? contactNumber) =>
       '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -705,10 +704,13 @@ class RouteHelper {
         page: () {
           CheckoutScreen? checkoutScreen = Get.arguments;
           bool fromCart = Get.parameters['page'] == 'cart';
+          var subtotal = double.tryParse(Get.parameters['subtotal'] ?? '0');
+
           return getRoute(checkoutScreen ??
               (!fromCart
                   ? const NotFound()
                   : CheckoutScreen(
+                      varsubTotal: subtotal,
                       cartList: null,
                       fromCart: Get.parameters['page'] == 'cart',
                       storeId: Get.parameters['store-id'] != 'null'

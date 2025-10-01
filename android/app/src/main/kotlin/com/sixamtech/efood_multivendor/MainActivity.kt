@@ -1,4 +1,4 @@
-package com.zapitly.user_app
+package com.radieux.shigmo
 
 import io.flutter.embedding.android.FlutterActivity
 
