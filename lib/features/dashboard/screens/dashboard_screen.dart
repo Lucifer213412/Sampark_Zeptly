@@ -585,16 +585,11 @@ class DashboardScreenState extends State<DashboardScreen> {
         log("the length aha ${Get.find<BannerController>().featuredBannerDataList?.length}");
         setState(() {});
         // });
-        print(" Data stored successfully. API error: ${response.statusCode}");
+        log(" Data stored successfully. API error: ${response.statusCode}");
       }
     } catch (e) {
-      // Future.delayed(Duration(seconds: 0), () {
       showvalue = false;
-
       log("the length aha ${Get.find<BannerController>().featuredBannerDataList?.length}");
-      setState(() {});
-      // });
-      print(" Data stored successfully.Exception: $e");
     }
   }
 
@@ -605,7 +600,6 @@ class DashboardScreenState extends State<DashboardScreen> {
       addressModel = AddressModel.fromJson(
           jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
       log('Address Catch exception kalu ram wawaw: ${addressModel.latitude} ${addressModel.longitude}');
-      // if (ResponsiveHelper.isMobile(context)) {
       log('Address Catch exception kalu ram gihsaram : ${addressModel.latitude} ${addressModel.longitude}');
       log("the latitude and longitude Address Catch exception kalu ram : --------- ${addressModel.latitude}   ${addressModel.longitude}");
 
@@ -624,7 +618,6 @@ class DashboardScreenState extends State<DashboardScreen> {
   void initState() {
     super.initState();
 
-    // raosabh();
     getUserAddressFromSharedPref();
     Get.find<StoreController>().getFeaturedStoreList();
     _isLogin = AuthHelper.isLoggedIn();
@@ -657,13 +650,10 @@ class DashboardScreenState extends State<DashboardScreen> {
     // Function call
     _pageIndex = widget.pageIndex;
 
-    // log("the route name the page index  is  ahirs sahirs    ${routeName}");
-
     _pageController = PageController(initialPage: widget.pageIndex);
     final storeController = Get.find<StoreController>();
     final splashController = Get.find<SplashController>();
     var storeList = storeController.featuredStoreList;
-    // log(" the hadinwal sabh ji hai ----${storeController.featuredStoreList?[0].id}-----${storeList?.length} ");
 
     lengthss = storeList?.length;
 
@@ -674,10 +664,8 @@ class DashboardScreenState extends State<DashboardScreen> {
         raosab = true;
         if (isFeatured && splashController.moduleList != null) {
           for (ModuleModel module in splashController.moduleList!) {
-            // if (module.id == 1) {
             splashController.setModule(module);
             break;
-            // }
           }
         }
 

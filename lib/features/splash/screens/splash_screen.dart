@@ -27,6 +27,12 @@ class SplashScreen extends StatefulWidget {
 }
 
 class SplashScreenState extends State<SplashScreen> {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Access Localizations here
+  }
+
   final GlobalKey<ScaffoldState> _globalKey = GlobalKey();
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
   void ahir() async {
@@ -108,9 +114,7 @@ class SplashScreenState extends State<SplashScreen> {
     );
   }
 
-  @override
-  void initState() {
-    super.initState();
+  void initvalue() {
     checkForUpdate();
     bool firstTime = true;
     _onConnectivityChanged = Connectivity()
@@ -147,6 +151,14 @@ class SplashScreenState extends State<SplashScreen> {
     // _route();
     Get.find<SplashController>().getConfigData(notificationBody: widget.body);
     ahir();
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) initvalue();
+    });
   }
 
   @override

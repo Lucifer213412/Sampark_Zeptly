@@ -261,7 +261,6 @@ class _CouponScreenState extends State<CouponScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
         backgroundColor: Theme.of(context).colorScheme.surface,
         // backgroundColor: Colors.red,

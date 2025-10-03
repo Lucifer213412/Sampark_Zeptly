@@ -203,13 +203,6 @@ class RouteHelper {
       '$pickMap?page=$page&route=${canRoute.toString()}';
   static String getInterestRoute() => interest;
   static String getMainRoute(String page) => '$main?page=$page';
-  /*static String getForgotPassRoute(bool fromSocialLogin, SocialLogInBody? socialLogInBody) {
-    String? data;
-    if(fromSocialLogin) {
-      data = base64Encode(utf8.encode(jsonEncode(socialLogInBody!.toJson())));
-    }
-    return '$forgotPassword?page=${fromSocialLogin ? 'social-login' : 'forgot-password'}&data=${fromSocialLogin ? data : 'null'}';
-  }*/
 
   static String getForgotPassRoute() => forgotPassword;
 

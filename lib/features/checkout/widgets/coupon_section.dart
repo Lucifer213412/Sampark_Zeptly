@@ -520,10 +520,7 @@ class _CouponSectionState extends State<CouponSection> {
 
   @override
   Widget build(BuildContext context) {
-    Size size = MediaQuery.of(context).size;
-
     log("the checkout is the ${widget.storeId}");
-    double totalPrice = widget.total;
     return widget.storeId == null
         ? GetBuilder<CouponController>(
             builder: (couponController) {

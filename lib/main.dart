@@ -106,19 +106,10 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      // Access inherited widgets here
-      setState(() {
-        _route();
-      });
-      // _route();
-    });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // Access inherited widgets here
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   if (mounted) _route();
+    // });
+    _route();
   }
 
   Future<void> _route() async {

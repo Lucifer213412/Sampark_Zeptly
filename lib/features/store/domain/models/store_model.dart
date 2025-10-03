@@ -449,7 +449,7 @@ class Items {
   String? rating;
   int? moduleId;
   int? stock;
-  int? unitId;
+  Map<String, dynamic>? unitId;
   List<String>? images;
   String? foodVariations;
   String? slug;

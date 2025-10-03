@@ -12,7 +12,6 @@ import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
 import 'package:zapitly_store_at_door/features/brands/controllers/brands_controller.dart';
-import 'package:zapitly_store_at_door/features/cart/domain/models/online_cart_model.dart';
 import 'package:zapitly_store_at_door/features/home/controllers/advertisement_controller.dart';
 import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
 import 'package:zapitly_store_at_door/features/home/screens/all_markets.dart';
@@ -29,7 +28,6 @@ import 'package:zapitly_store_at_door/features/home/widgets/all_store_filter_wid
 import 'package:zapitly_store_at_door/features/home/widgets/cashback_logo_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/cashback_dialog_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/refer_bottom_sheet_widget.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/web_special_offer_view_widget.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
 import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
 import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
@@ -45,12 +43,9 @@ import 'package:zapitly_store_at_door/features/address/controllers/address_contr
 import 'package:zapitly_store_at_door/features/home/screens/modules/food_home_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/modules/grocery_home_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/modules/pharmacy_home_screen.dart';
-import 'package:zapitly_store_at_door/features/home/screens/modules/shop_home_screen.dart';
 import 'package:zapitly_store_at_door/features/parcel/controllers/parcel_controller.dart';
-import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
-import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
@@ -205,13 +200,12 @@ class _HomeScreenState extends State<HomeScreen> {
   Scoietystores? scoietystores;
   void location({var lat, var long}) async {
     try {
-      log("the %%%%%%% $lat and $long");
+      log("the Latitude and Longitude are $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
         var jsondecodes = jsonDecode(response.body);
         notres = false;
-        // log("---------------${jsondecodes['name']}");
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
@@ -253,7 +247,6 @@ class _HomeScreenState extends State<HomeScreen> {
       if (response.statusCode == 200) {
         var jsondecodes = jsonDecode(response.body);
         notres = false;
-        // log("---------------${jsondecodes['name']}");
         if (jsondecodes[0]['name'] != null) {
           c = 1;
           locationdart =
@@ -302,15 +295,15 @@ class _HomeScreenState extends State<HomeScreen> {
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt $latitude");
-    log("tttttttttttttttttttttttttt $longitude");
+    log("Latitude: $latitude");
+    log("Longitude: $longitude");
 
     if (latitude != null && longitude != null) {
       locationchecksss(latitude, longitude);
 
       await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll $latitude $longitude");
+    log("the Latitude and Longitude are $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -329,14 +322,13 @@ class _HomeScreenState extends State<HomeScreen> {
         .then((value) {})
         .onError((error, stackTrace) async {
       await Geolocator.requestPermission();
-      print("ERROR$error");
     });
     Position postion = await Geolocator.getCurrentPosition();
     await SharedPreferencesHelpersavedata()
         .savelatlng(postion.latitude, postion.longitude);
     double? lats = postion.latitude;
     double? longs = postion.longitude;
-    log("%%%% logs ahiri $lats");
+    log("Latitude: $lats");
     locationchecksss(lats, longs);
     showDialogBox(context, lats: postion.latitude, los: postion.longitude);
   }
