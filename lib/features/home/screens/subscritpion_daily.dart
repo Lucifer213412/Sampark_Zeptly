@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
@@ -15,7 +14,6 @@ import 'package:zapitly_store_at_door/features/home/screens/weekly_order.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
-import 'package:zapitly_store_at_door/util/images.dart';
 
 class Subscriptiondailyui extends StatefulWidget {
   final String? name;
@@ -185,7 +183,7 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
             )
           : AppBar(
               centerTitle: true,
-              title: Text("Subscription"),
+              title: const Text("Subscription"),
               automaticallyImplyLeading:
                   true, // Back button remove karne ke liye
             ),
@@ -277,7 +275,8 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
                                     padding: const EdgeInsets.all(8.0),
                                     child: ListView.builder(
                                       shrinkWrap: true,
-                                      physics: NeverScrollableScrollPhysics(),
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
                                       itemCount: types.length ?? 0,
                                       itemBuilder: (context, item) {
                                         return InkWell(
@@ -392,7 +391,7 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
                                                     const EdgeInsets.all(8.0),
                                                 child: Text(
                                                   '${types[item]}',
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                       color: Colors.black,
                                                       fontWeight:
                                                           FontWeight.bold),
@@ -440,7 +439,7 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
                             width: MediaQuery.of(context).size.width,
                           ),
                         ),
-                        SizedBox(
+                        const SizedBox(
                           height: 30,
                         ),
                         Padding(
@@ -502,7 +501,7 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
                     padding: const EdgeInsets.all(8.0),
                     child: ListView.builder(
                         shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
+                        physics: const NeverScrollableScrollPhysics(),
                         itemCount: types.length ?? 0,
                         itemBuilder: (context, item) {
                           return InkWell(
@@ -592,7 +591,7 @@ class _SubscriptiondailyuiState extends State<Subscriptiondailyui> {
                                   padding: const EdgeInsets.all(8.0),
                                   child: Text(
                                     '${types[item]}',
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         color: Colors.black,
                                         fontWeight: FontWeight.bold),
                                   ),

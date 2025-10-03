@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_society_markets.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 
 class AllMarketsui extends StatefulWidget {
   final List<Homesocietymarkets>?
       homes; // Declare homes as List of Map<String, dynamic>
-  AllMarketsui({super.key, this.homes});
+  const AllMarketsui({super.key, this.homes});
 
   @override
   State<AllMarketsui> createState() => _AllMarketsuiState();
@@ -18,11 +17,11 @@ class _AllMarketsuiState extends State<AllMarketsui> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("Markets"),
+        title: const Text("Markets"),
       ),
       body: SafeArea(
           child: widget.homes?.length == 0
-              ? Center(
+              ? const Center(
                   child: Text("No Markets found"),
                 )
               : ListView.builder(
@@ -59,7 +58,7 @@ class _AllMarketsuiState extends State<AllMarketsui> {
                                             borderRadius:
                                                 BorderRadius.circular(5),
                                             child: Image.asset(
-                                              '${Images.mar1}',
+                                              Images.mar1,
                                               height: 100,
                                               width: double.infinity,
                                               fit: BoxFit.cover,
@@ -72,7 +71,7 @@ class _AllMarketsuiState extends State<AllMarketsui> {
                                             borderRadius:
                                                 BorderRadius.circular(5),
                                             child: Image.asset(
-                                              '${Images.mar2}',
+                                              Images.mar2,
                                               height: 100,
                                               width: double.infinity,
                                               fit: BoxFit.cover,
@@ -85,7 +84,8 @@ class _AllMarketsuiState extends State<AllMarketsui> {
                               Align(
                                   alignment: Alignment.topLeft,
                                   child: Padding(
-                                    padding: EdgeInsets.fromLTRB(8, 0, 8, 0),
+                                    padding:
+                                        const EdgeInsets.fromLTRB(8, 0, 8, 0),
                                     child: Text(
                                       widget.homes?[0].name ?? "",
                                       maxLines: 2,
@@ -99,7 +99,7 @@ class _AllMarketsuiState extends State<AllMarketsui> {
                                 height: 5,
                               ),
                               Padding(
-                                padding: EdgeInsets.fromLTRB(8, 0, 8, 0),
+                                padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
                                 child: Align(
                                     alignment: Alignment.topLeft,
                                     child: Text(

@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:http/http.dart' as http;
 import 'package:zapitly_store_at_door/features/home/screens/modules/scoiety_stores_model.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
@@ -41,19 +40,19 @@ class _AllMaketstoresuiState extends State<AllMaketstoresui> {
         log("---verr ${widget.id}  ${widget.moduleid}");
         if (jsondecodes['stores'][0]['name'] != null) {
           a = 1;
-          log("---verr 33333333store ${store} ${a} ${widget.id}  ${widget.moduleid}");
+          log("---verr 33333333store $store $a ${widget.id}  ${widget.moduleid}");
 
           log("verr ${jsondecodes['stores'][0]['name']}");
           scoietystores =
               scoietystoresFromJson(jsonDecode(jsonEncode(response.body)));
-          log("verr ${scoietystores}");
+          log("verr $scoietystores");
 
           store = true;
           setState(() {});
         } else {
           a = 2;
           store = false;
-          log("---verr store ${store} ${a} ${widget.id}  ${widget.moduleid}");
+          log("---verr store $store $a ${widget.id}  ${widget.moduleid}");
 
           log("---verr the data is not found ");
           setState(() {});
@@ -71,7 +70,7 @@ class _AllMaketstoresuiState extends State<AllMaketstoresui> {
       store = false;
       a = 2;
 
-      log("---verr the answers ${e}");
+      log("---verr the answers $e");
       setState(() {});
     }
   }
@@ -82,11 +81,12 @@ class _AllMaketstoresuiState extends State<AllMaketstoresui> {
     scoietystoresapi();
   }
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
-        title: Text("Market Stores"),
+        title: const Text("Market Stores"),
       ),
       body: SafeArea(
           child: Column(
@@ -97,7 +97,7 @@ class _AllMaketstoresuiState extends State<AllMaketstoresui> {
                   ? const Center(
                       child: CircularProgressIndicator(),
                     )
-                  : SizedBox()),
+                  : const SizedBox()),
           store == true || a == 1
               ? Expanded(
                   child: ListView.builder(
@@ -229,7 +229,7 @@ class _AllMaketstoresuiState extends State<AllMaketstoresui> {
                         );
                       }),
                 )
-              : SizedBox(
+              : const SizedBox(
                   child: Align(
                       alignment: Alignment.center,
                       child: Text("No store in this scoiety")),

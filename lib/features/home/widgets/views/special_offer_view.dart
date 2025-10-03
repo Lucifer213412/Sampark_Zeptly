@@ -13,7 +13,6 @@ import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 
 class SpecialOfferView extends StatelessWidget {
@@ -49,7 +48,7 @@ class SpecialOfferView extends StatelessWidget {
                               RouteHelper.getPopularItemRoute(false, true)),
                         ),
                       ),
-                      Container(
+                      SizedBox(
                         height: 276,
                         width: Get.width,
                         child: ListView.builder(
@@ -130,7 +129,7 @@ class SpecialOfferView extends StatelessWidget {
                                                                     0
                                                                 ? Column(
                                                                     children: [
-                                                                      SizedBox(
+                                                                      const SizedBox(
                                                                         height:
                                                                             5,
                                                                       ),
@@ -149,7 +148,7 @@ class SpecialOfferView extends StatelessWidget {
                                                                           )),
                                                                     ],
                                                                   )
-                                                                : SizedBox(),
+                                                                : const SizedBox(),
                                                           ],
                                                         ),
                                                       ),

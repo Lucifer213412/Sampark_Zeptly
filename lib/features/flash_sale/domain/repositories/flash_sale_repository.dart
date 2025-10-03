@@ -8,7 +8,6 @@ import 'package:zapitly_store_at_door/features/flash_sale/domain/models/flash_sa
 import 'package:zapitly_store_at_door/features/flash_sale/domain/models/product_flash_sale.dart';
 import 'package:zapitly_store_at_door/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/local/cache_response.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class FlashSaleRepository implements FlashSaleRepositoryInterface {

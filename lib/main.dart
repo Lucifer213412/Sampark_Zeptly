@@ -27,14 +27,6 @@ import 'package:zapitly_store_at_door/features/home/widgets/cookies_view.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
 
-// import 'package:js/js.dart';
-//
-// @JS('removePreloader') // Link to the JavaScript function
-// external void removePreloader();
-//
-// void callPreloaderRemoveScript() {
-//   removePreloader();
-// }
 late List<CameraDescription> cameras;
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
@@ -49,18 +41,6 @@ Future<void> main() async {
     HttpOverrides.global = MyHttpOverrides();
   }
   setPathUrlStrategy();
-
-  /*///Pass all uncaught "fatal" errors from the framework to Crashlytics
-  FlutterError.onError = (errorDetails) {
-    FirebaseCrashlytics.instance.recordFlutterFatalError(errorDetails);
-  };
-
-
-  ///Pass all uncaught asynchronous errors that aren't handled by the Flutter framework to Crashlytics
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };*/
 
   if (GetPlatform.isWeb) {
     await Firebase.initializeApp(
@@ -126,11 +106,22 @@ class _MyAppState extends State<MyApp> {
   @override
   void initState() {
     super.initState();
-
-    _route();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Access inherited widgets here
+      setState(() {
+        _route();
+      });
+      // _route();
+    });
   }
 
-  void _route() async {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Access inherited widgets here
+  }
+
+  Future<void> _route() async {
     if (GetPlatform.isWeb) {
       Get.find<SplashController>().initSharedData();
       if (AddressHelper.getUserAddressFromSharedPref() != null &&

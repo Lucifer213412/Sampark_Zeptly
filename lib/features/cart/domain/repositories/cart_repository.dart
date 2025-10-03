@@ -113,7 +113,7 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
       headers: ModuleHelper.getModule()?.id == null ? header : null,
     );
     if (response.statusCode == 200) {
-      log("showing the cart item  ${response} ---------------------${header} ----${!AuthHelper.isLoggedIn()}----- ${AuthHelper.getGuestId()}");
+      log("showing the cart item  $response ---------------------$header ----${!AuthHelper.isLoggedIn()}----- ${AuthHelper.getGuestId()}");
       onlineCartList = [];
       response.body.forEach(
           (cart) => onlineCartList!.add(OnlineCartModel.fromJson(cart)));

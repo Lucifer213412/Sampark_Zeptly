@@ -7,7 +7,6 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/components/review_item_card_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -155,7 +154,7 @@ class _WebBestReviewItemViewWidgetState
                                       .navigateToItemPage(
                                           storename:
                                               reviewItemList![index].storeName,
-                                          reviewItemList![index],
+                                          reviewItemList[index],
                                           context),
                                   child: ReviewItemCard(
                                     item:

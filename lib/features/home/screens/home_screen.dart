@@ -184,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude} ${zoneid}");
+    log(" %%%%% iddddddddddd $id $name $latitude $zoneid");
     // Return the values as a map
     return {
       'id': id,
@@ -205,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Scoietystores? scoietystores;
   void location({var lat, var long}) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
@@ -215,7 +215,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${locationdart}");
+          log("ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -231,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
   var c = 0;
   void locationchecksss(var lat, var long) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=500"));
       if (response.statusCode == 200) {
@@ -258,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
           c = 1;
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("%%%%%%% ahiri ${locationdart}");
+          log("%%%%%%% ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -280,7 +280,7 @@ class _HomeScreenState extends State<HomeScreen> {
       notres = true;
       c = 2;
 
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {});
     }
   }
@@ -291,7 +291,7 @@ class _HomeScreenState extends State<HomeScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -302,15 +302,15 @@ class _HomeScreenState extends State<HomeScreen> {
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       locationchecksss(latitude, longitude);
 
       await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -329,17 +329,15 @@ class _HomeScreenState extends State<HomeScreen> {
         .then((value) {})
         .onError((error, stackTrace) async {
       await Geolocator.requestPermission();
-      print("ERROR" + error.toString());
+      print("ERROR$error");
     });
     Position postion = await Geolocator.getCurrentPosition();
     await SharedPreferencesHelpersavedata()
         .savelatlng(postion.latitude, postion.longitude);
     double? lats = postion.latitude;
     double? longs = postion.longitude;
-    log("%%%% logs ahiri ${lats}");
-    if (lats != null && longs != null) {
-      locationchecksss(lats, longs);
-    }
+    log("%%%% logs ahiri $lats");
+    locationchecksss(lats, longs);
     showDialogBox(context, lats: postion.latitude, los: postion.longitude);
   }
 
@@ -349,7 +347,7 @@ class _HomeScreenState extends State<HomeScreen> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
-          child: Container(
+          child: SizedBox(
             width: 250, // Set the width of the dialog
             height: 370, // Set the height of the dialog
             child: Column(
@@ -432,7 +430,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> homelocationmarket({var lat, var long}) async {
     try {
-      log("the %%%%%%% Numberdaar numberdaar ${lat} and ${long}");
+      log("the %%%%%%% Numberdaar numberdaar $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?radius=5000&lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
@@ -443,7 +441,7 @@ class _HomeScreenState extends State<HomeScreen> {
         if (jsondecodes[0]['name'] != null) {
           homescoiety =
               homesocietymarketsFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${homescoiety}");
+          log("ahiri $homescoiety");
 
           store = true;
           log("Numberdaar numberdaar ${homescoiety?[0].address} ");
@@ -461,7 +459,7 @@ class _HomeScreenState extends State<HomeScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers Numberdaar numberdaar ${e}");
+      log("the answers Numberdaar numberdaar $e");
       setState(() {});
     }
   }
@@ -474,7 +472,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // if (value == 1) {
     // Simulate loading, then update to 2 and navigate
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
     await prefs.setInt('myValue', 2);
     value = prefs.getInt('myValue');
 
@@ -496,8 +494,8 @@ class _HomeScreenState extends State<HomeScreen> {
         "moduleId": '1',
         "zoneId": '[1]',
         "X-localization": "en",
-        "latitude": '${latitude}',
-        "longitude": '${longitude}'
+        "latitude": '$latitude',
+        "longitude": '$longitude'
       });
 
       if (response.statusCode == 200) {
@@ -648,7 +646,7 @@ class _HomeScreenState extends State<HomeScreen> {
       bool showMobileModule = !ResponsiveHelper.isDesktop(context) &&
           splashController.module == null &&
           splashController.configModel!.module == null;
-      log("the module of the mobile is the ${showMobileModule} ---respnseive ${!ResponsiveHelper.isDesktop(context)}  ---> safety ${splashController.module?.moduleName ?? ""}  last--> ${splashController.configModel!.module?.moduleName ?? ""}");
+      log("the module of the mobile is the $showMobileModule ---respnseive ${!ResponsiveHelper.isDesktop(context)}  ---> safety ${splashController.module?.moduleName ?? ""}  last--> ${splashController.configModel!.module?.moduleName ?? ""}");
       bool isParcel = splashController.module != null &&
           splashController.configModel!.moduleConfig!.module!.isParcel!;
       bool isPharmacy = splashController.module != null &&
@@ -1197,7 +1195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                   //         //     .id
                                                                   //         //     .toString(),
                                                                   //         )
-                                                                  : SizedBox(),
+                                                                  : const SizedBox(),
                                                     ])
                                               : Column(
                                                   children: [
@@ -1266,7 +1264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                           ? 240.0
                                                                           : 200.0;
 
-                                                                  return Container(
+                                                                  return SizedBox(
                                                                     key:
                                                                         _key, // Assign GlobalKey to the container
 
@@ -1309,7 +1307,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                                         : index == 1
                                                                                             ? ClipRRect(
                                                                                                 child: Image.asset(
-                                                                                                  '${Images.mar1}',
+                                                                                                  Images.mar1,
                                                                                                   height: 100,
                                                                                                   width: 210,
                                                                                                   fit: BoxFit.cover,
@@ -1317,7 +1315,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                                               )
                                                                                             : ClipRRect(
                                                                                                 child: Image.asset(
-                                                                                                  '${Images.mar2}',
+                                                                                                  Images.mar2,
                                                                                                   height: 100,
                                                                                                   width: 210,
                                                                                                   fit: BoxFit.cover,
@@ -1327,7 +1325,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                                     Align(
                                                                                         alignment: Alignment.topLeft,
                                                                                         child: Padding(
-                                                                                          padding: EdgeInsets.fromLTRB(8, 0, 8, 0),
+                                                                                          padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
                                                                                           child: Text(
                                                                                             homescoiety?[index].name ?? "",
                                                                                             maxLines: 2,
@@ -1337,7 +1335,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                                                                         )),
                                                                                     const Spacer(),
                                                                                     Padding(
-                                                                                      padding: EdgeInsets.fromLTRB(8, 0, 8, 0),
+                                                                                      padding: const EdgeInsets.fromLTRB(8, 0, 8, 0),
                                                                                       child: Align(
                                                                                           alignment: Alignment.topLeft,
                                                                                           child: Text(

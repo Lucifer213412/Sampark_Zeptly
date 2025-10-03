@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/modules/all_market_Stores.dart';
 import 'package:zapitly_store_at_door/features/home/screens/modules/scoiety_stores_model.dart';
@@ -17,8 +16,6 @@ import 'package:zapitly_store_at_door/features/home/widgets/views/just_for_you_v
 import 'package:zapitly_store_at_door/features/home/widgets/views/middle_section_banner_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/new_on_mart_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/promotional_banner_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/top_offers_near_me.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/banner_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/category_view.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
@@ -57,7 +54,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
           log("ahiri ${jsondecodes['stores'][0]['name']}");
           scoietystores =
               scoietystoresFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${scoietystores}");
+          log("ahiri $scoietystores");
           c = 3;
           store = true;
           setState(() {});
@@ -81,7 +78,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
     } catch (e) {
       store = false;
       c = 2;
-      log("---sssssss the answers ${e}");
+      log("---sssssss the answers $e");
       setState(() {});
     }
   }
@@ -100,7 +97,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${locationdart}");
+          log("ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -116,7 +113,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -132,6 +129,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
     location();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isLoggedIn = AuthHelper.isLoggedIn();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -151,7 +149,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
           ? const Center(
               child: CircularProgressIndicator(),
             )
-          : SizedBox(),
+          : const SizedBox(),
       store == true && c == 3
           ? Column(
               children: [
@@ -300,7 +298,7 @@ class _PharmacyHomeScreenState extends State<PharmacyHomeScreen> {
                 ),
               ],
             )
-          : SizedBox(),
+          : const SizedBox(),
       locationdart == null && notres == false
           ? const Center(
               child: SizedBox(),

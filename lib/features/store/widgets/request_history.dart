@@ -8,14 +8,14 @@ import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class RequestHistoryScreen extends StatefulWidget {
   final String? storeId;
-  const RequestHistoryScreen({super.key,this.storeId});
+  const RequestHistoryScreen({super.key, this.storeId});
   @override
   _RequestHistoryScreenState createState() => _RequestHistoryScreenState();
 }
 
 class _RequestHistoryScreenState extends State<RequestHistoryScreen> {
   final Dio _dio = Dio();
-  List<Datum> _requestHistory = [];
+  final List<Datum> _requestHistory = [];
   int _page = 1;
   final int _limit = 10;
   bool _isLoading = false;
@@ -35,7 +35,7 @@ class _RequestHistoryScreenState extends State<RequestHistoryScreen> {
     setState(() => _isLoading = true);
 
     try {
-      SharedPreferences sharedPreferences = await Get.find<SharedPreferences>();
+      SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
       String? token = sharedPreferences.getString(AppConstants.token);
 
       final response = await _dio.get(
@@ -216,7 +216,8 @@ class _RequestHistoryScreenState extends State<RequestHistoryScreen> {
                                     ),
                                   ),
                                   Text(
-                                    "Request Status: ${item.orderStatus==null?"Not Seen":item.orderStatus}",                                    style: const TextStyle(
+                                    "Request Status: ${item.orderStatus ?? "Not Seen"}",
+                                    style: const TextStyle(
                                         fontSize: 12,
                                         color: Colors.green,
                                         fontWeight: FontWeight.bold),
@@ -244,10 +245,10 @@ class FullScreenImageViewer extends StatefulWidget {
   final int initialIndex;
 
   const FullScreenImageViewer({
-    Key? key,
+    super.key,
     required this.imageUrls,
     this.initialIndex = 0,
-  }) : super(key: key);
+  });
 
   @override
   State<FullScreenImageViewer> createState() => _FullScreenImageViewerState();

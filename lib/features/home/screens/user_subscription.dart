@@ -4,15 +4,11 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-// import 'package:zapitly_store_at_door/features/home/screens/model';
 import 'package:zapitly_store_at_door/features/home/screens/subscribe_item_detail_model.dart';
-import 'package:zapitly_store_at_door/features/home/screens/subscribe_item_details.dart';
 import 'package:zapitly_store_at_door/features/home/screens/subscribtion_quantity_edit.dart';
 import 'package:zapitly_store_at_door/features/home/screens/upcoming_subscribe_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/user_all_subscrition_models.dart';
-import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:http/http.dart' as http;
@@ -24,7 +20,7 @@ class UserSubscriptions extends StatefulWidget {
   final String? token;
   final int? initialTabIndex;
 
-  UserSubscriptions({
+  const UserSubscriptions({
     super.key,
     this.longitude,
     this.latitude,
@@ -50,13 +46,13 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         'Accept': 'application/json',
         'Content-Type':
             'application/json', // Ensure the server interprets the body as JSON
-        'Authorization': 'Bearer ${token}',
+        'Authorization': 'Bearer $token',
 
-        "zoneId": "[${zoneid}]",
+        "zoneId": "[$zoneid]",
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers ${headers}");
+      log("the headers $headers");
       var response = await http.get(
           Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptions}"),
           headers: headers);
@@ -71,7 +67,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         setState(() {});
       }
     } catch (e) {
-      log("the error ${e}");
+      log("the error $e");
       setState(() {});
     }
   }
@@ -103,10 +99,10 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
 
       var response = await http.delete(
           Uri.parse(
-            "${AppConstants.baseUrl}/api/v1/customer/subscriptions/${subscriptionid}",
+            "${AppConstants.baseUrl}/api/v1/customer/subscriptions/$subscriptionid",
           ),
           headers: headers);
-      log("->>>>>>>>>>>>>>>>>>>>>>>${response.statusCode}  ${subscriptionid} ");
+      log("->>>>>>>>>>>>>>>>>>>>>>>${response.statusCode}  $subscriptionid ");
       if (response.statusCode == 200) {
         log("Response: ${jsonDecode(response.body)}");
         var message = jsonDecode(response.body);
@@ -114,7 +110,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.green,
             action: SnackBarAction(
               label: '',
@@ -139,7 +135,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['errors'][0]['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.red,
             action: SnackBarAction(
               label: '',
@@ -219,7 +215,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.green,
             action: SnackBarAction(
               label: '',
@@ -239,7 +235,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['errors'][0]['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.red,
             action: SnackBarAction(
               label: '',
@@ -259,7 +255,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('$e'),
-          duration: Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -298,7 +294,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude} ${zoneid}");
+    log(" %%%%% iddddddddddd $id $name $latitude $zoneid");
     // Return the values as a map
     return {
       'id': id,
@@ -332,7 +328,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
 
     log("IDz: ${locationData['id']}");
 
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -343,15 +339,15 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -369,13 +365,13 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         'Accept': 'application/json',
         'Content-Type':
             'application/json', // Ensure the server interprets the body as JSON
-        'Authorization': 'Bearer ${token}',
+        'Authorization': 'Bearer $token',
 
-        "zoneId": "[${zoneid}]",
+        "zoneId": "[$zoneid]",
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers ${headers}");
+      log("the headers $headers");
       var response = await http.get(
           Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptioncart}"),
           headers: headers);
@@ -390,7 +386,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         setState(() {});
       }
     } catch (e) {
-      log("the error ${e}");
+      log("the error $e");
       setState(() {});
     }
   }
@@ -402,9 +398,9 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
 
   var tokenss;
   void system() async {
-    SharedPreferences sharedPreferences = await Get.find<SharedPreferences>();
+    SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
-    tokenss = await sharedPreferences.getString(AppConstants.token);
+    tokenss = sharedPreferences.getString(AppConstants.token);
     subscriptionlist(
         latitude: widget.latitude,
         longitude: widget.latitude,
@@ -421,7 +417,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
   void initState() {
     super.initState();
     system();
-    log("Rao sabh  ${tokenss}");
+    log("Rao sabh  $tokenss");
     _tabController = TabController(length: 2, vsync: this);
   }
 
@@ -490,7 +486,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.red,
             action: SnackBarAction(
               label: '',
@@ -510,7 +506,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('$e'),
-          duration: Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -541,16 +537,15 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         'Accept': 'application/json',
         'Content-Type':
             'application/json', // Ensure the server interprets the body as JSON
-        'Authorization': 'Bearer ${tokenss}',
+        'Authorization': 'Bearer $tokenss',
 
-        "zoneId": "[${zoneid}]",
+        "zoneId": "[$zoneid]",
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers wwww $id ${headers} ${{AppConstants.subscriptions}}");
+      log("the headers wwww $id $headers ${{AppConstants.subscriptions}}");
       var response = await http.get(
-          Uri.parse(
-              "${AppConstants.baseUrl}${AppConstants.subscriptions}/${id}"),
+          Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptions}/$id"),
           headers: headers);
       if (response.statusCode == 200) {
         log("the response ${jsonDecode(response.body)}");
@@ -572,7 +567,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
         setState(() {});
       }
     } catch (e) {
-      log("the error ${e}");
+      log("the error $e");
       setState(() {
         setState(() {
           loadingss = true;
@@ -732,7 +727,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                                     color: Colors.black),
                               ),
                               Text(
-                                "${formatDate(subslistdetails?.startDate.toString().split(" ")[0] ?? "")} ${slottime}",
+                                "${formatDate(subslistdetails?.startDate.toString().split(" ")[0] ?? "")} $slottime",
                                 style: const TextStyle(
                                     color: Colors.grey,
                                     fontSize: 18,
@@ -775,7 +770,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                               : SizedBox(
                                   height: 30,
                                   child: ListView.builder(
-                                    physics: BouncingScrollPhysics(),
+                                    physics: const BouncingScrollPhysics(),
                                     shrinkWrap: true,
                                     scrollDirection: Axis.horizontal,
                                     itemCount:
@@ -816,7 +811,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                                         alldaysday = subslistdetails
                                             ?.details?[index].date;
                                       }
-                                      log("the alldaysday is the ${alldaysday}");
+                                      log("the alldaysday is the $alldaysday");
 
                                       return Padding(
                                         padding: const EdgeInsets.symmetric(
@@ -966,7 +961,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
       builder: (context) {
         return AlertDialog(
           contentPadding: EdgeInsets.zero, // Extra spacing hataane ke liye
-          content: Container(
+          content: SizedBox(
             width: MediaQuery.of(context).size.width * 0.5, // Responsive width
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1092,7 +1087,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                                       color: Colors.black),
                                 ),
                                 Text(
-                                  "${formatDate(subslistdetails?.startDate.toString().split(" ")[0] ?? "")} ${slottime}",
+                                  "${formatDate(subslistdetails?.startDate.toString().split(" ")[0] ?? "")} $slottime",
                                   style: const TextStyle(
                                       color: Colors.grey,
                                       fontSize: 18,
@@ -1122,7 +1117,7 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                                 : SizedBox(
                                     height: 30,
                                     child: ListView.builder(
-                                      physics: BouncingScrollPhysics(),
+                                      physics: const BouncingScrollPhysics(),
                                       shrinkWrap: true,
                                       scrollDirection: Axis.horizontal,
                                       itemCount:
@@ -1522,9 +1517,10 @@ class _UserSubscriptionsState extends State<UserSubscriptions>
                                         //   color: Colors.grey,
                                         // ),
                                         subslist?[index].status == 'canceled'
-                                            ? SizedBox()
+                                            ? const SizedBox()
                                             : Padding(
-                                                padding: EdgeInsets.all(8.0),
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
                                                 child: InkWell(
                                                   onTap: () {
                                                     changestatus(

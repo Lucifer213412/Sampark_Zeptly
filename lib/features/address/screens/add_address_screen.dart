@@ -2,13 +2,10 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/gestures.dart';
 import 'package:http/http.dart' as http;
 
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
 import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
@@ -20,19 +17,15 @@ import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.
 import 'package:zapitly_store_at_door/features/location/widgets/permission_dialog_widget.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/custom_validator.dart';
-import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
-import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
-import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
-import 'package:zapitly_store_at_door/features/location/screens/pick_map_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -77,7 +70,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
   final FocusNode _emailFocus = FocusNode();
-  CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
   bool _otherSelect = false;
   String? _countryDialCode =
@@ -105,7 +97,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -129,7 +121,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
     log("Latitudez pppppp: ${locationData['pincode']}");
 
     log("Latitudez: ${locationData['latitude']}");
@@ -140,15 +132,15 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -182,7 +174,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       'latitude': "${locationData['latitude']}",
       'longitude': "$longitude",
     });
-    log("The address ee ${locationData['latitude']} ${longitude} ${locationData['id']}");
+    log("The address ee ${locationData['latitude']} $longitude ${locationData['id']}");
 
     // ✅ Set default as selected
     selectedAddressWithId = addressesWithId[0];
@@ -252,7 +244,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     } catch (e) {
       notres = true;
       c = 2;
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {
         show = false;
       });

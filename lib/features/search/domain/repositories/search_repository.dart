@@ -55,7 +55,7 @@ class SearchRepository implements SearchRepositoryInterface {
     if (isSuggestedItems) {
       return await _getSuggestedItems();
     } else {
-      log("the store id of this is the  qqq ${storeid}");
+      log("the store id of this is the  qqq $storeid");
       return await _getSearchData(query, isStore!, storeid: storeid);
     }
   }
@@ -76,9 +76,9 @@ class SearchRepository implements SearchRepositoryInterface {
     bool isStore, {
     var storeid, // add this
   }) async {
-    log("the store id of this is the ${storeid}");
+    log("the store id of this is the $storeid");
     return await apiClient.getData(
-        '${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=0&limit=15&store_id=${storeid}');
+        '${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=0&limit=15&store_id=$storeid');
   }
 
   @override
@@ -92,9 +92,9 @@ class SearchRepository implements SearchRepositoryInterface {
     SearchSuggestionModel? searchSuggestionModel;
     Response response;
     if (usenewapi == 'newapi') {
-      log("the news api 00000000 ${usenewapi}");
+      log("the news api 00000000 $usenewapi");
       response = await apiClient.getData(
-          '${AppConstants.storesearchapi}?store_id=${storeid}&limit=15&offset=0&name=$searchText');
+          '${AppConstants.storesearchapi}?store_id=$storeid&limit=15&offset=0&name=$searchText');
     } else {
       response = await apiClient
           .getData('${AppConstants.searchSuggestionsUri}?name=$searchText');

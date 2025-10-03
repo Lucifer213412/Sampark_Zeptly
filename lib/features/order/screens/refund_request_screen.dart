@@ -40,7 +40,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -64,7 +64,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -74,15 +74,15 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -104,7 +104,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -114,15 +114,15 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();

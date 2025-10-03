@@ -10,17 +10,13 @@ import 'package:zapitly_store_at_door/features/order/domain/models/order_model.d
 import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
-import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
-import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
-import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_dialog.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/offline_success_dialog.dart';
@@ -38,7 +34,7 @@ class OrderDetailsScreen extends StatefulWidget {
   final bool fromNotification;
   final bool fromOfflinePayment;
   final String? contactNumber;
-  OrderDetailsScreen(
+  const OrderDetailsScreen(
       {super.key,
       required this.orderModel,
       required this.orderId,
@@ -101,7 +97,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -125,7 +121,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -135,15 +131,15 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -165,7 +161,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -175,15 +171,15 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -681,7 +677,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               Get.find<SplashController>().configModel!.cashOnDelivery!)
           ? Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Container(
+              child: SizedBox(
                 width: Dimensions.webMaxWidth,
                 child: Padding(
                   padding: ResponsiveHelper.isDesktop(context)

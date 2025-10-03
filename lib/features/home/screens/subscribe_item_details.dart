@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:zapitly_store_at_door/features/home/screens/subscribe_item_detail_model.dart';
-import 'package:zapitly_store_at_door/features/home/screens/user_all_subscrition_models.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class Subscriptionitemdetailsui extends StatefulWidget {
@@ -38,16 +37,15 @@ class _SubscriptionitemdetailsuiState extends State<Subscriptionitemdetailsui> {
         'Accept': 'application/json',
         'Content-Type':
             'application/json', // Ensure the server interprets the body as JSON
-        'Authorization': 'Bearer ${token}',
+        'Authorization': 'Bearer $token',
 
-        "zoneId": "[${zoneid}]",
+        "zoneId": "[$zoneid]",
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers ${{AppConstants.subscriptions}} $id ${headers}");
+      log("the headers ${{AppConstants.subscriptions}} $id $headers");
       var response = await http.get(
-          Uri.parse(
-              "${AppConstants.baseUrl}${AppConstants.subscriptions}/${id}"),
+          Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptions}/$id"),
           headers: headers);
       if (response.statusCode == 200) {
         log("the response ${jsonDecode(response.body)}");
@@ -60,7 +58,7 @@ class _SubscriptionitemdetailsuiState extends State<Subscriptionitemdetailsui> {
         setState(() {});
       }
     } catch (e) {
-      log("the error ${e}");
+      log("the error $e");
       setState(() {});
     }
   }
@@ -99,10 +97,11 @@ class _SubscriptionitemdetailsuiState extends State<Subscriptionitemdetailsui> {
                         width: 300,
                         placeholder: (context, url) =>
                             const CircularProgressIndicator(),
-                        errorWidget: (context, url, error) => Icon(Icons.error),
+                        errorWidget: (context, url, error) =>
+                            const Icon(Icons.error),
                       ),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 20,
                     ),
                     Row(
@@ -122,7 +121,7 @@ class _SubscriptionitemdetailsuiState extends State<Subscriptionitemdetailsui> {
                               alignment: Alignment.topLeft,
                               child: Text(
                                 "Status: ",
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 15,
                                 ),
                               ),

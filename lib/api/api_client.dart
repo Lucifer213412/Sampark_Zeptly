@@ -126,7 +126,7 @@ class ApiClient extends GetxService {
       bool handleError = true}) async {
     try {
       if (kDebugMode) {
-        log("the headers ====> API Call: ${headers}  ${_mainHeaders}");
+        log("the headers ====> API Call: $headers  $_mainHeaders");
         log('====> API Call: $uri\nHeader: ${headers ?? _mainHeaders}');
         log('====> API Body: $body');
       }
@@ -249,7 +249,7 @@ class ApiClient extends GetxService {
     }
     if (kDebugMode) {
       log('====> API Response: [${response0.statusCode}] $uri');
-      log("the api ${uri} ${response.request!.headers} response is the ${response.body} ");
+      log("the api $uri ${response.request!.headers} response is the ${response.body} ");
       if (!ResponsiveHelper.isWeb() || response.statusCode != 500) {
         log('${response0.body}');
       }

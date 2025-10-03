@@ -1,12 +1,9 @@
 import 'dart:convert';
-import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
 import 'package:zapitly_store_at_door/features/location/domain/models/prediction_model.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/location/domain/models/zone_response_model.dart';

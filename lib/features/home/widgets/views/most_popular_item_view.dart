@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
 import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
@@ -149,7 +148,7 @@ class MostPopularItemView extends StatelessWidget {
                                                                             )),
                                                                       ],
                                                                     )
-                                                                  : SizedBox(),
+                                                                  : const SizedBox(),
                                                             ],
                                                           ),
                                                         ),

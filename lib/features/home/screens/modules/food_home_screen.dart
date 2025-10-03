@@ -10,7 +10,6 @@ import 'package:zapitly_store_at_door/features/home/screens/modules/all_market_S
 import 'package:zapitly_store_at_door/features/home/screens/modules/scoiety_stores_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/highlight_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/category_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/top_offers_near_me.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
@@ -24,7 +23,6 @@ import 'package:zapitly_store_at_door/features/home/widgets/views/just_for_you_v
 import 'package:zapitly_store_at_door/features/home/widgets/views/most_popular_item_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/new_on_mart_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/special_offer_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/banner_view.dart';
 import 'package:http/http.dart' as http;
 import 'package:zapitly_store_at_door/util/styles.dart';
@@ -58,7 +56,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${locationdart}");
+          log("ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -74,7 +72,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -94,7 +92,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
           log("ahiri ${jsondecodes['stores'][0]['name']}");
           scoietystores =
               scoietystoresFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${scoietystores}");
+          log("ahiri $scoietystores");
           c = 3;
           store = true;
           setState(() {});
@@ -118,7 +116,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
     } catch (e) {
       store = false;
       c = 2;
-      log("---sssssss the answers ${e}");
+      log("---sssssss the answers $e");
       setState(() {});
     }
   }
@@ -136,6 +134,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
     location();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isLoggedIn = AuthHelper.isLoggedIn();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -162,7 +161,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
           ? const Center(
               child: CircularProgressIndicator(),
             )
-          : SizedBox(),
+          : const SizedBox(),
       store == true && c == 3
           ? Column(
               children: [
@@ -304,7 +303,7 @@ class _FoodHomeScreenState extends State<FoodHomeScreen> {
                 ),
               ],
             )
-          : SizedBox(),
+          : const SizedBox(),
       locationdart == null && notres == false
           ? const Center(
               child: SizedBox(),

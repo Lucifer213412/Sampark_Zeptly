@@ -6,20 +6,16 @@ import 'dart:developer';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:table_calendar/table_calendar.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
-import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/apply_susb_coupon_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/subscoupon_model.dart';
 import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
-import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -37,7 +33,7 @@ class Weeklyorderui extends StatefulWidget {
   final String? storeid;
   final String? categoryid;
   final String? moduleid;
-  Weeklyorderui(
+  const Weeklyorderui(
       {super.key,
       this.price,
       this.name,
@@ -123,12 +119,12 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
     log("Countryz: ${locationData['country']}");
     namez = locationData['name'];
     idz = locationData['id'];
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
     log("tttttttttttttttttttttttttt $latitude");
     log("tttttttttttttttttttttttttt $longitude");
@@ -290,10 +286,10 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
   Map<String, String>? selectedAddressWithId;
   var ctcontroller = TextEditingController();
   var pincodecontroller = TextEditingController();
-  var _houseController = TextEditingController();
+  final _houseController = TextEditingController();
 
-  var _streetNumberController = TextEditingController();
-  var _floorController = TextEditingController();
+  final _streetNumberController = TextEditingController();
+  final _floorController = TextEditingController();
 
   var addressid;
   String formatDate(String date) {
@@ -443,7 +439,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                 fontStyle: FontStyle.italic,
                 fontSize: 14),
           ),
-          Spacer(),
+          const Spacer(),
           Row(
             children: [
               IconButton(
@@ -509,7 +505,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
 
     if (details.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           backgroundColor: Colors.red,
           duration: Duration(seconds: 1),
           content: Text("Please select at least one day."),
@@ -519,7 +515,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
     }
     if (markedDates.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           backgroundColor: Colors.red,
           duration: Duration(seconds: 1),
           content: Text(
@@ -571,7 +567,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
         var responseBody = jsonDecode(response.body);
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             content: Text("Success: ${responseBody['message']}"),
           ),
         );
@@ -585,7 +581,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: Colors.red,
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
             content: Text("Failed: ${errorBody['message']}"),
           ),
         );
@@ -595,7 +591,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
       // Handle network errors or other exceptions
       log("Error: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           duration: Duration(seconds: 1),
           content: Text("An error occurred. Please try again."),
         ),
@@ -657,14 +653,14 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
               context: context,
               builder: (BuildContext context) {
                 return AlertDialog(
-                  title: Text('Error'),
-                  content: Text('Coupon not found!'),
+                  title: const Text('Error'),
+                  content: const Text('Coupon not found!'),
                   actions: [
                     TextButton(
                       onPressed: () {
                         Navigator.of(context).pop(); // Close the dialog
                       },
-                      child: Text('OK'),
+                      child: const Text('OK'),
                     ),
                   ],
                 );
@@ -688,7 +684,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                         Align(
                           alignment: Alignment.topRight,
                           child: IconButton(
-                            icon: Icon(Icons.close),
+                            icon: const Icon(Icons.close),
                             onPressed: () {
                               Navigator.pop(context);
                             },
@@ -696,7 +692,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                         ),
                         Expanded(
                           child: ListView.builder(
-                            itemCount: filteredCoupons?.length ?? 0,
+                            itemCount: filteredCoupons.length ?? 0,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               var coupon = filteredCoupons[index];
@@ -781,7 +777,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                             children: [
                                               Text(
                                                 "${coupon.title}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                 ),
@@ -789,7 +785,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "${formatDate(coupon.startDate.toString() ?? "")} to ${formatDate(coupon.expireDate.toString() ?? "")} ",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -798,7 +794,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "*Min Purchase of ${coupon.discount}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -823,7 +819,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                               onPressed: () {
                                 Navigator.pop(context);
                               },
-                              child: Text("Close"),
+                              child: const Text("Close"),
                             ),
                           ),
                         ),
@@ -840,9 +836,9 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                   coupon.cKey == "Subscription" && coupon.cValue == "Weekly")
               .toList();
           log("the filter length ${filteredCoupons.length}");
-          if (filteredCoupons.length == 0) {
+          if (filteredCoupons.isEmpty) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
+              const SnackBar(
                 content: Text(
                   'Coupon not found!',
                   style: TextStyle(color: Colors.white),
@@ -854,7 +850,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
           } else {
             showModalBottomSheet(
               context: context,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               builder: (context) {
@@ -862,12 +858,12 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: ListView.builder(
-                      itemCount: filteredCoupons?.length ?? 0,
+                      itemCount: filteredCoupons.length ?? 0,
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         var coupon =
                             filteredCoupons[index]; // Filtered list ka item
-                        return filteredCoupons.length == 0
+                        return filteredCoupons.isEmpty
                             ? const Center(
                                 child: Text(
                                   "No Coupons Found",
@@ -955,7 +951,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                             children: [
                                               Text(
                                                 coupon.title ?? "",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   fontWeight: FontWeight.w500,
                                                 ),
@@ -963,7 +959,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "${formatDate(coupon.startDate.toString())} to ${formatDate(coupon.expireDate.toString())}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -972,7 +968,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               const SizedBox(height: 2),
                                               Text(
                                                 "*Min Purchase of ${coupon.minPurchase}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontSize: 12,
                                                   color: Colors.grey,
                                                   fontWeight: FontWeight.w500,
@@ -1019,7 +1015,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
     SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
     var tokenss = sharedPreferences.getString(AppConstants.token);
-    final String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
+    const String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
     final Map<String, String> headers = {
       'Accept': 'application/json',
       'latitude': '28.4455414',
@@ -1062,7 +1058,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 240,
             child: Column(
               children: [
@@ -1076,8 +1072,8 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                     style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
-                Text("Congratulations your subscribtion has been done"),
-                SizedBox(
+                const Text("Congratulations your subscribtion has been done"),
+                const SizedBox(
                   height: 20,
                 ),
                 InkWell(
@@ -1089,8 +1085,8 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                     // height: 100,
                     width: double.infinity,
                     color: Colors.green,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                    child: const Padding(
+                      padding: EdgeInsets.all(8.0),
                       child: Center(
                         child: Text(
                           "Ok",
@@ -1177,9 +1173,9 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
     try {
       var url = Uri.parse(
           "${AppConstants.baseUrl}/api/v1/coupon/apply?code=$code&store_id=$storeid");
-      SharedPreferences sharedPreferences = await Get.find<SharedPreferences>();
+      SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
-      var tokenss = await sharedPreferences.getString(AppConstants.token);
+      var tokenss = sharedPreferences.getString(AppConstants.token);
       if (tokenss == null) {
         log("Error: Token not found!");
         return;
@@ -1190,7 +1186,8 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
         "Content-Type": "application/json;charset=UTF-8",
         "zoneId": "1",
         "X-localization":
-            "${sharedPreferences.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!}",
+            sharedPreferences.getString(AppConstants.languageCode) ??
+                AppConstants.languages[0].languageCode!,
         "latitude": "$latitude",
         "longitude": "$longitude",
         "Authorization": "Bearer $tokenss"
@@ -1216,7 +1213,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               backgroundColor: Colors.red,
-              duration: Duration(seconds: 1), // Snackbar duration
+              duration: const Duration(seconds: 1), // Snackbar duration
 
               content: Text(
                   'Coupon Not Applicable Minimum purchase required is $minPurchase'),
@@ -1246,7 +1243,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             backgroundColor: Colors.green,
-            duration: Duration(seconds: 1), // Snackbar duration
+            duration: const Duration(seconds: 1), // Snackbar duration
 
             content:
                 Text('Coupon Applied, Discount of $finalDiscount applied!'),
@@ -1488,7 +1485,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                                           width: 0.5),
                                                     ),
                                                   ),
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                       decoration: TextDecoration
                                                           .none, // Removes underline
 
@@ -1566,7 +1563,8 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                                   },
                                                   items: addresses.isEmpty
                                                       ? [
-                                                          DropdownMenuItem<int>(
+                                                          const DropdownMenuItem<
+                                                              int>(
                                                             value: null,
                                                             child: Text(
                                                               "Please add your address",
@@ -1599,7 +1597,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                                               overflow:
                                                                   TextOverflow
                                                                       .ellipsis,
-                                                              style: TextStyle(
+                                                              style: const TextStyle(
                                                                   fontSize:
                                                                       13.5,
                                                                   fontWeight:
@@ -1779,7 +1777,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               if (sum != 0) {
                                                 apifunction(totalprice, sum);
                                               } else {
-                                                SnackBar(
+                                                const SnackBar(
                                                   content: Text(
                                                     'Choose days',
                                                     style: TextStyle(
@@ -1925,7 +1923,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                         }
                                       },
                                       calendarStyle: CalendarStyle(
-                                        todayDecoration: BoxDecoration(
+                                        todayDecoration: const BoxDecoration(
                                           color: Colors.blue,
                                           shape: BoxShape.circle,
                                         ),
@@ -1933,13 +1931,13 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                           color: Colors.blue.shade50,
                                           shape: BoxShape.circle,
                                         ),
-                                        defaultDecoration: BoxDecoration(
+                                        defaultDecoration: const BoxDecoration(
                                           color: Colors
                                               .transparent, // No color for default past dates
                                           shape: BoxShape.circle,
                                         ),
                                         selectedTextStyle:
-                                            TextStyle(color: Colors.red),
+                                            const TextStyle(color: Colors.red),
                                         outsideDaysVisible: false,
                                       ),
                                       eventLoader: _getEventsForDay,
@@ -2037,7 +2035,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                                   storeid: widget.storeid);
                                             }
                                           },
-                                          child: Container(
+                                          child: SizedBox(
                                             width:
                                                 200, // Full width of the device
                                             height: 50, // Height of the button
@@ -2100,7 +2098,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                   width: 315,
                                 ),
                               ),
-                              SizedBox(
+                              const SizedBox(
                                 height: 30,
                               ),
                               Padding(
@@ -2217,7 +2215,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
 
                         const Align(
                           alignment: Alignment.topLeft,
-                          child: const Padding(
+                          child: Padding(
                             padding: EdgeInsets.all(8.0),
                             child: Text(
                               "Select Address",
@@ -2347,7 +2345,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                                   maxLines: 3,
                                                   overflow:
                                                       TextOverflow.ellipsis,
-                                                  style: TextStyle(
+                                                  style: const TextStyle(
                                                       fontSize: 13.5,
                                                       fontWeight:
                                                           FontWeight.normal),
@@ -2545,12 +2543,12 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                                               false); // Sabko false kar raha hai
                                         });
                                       },
-                                      child: Icon(
+                                      child: const Icon(
                                         Icons.cancel_outlined,
                                         color: Colors.red,
                                       ),
                                     )
-                                  : SizedBox() // Agar koi din select nahi hai toh kuch bhi show na ho
+                                  : const SizedBox() // Agar koi din select nahi hai toh kuch bhi show na ho
                             ],
                           ),
                         ),
@@ -2739,7 +2737,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                             // Background transparent
                           ),
                           calendarStyle: CalendarStyle(
-                            todayDecoration: BoxDecoration(
+                            todayDecoration: const BoxDecoration(
                               color: Colors.blue,
                               shape: BoxShape.circle,
                             ),
@@ -2747,7 +2745,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                               color: Colors.blue.shade50,
                               shape: BoxShape.circle,
                             ),
-                            selectedTextStyle: TextStyle(
+                            selectedTextStyle: const TextStyle(
                                 color: Colors
                                     .red), // Red color for selected day text
                           ),
@@ -2769,7 +2767,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                 ),
               ),
         bottomNavigationBar: ResponsiveHelper.isDesktop(context)
-            ? SizedBox()
+            ? const SizedBox()
             : Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: InkWell(
@@ -2829,7 +2827,7 @@ class _WeeklyorderuiState extends State<Weeklyorderui> {
                           storeid: widget.storeid);
                     }
                   },
-                  child: Container(
+                  child: SizedBox(
                     width: double.infinity, // Full width of the device
                     height: 50, // Height of the button
                     child: Container(

@@ -4,20 +4,16 @@ import 'dart:developer';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:table_calendar/table_calendar.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
-import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/apply_susb_coupon_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/subscoupon_model.dart';
 import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
-import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
@@ -52,7 +48,7 @@ class Monthlyui extends StatefulWidget {
 }
 
 class _MonthlyuiState extends State<Monthlyui> {
-  Set<int> selectedNumbers = Set<int>();
+  Set<int> selectedNumbers = <int>{};
   SharedPreferences? prefs;
   String? idz, namez, latitude, longitude;
   var loading = false;
@@ -69,10 +65,10 @@ class _MonthlyuiState extends State<Monthlyui> {
   Map<String, String>? selectedAddressWithId;
   var ctcontroller = TextEditingController();
   var pincodecontroller = TextEditingController();
-  var _houseController = TextEditingController();
+  final _houseController = TextEditingController();
 
-  var _streetNumberController = TextEditingController();
-  var _floorController = TextEditingController();
+  final _streetNumberController = TextEditingController();
+  final _floorController = TextEditingController();
 
   var addressid;
   late DateTime _selectedDay;
@@ -133,14 +129,14 @@ class _MonthlyuiState extends State<Monthlyui> {
           "item_name": "${widget.name}",
           "item_id": "${widget.itemid}",
           "category_id": "${widget.categoryid}",
-          "quantity": "${totalquanity}",
+          "quantity": "$totalquanity",
           "price": "${widget.price}",
-          "total_price": "${totalprice}",
+          "total_price": "$totalprice",
           "subscription": "Monthly"
         }
       ]
     };
-    log("the body of this is the ${body}");
+    log("the body of this is the $body");
     try {
       var response = await http.post(
         Uri.parse(apiUrl),
@@ -202,7 +198,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                         ),
                         Expanded(
                           child: ListView.builder(
-                            itemCount: filteredCoupons?.length ?? 0,
+                            itemCount: filteredCoupons.length ?? 0,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               var coupon = filteredCoupons[index];
@@ -213,7 +209,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   couponcode = coupon.code.toString() ?? "";
 
                                   couponidss = coupon.id.toString() ?? "";
-                                  log("the couponidss ${couponidss}");
+                                  log("the couponidss $couponidss");
                                   setState(() {});
                                   Navigator.pop(context);
                                 },
@@ -223,8 +219,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8.0),
-                                    boxShadow: [
-                                      const BoxShadow(
+                                    boxShadow: const [
+                                      BoxShadow(
                                         color: Colors.black12,
                                         blurRadius: 5,
                                         spreadRadius: 2,
@@ -347,7 +343,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                   coupon.cKey == "Subscription" && coupon.cValue == "Monthly")
               .toList();
           log("the filter length ${filteredCoupons.length}");
-          if (filteredCoupons.length == 0) {
+          if (filteredCoupons.isEmpty) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
@@ -369,12 +365,12 @@ class _MonthlyuiState extends State<Monthlyui> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: ListView.builder(
-                      itemCount: filteredCoupons?.length ?? 0,
+                      itemCount: filteredCoupons.length ?? 0,
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         var coupon =
                             filteredCoupons[index]; // Filtered list ka item
-                        return filteredCoupons.length == 0
+                        return filteredCoupons.isEmpty
                             ? const Center(
                                 child: Text(
                                   "No Coupons Found",
@@ -388,7 +384,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   couponcode = coupon.code.toString();
 
                                   couponidss = coupon.id.toString() ?? "";
-                                  log("the couponidss ${couponidss}");
+                                  log("the couponidss $couponidss");
                                   setState(() {});
                                   Navigator.pop(context);
                                 },
@@ -513,10 +509,10 @@ class _MonthlyuiState extends State<Monthlyui> {
   void checkcoupon({var code, var storeid, var totatslamountss}) async {
     try {
       var url = Uri.parse(
-          "${AppConstants.baseUrl}/api/v1/coupon/apply?code=${code}&store_id=${storeid}");
-      SharedPreferences sharedPreferences = await Get.find<SharedPreferences>();
+          "${AppConstants.baseUrl}/api/v1/coupon/apply?code=$code&store_id=$storeid");
+      SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
-      var tokenss = await sharedPreferences.getString(AppConstants.token);
+      var tokenss = sharedPreferences.getString(AppConstants.token);
       if (tokenss == null) {
         log("Error: Token not found!");
         return;
@@ -527,7 +523,8 @@ class _MonthlyuiState extends State<Monthlyui> {
         "Content-Type": "application/json;charset=UTF-8",
         "zoneId": "1",
         "X-localization":
-            "${sharedPreferences.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!}",
+            sharedPreferences.getString(AppConstants.languageCode) ??
+                AppConstants.languages[0].languageCode!,
         "latitude": "$latitude",
         "longitude": "$longitude",
         "Authorization": "Bearer $tokenss"
@@ -637,7 +634,7 @@ class _MonthlyuiState extends State<Monthlyui> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -647,17 +644,17 @@ class _MonthlyuiState extends State<Monthlyui> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -686,7 +683,7 @@ class _MonthlyuiState extends State<Monthlyui> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 240,
             child: Column(
               children: [
@@ -847,7 +844,7 @@ class _MonthlyuiState extends State<Monthlyui> {
       _scaffoldMessenger?.showSnackBar(
         SnackBar(
           backgroundColor: Colors.red,
-          content: Text("${e}"),
+          content: Text("$e"),
           duration: const Duration(seconds: 2),
         ),
       );
@@ -867,13 +864,15 @@ class _MonthlyuiState extends State<Monthlyui> {
 
 // Format the date as day only (for details)
   String _formatDayOnly(DateTime date) {
-    return "${date.day.toString().padLeft(2, '0')}"; // Only return day in "DD" format
+    return date.day
+        .toString()
+        .padLeft(2, '0'); // Only return day in "DD" format
   }
 
   var quant = 1;
   void locationchecksss(var lat, var long) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=500"));
       if (response.statusCode == 200) {
@@ -912,7 +911,7 @@ class _MonthlyuiState extends State<Monthlyui> {
       notres = true;
       c = 2;
 
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {});
     }
   }
@@ -936,7 +935,7 @@ class _MonthlyuiState extends State<Monthlyui> {
     SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
     var tokenss = sharedPreferences.getString(AppConstants.token);
-    final String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
+    const String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
     final Map<String, String> headers = {
       'Accept': 'application/json',
       'latitude': '28.4455414',
@@ -1407,7 +1406,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                             RegExp(r'[^0-9]'),
                                                             '') ??
                                                     "0");
-                                            log("the qautnt ${_quantities} sum==${totalSum} totalprice=${totalprice}");
+                                            log("the qautnt $_quantities sum==$totalSum totalprice=$totalprice");
                                             apifunction(totalprice, totalSum);
                                           },
                                           child: Padding(
@@ -1466,7 +1465,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                             RegExp(r'[^0-9]'),
                                                             '') ??
                                                     "0");
-                                            log("the qautnt ${_quantities} sum==${totalSum} totalprice=${totalprice}");
+                                            log("the qautnt $_quantities sum==$totalSum totalprice=$totalprice");
 
                                             checkcoupon(
                                                 totatslamountss: totalprice,
@@ -1578,7 +1577,8 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                         .spaceBetween,
                                                 children: [
                                                   Text(
-                                                    "${_formatDate(_selectedDates[index])}",
+                                                    _formatDate(
+                                                        _selectedDates[index]),
                                                     style: const TextStyle(
                                                         fontSize: 16),
                                                   ),
@@ -1722,8 +1722,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                     'Please fill the street number'),
                                               ),
                                             );
-                                          } else if (_selectedDates.length <
-                                              1) {
+                                          } else if (_selectedDates.isEmpty) {
                                             ScaffoldMessenger.of(context)
                                                 .showSnackBar(
                                               const SnackBar(
@@ -1752,7 +1751,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                           } else {
                                             var dates =
                                                 _formatDate(_selectedDates[0]);
-                                            log("the dates ${_selectedDates}");
+                                            log("the dates $_selectedDates");
                                             dailysubscription(
                                                 itemid: widget.itemid,
                                                 quantity: widget.quantity,
@@ -1768,7 +1767,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                                 selectedDates: _selectedDates);
                                           }
                                         },
-                                        child: Container(
+                                        child: SizedBox(
                                           width:
                                               200, // Full width of the device
                                           height: 50, // Height of the button
@@ -1938,7 +1937,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                     ),
                     const Align(
                       alignment: Alignment.topLeft,
-                      child: const Padding(
+                      child: Padding(
                         padding: EdgeInsets.all(8.0),
                         child: Text(
                           "Select Address",
@@ -2111,7 +2110,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
-                                      "${_formatDate(_selectedDates[index])}",
+                                      _formatDate(_selectedDates[index]),
                                       style: const TextStyle(fontSize: 16),
                                     ),
                                     Row(
@@ -2189,7 +2188,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   int.parse(widget.price
                                           ?.replaceAll(RegExp(r'[^0-9]'), '') ??
                                       "0");
-                              log("the qautnt ${_quantities} sum==${totalSum} totalprice=${totalprice}");
+                              log("the qautnt $_quantities sum==$totalSum totalprice=$totalprice");
                               apifunction(totalprice, totalSum);
                             },
                             child: Padding(
@@ -2240,7 +2239,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                                   int.parse(widget.price
                                           ?.replaceAll(RegExp(r'[^0-9]'), '') ??
                                       "0");
-                              log("the qautnt ${_quantities} sum==${totalSum} totalprice=${totalprice}");
+                              log("the qautnt $_quantities sum==$totalSum totalprice=$totalprice");
 
                               checkcoupon(
                                   totatslamountss: totalprice,
@@ -2379,7 +2378,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                           content: Text('Please fill the street number'),
                         ),
                       );
-                    } else if (_selectedDates.length < 1) {
+                    } else if (_selectedDates.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           backgroundColor: Colors.red,
@@ -2400,7 +2399,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                       );
                     } else {
                       var dates = _formatDate(_selectedDates[0]);
-                      log("the dates ${_selectedDates}");
+                      log("the dates $_selectedDates");
                       dailysubscription(
                           itemid: widget.itemid,
                           quantity: widget.quantity,
@@ -2413,7 +2412,7 @@ class _MonthlyuiState extends State<Monthlyui> {
                           selectedDates: _selectedDates);
                     }
                   },
-                  child: Container(
+                  child: SizedBox(
                     width: double.infinity, // Full width of the device
                     height: 50, // Height of the button
                     child: Container(
@@ -2440,5 +2439,5 @@ class _MonthlyuiState extends State<Monthlyui> {
               ));
   }
 
-  List<int> _quantities = [];
+  final List<int> _quantities = [];
 }

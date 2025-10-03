@@ -101,7 +101,7 @@ class WebRecommendedStoreView extends StatelessWidget {
                                       Text(
                                         "${storeController.recommendedStoreList![index].name}",
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(fontSize: 10),
+                                        style: const TextStyle(fontSize: 10),
                                       ),
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(

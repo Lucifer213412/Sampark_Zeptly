@@ -10,7 +10,6 @@ import 'package:zapitly_store_at_door/features/location/domain/models/zone_respo
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
-import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';

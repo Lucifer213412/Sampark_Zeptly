@@ -4,9 +4,7 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 import 'package:zapitly_store_at_door/features/home/screens/upcoming_subscribe_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/user_subscription.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
@@ -50,7 +48,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 240,
             child: Column(
               children: [
@@ -64,8 +62,8 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                     style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
-                Text("Congratulations your Quanity has been Updated"),
-                SizedBox(
+                const Text("Congratulations your Quanity has been Updated"),
+                const SizedBox(
                   height: 20,
                 ),
                 InkWell(
@@ -94,8 +92,8 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                     // height: 100,
                     width: double.infinity,
                     color: Colors.green,
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                    child: const Padding(
+                      padding: EdgeInsets.all(8.0),
                       child: Center(
                         child: Text(
                           "Ok",
@@ -122,13 +120,13 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
         'Accept': 'application/json',
         'Content-Type':
             'application/json', // Ensure the server interprets the body as JSON
-        'Authorization': 'Bearer ${token}',
+        'Authorization': 'Bearer $token',
 
-        "zoneId": "[${zoneid}]",
+        "zoneId": "[$zoneid]",
         "latitude": latitude.toString(),
         "longitude": longitude.toString(),
       };
-      log("the headers ${headers}  ${AppConstants.subscriptioncart}");
+      log("the headers $headers  ${AppConstants.subscriptioncart}");
       var response = await http.get(
           Uri.parse("${AppConstants.baseUrl}${AppConstants.subscriptioncart}"),
           headers: headers);
@@ -143,7 +141,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
         setState(() {});
       }
     } catch (e) {
-      log("the error ${e}");
+      log("the error $e");
       setState(() {});
     }
   }
@@ -193,7 +191,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.green,
             action: SnackBarAction(
               label: '',
@@ -218,7 +216,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${message['errors'][0]['message']}'),
-            duration: Duration(seconds: 1),
+            duration: const Duration(seconds: 1),
             backgroundColor: Colors.red,
             action: SnackBarAction(
               label: '',
@@ -238,7 +236,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('$e'),
-          duration: Duration(seconds: 1),
+          duration: const Duration(seconds: 1),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -287,7 +285,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                     errorWidget: (context, url, error) =>
                         const Icon(Icons.error),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Expanded(
@@ -356,14 +354,14 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                       ),
                     ),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   Text(
-                    "${quan}",
-                    style: TextStyle(fontSize: 20),
+                    "$quan",
+                    style: const TextStyle(fontSize: 20),
                   ),
-                  SizedBox(
+                  const SizedBox(
                     width: 10,
                   ),
                   InkWell(
@@ -394,7 +392,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
               ),
             ),
           ),
-          Spacer(),
+          const Spacer(),
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: InkWell(
@@ -405,7 +403,7 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                   subscriptionid: widget.itemid,
                   token: widget.token,
                   zoneid: widget.Zoneid,
-                  quantity: "${quan}",
+                  quantity: "$quan",
                 );
               },
               child: Container(
@@ -416,12 +414,12 @@ class _UpdatequanityitemuiState extends State<Updatequanityitemui> {
                   child: Padding(
                     padding: const EdgeInsets.all(4.0),
                     child: loadingss
-                        ? Center(
+                        ? const Center(
                             child: CircularProgressIndicator(
                               color: Colors.white,
                             ),
                           )
-                        : Text(
+                        : const Text(
                             "Update Quantity",
                             style: TextStyle(
                                 color: Colors.white,

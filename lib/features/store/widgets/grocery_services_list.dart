@@ -31,14 +31,14 @@ class GroceryListServices implements GroceryListServicesInterface {
         headers: headers,
         body: json.encode(groceryList.toJson()),
       );
-      log("The body is the ahir  ${groceryList}");
+      log("The body is the ahir  $groceryList");
       if (response.statusCode == 200) {
         log("Response body: ${jsonDecode(response.body)}");
         log('Order list stored successfully');
         showCustomDialog(context); // Displaying dialog here
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             backgroundColor: Colors.red,
             content: Text("Please check your order."),
             duration: Duration(seconds: 2),
@@ -50,7 +50,7 @@ class GroceryListServices implements GroceryListServicesInterface {
         SnackBar(
           backgroundColor: Colors.red,
           content: Text("Error: $e"),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -63,7 +63,7 @@ class GroceryListServices implements GroceryListServicesInterface {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 270,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -75,20 +75,20 @@ class GroceryListServices implements GroceryListServicesInterface {
                   width: 100,
                   height: 100,
                 ),
-                SizedBox(height: Dimensions.paddingSizeSmall),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
                 Text(
                   'congratulations'.tr,
                   style: robotoMedium.copyWith(
                     fontSize: Dimensions.fontSizeLarge,
                   ),
                 ),
-                SizedBox(height: Dimensions.paddingSizeSmall),
-                Text(
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                const Text(
                   "Congratulations! Your Order has been Done.",
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 16),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
                 InkWell(
                   onTap: () {
                     Navigator.pop(context); // Close the dialog
@@ -97,8 +97,8 @@ class GroceryListServices implements GroceryListServicesInterface {
                   child: Container(
                     width: double.infinity,
                     color: Colors.green,
-                    padding: EdgeInsets.all(12),
-                    child: Center(
+                    padding: const EdgeInsets.all(12),
+                    child: const Center(
                       child: Text(
                         "Ok",
                         style: TextStyle(color: Colors.white, fontSize: 20),
@@ -114,6 +114,7 @@ class GroceryListServices implements GroceryListServicesInterface {
     );
   }
 
+  @override
   Future<void> storeOrderListByAttachment(String filePath, String? storeId,
       {BuildContext? context}) async {
     String fileExtension = filePath.split('.').last.toLowerCase();

@@ -4,11 +4,9 @@ import 'dart:developer';
 import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/banner/controllers/banner_controller.dart';
 import 'package:zapitly_store_at_door/features/home/screens/checkuimodel.dart';
-import 'package:zapitly_store_at_door/features/home/screens/es.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_society_markets.dart';
 import 'package:zapitly_store_at_door/features/home/screens/list_of_scoiety_all.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
@@ -16,11 +14,9 @@ import 'package:zapitly_store_at_door/features/home/screens/shared_pref_data_sto
 import 'package:zapitly_store_at_door/features/home/widgets/all_store_filter_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_brands_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_highlight_widget.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/web_top_offers_near_me.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
 import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
 import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
-import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/middle_section_multiple_banner_view_widget.dart';
@@ -41,10 +37,8 @@ import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_banner_v
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_on_mart_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_new_on_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_populer_store_view_widget.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/web_promotional_banner_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_recomanded_store_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_special_offer_view_widget.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/web_visit_again_view_widget.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
@@ -53,7 +47,6 @@ import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
-import 'package:zapitly_store_at_door/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/bad_weather_widget.dart';
@@ -65,7 +58,7 @@ class Checkuiscreen extends StatefulWidget {
   final dynamic lng;
   final ScrollController scrollController;
 
-  Checkuiscreen({
+  const Checkuiscreen({
     super.key,
     this.globalkey,
     required this.scrollController,
@@ -109,7 +102,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude} ${zoneid}");
+    log(" %%%%% iddddddddddd $id $name $latitude $zoneid");
     // Return the values as a map
     return {
       'id': id,
@@ -131,7 +124,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
 
   Future<void> homelocationmarket({var lat, var long}) async {
     try {
-      log("the %%%%%%% Numberdaar numberdaar ${lat} and ${long}");
+      log("the %%%%%%% Numberdaar numberdaar $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?radius=5000&lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
@@ -142,7 +135,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
         if (jsondecodes[0]['name'] != null) {
           homescoiety =
               homesocietymarketsFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${homescoiety}");
+          log("ahiri $homescoiety");
 
           store = true;
           log("Numberdaar numberdaar ${homescoiety?[0].address} ");
@@ -160,7 +153,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers Numberdaar numberdaar ${e}");
+      log("the answers Numberdaar numberdaar $e");
       setState(() {});
     }
   }
@@ -171,7 +164,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -182,15 +175,15 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       locationchecksss(latitude, longitude);
 
       await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -205,17 +198,15 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
         .then((value) {})
         .onError((error, stackTrace) async {
       await Geolocator.requestPermission();
-      print("ERROR" + error.toString());
+      print("ERROR$error");
     });
     Position postion = await Geolocator.getCurrentPosition();
     await SharedPreferencesHelpersavedata()
         .savelatlng(postion.latitude, postion.longitude);
     double? lats = postion.latitude;
     double? longs = postion.longitude;
-    log("%%%% logs ahiri ${lats}");
-    if (lats != null && longs != null) {
-      locationchecksss(lats, longs);
-    }
+    log("%%%% logs ahiri $lats");
+    locationchecksss(lats, longs);
     // showDialogBox(context, lats: postion.latitude, los: postion.longitude);
   }
 
@@ -225,7 +216,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
-          child: Container(
+          child: SizedBox(
             width: 250, // Set the width of the dialog
             height: 370, // Set the height of the dialog
             child: Column(
@@ -254,7 +245,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
                 ),
                 InkWell(
                   onTap: () {
-                    log("the latitude and longitude system ${lats}  ${los}");
+                    log("the latitude and longitude system $lats  $los");
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
@@ -299,7 +290,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
 
   void locationchecksss(var lat, var long) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=500"));
       if (response.statusCode == 200) {
@@ -310,7 +301,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
           c = 1;
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("%%%%%%% ahiri ${locationdart}");
+          log("%%%%%%% ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -332,7 +323,7 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
       notres = true;
       c = 2;
 
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {});
     }
   }
@@ -368,14 +359,13 @@ class _CheckuiscreenState extends State<Checkuiscreen> {
         "moduleId": '1',
         "zoneId": '[1]',
         "X-localization": "en",
-        "latitude": '${latitude}',
-        "longitude": '${longitude}'
+        "latitude": '$latitude',
+        "longitude": '$longitude'
       });
 
       if (response.statusCode == 200) {
-        final jsonString = response.body;
         check = checkuimodelsssFromJson(jsonDecode(jsonEncode(response.body)));
-        log("check kr length kitne aayi hai ${latitude} ${longitude} ${check?.totalSize}");
+        log("check kr length kitne aayi hai $latitude $longitude ${check?.totalSize}");
         showvalue = false;
         setState(() {});
         if ((int.tryParse(check?.totalSize.toString() ?? '0') ?? 0) < 2) {
@@ -445,7 +435,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     final context = key.currentContext;
     if (context != null) {
       Scrollable.ensureVisible(context,
-          duration: Duration(seconds: 1), curve: Curves.easeInOut);
+          duration: const Duration(seconds: 1), curve: Curves.easeInOut);
     }
   }
 
@@ -454,24 +444,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     super.initState();
     _isLogin = AuthHelper.isLoggedIn();
     Get.find<SplashController>().getWebSuggestedLocationStatus();
-
-    // if (_isLogin) {
-    //   suggestAddressBottomSheet();
-    // }
   }
-
-  // Future<void> suggestAddressBottomSheet() async {
-  //   active = await Get.find<LocationController>().checkLocationActive();
-  //   if (!Get.find<SplashController>().webSuggestedLocation && active) {
-  //     Future.delayed(const Duration(seconds: 1), () {
-  //       Get.dialog(const Center(
-  //           child: SizedBox(
-  //               height: 470,
-  //               width: 550,
-  //               child: AddressBottomSheetWidget(fromDialog: true))));
-  //     });
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {

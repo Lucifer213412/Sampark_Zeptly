@@ -1,12 +1,8 @@
 import 'package:url_launcher/url_launcher.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
-import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
-import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
-import 'package:zapitly_store_at_door/features/store/screens/location_map.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/add_grocery_screen.dart';
-import 'package:zapitly_store_at_door/features/store/widgets/request_new_ui.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';

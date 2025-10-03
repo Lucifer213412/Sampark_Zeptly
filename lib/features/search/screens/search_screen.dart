@@ -72,7 +72,7 @@ class SearchScreenState extends State<SearchScreen>
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -96,7 +96,7 @@ class SearchScreenState extends State<SearchScreen>
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -106,15 +106,15 @@ class SearchScreenState extends State<SearchScreen>
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -137,7 +137,7 @@ class SearchScreenState extends State<SearchScreen>
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -147,17 +147,17 @@ class SearchScreenState extends State<SearchScreen>
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -186,8 +186,7 @@ class SearchScreenState extends State<SearchScreen>
   }
 
   bool loader = false;
-  Future<void> _searchSuggestions(String query,
-      {String? usenew, storeid}) async {
+  Future<void> _searchSuggestions(String query) async {
     _itemsAndStors = [];
     if (query == '') {
       _showSuggestion = false;
@@ -1125,7 +1124,7 @@ class SearchScreenState extends State<SearchScreen>
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         !loader
-                            ? CircularProgressIndicator() // ✅ Jab tak data load ho raha hai
+                            ? const CircularProgressIndicator() // ✅ Jab tak data load ho raha hai
                             : Padding(
                                 padding:
                                     EdgeInsets.only(top: context.height * 0.2),

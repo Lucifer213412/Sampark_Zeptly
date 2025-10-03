@@ -9,15 +9,12 @@ import 'package:zapitly_store_at_door/features/item/controllers/item_controller.
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/web/web_special_offer_view_widget.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebMostPopularItemViewWidget extends StatefulWidget {

@@ -12,9 +12,9 @@ class LocalClient {
     switch (source) {
       case DataSourceEnum.client:
         try {
-          print('==========cache data : endpoint banner=${cacheId}, '
+          print('==========cache data : endpoint banner=$cacheId, '
               'header= ${header.toString()}, '
-              'response= ${responseBody}');
+              'response= $responseBody');
 
           if (GetPlatform.isWeb) {
             await sharedPreferences.setString(cacheId, responseBody ?? '');

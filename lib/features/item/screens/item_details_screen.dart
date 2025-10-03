@@ -182,7 +182,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
   int _pageIndex = 0;
   late List<Widget> _screens;
   final GlobalKey<ScaffoldMessengerState> _scaffoldKey = GlobalKey();
-  bool _canExit = GetPlatform.isWeb ? true : false;
+  final bool _canExit = GetPlatform.isWeb ? true : false;
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
   String capitalize(String input) {
     if (input.isEmpty) return input;
@@ -299,7 +299,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 int qty = itemController.quantity ?? 0;
 
                 /// Convert all packs into grams (base unit)
-                double _getPackSizeInGram(String? type) {
+                double getPackSizeInGram(String? type) {
                   if (type == null) return 0;
                   String cleaned = type.toLowerCase().trim();
 
@@ -327,12 +327,12 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
 
                 // Sort variations by grams (smallest → largest)
                 variations.sort(
-                  (a, b) => _getPackSizeInGram(a.type)
-                      .compareTo(_getPackSizeInGram(b.type)),
+                  (a, b) => getPackSizeInGram(a.type)
+                      .compareTo(getPackSizeInGram(b.type)),
                 );
 
                 // Selected pack size (in grams)
-                double selectedPackSize = _getPackSizeInGram(variationType);
+                double selectedPackSize = getPackSizeInGram(variationType);
 
                 // Total ordered size in grams
                 double totalSize = qty * selectedPackSize;
@@ -345,7 +345,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   // 1️⃣ Exact match check
                   Variation? exactMatch;
                   for (var pack in variations) {
-                    double packSize = _getPackSizeInGram(pack.type);
+                    double packSize = getPackSizeInGram(pack.type);
                     if ((packSize - totalSize).abs() < 0.001) {
                       exactMatch = pack;
                       break;
@@ -360,14 +360,14 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     // 2️⃣ Best slab (largest pack <= totalSize)
                     Variation? bestSlab;
                     for (var pack in variations) {
-                      double packSize = _getPackSizeInGram(pack.type);
+                      double packSize = getPackSizeInGram(pack.type);
                       if (totalSize >= packSize) {
                         bestSlab = pack;
                       }
                     }
 
                     if (bestSlab != null) {
-                      double packSize = _getPackSizeInGram(bestSlab.type);
+                      double packSize = getPackSizeInGram(bestSlab.type);
                       double packPrice =
                           bestSlab.afterdiscountpackprize?.toDouble() ?? 0;
                       double perGramRate = packPrice / packSize;
@@ -376,7 +376,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     } else {
                       // Agar smallest pack bhi bada hai → smallest pack rate se calc
                       var smallest = variations.first;
-                      double packSize = _getPackSizeInGram(smallest.type);
+                      double packSize = getPackSizeInGram(smallest.type);
                       double packPrice =
                           smallest.afterdiscountpackprize?.toDouble() ?? 0;
                       double perGramRate = packPrice / packSize;
@@ -1229,7 +1229,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                   ),
                                                 ),
                                               )
-                                        : SizedBox(),
+                                        : const SizedBox(),
                                     Padding(
                                       padding: const EdgeInsets.fromLTRB(
                                           8.0, 0, 8, 0),
@@ -1367,7 +1367,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                                                           null);
                                                                   showCartSnackBar();
                                                                   Future.delayed(
-                                                                      Duration(
+                                                                      const Duration(
                                                                           seconds:
                                                                               2),
                                                                       () {
@@ -1409,7 +1409,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             ])
                       : const Center(child: CircularProgressIndicator())),
               bottomNavigationBar: ResponsiveHelper.isDesktop(context)
-                  ? SizedBox()
+                  ? const SizedBox()
                   : SizedBox(
                       width: size.width,
                       height: 80,
@@ -1441,7 +1441,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => DashboardScreen(
+                                      builder: (context) =>
+                                          const DashboardScreen(
                                             pageIndex: 1,
                                           )));
                             },
@@ -1515,7 +1516,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => DashboardScreen(
+                                      builder: (context) =>
+                                          const DashboardScreen(
                                             pageIndex: 3,
                                           )));
                             },
@@ -1529,7 +1531,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               Navigator.pushReplacement(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) => DashboardScreen(
+                                      builder: (context) =>
+                                          const DashboardScreen(
                                             pageIndex: 4,
                                           )));
                             },

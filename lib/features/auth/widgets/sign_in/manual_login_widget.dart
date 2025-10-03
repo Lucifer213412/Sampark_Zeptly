@@ -15,7 +15,6 @@ import 'package:zapitly_store_at_door/helper/validate_check.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
-import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 
 class ManualLoginWidget extends StatelessWidget {
   final TextEditingController phoneController;
@@ -184,16 +183,16 @@ class ManualLoginWidget extends StatelessWidget {
         ]),
         SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
         onOtpViewClick != null
-            ? Column(children: [
+            ? const Column(children: [
                 // Text('or'.tr,
                 //     style: robotoRegular.copyWith(
                 //         color: Theme.of(context).disabledColor)),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 Row(mainAxisSize: MainAxisSize.min, children: [
                   // Text('sign_in_with'.tr,
                   //     style: robotoRegular.copyWith(
                   //         color: Theme.of(context).disabledColor)),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   // InkWell(
                   //   onTap: () {
                   //     Navigator.push(
@@ -467,7 +466,8 @@ class ManualLoginWidget extends StatelessWidget {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
-                                        builder: (context) => Loginwithotpui()),
+                                        builder: (context) =>
+                                            const Loginwithotpui()),
                                   );
                                 },
                                 radius: Dimensions.radiusDefault,

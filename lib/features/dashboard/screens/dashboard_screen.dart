@@ -5,10 +5,8 @@ import 'dart:io';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
@@ -17,8 +15,6 @@ import 'package:zapitly_store_at_door/features/brands/controllers/brands_control
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/screens/cart_screen.dart';
 import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
-import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
-import 'package:zapitly_store_at_door/features/category/domain/reposotories/category_repository.dart';
 import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
 import 'package:zapitly_store_at_door/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/features/flash_sale/controllers/flash_sale_controller.dart';
@@ -28,7 +24,6 @@ import 'package:zapitly_store_at_door/features/home/screens/checkuimodel.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_society_markets.dart';
 import 'package:zapitly_store_at_door/features/home/screens/list_of_scoiety_all.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
-import 'package:zapitly_store_at_door/features/home/screens/shared_pref_data_store.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/refer_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/campaign_controller.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
@@ -53,7 +48,6 @@ import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/cart_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_dialog.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/congratulation_dialogue.dart';
-import 'package:zapitly_store_at_door/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/favourite/screens/favourite_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
@@ -62,8 +56,6 @@ import 'package:zapitly_store_at_door/features/order/screens/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
-
-import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
 
 import '../widgets/running_order_view_widget.dart';
 
@@ -329,7 +321,7 @@ class DashboardScreenState extends State<DashboardScreen> {
       notres = true;
       c = 2;
 
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {});
     }
   }
@@ -349,7 +341,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         if (jsondecodes[0]['name'] != null) {
           homescoiety =
               homesocietymarketsFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${homescoiety}");
+          log("ahiri $homescoiety");
 
           store = true;
           log("Numberdaar numberdaar ${homescoiety?[0].address} ");
@@ -367,7 +359,7 @@ class DashboardScreenState extends State<DashboardScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers Numberdaar numberdaar ${e}");
+      log("the answers Numberdaar numberdaar $e");
       setState(() {});
     }
   }
@@ -378,7 +370,7 @@ class DashboardScreenState extends State<DashboardScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: wawaw ${locationData['id']}");
-    log("Namez: wawaw ${namez} ${locationData['name']}");
+    log("Namez: wawaw $namez ${locationData['name']}");
 
     log("Latitudez: wawaw ${locationData['latitude']}");
     log("Zone IDz:  wawaw ${locationData['zoneid']}");
@@ -389,15 +381,15 @@ class DashboardScreenState extends State<DashboardScreen> {
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt wawaw ${latitude}");
-    log("tttttttttttttttttttttttttt wawaw ${longitude}");
+    log("tttttttttttttttttttttttttt wawaw $latitude");
+    log("tttttttttttttttttttttttttt wawaw $longitude");
 
     // if (latitude != null && longitude != null) {
     //   locationchecksss(latitude, longitude);
 
     //   await homelocationmarket(lat: latitude, long: longitude);
     // }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -418,7 +410,7 @@ class DashboardScreenState extends State<DashboardScreen> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
-          child: Container(
+          child: SizedBox(
             width: 250, // Set the width of the dialog
             height: 370, // Set the height of the dialog
             child: Column(
@@ -491,13 +483,13 @@ class DashboardScreenState extends State<DashboardScreen> {
     log("the latitude and longitude Address Catch exception kalu ram : --------- ${addressModel.latitude}   ${addressModel.longitude}");
 
     SharedPreferences prefs = await SharedPreferences.getInstance();
-    final String baseUrl =
+    const String baseUrl =
         'https://qa.shigmo.com/shigmo-backend/api/v1/customer/cart/list';
 
     String guestIdParam = '';
     if (!AuthHelper.isLoggedIn()) {
       String? guestId = AuthHelper.getGuestId();
-      if (guestId != null && guestId.isNotEmpty) {
+      if (guestId.isNotEmpty) {
         guestIdParam = '?guest_id=$guestId';
       } else {
         log("❌ Guest ID is null or empty");
@@ -557,29 +549,29 @@ class DashboardScreenState extends State<DashboardScreen> {
         "moduleId": '1',
         "zoneId": '[1]',
         "X-localization": "en",
-        "latitude": '${latitude}',
-        "longitude": '${longitude}'
+        "latitude": '$latitude',
+        "longitude": '$longitude'
       });
-      log("check kr length kitne aayi hai rinnnnnnnss qq yyyyy qqqq---{}-${jsonDecode(response.body)}---- ${latitude} ${longitude} ${check?.stores?[0].name} ${check?.stores?[0].id}");
+      log("check kr length kitne aayi hai rinnnnnnnss qq yyyyy qqqq---{}-${jsonDecode(response.body)}---- $latitude $longitude ${check?.stores?[0].name} ${check?.stores?[0].id}");
 
       if (response.statusCode == 200) {
-        log("check kr length kitne aayi hai mmmmmmm rinnnnnnnss qq yyyyy qqqq----${jsonDecode(response.body)}---- ${latitude} ${longitude} ${check?.stores?[0].name} ${check?.stores?[0].id}");
+        log("check kr length kitne aayi hai mmmmmmm rinnnnnnnss qq yyyyy qqqq----${jsonDecode(response.body)}---- $latitude $longitude ${check?.stores?[0].name} ${check?.stores?[0].id}");
 
         check = checkuimodelsssFromJson(response.body);
         showvalue = false;
         var iditemid = await storelistdata();
 
-        log("check kr length kitne aayi hai rarara rinnnnnnnss @@@@@ ${check?.totalSize} @@@@ ${check?.stores?[0].id} 000000 ${iditemid} 00000000 qaqaqa qq yyyyy qqqq----${jsonDecode(response.body)}---- ${latitude} ${longitude} ${check?.stores?[0].name} ${check?.stores?[0].id}");
+        log("check kr length kitne aayi hai rarara rinnnnnnnss @@@@@ ${check?.totalSize} @@@@ ${check?.stores?[0].id} 000000 $iditemid 00000000 qaqaqa qq yyyyy qqqq----${jsonDecode(response.body)}---- $latitude $longitude ${check?.stores?[0].name} ${check?.stores?[0].id}");
         if (check?.totalSize == 1) {
           if (check?.stores?[0].id != iditemid) {
-            log("the answers check the store id and itemid qaqaqa ${check?.stores?[0].id} -------  ${iditemid}");
+            log("the answers check the store id and itemid qaqaqa ${check?.stores?[0].id} -------  $iditemid");
             Get.find<CartController>().clearCartList();
             setState(() {});
           }
         }
         if (check?.totalSize == 0) {
           // if (check?.stores?[0].id != iditemid) {
-          log("the answers check the store id and itemid qaqaqa ${check?.stores?[0].id} -------  ${iditemid}");
+          log("the answers check the store id and itemid qaqaqa ${check?.stores?[0].id} -------  $iditemid");
           Get.find<CartController>().clearCartList();
           setState(() {});
           // }
@@ -675,7 +667,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
     lengthss = storeList?.length;
 
-    var storenumber;
+    late var storenumber;
     if (raosab == false) {
       if (storeList?.length == 1) {
         bool isFeatured = true;
@@ -693,16 +685,12 @@ class DashboardScreenState extends State<DashboardScreen> {
             ? storeController.featuredStoreList![0]
             : null;
         ahir();
-        // log("bhai null nhi hhq ${Get.find<CategoryController>().categoryList?[0].name}");
       }
     }
     _screens = [
       (int.tryParse(check?.totalSize.toString() ?? '0') ?? 0) == 1
           ? StoreScreen(
-              comefrom: true,
-              // idds: check?.stores?[0].id.toString(),
-              store: check?.stores?[0],
-              fromModule: true)
+              comefrom: true, store: check?.stores?[0], fromModule: true)
           : const HomeScreen(),
       const FavouriteScreen(),
       const SizedBox(),
@@ -851,7 +839,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                     storeController.featuredStoreList;
                                 // log(" the hadinwal sabh ji hai qqq storecontrollersss phla ---------${storeList?.length} id --${storeController.featuredStoreList?[0].id}");
                                 lengthofstore = storeList?.length;
-                                var storenumber;
+                                late dynamic storenumber;
                                 if (raosab == false) {
                                   if (storeList?.length == 1) {
                                     bool isFeatured = true;
@@ -901,7 +889,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                   const MenuScreen(),
                                 ];
                                 return _pageIndex == 2
-                                    ? SizedBox()
+                                    ? const SizedBox()
                                     : Container(
                                         width: size.width,
                                         height: GetPlatform.isIOS ? 80 : 65,
@@ -1092,7 +1080,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                           orderController.showRunningOrders();
                                         }
                                       },
-                                      child: Container(
+                                      child: SizedBox(
                                         height: 500,
                                         child: RunningOrderViewWidget(
                                           reversOrder: reversOrder,

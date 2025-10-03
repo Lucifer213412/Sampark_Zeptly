@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:get/get_connect/connect.dart';
 import 'package:zapitly_store_at_door/api/api_client.dart';
 import 'package:zapitly_store_at_door/api/local_client.dart';
 import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
@@ -11,7 +10,6 @@ import 'package:zapitly_store_at_door/features/parcel/domain/models/video_conten
 import 'package:zapitly_store_at_door/features/parcel/domain/models/why_choose_model.dart';
 import 'package:zapitly_store_at_door/features/parcel/domain/repositories/parcel_repository_interface.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/local/cache_response.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class ParcelRepository implements ParcelRepositoryInterface {

@@ -4,7 +4,6 @@ import 'dart:developer';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:zapitly_store_at_door/features/flash_sale/widgets/flash_sale_view_widget.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/modules/all_market_Stores.dart';
@@ -15,17 +14,11 @@ import 'package:zapitly_store_at_door/features/home/widgets/views/banner_view.da
 import 'package:zapitly_store_at_door/features/home/widgets/views/best_reviewed_item_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/best_store_nearby_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/category_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/promo_code_banner_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/item_that_you_love_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/just_for_you_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/most_popular_item_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/new_on_mart_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/middle_section_banner_view.dart';
 import 'package:zapitly_store_at_door/features/home/widgets/views/special_offer_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/promotional_banner_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/top_offers_near_me.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/web_visit_again_view_widget.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:http/http.dart' as http;
@@ -63,12 +56,12 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
         var jsondecodes = jsonDecode(response.body);
         notres = false;
         log("---------------${jsondecodes['name']}");
-        log("---------------${jsondecodes}");
+        log("---------------$jsondecodes");
 
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${locationdart}");
+          log("ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -84,7 +77,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -127,7 +120,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
     } catch (e) {
       store = false;
       c = 2;
-      log("---sssssss the answers ${e}");
+      log("---sssssss the answers $e");
       setState(() {});
     }
   }
@@ -145,6 +138,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
     location();
   }
 
+  @override
   Widget build(BuildContext context) {
     bool isLoggedIn = AuthHelper.isLoggedIn();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -178,7 +172,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
               ? const Center(
                   child: CircularProgressIndicator(),
                 )
-              : SizedBox()),
+              : const SizedBox()),
       store == true && c == 3
           ? Column(
               children: [
@@ -327,7 +321,7 @@ class _GroceryHomeScreenState extends State<GroceryHomeScreen> {
                 ),
               ],
             )
-          : SizedBox(),
+          : const SizedBox(),
       locationdart == null && notres == false
           ? const Center(
               child: SizedBox(),

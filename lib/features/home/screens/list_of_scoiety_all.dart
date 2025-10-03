@@ -3,15 +3,12 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/api/api_client.dart';
-import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
-import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
 import 'package:zapitly_store_at_door/features/search/widgets/search_field_widget.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
@@ -35,7 +32,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
       filteredLocations; // This will store the filtered results
   var notres = false;
   var store;
-  TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   // Method to filter societies by name
   void filterLocations(String query) {
@@ -83,7 +80,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
       }
     } catch (e) {
       notres = true;
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -264,7 +261,8 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => DashboardScreen(
+                                          builder: (context) =>
+                                              const DashboardScreen(
                                                 pageIndex: 0,
                                               )));
                                 },
@@ -363,7 +361,7 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                                                               ),
                                               ),
                                             ),
-                                            SizedBox(width: 16),
+                                            const SizedBox(width: 16),
                                             Expanded(
                                               child: Text(
                                                 filteredLocations?[index]
@@ -395,8 +393,9 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                             InkWell(
                                               onTap: () {},
                                               child: Container(
-                                                padding: EdgeInsets.fromLTRB(
-                                                    8, 4, 8, 4),
+                                                padding:
+                                                    const EdgeInsets.fromLTRB(
+                                                        8, 4, 8, 4),
                                                 decoration: BoxDecoration(
                                                     border: Border.all(
                                                         color: Colors.black45)),
@@ -470,13 +469,14 @@ class _ListofthesocietyState extends State<Listofthesociety> {
                                                     context,
                                                     MaterialPageRoute(
                                                         builder: (context) =>
-                                                            DashboardScreen(
+                                                            const DashboardScreen(
                                                               pageIndex: 0,
                                                             )));
                                               },
                                               child: Container(
-                                                  padding: EdgeInsets.fromLTRB(
-                                                      8, 4, 8, 4),
+                                                  padding:
+                                                      const EdgeInsets.fromLTRB(
+                                                          8, 4, 8, 4),
                                                   decoration: BoxDecoration(
                                                       border: Border.all(
                                                           color: Theme.of(

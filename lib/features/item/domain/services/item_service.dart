@@ -163,7 +163,7 @@ class ItemService implements ItemServiceInterface {
   @override
   List<int> initializeVariationIndexes(List<ChoiceOptions>? choiceOptions) {
     log("the choice second is the {}");
-    log("the choice options ${choiceOptions}");
+    log("the choice options $choiceOptions");
     List<int> variationIndex = [];
     for (int i = 0; i < choiceOptions!.length; i++) {
       variationIndex.add(0);

@@ -14,7 +14,6 @@ import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/module_helper.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
-import 'package:http/http.dart' as http;
 
 class CartController extends GetxController implements GetxService {
   final CartServiceInterface cartServiceInterface;
@@ -85,7 +84,7 @@ class CartController extends GetxController implements GetxService {
     _showisLoading = true;
     update(); // notify listeners/UI
 
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
 
     _showisLoading = false;
     update(); // notify listeners/UI again
@@ -255,7 +254,7 @@ class CartController extends GetxController implements GetxService {
     if (isFoodVariation) {
       _itemDiscountPrice = _itemDiscountPrice +
           (variationWithoutDiscountPrice - _variationPrice);
-      log("the discounted item price  sssss ${_itemDiscountPrice}");
+      log("the discounted item price  sssss $_itemDiscountPrice");
 
       _variationPrice = variationWithoutDiscountPrice;
       _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;

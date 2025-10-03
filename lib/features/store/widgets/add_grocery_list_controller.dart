@@ -1,13 +1,9 @@
 import 'dart:developer';
-import 'dart:io';
-import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 // import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/grocery_list_model.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/grocery_list_repository.dart';
 
@@ -36,8 +32,8 @@ class GroceryOrderController extends GetxController {
   }
 
   Future<void> scanList() async {
-    final ImagePicker _picker = ImagePicker();
-    final XFile? image = await _picker.pickImage(source: ImageSource.camera);
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.camera);
     if (image != null) {
       isImageUploaded.value = true;
       uploadedImagePath.value = image.path;
@@ -47,8 +43,8 @@ class GroceryOrderController extends GetxController {
   }
 
   Future<void> scanGallery() async {
-    final ImagePicker _picker = ImagePicker();
-    final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
+    final ImagePicker picker = ImagePicker();
+    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
     if (image != null) {
       isImageUploaded.value = true;
       uploadedImagePath.value = image.path;
@@ -124,8 +120,12 @@ class GroceryOrderController extends GetxController {
 
   void reset() {
     items.clear();
-    itemNameControllers.forEach((controller) => controller.dispose());
-    itemQuantityControllers.forEach((controller) => controller.dispose());
+    for (var controller in itemNameControllers) {
+      controller.dispose();
+    }
+    for (var controller in itemQuantityControllers) {
+      controller.dispose();
+    }
     itemNameControllers.clear();
     itemQuantityControllers.clear();
     isImageUploaded.value = false;

@@ -9,11 +9,8 @@ import 'package:zapitly_store_at_door/features/banner/domain/models/others_banne
 import 'package:zapitly_store_at_door/features/banner/domain/models/promotional_banner_model.dart';
 import 'package:zapitly_store_at_door/features/banner/domain/repositories/banner_repository_interface.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/helper/db_helper.dart';
 import 'package:zapitly_store_at_door/helper/header_helper.dart';
-import 'package:zapitly_store_at_door/local/cache_response.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
-import 'package:drift/drift.dart' as drift;
 
 class BannerRepository implements BannerRepositoryInterface {
   final ApiClient apiClient;

@@ -10,10 +10,8 @@ import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 
 import 'package:table_calendar/table_calendar.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_text_field.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/web_menu_bar.dart';
-import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/apply_susb_coupon_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/subscoupon_model.dart';
@@ -54,7 +52,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
   // .add(Duration(days: 1)); // Start from the next day
   DateTime _selectedDay = DateTime.now();
   // .add(Duration(days: 1)); // Initially set to today
-  DateTime _today = DateTime.now(); // Reference to today's date
+  final DateTime _today = DateTime.now(); // Reference to today's date
   SharedPreferences? prefs;
   Future<Map<String, String?>> fetchFullLocation() async {
     // Get the SharedPreferences instance
@@ -237,7 +235,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 240,
             child: Column(
               children: [
@@ -298,7 +296,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
     log("Countryz: ${locationData['country']}");
     namez = locationData['name'];
     idz = locationData['id'];
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
@@ -455,7 +453,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                         ),
                         Expanded(
                           child: ListView.builder(
-                            itemCount: filteredCoupons?.length ?? 0,
+                            itemCount: filteredCoupons.length ?? 0,
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               var coupon = filteredCoupons[index];
@@ -466,7 +464,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                                   couponcode = coupon.code.toString() ?? "";
 
                                   couponidss = coupon.id.toString() ?? "";
-                                  log("the couponidss ${couponidss}");
+                                  log("the couponidss $couponidss");
                                   setState(() {});
                                   Navigator.pop(context);
                                 },
@@ -476,8 +474,8 @@ class _DailyorderuiState extends State<Dailyorderui> {
                                   decoration: BoxDecoration(
                                     color: Colors.white,
                                     borderRadius: BorderRadius.circular(8.0),
-                                    boxShadow: [
-                                      const BoxShadow(
+                                    boxShadow: const [
+                                      BoxShadow(
                                         color: Colors.black12,
                                         blurRadius: 5,
                                         spreadRadius: 2,
@@ -600,7 +598,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                   coupon.cKey == "Subscription" && coupon.cValue == "Daily")
               .toList();
           log("the filter length ${filteredCoupons.length}");
-          if (filteredCoupons.length == 0) {
+          if (filteredCoupons.isEmpty) {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text(
@@ -622,12 +620,12 @@ class _DailyorderuiState extends State<Dailyorderui> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: ListView.builder(
-                      itemCount: filteredCoupons?.length ?? 0,
+                      itemCount: filteredCoupons.length ?? 0,
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         var coupon =
                             filteredCoupons[index]; // Filtered list ka item
-                        return filteredCoupons.length == 0
+                        return filteredCoupons.isEmpty
                             ? const Center(
                                 child: Text(
                                   "No Coupons Found",
@@ -641,7 +639,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                                   couponcode = coupon.code.toString();
 
                                   couponidss = coupon.id.toString() ?? "";
-                                  log("the couponidss ${couponidss}");
+                                  log("the couponidss $couponidss");
                                   setState(() {});
                                   Navigator.pop(context);
                                 },
@@ -765,11 +763,11 @@ class _DailyorderuiState extends State<Dailyorderui> {
 
   var ctcontroller = TextEditingController();
   var pincodecontroller = TextEditingController();
-  var _houseController = TextEditingController();
+  final _houseController = TextEditingController();
   var couponcode = " Add Voucher";
   var couponidss;
-  var _streetNumberController = TextEditingController();
-  var _floorController = TextEditingController();
+  final _streetNumberController = TextEditingController();
+  final _floorController = TextEditingController();
   List<AddressModel>? addressdrop;
   var addressid;
   void locationchecksss(var lat, var long) async {
@@ -823,9 +821,9 @@ class _DailyorderuiState extends State<Dailyorderui> {
     try {
       var url = Uri.parse(
           "${AppConstants.baseUrl}/api/v1/coupon/apply?code=$code&store_id=$storeid");
-      SharedPreferences sharedPreferences = await Get.find<SharedPreferences>();
+      SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
-      var tokenss = await sharedPreferences.getString(AppConstants.token);
+      var tokenss = sharedPreferences.getString(AppConstants.token);
       if (tokenss == null) {
         log("Error: Token not found!");
         return;
@@ -836,7 +834,8 @@ class _DailyorderuiState extends State<Dailyorderui> {
         "Content-Type": "application/json;charset=UTF-8",
         "zoneId": "1",
         "X-localization":
-            "${sharedPreferences.getString(AppConstants.languageCode) ?? AppConstants.languages[0].languageCode!}",
+            sharedPreferences.getString(AppConstants.languageCode) ??
+                AppConstants.languages[0].languageCode!,
         "latitude": "$latitude",
         "longitude": "$longitude",
         "Authorization": "Bearer $tokenss"
@@ -926,7 +925,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
     SharedPreferences sharedPreferences = Get.find<SharedPreferences>();
 
     var tokenss = sharedPreferences.getString(AppConstants.token);
-    final String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
+    const String url = '${AppConstants.baseUrl}/api/v1/customer/address/list';
     final Map<String, String> headers = {
       'Accept': 'application/json',
       'latitude': '28.4455414',
@@ -1643,7 +1642,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                                               startdate: dates);
                                         }
                                       },
-                                      child: Container(
+                                      child: SizedBox(
                                         width: 200, // Full width of the device
                                         height: 50, // Height of the button
                                         child: Container(
@@ -2389,7 +2388,7 @@ class _DailyorderuiState extends State<Dailyorderui> {
                           startdate: dates);
                     }
                   },
-                  child: Container(
+                  child: SizedBox(
                     width: double.infinity, // Full width of the device
                     height: 50, // Height of the button
                     child: Container(

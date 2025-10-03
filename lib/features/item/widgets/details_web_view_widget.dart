@@ -683,7 +683,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                                 : null,
                                           );
                                         }),
-                                        SizedBox(width: 30),
+                                        const SizedBox(width: 30),
                                         AuthHelper.isLoggedIn()
                                             ? (Get.find<SplashController>()
                                                         .configModel!
@@ -691,7 +691,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                                         .module!
                                                         .stock! &&
                                                     stock! <= 0)
-                                                ? SizedBox()
+                                                ? const SizedBox()
                                                 : Padding(
                                                     padding:
                                                         const EdgeInsets.all(
@@ -789,7 +789,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                                                                       discount,
                                                                   discountType:
                                                                       discountType);
-                                                              log("the amount of the product ${amount}");
+                                                              log("the amount of the product $amount");
                                                               Navigator.push(
                                                                 context,
                                                                 MaterialPageRoute(

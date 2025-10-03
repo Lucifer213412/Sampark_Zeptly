@@ -21,7 +21,6 @@ import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/confirmation_dialog.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/features/menu/widgets/portion_widget.dart';
-import 'package:http/http.dart' as http;
 
 class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});

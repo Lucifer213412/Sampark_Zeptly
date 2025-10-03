@@ -8,7 +8,6 @@ import 'package:zapitly_store_at_door/features/item/domain/models/basic_campaign
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/local/cache_response.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class CampaignRepository implements CampaignRepositoryInterface {

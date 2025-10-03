@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 

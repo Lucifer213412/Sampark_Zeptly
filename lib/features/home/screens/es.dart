@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class ScrollToSectionExample extends StatefulWidget {
+  const ScrollToSectionExample({super.key});
+
   @override
   _ScrollToSectionExampleState createState() => _ScrollToSectionExampleState();
 }
@@ -14,7 +16,7 @@ class _ScrollToSectionExampleState extends State<ScrollToSectionExample> {
     final context = key.currentContext;
     if (context != null) {
       Scrollable.ensureVisible(context,
-          duration: Duration(seconds: 1), curve: Curves.easeInOut);
+          duration: const Duration(seconds: 1), curve: Curves.easeInOut);
     }
   }
 
@@ -22,7 +24,7 @@ class _ScrollToSectionExampleState extends State<ScrollToSectionExample> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Scroll to Section Example'),
+        title: const Text('Scroll to Section Example'),
       ),
       body: Column(
         children: [
@@ -32,12 +34,12 @@ class _ScrollToSectionExampleState extends State<ScrollToSectionExample> {
             children: [
               ElevatedButton(
                 onPressed: () => _scrollToSection(_section1Key),
-                child: Text('Go to Section 1'),
+                child: const Text('Go to Section 1'),
               ),
-              SizedBox(width: 10),
+              const SizedBox(width: 10),
               ElevatedButton(
                 onPressed: () => _scrollToSection(_section2Key),
-                child: Text('Go to Section 2'),
+                child: const Text('Go to Section 2'),
               ),
             ],
           ),
@@ -50,7 +52,7 @@ class _ScrollToSectionExampleState extends State<ScrollToSectionExample> {
                     key: _section1Key,
                     height: 600,
                     color: Colors.red,
-                    child: Center(
+                    child: const Center(
                         child: Text('Section 1',
                             style:
                                 TextStyle(fontSize: 24, color: Colors.white))),
@@ -59,7 +61,7 @@ class _ScrollToSectionExampleState extends State<ScrollToSectionExample> {
                     key: _section2Key,
                     height: 600,
                     color: Colors.blue,
-                    child: Center(
+                    child: const Center(
                         child: Text('Section 2',
                             style:
                                 TextStyle(fontSize: 24, color: Colors.white))),

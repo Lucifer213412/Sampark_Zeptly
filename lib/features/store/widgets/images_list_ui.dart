@@ -15,8 +15,7 @@ class Imageslistuis extends StatefulWidget {
   final List<File> images;
   final String? storeId;
 
-  const Imageslistuis({Key? key, required this.images, this.storeId})
-      : super(key: key);
+  const Imageslistuis({super.key, required this.images, this.storeId});
 
   @override
   State<Imageslistuis> createState() => _ImageslistuisState();
@@ -27,9 +26,9 @@ class _ImageslistuisState extends State<Imageslistuis> {
   final ImagePicker _picker = ImagePicker();
 
   Future<void> _pickImage() async {
-    final List<XFile>? pickedFiles =
+    final List<XFile> pickedFiles =
         await _picker.pickMultiImage(); // Pick multiple images
-    if (pickedFiles != null && pickedFiles.isNotEmpty) {
+    if (pickedFiles.isNotEmpty) {
       List<File> selectedImages =
           pickedFiles.map((file) => File(file.path)).toList();
       widget.images.addAll(selectedImages);
@@ -77,7 +76,7 @@ class _ImageslistuisState extends State<Imageslistuis> {
     }
 
     if (storeId2 != null) {
-      request.fields['store_id'] = "${storeId2}";
+      request.fields['store_id'] = storeId2;
     }
 
     try {

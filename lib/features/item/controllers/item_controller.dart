@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
@@ -441,7 +440,7 @@ class ItemController extends GetxController implements GetxService {
 
     String variationType = await itemServiceInterface.prepareVariationType(
         item?.choiceOptions, _variationIndex);
-    log("the ahir zz ${variationType} Full Item:\n${item?.id}");
+    log("the ahir zz $variationType Full Item:\n${item?.id}");
     if (ModuleHelper.getModuleConfig(ModuleHelper.getModule() != null
             ? ModuleHelper.getModule()!.moduleType
             : ModuleHelper.getCacheModule()!.moduleType)

@@ -1,13 +1,13 @@
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 
 class Accountcamera extends StatefulWidget {
   final CameraDescription camera;
   final String? storeId;
   List<XFile>? newcapturedImages;
 
-  Accountcamera({required this.camera, this.storeId, this.newcapturedImages});
+  Accountcamera(
+      {super.key, required this.camera, this.storeId, this.newcapturedImages});
 
   @override
   _AccountcameraState createState() => _AccountcameraState();
@@ -16,7 +16,7 @@ class Accountcamera extends StatefulWidget {
 class _AccountcameraState extends State<Accountcamera> {
   CameraController? _cameraController;
   Future<void>? _initializeControllerFuture;
-  List<XFile> _capturedImages = [];
+  final List<XFile> _capturedImages = [];
 
   @override
   void initState() {

@@ -57,7 +57,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
   void sendotp({var otp}) async {
     // Pass the phone number dynamically to the function
     var body = {
-      "otp": "${otp}"
+      "otp": "$otp"
     }; // Use dynamic phone number instead of hardcoded one
 
     // Encode the body to JSON format
@@ -105,7 +105,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
       var res = jsonDecode(response.body);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${res['errors'][0]['message']}' ?? 'Try later'),
+          content: Text('${res['errors'][0]['message']}'),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -120,6 +120,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
   double borderWidth = 0.7;
   String otp = "";
 
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
@@ -134,7 +135,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
           )),
           Text(
             "Otp sent on your Whatsapp number ${widget.number}",
-            style: TextStyle(color: Colors.grey),
+            style: const TextStyle(color: Colors.grey),
           ),
           Center(
             child: Padding(
@@ -186,7 +187,7 @@ class _OtpcheckuiState extends State<Otpcheckui> {
               sendotp(otp: otp.trim().toString());
             },
             child: Container(
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: Colors.green,
               ),
               width: 180,
@@ -210,8 +211,8 @@ class _OtpcheckuiState extends State<Otpcheckui> {
                             ),
                           )
                         : const Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: const Text(
+                            padding: EdgeInsets.all(8.0),
+                            child: Text(
                               "Verify Otp",
                               style:
                                   TextStyle(color: Colors.white, fontSize: 18),

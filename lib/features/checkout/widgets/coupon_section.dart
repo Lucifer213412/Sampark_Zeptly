@@ -4,11 +4,9 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_models.dart';
 import 'package:zapitly_store_at_door/features/coupon/controllers/coupon_controller.dart';
-import 'package:zapitly_store_at_door/features/coupon/domain/models/coupon_model.dart';
 import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
 import 'package:zapitly_store_at_door/features/profile/controllers/profile_controller.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
@@ -20,7 +18,6 @@ import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
-import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_bottom_sheet.dart';
 import 'package:http/http.dart' as http;
 
 class CouponSection extends StatefulWidget {
@@ -111,7 +108,7 @@ class _CouponSectionState extends State<CouponSection> {
       "store_id": "${widget.cartList?[0]?.item?.storeId}",
       "details": details, // Use dynamically generated list
     };
-    log("the body of this is the ${body}");
+    log("the body of this is the $body");
     try {
       var response = await http.post(
         Uri.parse(apiUrl),

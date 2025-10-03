@@ -2,19 +2,9 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/visit_again_card.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/new_visit.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/views/visit_again_view.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/components/custom_triangle_shape.dart';
-import 'package:zapitly_store_at_door/features/store/screens/store_screen.dart';
-import 'package:zapitly_store_at_door/helper/route_helper.dart';
-import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
-import 'package:zapitly_store_at_door/util/styles.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebVisitAgainView extends StatefulWidget {
   final bool fromFood;

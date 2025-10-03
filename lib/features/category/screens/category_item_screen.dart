@@ -64,7 +64,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     String? distance = prefs?.getString('distance');
     zoness = prefs?.getString('zoneid');
 
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -82,7 +82,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     };
   }
 
-  bool _tabChangedRecently = false;
+  final bool _tabChangedRecently = false;
 
   void fetchLatLng() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
@@ -90,7 +90,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -100,15 +100,15 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -130,7 +130,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -141,15 +141,15 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -157,7 +157,7 @@ class CategoryItemScreenState extends State<CategoryItemScreen>
     setState(() {});
   }
 
-  bool _isLoading = true;
+  final bool _isLoading = true;
 
   bool _blockApiAfterTabSwitch = false;
 

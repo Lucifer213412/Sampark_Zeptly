@@ -8,7 +8,6 @@ import 'package:http_parser/http_parser.dart'; // for MediaType
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
@@ -382,7 +381,7 @@ class _AccountSetupState extends State<AccountSetup> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return AlertDialog(
-          content: Container(
+          content: SizedBox(
             height: 240,
             child: Column(
               children: [
@@ -1015,8 +1014,8 @@ class _AccountSetupState extends State<AccountSetup> {
                                           value: selectedAddressWithId,
                                           hint: const Text(
                                             "Select Location",
-                                            style: const TextStyle(
-                                                color: Colors.black),
+                                            style:
+                                                TextStyle(color: Colors.black),
                                           ),
                                           items: addressesWithId.map(
                                               (Map<String, String>
@@ -1689,8 +1688,7 @@ class _AccountSetupState extends State<AccountSetup> {
                                                         BorderRadius.circular(
                                                             10)),
                                                 child: const Padding(
-                                                  padding:
-                                                      const EdgeInsets.all(8.0),
+                                                  padding: EdgeInsets.all(8.0),
                                                   child: Text(
                                                     "preview",
                                                     style: TextStyle(
@@ -1832,9 +1830,9 @@ class _AccountSetupState extends State<AccountSetup> {
                                           cinnumber: cinnumber.text.trim(),
                                           gstnumber: gstcontroller.text.trim(),
                                           latitudes:
-                                              '${latitudesz}', // Replace with actual lat if needed
+                                              '$latitudesz', // Replace with actual lat if needed
                                           longitudes:
-                                              '${longitudesz}', // Replace with actual long if needed
+                                              '$longitudesz', // Replace with actual long if needed
                                           status:
                                               true, // Or use a boolean if required
                                           storename: restraname.text.trim(),

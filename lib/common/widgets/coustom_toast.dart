@@ -24,7 +24,7 @@ class CustomToast extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return text == 'Not Found'
-        ? SizedBox()
+        ? const SizedBox()
         : Material(
             color: Colors.transparent,
             child: Padding(

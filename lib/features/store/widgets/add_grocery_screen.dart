@@ -11,7 +11,6 @@ import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'dart:io';
 
 import 'package:zapitly_store_at_door/features/store/widgets/add_grocery_list_controller.dart';
-import 'package:zapitly_store_at_door/features/store/widgets/checks_just.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/images_list_ui.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/request_history.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/request_new_ui.dart';
@@ -98,9 +97,9 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
 
   // Function to pick an image from gallery
   Future<void> _pickImage() async {
-    final List<XFile>? pickedFiles =
+    final List<XFile> pickedFiles =
         await _picker.pickMultiImage(); // Pick multiple images
-    if (pickedFiles != null && pickedFiles.isNotEmpty) {
+    if (pickedFiles.isNotEmpty) {
       List<File> selectedImages =
           pickedFiles.map((file) => File(file.path)).toList();
 
@@ -167,8 +166,8 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
             onPressed: () {
               // Navigate to History Screen
               Get.to(() => RequestHistoryScreen(
-                storeId:widget.storeId,
-              ));
+                    storeId: widget.storeId,
+                  ));
             },
             child: const Text(
               'History',
@@ -294,7 +293,7 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
               ),
             ),
             SizedBox(
-              width: MediaQuery.of(Get.context!).size.width*0.96,
+              width: MediaQuery.of(Get.context!).size.width * 0.96,
               child: Obx(() => ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -512,14 +511,15 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
                 icon: const Icon(Icons.delete_outline_outlined,
                     color: Color.fromARGB(255, 215, 65, 98)),
                 onPressed: () {
-                  if (controller.items.length != 1 || index != 0)
+                  if (controller.items.length != 1 || index != 0) {
                     controller.removeItem(index);
+                  }
                 },
               ),
             ),
             Padding(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 0, vertical: 16),
+                    const EdgeInsets.symmetric(horizontal: 0, vertical: 16),
                 child: SizedBox(
                   height: 30,
                   width: 30,
@@ -552,7 +552,6 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
       ),
     );
   }
-
 
   Widget _buildScanCopyWidget() {
     return Row(
@@ -621,7 +620,7 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
     );
   }
 
-  bool _isUploading = false;
+  final bool _isUploading = false;
 
   Future<void> _requestPermissions() async {
     // Request Camera permission
@@ -730,7 +729,7 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
         .add(await http.MultipartFile.fromPath('attachment', filePath));
 
     if (storeId != null) {
-      request.fields['store_id'] = "${widget.storeId ?? ""}";
+      request.fields['store_id'] = widget.storeId ?? "";
     }
 
     try {
@@ -889,7 +888,7 @@ class _GroceryOrderScreenState extends State<GroceryOrderScreen> {
 class Imageui extends StatefulWidget {
   final File? image; // Use File type instead of var
   var storeid;
-  Imageui({Key? key, this.image, this.storeid}) : super(key: key);
+  Imageui({super.key, this.image, this.storeid});
 
   @override
   State<Imageui> createState() => _ImageuiState();

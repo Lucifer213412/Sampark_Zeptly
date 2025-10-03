@@ -3,7 +3,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:zapitly_store_at_door/common/models/config_model.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/otp_check_ui.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
@@ -23,7 +22,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
   void sendotp({var number}) async {
     // Pass the phone number dynamically to the function
     var body = {
-      "phone": "+91${number}"
+      "phone": "+91$number"
     }; // Use dynamic phone number instead of hardcoded one
 
     // Encode the body to JSON format
@@ -64,7 +63,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
       var res = jsonDecode(response.body);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${res['errors'][0]['message']}' ?? 'Try later'),
+          content: Text('${res['errors'][0]['message']}'),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -79,6 +78,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
   }
 
   var controller = TextEditingController();
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
         body: SafeArea(
@@ -140,7 +140,7 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
               padding: const EdgeInsets.all(8.0),
               child: Container(
                 width: 180,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.green,
                 ),
                 child: Center(
@@ -161,8 +161,8 @@ class _LoginwithotpuiState extends State<Loginwithotpui> {
                           ),
                         )
                       : const Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: const Text(
+                          padding: EdgeInsets.all(8.0),
+                          child: Text(
                             "Send Otp",
                             style: TextStyle(color: Colors.white, fontSize: 18),
                           ),

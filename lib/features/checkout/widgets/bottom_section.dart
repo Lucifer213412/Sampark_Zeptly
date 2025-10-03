@@ -308,7 +308,7 @@ class _BottomSectionState extends State<BottomSection> {
             //     height:
             //         widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
             widget.storeId == null
-                ? Row(
+                ? const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                         // Text('discount'.tr, style: robotoRegular),

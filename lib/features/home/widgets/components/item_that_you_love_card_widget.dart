@@ -162,9 +162,9 @@ class ItemThatYouLoveCard extends StatelessWidget {
                                       ),
                                     )),
                               )
-                            : SizedBox(),
+                            : const SizedBox(),
                         if (item.ratingCount! > 0)
-                          Row(
+                          const Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 // Icon(Icons.star,

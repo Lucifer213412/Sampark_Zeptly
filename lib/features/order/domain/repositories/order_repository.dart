@@ -130,7 +130,7 @@ class OrderRepository implements OrderRepositoryInterface {
       int offset, bool fromDashboard,
       {bool? usefilter, var formdate, var todate}) async {
     PaginatedOrderModel? runningOrderModel;
-    log("bhai check krle ladar ${usefilter} ${formdate} ${todate}");
+    log("bhai check krle ladar $usefilter $formdate $todate");
     Response? response;
     if (usefilter == true) {
       response = await apiClient.getData(
@@ -147,12 +147,12 @@ class OrderRepository implements OrderRepositoryInterface {
 
   Future<PaginatedOrderModel?> _getHistoryOrderList(int offset,
       {bool? usefilter, var formdate, var todate}) async {
-    log("bhai check krle ladar history ->>${usefilter} ${formdate} ${todate}");
+    log("bhai check krle ladar history ->>$usefilter $formdate $todate");
     PaginatedOrderModel? historyOrderModel;
     Response? response;
     if (usefilter == true) {
       response = await apiClient.getData(
-          '${AppConstants.historyOrderListUri}?offset=$offset&limit=10&filter=custom&from=${formdate}&to=${todate}');
+          '${AppConstants.historyOrderListUri}?offset=$offset&limit=10&filter=custom&from=$formdate&to=$todate');
     } else {
       response = await apiClient.getData(
           '${AppConstants.historyOrderListUri}?offset=$offset&limit=10');

@@ -23,7 +23,7 @@ class NewRequestScreenui extends StatefulWidget {
 }
 
 class _NewRequestScreenuiState extends State<NewRequestScreenui> {
-  TextEditingController _controller = TextEditingController();
+  final TextEditingController _controller = TextEditingController();
   final List<String> _messages = [];
   XFile? _image;
   var num = 0;
@@ -128,7 +128,7 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
         .add(await http.MultipartFile.fromPath('attachment', filePath));
 
     if (storeId != null) {
-      request.fields['store_id'] = "${widget.storeId ?? ""}";
+      request.fields['store_id'] = widget.storeId ?? "";
     }
 
     try {
@@ -185,10 +185,10 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
     Map<String, dynamic> requestBody = {
       "orders": [
         {
-          "item_name": "${item}",
+          "item_name": "$item",
           // "qty": "2 ltr",
           // "remark": "Urgent delivery",
-          "store_id": "${storeid}"
+          "store_id": "$storeid"
         }
       ]
     };
@@ -204,7 +204,7 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
         log('Order list stored successfully');
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             backgroundColor: Colors.red,
             content: Text("Please check your order."),
             duration: Duration(seconds: 2),
@@ -216,7 +216,7 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
         SnackBar(
           backgroundColor: Colors.red,
           content: Text("Error: $e"),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 2),
         ),
       );
     }
@@ -272,7 +272,7 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
       body: Column(
         children: [
           Padding(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             child: Text(
               'You can add your grocery items in two convenient ways. You can enter manually and scan item or you can scan a copy of your shopping list.',
               style: robotoRegular.copyWith(
@@ -282,14 +282,15 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
           Expanded(
             child: ListView.builder(
               itemCount: _messages.length,
-              padding: EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+              padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
               itemBuilder: (context, index) {
                 bool isImage = _messages[index].startsWith('Image:');
 
                 return Align(
                   alignment: Alignment.centerRight,
                   child: Container(
-                    margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                    margin:
+                        const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                     padding: isImage
                         ? EdgeInsets.zero
                         : const EdgeInsets.symmetric(
@@ -357,8 +358,8 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
                 _image == null
                     ? Expanded(
                         child: ConstrainedBox(
-                          constraints:
-                              BoxConstraints(maxHeight: 50), // Max height limit
+                          constraints: const BoxConstraints(
+                              maxHeight: 50), // Max height limit
                           child: Scrollbar(
                             child: ListView(
                               controller: _scrollController,
@@ -376,7 +377,7 @@ class _NewRequestScreenuiState extends State<NewRequestScreenui> {
                                       controller: _controller,
                                       maxLines: null,
                                       keyboardType: TextInputType.multiline,
-                                      decoration: InputDecoration(
+                                      decoration: const InputDecoration(
                                         hintText: 'Request Order.....',
                                         border: InputBorder.none,
                                       ),
@@ -429,7 +430,8 @@ class CameraScreen extends StatefulWidget {
   final String? storeId;
   List<XFile>? newcapturedImages;
 
-  CameraScreen({required this.camera, this.storeId, this.newcapturedImages});
+  CameraScreen(
+      {super.key, required this.camera, this.storeId, this.newcapturedImages});
 
   @override
   _CameraScreenState createState() => _CameraScreenState();
@@ -438,7 +440,7 @@ class CameraScreen extends StatefulWidget {
 class _CameraScreenState extends State<CameraScreen> {
   CameraController? _cameraController;
   Future<void>? _initializeControllerFuture;
-  List<XFile> _capturedImages = [];
+  final List<XFile> _capturedImages = [];
 
   @override
   void initState() {
@@ -511,7 +513,7 @@ class ImageListScreen extends StatefulWidget {
   final List<XFile> images;
   final String? storeId;
 
-  ImageListScreen({required this.images, this.storeId});
+  const ImageListScreen({super.key, required this.images, this.storeId});
 
   @override
   State<ImageListScreen> createState() => _ImageListScreenState();
@@ -571,7 +573,7 @@ class _ImageListScreenState extends State<ImageListScreen> {
     }
 
     if (storeId2 != null) {
-      request.fields['store_id'] = "${storeId2}";
+      request.fields['store_id'] = storeId2;
     }
 
     try {

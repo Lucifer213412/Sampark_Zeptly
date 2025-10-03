@@ -61,7 +61,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -85,7 +85,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -95,15 +95,15 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -126,7 +126,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -136,17 +136,17 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    zoness = prefs?.getString('zoneid');
+    zoness = prefs.getString('zoneid');
 
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -275,7 +275,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                               fontSize:
                                                   Dimensions.fontSizeLarge),
                                         )
-                                      : CircularProgressIndicator(),
+                                      : const CircularProgressIndicator(),
                                   const SizedBox(
                                       height: Dimensions.paddingSizeSmall),
                                   widget.createAccount!
@@ -356,7 +356,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                                     .disabledColor),
                                             textAlign: TextAlign.center,
                                           )
-                                        : SizedBox(),
+                                        : const SizedBox(),
                                   ),
                                   ResponsiveHelper.isDesktop(context) &&
                                           (success &&
@@ -412,10 +412,10 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                               log("the order type is the ${orderController.trackModel!.paymentStatus}");
                                               log("the order type  payment is the  ${orderController.trackModel!.paymentMethod}");
                                               if (success) {
-                                                log("the payment is the rao sabh is the ${success} and the parcel is the ${parcel}");
+                                                log("the payment is the rao sabh is the $success and the parcel is the $parcel");
 
                                                 // if (parcel) {
-                                                log("the payment is the rao sabh is the ${success} and the parcel is the ${parcel}");
+                                                log("the payment is the rao sabh is the $success and the parcel is the $parcel");
                                                 Get.find<CartController>()
                                                     .clearCartList();
                                                 // }
@@ -437,7 +437,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                                               Get.offAllNamed(RouteHelper
                                                   .getInitialRoute());
                                             })
-                                        : SizedBox(),
+                                        : const SizedBox(),
                                   ),
                                 ]))),
                   ),

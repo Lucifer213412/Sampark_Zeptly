@@ -220,7 +220,7 @@ class SignUpWidgetState extends State<SignUpWidget> {
                       height: 5,
                     ),
                     ResponsiveHelper.isDesktop(context)
-                        ? SizedBox()
+                        ? const SizedBox()
                         : const Align(
                             alignment: Alignment.topLeft,
                             child: Text(

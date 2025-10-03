@@ -131,7 +131,7 @@ class PopularStoreView extends StatelessWidget {
                                                 store: storeList[index],
                                                 fromModule: isFeatured),
                                           );
-                                          log("ahirs   ${storeList[index].id}  ${isFeatured}   ${storeList[index].address}");
+                                          log("ahirs   ${storeList[index].id}  $isFeatured   ${storeList[index].address}");
                                         },
                                         radius: Dimensions.radiusSmall,
                                         child: Column(
@@ -315,7 +315,7 @@ class PopularStoreView extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 90,
                 )
               ],

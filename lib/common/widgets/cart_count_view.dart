@@ -11,10 +11,10 @@ import 'package:zapitly_store_at_door/util/styles.dart';
 
 class CartCountView extends StatefulWidget {
   final Item item;
-  bool? checkloader;
+  final bool? checkloader;
   final Widget? child;
   final int? index;
-  CartCountView(
+  const CartCountView(
       {super.key,
       required this.item,
       this.checkloader,
@@ -43,7 +43,7 @@ class _CartCountViewState extends State<CartCountView> {
   Future<void> getValue() async {
     final prefs = await SharedPreferences.getInstance();
     checkloaderthis = prefs.getBool('myKey') ?? false;
-    log("sssssssssssssss ${checkloaderthis}");
+    log("sssssssssssssss $checkloaderthis");
     setState(() {});
   }
 
@@ -177,7 +177,7 @@ class _CartCountViewState extends State<CartCountView> {
                   raosabh = true;
                   Get.find<ItemController>()
                       .itemDirectlyAddToCart(widget.item, context);
-                  Future.delayed(Duration(milliseconds: 1500), () {
+                  Future.delayed(const Duration(milliseconds: 1500), () {
                     log("the  dsdsdsdsd xxxxx ${Get.find<ItemController>().ahirss}");
                     ahirss = Get.find<ItemController>().ahirss;
                     raosabh = Get.find<ItemController>().raosabh;

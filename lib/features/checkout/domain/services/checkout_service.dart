@@ -96,6 +96,7 @@ class CheckoutService implements CheckoutServiceInterface {
       }
       return timeSlots;
     }
+    return null;
   }
 
   @override

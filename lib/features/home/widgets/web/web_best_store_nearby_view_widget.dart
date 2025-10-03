@@ -15,7 +15,6 @@ import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
-import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/card_design/store_card.dart';
@@ -108,7 +107,7 @@ class _WebBestStoreNearbyViewWidgetState
                         ? RotatedBox(
                             quarterTurns: 0,
                             child: Padding(
-                              padding: EdgeInsets.only(
+                              padding: const EdgeInsets.only(
                                   // bottom:
                                   //     Get.find<LocalizationController>().isLtr
                                   //         ? Dimensions.paddingSizeExtraSmall

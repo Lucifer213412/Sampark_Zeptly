@@ -9,7 +9,6 @@ import 'package:zapitly_store_at_door/common/models/response_model.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/auth/domain/enum/centralize_login_enum.dart';
-import 'package:zapitly_store_at_door/features/auth/screens/new_user_setup_screen.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/manual_login_widget.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/otp_login_widget.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/social_login_widget.dart';
@@ -317,7 +316,7 @@ class _SignInViewState extends State<SignInView> {
 
                 var logins = 'manual';
                 var refers = status.authResponseModel?.data?.refby;
-                log("numberdaar oneee ${phones} ${logins} ${names} ${emails} the lastname ${lastname}");
+                log("numberdaar oneee $phones $logins $names $emails the lastname $lastname");
 
                 _updatePersonalInfo(
                   '91',
@@ -353,7 +352,7 @@ class _SignInViewState extends State<SignInView> {
       var refcode,
       var lastname}) {
     AuthController authController = Get.find<AuthController>();
-    log("the last name of this is the ${lastname}");
+    log("the last name of this is the $lastname");
     authController
         .updatePersonalInfo(
       name: name ?? "",

@@ -12,7 +12,6 @@ import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_c
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
@@ -418,7 +417,7 @@ class ItemWidget extends StatelessWidget {
                                                   )),
                                             ],
                                           )
-                                        : SizedBox(),
+                                        : const SizedBox(),
                                   ],
                                 ),
                                 SizedBox(

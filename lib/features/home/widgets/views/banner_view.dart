@@ -65,7 +65,6 @@ class BannerView extends StatelessWidget {
                             ),
                             itemCount:
                                 bannerList.isEmpty ? 1 : bannerList.length,
-
                             itemBuilder: (context, index, _) {
                               return InkWell(
                                 onTap: () async {
@@ -143,50 +142,58 @@ class BannerView extends StatelessWidget {
                             },
                           ),
                         ),
-
-                        bannerList.length == 1?SizedBox():const SizedBox(
-                            height: Dimensions.paddingSizeExtraSmall),
-                        bannerList.length == 1?SizedBox():  Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children:
-                              bannerController.bannerImageList!.map((bnr) {
-                            int index =
-                                bannerController.bannerImageList!.indexOf(bnr);
-                            int totalBanner =
-                                bannerController.bannerImageList!.length;
-                            return Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 3),
-                              child: index == bannerController.currentIndex
-                                  ? Container(
-                                      decoration: BoxDecoration(
-                                          color: Theme.of(context).primaryColor,
-                                          borderRadius: BorderRadius.circular(
-                                              Dimensions.radiusDefault)),
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4, vertical: 1),
-                                      child: Text('${(index) + 1}/$totalBanner',
-                                          style: robotoRegular.copyWith(
-                                              color:
-                                                  Theme.of(context).cardColor,
-                                              fontSize: 12)),
-                                    )
-                                  : Container(
-                                      height: 5,
-                                      width: 6,
-                                      decoration: BoxDecoration(
-                                          color: Theme.of(context)
-                                              .primaryColor
-                                              .withOpacity(0.5),
-                                          borderRadius: BorderRadius.circular(
-                                              Dimensions.radiusDefault)),
-                                    ),
-                            );
-                          }).toList(),
-                        ),
-
+                        bannerList.length == 1
+                            ? const SizedBox()
+                            : const SizedBox(
+                                height: Dimensions.paddingSizeExtraSmall),
+                        bannerList.length == 1
+                            ? const SizedBox()
+                            : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: bannerController.bannerImageList!
+                                    .map((bnr) {
+                                  int index = bannerController.bannerImageList!
+                                      .indexOf(bnr);
+                                  int totalBanner =
+                                      bannerController.bannerImageList!.length;
+                                  return Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 3),
+                                    child: index ==
+                                            bannerController.currentIndex
+                                        ? Container(
+                                            decoration: BoxDecoration(
+                                                color: Theme.of(context)
+                                                    .primaryColor,
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        Dimensions
+                                                            .radiusDefault)),
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4, vertical: 1),
+                                            child: Text(
+                                                '${(index) + 1}/$totalBanner',
+                                                style: robotoRegular.copyWith(
+                                                    color: Theme.of(context)
+                                                        .cardColor,
+                                                    fontSize: 12)),
+                                          )
+                                        : Container(
+                                            height: 5,
+                                            width: 6,
+                                            decoration: BoxDecoration(
+                                                color: Theme.of(context)
+                                                    .primaryColor
+                                                    .withOpacity(0.5),
+                                                borderRadius:
+                                                    BorderRadius.circular(
+                                                        Dimensions
+                                                            .radiusDefault)),
+                                          ),
+                                  );
+                                }).toList(),
+                              ),
                       ],
-
                     )
                   : Shimmer(
                       duration: const Duration(seconds: 2),

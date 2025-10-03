@@ -9,10 +9,8 @@ import 'package:zapitly_store_at_door/features/profile/controllers/profile_contr
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
-import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
-import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:zapitly_store_at_door/common/widgets/no_data_screen.dart';
 import 'package:zapitly_store_at_door/common/widgets/not_logged_in_screen.dart';
@@ -21,8 +19,6 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:zapitly_store_at_door/common/widgets/web_page_title_widget.dart';
-import 'package:zapitly_store_at_door/features/coupon/widgets/coupon_card_widget.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 
 class CouponScreen extends StatefulWidget {
@@ -52,7 +48,7 @@ class _CouponScreenState extends State<CouponScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -76,7 +72,7 @@ class _CouponScreenState extends State<CouponScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -86,15 +82,15 @@ class _CouponScreenState extends State<CouponScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -116,7 +112,7 @@ class _CouponScreenState extends State<CouponScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -126,15 +122,15 @@ class _CouponScreenState extends State<CouponScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -192,8 +188,8 @@ class _CouponScreenState extends State<CouponScreen> {
     Map<String, String> headers = {
       "Content-Type": "application/json",
       "Accept": "application/json",
-      "latitude": "${latitude}",
-      "longitude": "${longitude}",
+      "latitude": "$latitude",
+      "longitude": "$longitude",
       "moduleid": "1",
       "x-localization": "en",
       "zoneid": "[1]",
@@ -224,7 +220,7 @@ class _CouponScreenState extends State<CouponScreen> {
       };
     }).toList();
 
-    log("rao sabh the body of this is the ########### ${details}");
+    log("rao sabh the body of this is the ########### $details");
 
     Map<String, dynamic> body = {
       "user_id": "${Get.find<ProfileController>().userInfoModel?.id}",
@@ -234,7 +230,7 @@ class _CouponScreenState extends State<CouponScreen> {
     };
     emp = 0;
     setState(() {});
-    log("the body of this is the rao sabh rrrrrrr ${body}");
+    log("the body of this is the rao sabh rrrrrrr $body");
 
     try {
       var response = await http.post(

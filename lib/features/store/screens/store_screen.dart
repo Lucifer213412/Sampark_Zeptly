@@ -4,44 +4,28 @@ import 'dart:developer';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/rendering.dart';
-import 'package:flutter_typeahead/flutter_typeahead.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:upgrader/upgrader.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
-import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/cart_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_dialog.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_favourite_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
-import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
-import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
-import 'package:zapitly_store_at_door/common/widgets/not_available_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
-import 'package:zapitly_store_at_door/common/widgets/rating_bar.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
-import 'package:zapitly_store_at_door/features/address/screens/address_screen.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
-import 'package:zapitly_store_at_door/features/auth/widgets/select_location_view_widget.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/congratulation_dialogue.dart';
 import 'package:zapitly_store_at_door/features/dashboard/screens/dashboard_screen.dart';
-import 'package:zapitly_store_at_door/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/dashboard/widgets/bottom_nav_item_widget.dart';
 import 'package:zapitly_store_at_door/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
 import 'package:zapitly_store_at_door/features/dashboard/widgets/store_registration_success_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/features/favourite/screens/favourite_screen.dart';
 import 'package:zapitly_store_at_door/features/home/controllers/home_controller.dart';
-import 'package:zapitly_store_at_door/features/home/screens/barcode_scanner.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_screen.dart';
 import 'package:zapitly_store_at_door/features/home/screens/home_society_markets.dart';
 import 'package:zapitly_store_at_door/features/home/screens/list_of_scoiety_all.dart';
 import 'package:zapitly_store_at_door/features/home/screens/location_model.dart';
-import 'package:zapitly_store_at_door/features/home/screens/shared_pref_data_store.dart';
 import 'package:zapitly_store_at_door/features/home/screens/user_subscription.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
@@ -56,25 +40,21 @@ import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_c
 import 'package:zapitly_store_at_door/features/category/domain/models/category_model.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/features/store/screens/store_model.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
-import 'package:zapitly_store_at_door/main.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_button.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/item_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/item_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:zapitly_store_at_door/common/widgets/paginated_list_view.dart';
 import 'package:zapitly_store_at_door/common/widgets/veg_filter_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/web_item_view.dart';
@@ -125,10 +105,10 @@ class StoreScreen extends StatefulWidget {
 class _StoreScreenState extends State<StoreScreen> {
   final ScrollController scrollController = ScrollController();
   final TextEditingController _searchController = TextEditingController();
-  int _currentIndex = 0;
+  final int _currentIndex = 0;
 
   SharedPreferences? prefs;
-  List<String> _suggestions = [];
+  final List<String> _suggestions = [];
   Searchingmodel? rr;
   void searchlist() async {
     try {
@@ -138,11 +118,11 @@ class _StoreScreenState extends State<StoreScreen> {
       // Define headers
       var headers = {
         'Accept': 'application/json',
-        'moduleId': "${widget.store.moduleId.toString()}",
+        'moduleId': widget.store.moduleId.toString(),
         'zoneId':
             '[${widget.store.zoneId.toString()}]', // Note: zoneId should be a string since it is part of headers
       };
-      log("Rao sabh Rao ${headers}");
+      log("Rao sabh Rao $headers");
       // Make the HTTP GET request
       var response = await http.get(
         Uri.parse(
@@ -157,9 +137,9 @@ class _StoreScreenState extends State<StoreScreen> {
         log("Rao sabh Rao Response Data: $data");
         rr = searchingmodelFromJson(jsonDecode(jsonEncode(response.body)));
         for (int i = 0; i < (rr?.products?.length ?? 0); i++) {
-          _suggestions.add(rr?.products?[i]?.name.toString() ?? "");
+          _suggestions.add(rr?.products?[i].name.toString() ?? "");
         }
-        log("Rao sabh Rao ->>> ${_suggestions}");
+        log("Rao sabh Rao ->>> $_suggestions");
         setState(() {
           // Update the state here
         });
@@ -202,7 +182,7 @@ class _StoreScreenState extends State<StoreScreen> {
   int _pageIndex = 0;
   late List<Widget> _screens;
   final GlobalKey<ScaffoldMessengerState> _scaffoldKey = GlobalKey();
-  bool _canExit = GetPlatform.isWeb ? true : false;
+  final bool _canExit = GetPlatform.isWeb ? true : false;
 
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
 
@@ -211,7 +191,7 @@ class _StoreScreenState extends State<StoreScreen> {
   List<String> _filteredSuggestions = [];
   void _showOverlay() {
     _overlayEntry = _createOverlayEntry();
-    Overlay.of(context)?.insert(_overlayEntry!);
+    Overlay.of(context).insert(_overlayEntry!);
   }
 
   void _hideOverlay() {
@@ -275,7 +255,7 @@ class _StoreScreenState extends State<StoreScreen> {
     print('$key set to true');
 
     // Wait 2 seconds
-    await Future.delayed(Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 2));
 
     // Set to false
     await prefs.setBool(key, false);
@@ -294,7 +274,7 @@ class _StoreScreenState extends State<StoreScreen> {
 
   void location({var lat, var long}) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
@@ -304,7 +284,7 @@ class _StoreScreenState extends State<StoreScreen> {
         if (jsondecodes[0]['name'] != null) {
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${locationdart}");
+          log("ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -320,7 +300,7 @@ class _StoreScreenState extends State<StoreScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers ${e}");
+      log("the answers $e");
       setState(() {});
     }
   }
@@ -329,7 +309,7 @@ class _StoreScreenState extends State<StoreScreen> {
   var c = 0;
   void locationchecksss(var lat, var long) async {
     try {
-      log("the %%%%%%% ${lat} and ${long}");
+      log("the %%%%%%% $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?lat=${lat.toString()}&lng=${long.toString()}&radius=500"));
       if (response.statusCode == 200) {
@@ -340,7 +320,7 @@ class _StoreScreenState extends State<StoreScreen> {
           c = 1;
           locationdart =
               locationmodelFromJson(jsonDecode(jsonEncode(response.body)));
-          log("%%%%%%% ahiri ${locationdart}");
+          log("%%%%%%% ahiri $locationdart");
 
           store = true;
           setState(() {});
@@ -362,7 +342,7 @@ class _StoreScreenState extends State<StoreScreen> {
       notres = true;
       c = 2;
 
-      log("%%%%%%% the answers ${e}");
+      log("%%%%%%% the answers $e");
       setState(() {});
     }
   }
@@ -381,7 +361,7 @@ class _StoreScreenState extends State<StoreScreen> {
       barrierDismissible: false,
       builder: (BuildContext context) {
         return Dialog(
-          child: Container(
+          child: SizedBox(
             width: 250, // Set the width of the dialog
             height: 370, // Set the height of the dialog
             child: Column(
@@ -451,7 +431,7 @@ class _StoreScreenState extends State<StoreScreen> {
 
   Future<void> fetchAndStoreAPIData({var latitude, var longitude}) async {
     // if (check?.totalSize.toString() != '1') {
-    log("kakak ${latitude}  ${longitude}");
+    log("kakak $latitude  $longitude");
     fetchLatLng(latitudesss: latitude, longitudesss: longitude);
     // }
   }
@@ -496,7 +476,7 @@ class _StoreScreenState extends State<StoreScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude} ${zoneid}");
+    log(" %%%%% iddddddddddd $id $name $latitude $zoneid");
     // Return the values as a map
     return {
       'id': id,
@@ -522,7 +502,7 @@ class _StoreScreenState extends State<StoreScreen> {
   List<Homesocietymarkets>? homescoiety;
   Future<void> homelocationmarket({var lat, var long}) async {
     try {
-      log("the %%%%%%% Numberdaar numberdaar ${lat} and ${long}");
+      log("the %%%%%%% Numberdaar numberdaar $lat and $long");
       var response = await http.get(Uri.parse(
           "${AppConstants.baseUrl}${AppConstants.listOfApartments}?radius=5000&lat=${lat.toString()}&lng=${long.toString()}&type_of_place=2"));
       if (response.statusCode == 200) {
@@ -533,7 +513,7 @@ class _StoreScreenState extends State<StoreScreen> {
         if (jsondecodes[0]['name'] != null) {
           homescoiety =
               homesocietymarketsFromJson(jsonDecode(jsonEncode(response.body)));
-          log("ahiri ${homescoiety}");
+          log("ahiri $homescoiety");
 
           store = true;
           log("Numberdaar numberdaar ${homescoiety?[0].address} ");
@@ -551,7 +531,7 @@ class _StoreScreenState extends State<StoreScreen> {
         setState(() {});
       }
     } catch (e) {
-      log("the answers Numberdaar numberdaar ${e}");
+      log("the answers Numberdaar numberdaar $e");
       setState(() {});
     }
   }
@@ -562,7 +542,7 @@ class _StoreScreenState extends State<StoreScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -573,15 +553,15 @@ class _StoreScreenState extends State<StoreScreen> {
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
     origzones = prefs.getString("zoneid");
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       locationchecksss(latitude, longitude);
 
       await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -882,7 +862,7 @@ class _StoreScreenState extends State<StoreScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
-                              SizedBox(
+                              const SizedBox(
                                 height: 10,
                               ),
                               Row(
@@ -985,7 +965,7 @@ class _StoreScreenState extends State<StoreScreen> {
                             ],
                           );
                         })
-                      : SizedBox(),
+                      : const SizedBox(),
                   Expanded(
                     child: Stack(
                       children: [
@@ -1131,7 +1111,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                                     ),
                                               flexibleSpace: FlexibleSpaceBar(
                                                 titlePadding:
-                                                    EdgeInsets.only(top: 0),
+                                                    const EdgeInsets.only(
+                                                        top: 0),
                                                 centerTitle: true,
                                                 expandedTitleScale: 1,
                                                 title:
@@ -2325,12 +2306,12 @@ class _StoreScreenState extends State<StoreScreen> {
                                               ],
                                             ),
                                           )
-                                        : StoreDetailsScreenShimmerWidget()
-                                    : StoreDetailsScreenShimmerWidget();
+                                        : const StoreDetailsScreenShimmerWidget()
+                                    : const StoreDetailsScreenShimmerWidget();
                           });
                         }),
                         ResponsiveHelper.isDesktop(context)
-                            ? SizedBox()
+                            ? const SizedBox()
                             : Positioned(
                                 left: 0,
                                 right: 0,
@@ -2348,8 +2329,8 @@ class _StoreScreenState extends State<StoreScreen> {
 
                                   return cartController.cartList.isNotEmpty &&
                                           !ResponsiveHelper.isDesktop(context)
-                                      ? BottomCartWidget()
-                                      : SizedBox();
+                                      ? const BottomCartWidget()
+                                      : const SizedBox();
                                 }),
                               )
                       ],
@@ -2446,9 +2427,9 @@ class _StoreScreenState extends State<StoreScreen> {
               //     ? BottomCartWidget() // Show BottomCartWidget if cart is not empty and not desktop
               //     :
               ResponsiveHelper.isDesktop(context)
-                  ? SizedBox()
+                  ? const SizedBox()
                   : widget.comefrom == true
-                      ? SizedBox()
+                      ? const SizedBox()
                       : SizedBox(
                           width: size.width,
                           height: 80,
@@ -2461,7 +2442,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                 unSelectedIcon: Images.homeUnselect,
                                 isSelected: _pageIndex == 0,
                                 onTap: () {
-                                  log("the rahul rahul ${_pageIndex}");
+                                  log("the rahul rahul $_pageIndex");
                                   _setPage(0);
                                 },
                               ),
@@ -2480,7 +2461,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => DashboardScreen(
+                                          builder: (context) =>
+                                              const DashboardScreen(
                                                 pageIndex: 1,
                                               )));
                                 },
@@ -2557,7 +2539,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => DashboardScreen(
+                                          builder: (context) =>
+                                              const DashboardScreen(
                                                 pageIndex: 3,
                                               )));
                                 },
@@ -2571,7 +2554,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                   Navigator.pushReplacement(
                                       context,
                                       MaterialPageRoute(
-                                          builder: (context) => DashboardScreen(
+                                          builder: (context) =>
+                                              const DashboardScreen(
                                                 pageIndex: 4,
                                               )));
                                 },

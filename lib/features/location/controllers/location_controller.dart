@@ -499,7 +499,7 @@ class LocationController extends GetxController implements GetxService {
       {bool offNamed = false, bool offAll = false}) async {
     bool fromSignup = page == RouteHelper.signUp;
     bool fromHome = page == 'home';
-    log("the page is the ${page}");
+    log("the page is the $page");
     if (!fromHome && AddressHelper.getUserAddressFromSharedPref() != null) {
       log("rao sabh qqq 1111");
       Get.dialog(const CustomLoaderWidget(), barrierDismissible: false);

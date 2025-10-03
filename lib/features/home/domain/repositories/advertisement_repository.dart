@@ -7,7 +7,6 @@ import 'package:zapitly_store_at_door/common/enums/data_source_enum.dart';
 import 'package:zapitly_store_at_door/features/home/domain/models/advertisement_model.dart';
 import 'package:zapitly_store_at_door/features/home/domain/repositories/advertisement_repository_interface.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/local/cache_response.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
 
 class AdvertisementRepository implements AdvertisementRepositoryInterface {

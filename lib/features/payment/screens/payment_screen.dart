@@ -278,6 +278,7 @@ class PaymentScreenState extends State<PaymentScreen> {
     _startLoading();
   }
 
+  @override
   Widget build(BuildContext context) {
     return PopScope(
       canPop: false,

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
 import 'package:zapitly_store_at_door/features/auth/widgets/condition_check_box_widget.dart';
-import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/login_with_otp.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/otp_check_ui.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/sign_in_view.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
@@ -43,7 +42,7 @@ class SignInScreenState extends State<SignInScreen> {
   void sendotp({var number}) async {
     // Pass the phone number dynamically to the function
     var body = {
-      "phone": "+91${number}"
+      "phone": "+91$number"
     }; // Use dynamic phone number instead of hardcoded one
 
     // Encode the body to JSON format
@@ -84,7 +83,7 @@ class SignInScreenState extends State<SignInScreen> {
       var res = jsonDecode(response.body);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('${res['errors'][0]['message']}' ?? 'Try later'),
+          content: Text('${res['errors'][0]['message']}'),
           action: SnackBarAction(
             label: '',
             onPressed: () {
@@ -211,7 +210,7 @@ class SignInScreenState extends State<SignInScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Container(
+                                  SizedBox(
                                     height: 20,
                                     width: 20,
                                     child: Radio<String>(
@@ -224,7 +223,7 @@ class SignInScreenState extends State<SignInScreen> {
                                       },
                                     ),
                                   ),
-                                  SizedBox(
+                                  const SizedBox(
                                     width: 3,
                                   ),
                                   GestureDetector(
@@ -241,7 +240,7 @@ class SignInScreenState extends State<SignInScreen> {
                           ),
                           Row(
                             children: [
-                              Container(
+                              SizedBox(
                                 height: 20,
                                 width: 20,
                                 child: Radio<String>(
@@ -322,7 +321,7 @@ class SignInScreenState extends State<SignInScreen> {
                                     // Green border color when focused
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(10),
-                                      borderSide: BorderSide(
+                                      borderSide: const BorderSide(
                                           color: Colors.green, width: 1.0),
                                     ),
                                     // Green color for the label and hint text
@@ -373,7 +372,7 @@ class SignInScreenState extends State<SignInScreen> {
                                 child: Container(
                                   width: double.infinity,
                                   decoration: BoxDecoration(
-                                      boxShadow: [], // This will ensure no shadow is applied
+                                      boxShadow: const [], // This will ensure no shadow is applied
 
                                       borderRadius: BorderRadius.circular(10),
                                       color: Theme.of(context).primaryColor),
@@ -395,7 +394,7 @@ class SignInScreenState extends State<SignInScreen> {
                                               ),
                                             ),
                                           )
-                                        : Padding(
+                                        : const Padding(
                                             padding: EdgeInsets.all(13.0),
                                             child: Text(
                                               "Send Otp",

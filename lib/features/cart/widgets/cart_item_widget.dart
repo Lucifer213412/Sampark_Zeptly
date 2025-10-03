@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_ink_well.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
@@ -14,7 +13,6 @@ import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
-import 'package:zapitly_store_at_door/common/widgets/item_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/common/widgets/quantity_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -40,7 +38,7 @@ class CartItemWidget extends StatelessWidget {
           return Dialog(
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12)), // Rounded corners
-            child: Container(
+            child: SizedBox(
               width: ResponsiveHelper.isDesktop(context)
                   ? MediaQuery.of(context).size.width * 0.46
                   : 0,
@@ -51,19 +49,19 @@ class CartItemWidget extends StatelessWidget {
                   children: [
                     const Icon(Icons.warning_amber_rounded,
                         color: Colors.red, size: 50), // Warning icon
-                    SizedBox(height: 10),
-                    Text(
+                    const SizedBox(height: 10),
+                    const Text(
                       "Delete Item?",
                       style:
                           TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     Text(
                       "Are you sure you want to remove this item from your cart?",
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 16, color: Colors.grey[700]),
                     ),
-                    SizedBox(height: 20),
+                    const SizedBox(height: 20),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
@@ -76,7 +74,7 @@ class CartItemWidget extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8)),
                           ),
-                          child: Text("Cancel"),
+                          child: const Text("Cancel"),
                         ),
                         ElevatedButton(
                           onPressed: () {
@@ -90,7 +88,7 @@ class CartItemWidget extends StatelessWidget {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8)),
                           ),
-                          child: Text("Delete"),
+                          child: const Text("Delete"),
                         ),
                       ],
                     ),
@@ -262,7 +260,7 @@ class CartItemWidget extends StatelessWidget {
                                           height: 11,
                                           width: 11,
                                         )
-                                      : SizedBox()
+                                      : const SizedBox()
                                   : const SizedBox(),
                               SizedBox(
                                   width: cart.item!.isStoreHalalActive! &&
@@ -327,7 +325,7 @@ class CartItemWidget extends StatelessWidget {
                                       fontSize: 13,
                                       color: Theme.of(context).primaryColor),
                                 )
-                              : SizedBox()
+                              : const SizedBox()
                         ]),
                         cart.item!.isPrescriptionRequired!
                             ? Padding(

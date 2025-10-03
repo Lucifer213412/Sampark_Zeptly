@@ -2,11 +2,9 @@ import 'dart:developer';
 
 import 'package:geolocator/geolocator.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_snackbar.dart';
 import 'package:zapitly_store_at_door/common/widgets/footer_view.dart';
 import 'package:zapitly_store_at_door/features/address/domain/models/address_model.dart';
-import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/location/widgets/permission_dialog_widget.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/marker_helper.dart';
@@ -20,7 +18,6 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:get/get.dart';
 import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
 import 'package:zapitly_store_at_door/features/order/widgets/address_details_widget.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class MapScreen extends StatefulWidget {
   final AddressModel address;
@@ -61,7 +58,7 @@ class MapScreenState extends State<MapScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -85,7 +82,7 @@ class MapScreenState extends State<MapScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -95,15 +92,15 @@ class MapScreenState extends State<MapScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -125,7 +122,7 @@ class MapScreenState extends State<MapScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -135,15 +132,15 @@ class MapScreenState extends State<MapScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -306,7 +303,7 @@ class MapScreenState extends State<MapScreen> {
                 //   ),
                 // ),
 
-                Positioned(
+                const Positioned(
                   left: Dimensions.paddingSizeLarge,
                   right: Dimensions.paddingSizeLarge,
                   bottom: Dimensions.paddingSizeLarge,

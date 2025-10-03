@@ -1,9 +1,7 @@
-import 'dart:convert';
 import 'dart:developer';
 // Get.find<ItemController>()
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:lottie/lottie.dart';
 import 'package:http/http.dart' as http;
 import 'package:simple_barcode_scanner/simple_barcode_scanner.dart';
@@ -13,8 +11,6 @@ import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.
 import 'package:zapitly_store_at_door/features/cart/domain/models/cart_model.dart';
 import 'package:zapitly_store_at_door/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:zapitly_store_at_door/features/checkout/screens/checkout_screen.dart';
-import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_models.dart';
-import 'package:zapitly_store_at_door/features/home/screens/bar_code_model.dart';
 import 'package:zapitly_store_at_door/features/home/screens/bar_code_model.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
@@ -23,9 +19,7 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
 import 'package:zapitly_store_at_door/util/app_constants.dart';
-import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
-import 'package:zapitly_store_at_door/util/styles.dart';
 
 import '../../item/domain/models/item_model.dart' as itemModel;
 
@@ -40,9 +34,9 @@ class _BarcodeuiState extends State<Barcodeui> {
   final GlobalKey<DetailsAppBarWidgetState> _key = GlobalKey();
   int? cartId;
   void getcartidfun() async {
-    cartId = await Get.find<CartController>()
+    cartId = Get.find<CartController>()
         .getCartId(Get.find<ItemController>().cartIndex);
-    log("the cart id is the ${cartId}");
+    log("the cart id is the $cartId");
   }
 
   @override
@@ -74,7 +68,7 @@ class _BarcodeuiState extends State<Barcodeui> {
       ),
       body: GetBuilder<CartController>(builder: (cartController) {
         return GetBuilder<ItemController>(builder: (itemController) {
-          double _getItemDetailsDiscountPrice({required CartModel cart}) {
+          double getItemDetailsDiscountPrice({required CartModel cart}) {
             double discountedPrice = 0;
 
             double? discount = cart.item!.storeDiscount == 0
@@ -108,7 +102,7 @@ class _BarcodeuiState extends State<Barcodeui> {
             return discountedPrice;
           }
 
-          String _scanResult = 'Not scan yet';
+          String scanResult = 'Not scan yet';
           Barcodemodelsdetails? couponModel;
           int? stock = 0;
 
@@ -119,11 +113,11 @@ class _BarcodeuiState extends State<Barcodeui> {
 
           List<AddOns> addOnsList = [];
 
-          List<int?> _getSelectedAddonIds({required List<AddOn> addOnIdList}) {
+          List<int?> getSelectedAddonIds({required List<AddOn> addOnIdList}) {
             return addOnIdList.map((addOn) => addOn.id).toList();
           }
 
-          List<int?> _getSelectedAddonQtnList(
+          List<int?> getSelectedAddonQtnList(
               {required List<AddOn> addOnIdList}) {
             return addOnIdList.map((addOn) => addOn.quantity).toList();
           }
@@ -131,7 +125,7 @@ class _BarcodeuiState extends State<Barcodeui> {
           cartId = Get.find<CartController>()
               .getCartId(Get.find<ItemController>().cartIndex);
 
-          void _showBottomBar({
+          void showBottomBar({
             Barcodemodelsdetails? couponModel,
             required String name,
             var price,
@@ -222,9 +216,9 @@ class _BarcodeuiState extends State<Barcodeui> {
                   itemController.item?.quantityLimit);
 
               List<int?> listOfAddOnId =
-                  _getSelectedAddonIds(addOnIdList: addOnIdList);
+                  getSelectedAddonIds(addOnIdList: addOnIdList);
               List<int?> listOfAddOnQty =
-                  _getSelectedAddonQtnList(addOnIdList: addOnIdList);
+                  getSelectedAddonQtnList(addOnIdList: addOnIdList);
               cartId = Get.find<CartController>()
                   .getCartId(Get.find<ItemController>().cartIndex);
               cart = OnlineCart(
@@ -257,67 +251,66 @@ class _BarcodeuiState extends State<Barcodeui> {
             log('Error: Item is null ${itemController.cartIndex}');
 
             itemModel.Item newItem = itemModel.Item(
-              id: couponModel?.product?.id,
-              name: couponModel?.product?.name,
-              weightz: couponModel?.product?.weight,
-              description: couponModel?.product?.description,
-              imageFullUrl: couponModel?.product?.imageFullUrl ??
-                  couponModel?.product?.image,
-              imagesFullUrl:
-                  couponModel?.product?.imagesFullUrl?.cast<String>(),
-              availableUnit: couponModel?.product?.availableUnit,
-              categoryId: couponModel?.product?.categoryId,
-              price: couponModel?.product?.price,
-              tax: couponModel?.product?.tax?.toDouble(),
-              discount: couponModel?.product?.discount?.toDouble(),
-              discountType: couponModel?.product?.discountType,
-              availableTimeStarts: couponModel?.product?.availableTimeStarts,
-              availableTimeEnds: couponModel?.product?.availableTimeEnds,
-              storeId: couponModel?.product?.storeId,
-              avgRating: couponModel?.product?.avgRating?.toDouble(),
-              ratingCount: couponModel?.product?.ratingCount,
-              veg: couponModel?.product?.veg,
-              moduleId: couponModel?.product?.moduleId,
-              stock: couponModel?.product?.stock,
-              unitType: couponModel?.product?.unitType,
-              organic: couponModel?.product?.organic,
-              quantityLimit: couponModel?.product?.maximumCartQuantity is int
-                  ? couponModel?.product?.maximumCartQuantity
+              id: couponModel.product?.id,
+              name: couponModel.product?.name,
+              weightz: couponModel.product?.weight,
+              description: couponModel.product?.description,
+              imageFullUrl: couponModel.product?.imageFullUrl ??
+                  couponModel.product?.image,
+              imagesFullUrl: couponModel.product?.imagesFullUrl?.cast<String>(),
+              availableUnit: couponModel.product?.availableUnit,
+              categoryId: couponModel.product?.categoryId,
+              price: couponModel.product?.price,
+              tax: couponModel.product?.tax?.toDouble(),
+              discount: couponModel.product?.discount?.toDouble(),
+              discountType: couponModel.product?.discountType,
+              availableTimeStarts: couponModel.product?.availableTimeStarts,
+              availableTimeEnds: couponModel.product?.availableTimeEnds,
+              storeId: couponModel.product?.storeId,
+              avgRating: couponModel.product?.avgRating?.toDouble(),
+              ratingCount: couponModel.product?.ratingCount,
+              veg: couponModel.product?.veg,
+              moduleId: couponModel.product?.moduleId,
+              stock: couponModel.product?.stock,
+              unitType: couponModel.product?.unitType,
+              organic: couponModel.product?.organic,
+              quantityLimit: couponModel.product?.maximumCartQuantity is int
+                  ? couponModel.product?.maximumCartQuantity
                   : int.tryParse(
-                      couponModel?.product?.maximumCartQuantity?.toString() ??
+                      couponModel.product?.maximumCartQuantity?.toString() ??
                           ''),
-              isHalalItem: couponModel?.product?.isHalal == 1,
+              isHalalItem: couponModel.product?.isHalal == 1,
             );
 
             itemController.cartIndex = Get.find<CartController>().isExistInCart(
-                couponModel?.product?.id, variationType ?? "", false, null);
-            log("rao sabh ka balak ${itemController.cartIndex}  ustaad ${cartId}");
+                couponModel.product?.id, variationType ?? "", false, null);
+            log("rao sabh ka balak ${itemController.cartIndex}  ustaad $cartId");
 
             cartModel = CartModel(
                 null,
                 price,
-                double.parse(couponModel?.product?.discount.toString() ?? ""),
+                double.parse(couponModel.product?.discount.toString() ?? ""),
                 variation != null ? [variation] : [],
                 [],
                 (price! -
                     PriceConverter.convertWithDiscount(
                         price,
                         double.parse(
-                            couponModel?.product?.discount.toString() ?? ""),
-                        couponModel?.product?.discountType.toString() ?? "")!),
+                            couponModel.product?.discount.toString() ?? ""),
+                        couponModel.product?.discountType.toString() ?? "")!),
                 itemController.quantity,
                 addOnIdList,
                 addOnsList,
-                couponModel!.product!.availableDateStarts != null,
-                couponModel?.product?.stock,
+                couponModel.product!.availableDateStarts != null,
+                couponModel.product?.stock,
                 newItem,
-                couponModel!.product?.stock);
+                couponModel.product?.stock);
 
             cart = OnlineCart(
               cartId,
-              couponModel?.product?.id ?? 0,
+              couponModel.product?.id ?? 0,
               null,
-              couponModel?.product?.discount.toString() ?? "",
+              couponModel.product?.discount.toString() ?? "",
               '',
               [],
               null,
@@ -409,7 +402,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                     ),
                     const SizedBox(height: 10),
                     InkWell(
-                      onTap: (couponModel?.product?.stock)! > 0
+                      onTap: (couponModel.product?.stock)! > 0
                           ? () async {
                               log("stock check kro ${couponModel.product?.stock}");
                               log("the ahirs one one phla ${itemController.cartIndex}");
@@ -419,10 +412,10 @@ class _BarcodeuiState extends State<Barcodeui> {
                                       .moduleConfig!
                                       .module!
                                       .stock! ||
-                                  (couponModel?.product?.stock)! > 0) {
+                                  (couponModel.product?.stock)! > 0) {
                                 log("the ahirs one one dusra");
 
-                                if (couponModel?.product?.availableDateStarts !=
+                                if (couponModel.product?.availableDateStarts !=
                                     null) {
                                   Get.toNamed(
                                       RouteHelper.getCheckoutRoute('campaign'),
@@ -464,7 +457,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                                                 .then((success) async {
                                               if (success) {
                                                 await cartController
-                                                    .addToCartOnline(cart!);
+                                                    .addToCartOnline(cart);
                                                 itemController.setExistInCart(
                                                     couponModel.product, null);
                                                 showCartSnackBar();
@@ -477,7 +470,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                                     if (itemController.cartIndex == -1) {
                                       log("the ahirs one one");
                                       await cartController
-                                          .addToCartOnline(cart!)
+                                          .addToCartOnline(cart)
                                           .then((success) {
                                         log("the ahirs Rao  Rao");
 
@@ -525,10 +518,10 @@ class _BarcodeuiState extends State<Barcodeui> {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Padding(
-                          padding: EdgeInsets.all(12.0),
+                          padding: const EdgeInsets.all(12.0),
                           child: Center(
                               child: Text(
-                            (couponModel?.product?.stock ?? 0) == 0
+                            (couponModel.product?.stock ?? 0) == 0
                                 ? 'out_of_stock'.tr
                                 : (itemController.item?.availableDateStarts !=
                                         null)
@@ -536,7 +529,8 @@ class _BarcodeuiState extends State<Barcodeui> {
                                     : (itemController.cartIndex != -1)
                                         ? 'Already in cart'
                                         : 'add_to_cart'.tr,
-                            style: TextStyle(color: Colors.white, fontSize: 16),
+                            style: const TextStyle(
+                                color: Colors.white, fontSize: 16),
                           )),
                         ),
                       ),
@@ -547,7 +541,7 @@ class _BarcodeuiState extends State<Barcodeui> {
             );
           }
 
-          Future<void> _scanCode() async {
+          Future<void> scanCode() async {
             try {
               // yha simple baar code ka data likh kr do mujhe
               // aur usko api mei pass kro
@@ -568,7 +562,7 @@ class _BarcodeuiState extends State<Barcodeui> {
               // Step 2: Use scanned barcode in API call
               final response = await http.get(
                 Uri.parse(
-                  '${AppConstants.baseUrl}/api/v1/items/find-product-by-barcode?barcode=${res}',
+                  '${AppConstants.baseUrl}/api/v1/items/find-product-by-barcode?barcode=$res',
                 ),
                 headers: {
                   'zoneId': '1',
@@ -580,7 +574,7 @@ class _BarcodeuiState extends State<Barcodeui> {
               );
 
               if (response.statusCode == 200) {
-                int? cartId = await Get.find<CartController>()
+                int? cartId = Get.find<CartController>()
                     .getCartId(Get.find<ItemController>().cartIndex);
                 couponModel = barcodemodelsdetailsFromJson(response.body);
 
@@ -588,7 +582,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                     couponModel?.product != null) {
                   final product = couponModel!.product!;
 
-                  _showBottomBar(
+                  showBottomBar(
                     name: product.name ?? 'No name',
                     price:
                         double.tryParse(product.price?.toString() ?? '0') ?? 0,
@@ -656,7 +650,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                       label: "",
                       animationPath:
                           'assets/map/Animation - 1744006382779.json',
-                      onTap: _scanCode,
+                      onTap: scanCode,
                       color: const Color.fromARGB(255, 125, 168, 163),
                     ),
                     const Text(
@@ -705,7 +699,7 @@ class _BarcodeuiState extends State<Barcodeui> {
                     ),
                     const Spacer(),
                     InkWell(
-                      onTap: _scanCode,
+                      onTap: scanCode,
                       child: Container(
                         decoration: BoxDecoration(
                             color: Colors.purple,

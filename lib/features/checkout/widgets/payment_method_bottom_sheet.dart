@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -84,7 +82,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
     }
 
     print(
-        '=====check: ${widget.storeId == null} && ${widget.isDigitalPaymentActive} && ${notHideDigital}');
+        '=====check: ${widget.storeId == null} && ${widget.isDigitalPaymentActive} && $notHideDigital');
   }
 
   @override

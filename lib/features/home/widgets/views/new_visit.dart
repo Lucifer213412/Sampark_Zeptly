@@ -4,7 +4,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/visit_again_card.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
@@ -167,7 +166,7 @@ class _NewvisitState extends State<Newvisit> {
                                                   : const SizedBox(),
                                               Text(
                                                 "${stores[0].name}",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                     fontWeight:
                                                         FontWeight.bold),
                                               ),

@@ -32,11 +32,11 @@ class VerificationRepository implements VerificationRepositoryInterface {
   @override
   Future<ResponseModel> resetPassword(String? resetToken, String number,
       String password, String confirmPassword) async {
-    var num;
+    String num;
     if (number.startsWith('+')) {
-      num = "${number}";
+      num = number;
     } else {
-      num = '+${number}';
+      num = '+$number';
     }
 
     Response response = await apiClient.postData(
@@ -44,7 +44,7 @@ class VerificationRepository implements VerificationRepositoryInterface {
       {
         "_method": "put",
         "reset_token": resetToken,
-        "phone": "${num}",
+        "phone": num,
         "password": password,
         "confirm_password": confirmPassword
       },

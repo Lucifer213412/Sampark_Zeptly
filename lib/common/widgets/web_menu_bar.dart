@@ -9,10 +9,8 @@ import 'package:zapitly_store_at_door/features/address/domain/models/address_mod
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
-import 'package:zapitly_store_at_door/features/home/screens/es.dart';
 import 'package:zapitly_store_at_door/features/home/screens/list_of_scoiety_all.dart';
 import 'package:zapitly_store_at_door/features/home/screens/user_subscription.dart';
-import 'package:zapitly_store_at_door/features/language/controllers/language_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/common/controllers/theme_controller.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
@@ -24,7 +22,6 @@ import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_dropdown.dart';
 
 class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
   final String? address;
@@ -51,7 +48,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
     final context = key.currentContext;
     if (context != null) {
       Scrollable.ensureVisible(context,
-          duration: Duration(seconds: 1), curve: Curves.easeInOut);
+          duration: const Duration(seconds: 1), curve: Curves.easeInOut);
     }
   }
 
@@ -117,7 +114,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                                       ));
                                 },
                                 child: Text(
-                                  '${address ?? "choose your location"}',
+                                  address ?? "choose your location",
                                   style: robotoMedium.copyWith(
                                     color: Theme.of(context).primaryColor,
                                     fontSize: Dimensions.fontSizeExtraSmall,
@@ -146,7 +143,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                                       },
                                       child: Text("    ${store ?? ""}"),
                                     )
-                                  : SizedBox()
+                                  : const SizedBox()
                             ],
                           );
                         }),
@@ -426,7 +423,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                                                 token: token,
                                               )));
                                 })
-                            : SizedBox(),
+                            : const SizedBox(),
                         const SizedBox(width: 20),
                       ]),
                       const Expanded(child: SizedBox()),

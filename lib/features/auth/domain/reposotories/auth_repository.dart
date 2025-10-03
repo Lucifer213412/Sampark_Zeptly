@@ -138,7 +138,7 @@ class AuthRepository implements AuthRepositoryInterface {
     if (email != null && email.isNotEmpty) {
       data.addAll({"email": email});
     }
-    log("the data is the api ${data}");
+    log("the data is the api $data");
     return await apiClient.postData(AppConstants.personalInformationUri, data,
         handleError: false);
   }

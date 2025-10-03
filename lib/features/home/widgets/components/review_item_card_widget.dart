@@ -256,7 +256,7 @@ class ReviewItemCard extends StatelessWidget {
                                         ),
                                       )),
                                 )
-                              : SizedBox(),
+                              : const SizedBox(),
                           AddFavouriteView(
                             top: 10,
                             right: 10,

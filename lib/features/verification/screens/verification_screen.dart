@@ -6,7 +6,6 @@ import 'package:zapitly_store_at_door/common/models/response_model.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
 import 'package:zapitly_store_at_door/features/auth/domain/enum/centralize_login_enum.dart';
 import 'package:zapitly_store_at_door/features/auth/domain/models/signup_body_model.dart';
-import 'package:zapitly_store_at_door/features/auth/screens/new_user_setup_screen.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/sign_in/existing_user_bottom_sheet.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
@@ -91,7 +90,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     String? createdat = prefs?.getString('createdat');
     String? updatedAt = prefs?.getString('updatedAt');
     String? distance = prefs?.getString('distance');
-    log(" %%%%% iddddddddddd ${id} ${name} ${latitude}");
+    log(" %%%%% iddddddddddd $id $name $latitude");
     // Return the values as a map
     return {
       'id': id,
@@ -175,7 +174,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -185,15 +184,15 @@ class VerificationScreenState extends State<VerificationScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null ||
         prefs.getString('name') == null ||
@@ -215,7 +214,7 @@ class VerificationScreenState extends State<VerificationScreen> {
     Map<String, String?> locationData = await fetchFullLocation();
 
     log("IDz: ${locationData['id']}");
-    log("Namez: ${namez} ${locationData['name']}");
+    log("Namez: $namez ${locationData['name']}");
 
     log("Latitudez: ${locationData['latitude']}");
     log("Zone IDz: ${locationData['zoneid']}");
@@ -225,15 +224,15 @@ class VerificationScreenState extends State<VerificationScreen> {
     // Fetch the saved latitude and longitude
     latitude = prefs.getString('latitude');
     longitude = prefs.getString('longitude');
-    log("tttttttttttttttttttttttttt ${latitude}");
-    log("tttttttttttttttttttttttttt ${longitude}");
+    log("tttttttttttttttttttttttttt $latitude");
+    log("tttttttttttttttttttttttttt $longitude");
 
     if (latitude != null && longitude != null) {
       // locationchecksss(latitude, longitude);
 
       // await homelocationmarket(lat: latitude, long: longitude);
     }
-    log("the lll ${latitude} ${longitude}");
+    log("the lll $latitude $longitude");
     if (prefs.getString('latitude') == null ||
         prefs.getString('longitude') == null) {
       // getUserCurrentLocation();
@@ -335,7 +334,7 @@ class VerificationScreenState extends State<VerificationScreen> {
   //   }
   //   setState(() {});
   // }
-  void _onPressedForgetPass({String? countryCode, var phoneno}) async {
+  void _onPressedForgetPass({var phoneno}) async {
     String phone = phoneno.toString().trim();
     String email = '';
 
@@ -396,9 +395,9 @@ class VerificationScreenState extends State<VerificationScreen> {
   void sendotp({var number}) async {
     // Pass the phone number dynamically to the function
     var body = {
-      "phone": "${number}"
+      "phone": "$number"
     }; // Use dynamic phone number instead of hardcoded one
-    log("the body ___________${body}");
+    log("the body ___________$body");
     // Encode the body to JSON format
     var jsonBody = jsonEncode(body);
     // loading = true;
@@ -705,7 +704,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                                   _startTimer();
                                 } else {
                                   if (isDesktop) {
-                                    log("the destop ${isDesktop}");
+                                    log("the destop $isDesktop");
                                     _onPressedForgetPass(
                                         phoneno: '${widget.number?.trim()}');
                                   } else {

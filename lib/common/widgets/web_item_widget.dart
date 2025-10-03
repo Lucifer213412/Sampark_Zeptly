@@ -10,7 +10,6 @@ import 'package:zapitly_store_at_door/features/splash/controllers/splash_control
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/common/models/module_model.dart';
 import 'package:zapitly_store_at_door/features/store/domain/models/store_model.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/date_converter.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';
@@ -61,7 +60,7 @@ class WebItemWidget extends StatelessWidget {
     String genericName = '';
 
     // Helper method to update SEO for store navigation
-    void _updateStoreSEO(Store store) {
+    void updateStoreSEO(Store store) {
       String description =
           'Order from ${store.name ?? 'this store'} and get fast delivery to your door. ';
 
@@ -95,7 +94,7 @@ class WebItemWidget extends StatelessWidget {
     }
 
     // Helper method to update SEO for item navigation
-    void _updateItemSEO(Item item) {
+    void updateItemSEO(Item item) {
       String description =
           'Buy ${item.name ?? 'this product'} online and get it delivered fast. ';
 
@@ -110,8 +109,6 @@ class WebItemWidget extends StatelessWidget {
       if (item.avgRating != null && item.avgRating! > 0) {
         description += 'Rated ${item.avgRating!.toStringAsFixed(1)} stars. ';
       }
-
-      String itemUrl = '${AppConstants.webHostedUrl}/item/${item.id}';
 
       // SEOHelper.updateProductPageSEO(
       //   productName: item.name ?? 'Product',
@@ -165,7 +162,7 @@ class WebItemWidget extends StatelessWidget {
             if (isStore) {
               if (store != null) {
                 // Update SEO for store page
-                _updateStoreSEO(store!);
+                updateStoreSEO(store!);
 
                 if (isFeatured &&
                     Get.find<SplashController>().moduleList != null) {
@@ -186,7 +183,7 @@ class WebItemWidget extends StatelessWidget {
             } else {
               if (item != null) {
                 // Update SEO for item page
-                _updateItemSEO(item!);
+                updateItemSEO(item!);
               }
 
               if (isFeatured &&
@@ -559,7 +556,7 @@ class WebItemWidget extends StatelessWidget {
                                                     ],
                                                   ),
                                                 ),
-                                                Spacer(),
+                                                const Spacer(),
                                                 // Cart View Section
                                                 CartCountView(
                                                   item: item!,

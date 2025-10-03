@@ -570,7 +570,7 @@ class CheckoutController extends GetxController implements GetxService {
       String userID,
       {String? paymentmethodname}) async {
     if (isSuccess) {
-      log("the cash on delivery ${paymentmethodname}");
+      log("the cash on delivery $paymentmethodname");
       // if (fromCart && paymentmethodname.toString() == 'cash_on_delivery') {
       //   log("rao sabh ahirs ahirs one one");
       //   Get.find<CartController>().clearCartList();

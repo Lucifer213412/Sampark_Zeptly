@@ -4,26 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:zapitly_store_at_door/common/widgets/add_favourite_view.dart';
-import 'package:zapitly_store_at_door/common/widgets/cart_count_view.dart';
-import 'package:zapitly_store_at_door/common/widgets/custom_asset_image_widget.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
 import 'package:zapitly_store_at_door/common/widgets/discount_tag.dart';
 import 'package:zapitly_store_at_door/common/widgets/hover/on_hover.dart';
 import 'package:zapitly_store_at_door/common/widgets/hover/text_hover.dart';
-import 'package:zapitly_store_at_door/common/widgets/not_available_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/organic_tag.dart';
 import 'package:zapitly_store_at_door/features/item/controllers/item_controller.dart';
 import 'package:zapitly_store_at_door/features/item/domain/models/item_model.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/features/store/screens/sco_helper_file.dart';
 import 'package:zapitly_store_at_door/helper/price_converter.dart';
 import 'package:zapitly_store_at_door/helper/route_helper.dart';
-import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/title_widget.dart';
-import 'package:zapitly_store_at_door/common/widgets/card_design/item_card.dart';
-import 'package:zapitly_store_at_door/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:zapitly_store_at_door/util/styles.dart';
 
 class WebSpecialOfferView extends StatefulWidget {
@@ -106,7 +98,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? discountedItemList = itemController.discountedItemList;
 
-      log("the items ${discountedItemList}");
+      log("the items $discountedItemList");
       if (discountedItemList != null &&
           discountedItemList.length > 5 &&
           isFirstTime) {

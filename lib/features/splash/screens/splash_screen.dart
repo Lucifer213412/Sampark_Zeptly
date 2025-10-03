@@ -7,16 +7,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zapitly_store_at_door/features/auth/controllers/auth_controller.dart';
 import 'package:zapitly_store_at_door/features/cart/controllers/cart_controller.dart';
 import 'package:zapitly_store_at_door/features/category/controllers/category_controller.dart';
-import 'package:zapitly_store_at_door/features/location/controllers/location_controller.dart';
 import 'package:zapitly_store_at_door/features/splash/controllers/splash_controller.dart';
-import 'package:zapitly_store_at_door/features/favourite/controllers/favourite_controller.dart';
 import 'package:zapitly_store_at_door/features/notification/domain/models/notification_body_model.dart';
 import 'package:zapitly_store_at_door/features/store/controllers/store_controller.dart';
 import 'package:zapitly_store_at_door/helper/address_helper.dart';
 import 'package:zapitly_store_at_door/helper/auth_helper.dart';
-import 'package:zapitly_store_at_door/helper/route_helper.dart';
-import 'package:zapitly_store_at_door/helper/splash_route_helper.dart';
-import 'package:zapitly_store_at_door/util/app_constants.dart';
 import 'package:zapitly_store_at_door/util/dimensions.dart';
 import 'package:zapitly_store_at_door/util/images.dart';
 import 'package:zapitly_store_at_door/common/widgets/no_internet_screen.dart';
@@ -61,7 +56,6 @@ class SplashScreenState extends State<SplashScreen> {
   Future<void> setInitialValue() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     await prefs.setInt('myValue', 1); // Step 1: Set value to 1
-    print('Value set to 1');
   }
 
   AppUpdateInfo? _updateInfo;
@@ -81,7 +75,7 @@ class SplashScreenState extends State<SplashScreen> {
         _showUpdateDialog();
       }
     } catch (e) {
-      print("Update check failed: $e");
+      debugPrint("Update check failed: $e");
     }
   }
 

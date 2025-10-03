@@ -8,13 +8,9 @@ import 'package:table_calendar/table_calendar.dart';
 
 import 'package:zapitly_store_at_door/common/widgets/custom_app_bar.dart';
 import 'package:zapitly_store_at_door/common/widgets/custom_image.dart';
-import 'package:zapitly_store_at_door/common/widgets/menu_drawer.dart';
-import 'package:zapitly_store_at_door/features/chat/domain/models/chat_model.dart';
 import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
 import 'package:zapitly_store_at_door/features/order/domain/models/order_model.dart';
 import 'package:zapitly_store_at_door/features/order/screens/order_details_screen.dart';
-import 'package:zapitly_store_at_door/features/order/screens/subsmodel_ui.dart';
-import 'package:zapitly_store_at_door/features/order/screens/subsmodel_ui.dart';
 import 'package:zapitly_store_at_door/features/order/screens/subsmodel_ui.dart';
 import 'package:zapitly_store_at_door/features/order/widgets/guest_track_order_input_view_widget.dart';
 import 'package:zapitly_store_at_door/features/order/widgets/order_view_widget.dart';
@@ -130,11 +126,11 @@ class OrderScreenState extends State<OrderScreen>
     try {
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString(AppConstants.token);
-      var uri;
+      Uri uri;
       if (usefilter == true) {
         log("the api is runing");
         uri = Uri.parse(
-          'https://qa.shigmo.com/shigmo-backend/api/v1/customer/order/subscription-orders?offset=$_offset&limit=$_limit&filter=custom&from=${formdate}&to=${todate}',
+          'https://qa.shigmo.com/shigmo-backend/api/v1/customer/order/subscription-orders?offset=$_offset&limit=$_limit&filter=custom&from=$formdate&to=$todate',
         );
       } else {
         uri = Uri.parse(
@@ -477,15 +473,15 @@ class OrderScreenState extends State<OrderScreen>
                             isLoadMore: false);
                         Get.find<OrderController>().getHistoryOrders(
                           1,
-                          formdate: DateFormat('yyyy-MM-dd').format(startDate!),
+                          formdate: DateFormat('yyyy-MM-dd').format(startDate),
                           usefilter: true,
-                          todate: DateFormat('yyyy-MM-dd').format(endDate!),
+                          todate: DateFormat('yyyy-MM-dd').format(endDate),
                         );
                         Get.find<OrderController>().getRunningOrders(
                           1,
-                          formdate: DateFormat('yyyy-MM-dd').format(startDate!),
+                          formdate: DateFormat('yyyy-MM-dd').format(startDate),
                           usefilter: true,
-                          todate: DateFormat('yyyy-MM-dd').format(endDate!),
+                          todate: DateFormat('yyyy-MM-dd').format(endDate),
                         );
                         // You can now assign them to variables or use them
                         Navigator.pop(context); // optionally close the dialog
@@ -531,7 +527,7 @@ class OrderScreenState extends State<OrderScreen>
   }
 
   Widget _buildSimpleButton(BuildContext context, String label) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       // margin: const EdgeInsets.only(bottom: 12),
       child: ElevatedButton(

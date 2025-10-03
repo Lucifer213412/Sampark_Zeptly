@@ -1,7 +1,6 @@
 import 'dart:developer';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zapitly_store_at_door/features/auth/screens/sign_in_screen.dart';
 import 'package:zapitly_store_at_door/features/auth/widgets/auth_dialog_widget.dart';
 import 'package:zapitly_store_at_door/features/order/controllers/order_controller.dart';
 import 'package:zapitly_store_at_door/helper/responsive_helper.dart';

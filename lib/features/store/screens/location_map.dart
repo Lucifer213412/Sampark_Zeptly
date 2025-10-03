@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class OpenAppsScreen extends StatelessWidget {
-  const OpenAppsScreen({Key? key}) : super(key: key);
+  const OpenAppsScreen({super.key});
 
   // Function to open Google Maps
   Future<void> openGoogleMaps(double latitude, double longitude) async {

@@ -19,8 +19,6 @@ import 'package:zapitly_store_at_door/features/checkout/widgets/coupon_section.d
 import 'package:zapitly_store_at_door/features/checkout/widgets/delivery_instruction_view.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/delivery_section.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/deliveryman_tips_section.dart';
-import 'package:zapitly_store_at_door/features/checkout/widgets/partial_pay_view.dart';
-import 'package:zapitly_store_at_door/features/checkout/widgets/payment_section.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/time_slot_section.dart';
 import 'package:zapitly_store_at_door/features/checkout/widgets/web_delivery_instruction_view.dart';
 import 'package:zapitly_store_at_door/features/store/widgets/camera_button_sheet_widget.dart';

@@ -198,7 +198,7 @@ class StoreRepository implements StoreRepositoryInterface {
             Get.find<SplashController>().configModel!.module == null)
         ? HeaderHelper.featuredHeader()
         : apiClient.getHeader();
-    log("the print kro is the ${source} featured ${apiClient.getHeader()} ");
+    log("the print kro is the $source featured ${apiClient.getHeader()} ");
     switch (source) {
       case DataSourceEnum.client:
         Response response = await apiClient.getData(

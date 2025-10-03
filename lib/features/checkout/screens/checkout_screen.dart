@@ -1,9 +1,7 @@
-import 'dart:convert';
 import 'dart:developer';
 
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:http/http.dart' as http;
 
 import 'package:zapitly_store_at_door/common/widgets/address_widget.dart';
 import 'package:zapitly_store_at_door/features/address/controllers/address_controller.dart';
@@ -47,7 +45,7 @@ class CheckoutScreen extends StatefulWidget {
   final List<CartModel?>? cartList;
   final bool fromCart;
   final int? storeId;
-  var varsubTotal;
+  late double? varsubTotal;
   CheckoutScreen(
       {super.key,
       required this.fromCart,
@@ -165,10 +163,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     setState(() {});
   }
 
-  var idz;
-  var namez;
-  var latitude;
-  var longitude;
+  late String? idz;
+  late String? namez;
+  late String? latitude;
+  late String? longitude;
   var notres = false;
   var store;
   void fetchLonglat() async {
@@ -515,7 +513,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                 double total = _calculateTotal(
                   // subTotal: subTotal,
-                  subTotal: widget.varsubTotal,
+                  subTotal: widget.varsubTotal!,
                   deliveryCharge: deliveryCharge,
                   discount: discount,
                   couponDiscount: couponDiscount,
@@ -667,7 +665,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                       roundedTotalTaxAmount,
                                                   module: module!,
                                                   // subTotal: subTotal,
-                                                  subTotal: widget.varsubTotal,
+                                                  subTotal: widget.varsubTotal!,
                                                   discount: discount,
                                                   couponController:
                                                       couponController,
@@ -788,7 +786,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                                 checkoutController,
                                             total: total,
                                             module: module!,
-                                            subTotal: widget.varsubTotal,
+                                            subTotal: widget.varsubTotal!,
                                             cartList: _cartList,
                                             gstamount: roundedTotalTaxAmount,
                                             discount: discount,
@@ -1249,7 +1247,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                   : DateConverter.dateToDateAndTime(
                                       scheduleEndDate),
                           // orderAmount: total,
-                          orderAmount: widget.varsubTotal,
+                          orderAmount: widget.varsubTotal!,
                           orderNote: checkoutController.noteController.text,
                           orderType: checkoutController.orderType,
                           paymentMethod: checkoutController
@@ -1418,10 +1416,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
     }
     for (int i = 0; i < address.length; i++) {
-      log("Ahir ahir $i ${address?[i].address}");
-      log("Ahir ahir Rao Sabh $i ${address?[i].streetNumber}");
-      log("Ahir ahir Rao Sabh $i ${address?[i].floor}");
-      log("Ahir ahir Rao Sabh $i ${address?[i].house}");
+      log("Ahir ahir $i ${address[i].address}");
+      log("Ahir ahir Rao Sabh $i ${address[i].streetNumber}");
+      log("Ahir ahir Rao Sabh $i ${address[i].floor}");
+      log("Ahir ahir Rao Sabh $i ${address[i].house}");
     }
     return dropDownAddressList;
   }
@@ -1586,7 +1584,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 variationPrice +=
                     (variation.afterdiscountpackprize.toDouble()!! *
                         cartModel.quantity!);
-                variationPrice = widget.varsubTotal;
+                variationPrice = widget.varsubTotal!;
                 log("the variation price is the elifelifvariation $variationPrice");
                 break;
               }

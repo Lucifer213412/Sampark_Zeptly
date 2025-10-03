@@ -30,7 +30,7 @@ class RunningOrderViewWidget extends StatelessWidget {
           ],
         ),
         child: Column(children: [
-          SizedBox(),
+          const SizedBox(),
           Center(
             child: Container(
               margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
@@ -42,7 +42,7 @@ class RunningOrderViewWidget extends StatelessWidget {
                       BorderRadius.circular(Dimensions.paddingSizeExtraSmall)),
             ),
           ),
-          Text(
+          const Text(
             "Swipe this left/right for close",
             style: TextStyle(color: Colors.red),
           ),

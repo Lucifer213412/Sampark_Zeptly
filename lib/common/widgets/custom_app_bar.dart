@@ -100,7 +100,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 : subscription == "2"
                     ? [
                         IconButton(
-                          icon: Icon(Icons.calendar_month),
+                          icon: const Icon(Icons.calendar_month),
                           onPressed: () {
                             Navigator.push(
                                 context,
@@ -110,7 +110,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                                           longitude: lang,
                                           zoneid: zoness,
                                           initialTabIndex: 0,
-                                          token: '${token}',
+                                          token: '$token',
                                         )));
                           },
                         ),
